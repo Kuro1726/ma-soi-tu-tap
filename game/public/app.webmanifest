@@ -4,6 +4,7 @@
  "lang": "vi",
  "start_url": "./",
  "display": "standalone",
+ "orientation": "portrait",
  "background_color": "#071519",
  "theme_color": "#071519",
  "icons": [

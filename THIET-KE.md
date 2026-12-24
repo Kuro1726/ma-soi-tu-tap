@@ -184,6 +184,8 @@ Ludos ghi Ma Sói Hành Quyết là sản phẩm độc quyền, đăng ký bả
 
 Từ 900px, lúc đang chơi, chat đứng riêng bên phải và bàn chơi rộng ra. Ở phòng chờ và màn kết quả thì từ 1100px, và cột chính đứng yên khi chat hiện ra (trước đó nó bị đẩy sang trái làm bấm trượt). `game.js` đặt `data-chat` = khong, duoi, ben. Thử bằng `RONG=1280 node test/manhinh-nd.mjs <thư mục> 12 640`.
 
+Cầm điện thoại ngang (cao từ 480px trở xuống) lúc đang chơi thì hiện lời nhắc xoay dọc. Laptop phóng chữ to còn cao 520-560px vẫn đủ chỗ cho 15 người. `test/tinbay.mjs` gửi dữ liệu bậy vào phòng đang chơi.
+
 ## Người máy (đo ngày 25/12/2026)
 
 Người máy xét mọi khả năng ai là Sói rồi cập nhật theo lá đánh, phiếu, lời soi, người chết; chỉ dùng điều người ngồi đó biết. Tỉ lệ Sói thắng:
