@@ -9,7 +9,7 @@ try {
   for (const [k, t] of [[2, 'Bình'], [3, '<b>Chi</b>']]) { const c = await trang(k, '#' + ma); await c.go('#tenToi', t); await c.bam('[data-l=vao]'); await doi(() => c.co('.maLon'), 'vào phòng'); ds.push(c); }
   const NGOI = !!process.env.NGOI; // NGOI=1: cả nhóm ngồi cùng bàn, không có chat
   if (!NGOI) await ds[2].bam('[data-l=xa][data-x="1"]'); for (let i = 0; i < soMay; i++) { await a.bam('[data-l=may]'); await W(100); }
-  await W(200); await a.js('scrollTo(0,0)'); await a.chup('02-phong'); {
+  await W(200); await a.js('scrollTo(0,0)'); await a.chup('02-phong'); await a.bam('[data-l=qr]'); await W(150); if (!(await a.js("document.querySelector('#xemla[open] .qr svg path').getAttribute('d').length>500"))) throw new Error('không hiện mã QR'); await a.chup('02-qr'); await a.bam('#xemla button'); {
     const dem = () => a.js("document.getElementById('boDem').textContent"), bat = () => a.js("document.querySelector('[data-l=batdau]').disabled"), day = 6 + soMay;
     const o = (v, k = 0) => `.luoi [data-x=${v}][data-thu="${k}"]`, sang = async (v, k, m = a) => await m.js(`document.querySelector(${JSON.stringify(o(v, k))}).getAttribute('aria-pressed')`) === 'true';
     await a.js("document.querySelector('.bobai').scrollIntoView();window.__o=document.querySelector('.luoi .o')"); await a.chup('03-bo');
@@ -24,7 +24,7 @@ try {
   } await a.bam('[data-l=batdau]');
   await doi(() => ds[2].co('.la'), 'chia bài'); await a.chup('04-up');
   for (const c of ds) { await c.giu('.la', () => c === a ? c.chup('05-xem') : null); await W(80); if (!(await c.bam('[data-l=san]'))) throw new Error('không bấm được "đã nhớ bài"'); }
-  await doi(async () => /nhắm mắt/.test(await a.chu()), 'vào đêm'); await W(800); await a.chup('06-dem'); if (!(await a.js(`getComputedStyle(document.querySelector('#man .dem')).opacity`) > .9)) throw new Error('chữ ban đêm bị ẩn');
+  await doi(async () => /nhắm mắt/.test(await a.chu()), 'vào đêm'); await doi(() => a.js("(e=>!!e&&getComputedStyle(e).opacity>.9)(document.querySelector('#man .dem'))"), 'chữ ban đêm hiện rõ'); await a.chup('06-dem');
   let viec = 0; const daChup = new Set(), bang = new Set();
   await doi(async () => {
     for (const c of ds) {

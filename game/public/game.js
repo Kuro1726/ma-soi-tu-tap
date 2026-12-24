@@ -1,4 +1,5 @@
 {
+const linkPhong = () => location.origin + location.pathname + '#' + V.ma;
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const kho = { lay(k) { try { return localStorage.getItem(k); } catch { return null; } }, ghi(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -103,7 +104,7 @@ function nhan(m) {
   if (maLink() !== m.ma) history.replaceState(null, '', '#' + m.ma);
   kho.ghi(HO + '-phong', m.ma);
   if (cu?.pha !== m.pha || cu?.buoc?.k !== m.buoc?.k || cu?.viec?.can !== m.viec?.can) chonTam = [];
-  if (cu?.pha !== m.pha) { he = daHe = moThe = false; hoiPhieu = 0; scrollTo(0, 0); }
+  if (cu?.pha !== m.pha) { he = daHe = moThe = false; hoiPhieu = 0; scrollTo(0, 0); if ($('xemla').open) $('xemla').close(); }
   hq.nhan(cu, m); nd.nhan(cu, m); tieng(); giuSang(); ve();
 }
 const taoPhong = () => { const C = 'ABCDEFGHKLMNPQRSTUVXY'; vaoPhong(Array.from(crypto.getRandomValues(new Uint8Array(4)), b => C[b % C.length]).join(''), true); };
@@ -132,7 +133,7 @@ const dongHo = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Ma
 
 function dauTrang() {
   const loa = l => nut('loa', l + (laLoa() ? ' bật' : ' tắt'), `aria-pressed="${laLoa()}"`), hoi = Date.now() < hoiPhieu;
-  const h = V?.pha === 'ban' || V?.pha === 'nban' ? `<b class="giodau" id="gio"></b>${laChu() ? nut('them', '+1 phút') + nut('bophieu', hoi ? 'Chắc chưa?' : 'Bỏ phiếu', 'class="chinh"') : ''}${loa('Loa')}` : V?.pha === 'ngay' ? `<b class="giodau" id="gio"></b><button data-giu>Vai của tôi</button>${loa('Loa')}` : V?.nd && V.pha[0] === 'n' ? `<b class="giodau dem2">${V.pha === 'ndem' ? 'Đêm' : 'Ngày'} ${V.nd.dem}</b><button data-giu>Vai của tôi</button>${loa('Loa')}` : V ? `<b>${V.ma}</b><span class="nho">${matMang ? 'Đang nối lại mạng' : ''}</span>${loa('Loa đang')}` : '';
+  const h = V?.pha === 'ban' || V?.pha === 'nban' ? `<b class="giodau" id="gio"></b>${laChu() ? nut('them', '+1 phút') + nut('bophieu', hoi ? 'Chắc chưa?' : 'Bỏ phiếu', 'class="chinh"') : ''}${loa('Loa')}` : V?.pha === 'ngay' ? `<b class="giodau" id="gio"></b><button data-giu>Vai của tôi</button>${loa('Loa')}` : V?.nd && V.pha[0] === 'n' ? `<b class="giodau dem2">${V.pha === 'ndem' ? 'Đêm' : 'Ngày'} ${V.nd.dem}</b><button data-giu>Vai của tôi</button>${loa('Loa')}` : V ? `<b class="maDau">${V.ma}</b><span class="nho">${matMang ? 'Đang nối lại mạng' : ''}</span>${loa('Loa đang')}` : '';
   if ($('dau')._h !== h) { $('dau').innerHTML = h; $('dau')._h = h; nhip(); }
 }
 function ve() {
@@ -169,7 +170,7 @@ const MODE = { on: 'Một đêm, một lần bỏ phiếu. 3 đến 10 người,
 function vCho() {
   const c = laChu(), toi = V.nguoi[V.toi], n = V.nguoi.length;
   return [
-    ['ma', `<p class="giua">Đưa mã này cho cả nhóm</p><p class="maLon">${V.ma}</p><div class="hang" style="margin-top:12px">${nut('moi', 'Gửi link mời')}</div>`],
+    ['ma', `<p class="giua">Đưa mã này cho cả nhóm</p><p class="maLon">${V.ma}</p><div class="hang" style="margin-top:12px">${nut('moi', 'Gửi link mời')}${nut('qr', 'Hiện mã QR')}</div>`],
     ['mode', `<div class="tam"><h2>Chơi bộ nào?</h2><div class="hang ba">${[['on', 'One Night'], ['nd', 'Nhiều Đêm'], ['hq', 'Hành Quyết']].map(([k, t]) => nut('mode', t, `data-x="${k}" aria-pressed="${V.mode === k}" ${c ? '' : 'disabled'}`)).join('')}</div><p class="nho" style="margin-top:8px">${MODE[V.mode]}</p></div>`],
     ['nguoi', `<div class="tam"><h2>${n} người trong phòng</h2><ul class="nguoi">${V.nguoi.map((x, j) => `<li><b>${esc(x.ten)}${j === V.toi ? ' (bạn)' : ''}</b><small class="${x.mat ? 'mat' : ''}">${x.mat ? 'mất mạng' : x.may ? 'người máy' : (x.xa ? 'ở xa' : 'ở bàn') + (j === V.chu ? ', chủ phòng' : '')}${x.diem ? `, thắng ${x.diem}` : ''}</small>${c && j !== V.toi ? nut('duoi', 'Mời ra', `data-x="${x.id}"`) : ''}</li>`).join('')}</ul>
       ${c ? `<div class="hang" style="margin-top:10px">${nut('may', 'Thêm người máy', n >= V.toiDa ? 'disabled' : '')}</div>` : ''}</div>`],
@@ -264,7 +265,8 @@ const LAM = {
   ...hq.LAM, ...nd.LAM,
   tao: () => luuTen() && taoPhong(), vao: () => luuTen() && vaoPhong(maLink()),
   vaoma: () => { const m = $('maPhong').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(m)) return bao('Mã phòng gồm 4 chữ cái.'); if (luuTen()) vaoPhong(m); },
-  async moi() { const url = location.origin + location.pathname + '#' + V.ma; try { if (navigator.share) await navigator.share({ title: 'Ma Sói', text: `Vào chơi Ma Sói, phòng ${V.ma}`, url }); else { await navigator.clipboard.writeText(url); bao('Đã chép link mời.'); } } catch (e) { if (e.name !== 'AbortError') bao(url); } },
+  qr() { const d = $('xemla'); d.innerHTML = `<div class="qr">${QR.svg(linkPhong())}</div><p>Mở máy ảnh, đưa vào mã này là vào phòng <b>${V.ma}</b>.</p><button>Đóng</button>`; if (!d.open) d.showModal(); },
+  async moi() { const url = linkPhong(); try { if (navigator.share) await navigator.share({ title: 'Ma Sói', text: `Vào chơi Ma Sói, phòng ${V.ma}`, url }); else { await navigator.clipboard.writeText(url); bao('Đã chép link mời.'); } } catch (e) { if (e.name !== 'AbortError') bao(url); } },
   xa: d => { xa = d.x === '1'; kho.ghi(HO + '-xa', d.x); loaTay = null; gui({ t: 'xa', xa }); },
   loa: () => { loaTay = !laLoa(); if (!loaTay) loi.pause(); chinhNen(); dauTrang(); if (V) tieng(); },
   nhac: () => { coNhac = !coNhac; kho.ghi(HO + '-nhac', coNhac ? '1' : '0'); chinhNen(); ve(); },

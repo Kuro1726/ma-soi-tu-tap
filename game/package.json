@@ -6,6 +6,6 @@
   "description": "Ma Sói tụ tập: mỗi người một máy, app làm quản trò",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node test/chutro.mjs && node test/hanhquyet.mjs && node test/nhieudem.mjs && node test/mang.mjs"
+    "test": "node test/qr.mjs && node test/chutro.mjs && node test/hanhquyet.mjs && node test/nhieudem.mjs && node test/mang.mjs"
   }
 }

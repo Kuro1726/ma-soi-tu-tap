@@ -28,7 +28,7 @@ header button{min-height:44px;padding:0 14px;font-size:16px}
 .nha{display:grid;align-content:end;min-height:calc(100svh - 110px);gap:14px}
 .nha .tam{display:grid;gap:12px}
 .ma{display:flex;gap:10px}.ma input{text-transform:uppercase;letter-spacing:.2em;font-weight:700;flex:1}
-.maLon{font:700 68px/1 "Grenze Gotisch",Georgia,serif;letter-spacing:.12em;text-align:center;margin-right:-.12em}
+.maLon{font:700 62px/1 "Alegreya Sans",system-ui,sans-serif;letter-spacing:.12em;text-align:center;margin-right:-.12em}
 
 .nguoi{list-style:none;margin:0;padding:0}
 .nguoi li{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid #ffffff17}
@@ -221,3 +221,5 @@ button.cuu{background:#2f7d5c;border-color:#2f7d5c}
 .lato{position:relative;width:min(230px,38svh);container-type:inline-size}.lato img{display:block;width:100%;border-radius:12px}.lato b{position:absolute;inset:auto 0 3.5cqw;font:700 12cqw/1 "Grenze Gotisch",Georgia,serif}.lato small{display:block;margin-top:1cqw;font:500 max(5.6cqw,13px)/1.15 "Alegreya Sans",sans-serif;color:var(--mo)}
 @media(max-height:700px){.cat{width:42px;height:42px}.q .cat img{width:62px;margin:-6px 0 0 -10px}.tay.ba .cat{height:38px}}
 [data-pha=ngay]:has(#chat:not([hidden])):has(.tay.dong) .giuaban{height:clamp(46px,100dvh - 690px,100px)}
+#dau .maDau{font:700 25px/1 "Alegreya Sans",system-ui,sans-serif;letter-spacing:.1em}
+.qr{width:min(100%,46svh)}.qr svg{display:block;width:100%;border-radius:10px}

@@ -143,7 +143,6 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu }
     const H = m.hq; if (!H) { laChon = null; chon = []; hang = []; xemAi = null; moSo = false; return; }
     const c = cu?.hq, lam = x => JSON.stringify([x?.cho, x?.luot, x?.ngay, x?.nkN]); if (lam(c) !== lam(H)) { chon = []; if (!H.nuoc) laChon = null; }
     if (laChon !== null && !H.tay.some(x => x.l === laChon)) laChon = null;
-    if (cu?.pha !== m.pha && $('xemla').open) $('xemla').close();
     if (cu?.pha !== m.pha) { xemAi = null; moSo = false; if (m.pha !== 'ngay') hang = []; }
     if (!c || m.pha !== 'ngay') return;
     const moi = H.nk.slice(Math.max(0, H.nk.length - (H.nkN - c.nkN))), vaoNgay = moi.some(x => x.t === 'ngay' && x.ngay > 1);
