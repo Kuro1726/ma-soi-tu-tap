@@ -21,7 +21,7 @@ try {
   await doi(() => ds[2].co('.la'), 'chia bài'); for (const c of ds) { await c.giu('.la', () => c === a ? c.chup('03-vai') : null); await W(60); await c.bam('[data-l=san]'); }
   await doi(async () => {
     for (const c of ds) {
-      const p = await pha(c); if (p === 'ket' || !p.startsWith('n')) continue; await kiemMan(c, p);
+      const p = await pha(c); if (p === 'ket' || !p.startsWith('n')) continue; if (c === ds[1] && p === 'nban' && !daChup.has('tailai')) { daChup.add('tailai'); await c.taiLai(['nban', 'nphieu', 'nbien', 'nxu', 'ndem', 'nthosan', 'ket']); continue; } await kiemMan(c, p);
       if (await c.co('.phu [data-l=ndtin]')) { await chup1(c, await c.js("document.querySelector('.phu [data-l=ndtin]').textContent") === 'Tiếp' ? '06-sang' : '07-chet'); await c.bam('.phu [data-l=ndtin]'); await W(60); await kiemMan(c, p); }
       const chet = await c.co('.ng.minh.chet'), d = k => { dem[k] = (dem[k] || 0) + 1; };
       if (p === 'ndem' && !chet) {

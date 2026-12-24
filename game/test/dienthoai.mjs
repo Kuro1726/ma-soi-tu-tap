@@ -26,6 +26,10 @@ async function trang(k, hash = '') {
   const c = { k, js, g, async bam(s) { const e = s.startsWith('(') ? s : `document.querySelector(${JSON.stringify(s)})`, p = await diem(e); if (!p) return false; await chuot('mousePressed', p); await chuot('mouseReleased', p); return true; },
     async giu(s, lam) { const p = await diem(`document.querySelector(${JSON.stringify(s)})`); await chuot('mousePressed', p); await W(650); await lam?.(); await chuot('mouseReleased', p); },
     async go(s, t) { await js(`document.querySelector('${s}').value=''`); await c.bam(s); await g('Input.insertText', { text: t }); },
+    // Tải lại trang giữa ván (có cuộc gọi, lỡ tay vuốt): phải tự vào lại đúng chỗ cũ, không về màn đầu.
+    async taiLai(cho) { await js('window.__cu=1'); await g('Page.reload'); let r;
+      for (let i = 0; i < 80; i++) { await W(100); try { r = await js('window.__cu?null:document.body.dataset.pha||null'); if (r && r !== 'vao') break; } catch {} }
+      if (!cho.includes(r)) throw new Error('tải lại trang giữa ván thì về màn: ' + r); await W(200); if (await c.co('#tenToi')) throw new Error('tải lại trang giữa ván bị hỏi tên lại'); },
     async chup(n) { fs.writeFileSync(path.join(ra, `${LECH}-${n.replace(/[<>:"/\\|?*]/g, '')}.png`), Buffer.from((await g('Page.captureScreenshot', { captureBeyondViewport: false })).data, 'base64')); },
     canh: () => js(`document.getElementById('canh').dataset.canh`), co: s => js(`!!document.querySelector(${JSON.stringify(s)})`), chu: () => js(`document.getElementById('man').innerText`), rong: () => js('document.documentElement.scrollWidth') };
   return c;

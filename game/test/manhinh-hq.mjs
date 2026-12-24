@@ -22,7 +22,7 @@ try {
   let danh = 0, chon = 0, toi = 0, chatThap = 1e9; const laDung = {};
   await doi(async () => {
     for (const c of ds) {
-      const p = await pha(c); if (p === 'ket') continue;
+      const p = await pha(c); if (p === 'ket') continue; if (p === 'ngay' && c === ds[2] && !daChup.has('tailai')) { daChup.add('tailai'); await c.taiLai(['ngay', 'dem', 'toi', 'ket']); continue; }
       if (p === 'toi' && await c.co('[data-l=san]:not(:disabled)') || p === 'toi' && await c.co('.la')) { if (await c.js("document.querySelector('[data-l=san]').textContent") === 'Xem xong rồi') { await c.giu('.la', () => c === a ? chup1(c, '08-dem') : null); await W(60); await c.bam('[data-l=san]'); toi++; } continue; }
       if (await c.co('.phu [data-l=hqtin]')) { await chup1(c, await c.js("document.querySelector('.phu [data-l=hqtin]').textContent") === 'Tiếp' ? '09-sang' : '07-tinrieng'); await c.bam('.phu [data-l=hqtin]'); continue; }
       if (p !== 'ngay' && !(await c.co('.gh.duoc,[data-l=hqdanh]'))) continue;
