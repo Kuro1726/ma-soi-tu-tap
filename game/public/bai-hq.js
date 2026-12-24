@@ -1,4 +1,4 @@
-// 24 lá Hành Quyết: tên, lời ngắn trên lá, lời đầy đủ, nhóm màu. Tranh là hình tạm vẽ bằng code, tự thiết kế.
+// 24 lá Hành Quyết: tên, lời ngắn trên lá, lời đầy đủ, nhóm màu. LATO: tranh cả lá; TRANHHQ: dấu nhỏ đặt trước mặt người chơi.
 const LAHQ = {
   vote: ['Vote', '+1 vote', 'Đặt trước một người: người đó thêm 1 vote. Đủ 7 vote là chết.', 'do'],
   thitruong: ['Thị Trưởng', '+2 vote', 'Đặt trước một người: người đó thêm 2 vote.', 'do'],
@@ -25,6 +25,7 @@ const LAHQ = {
   quantoa: ['Quan Tòa', 'Xử khi hòa vote', 'Lúc Sói Hú mà hòa vote, người giữ lá này chọn ai chết.', 'vang'],
   kepharoi: ['Kẻ Phá Rối', 'Chuyển 1 lá, trừ Vote', 'Chuyển một lá đang ngửa trước mặt một người, trừ lá Vote, sang người khác.', 'tim']
 };
+const LATO = k => `la/${{ baove: 'baove', tientri: 'tientri', cupid: 'cupid', phuthuy: 'phuthuy', thosan: 'thosan', kepharoi: 'gayroi' }[k] || 'hq-' + k}.webp`;
 const VAIHQ = { soi: ['Ma Sói', 'soi', 'Biết đồng bọn. Thắng khi số Sói bằng số Dân. Nhận Vuốt Sói không chết.'], dan: ['Dân Làng', 'dan', 'Tìm và treo cổ hết Sói. Đêm nhận Vuốt Sói là chết.'] };
 const TRANHHQ = (() => {
   const S = '#e6efd6', D = '#0b1c1a', R = '#e8513a', V = '#f3b765', G = '#9fe0bd', X = '#6fa49a';

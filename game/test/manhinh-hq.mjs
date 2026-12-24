@@ -6,6 +6,7 @@ const pha = c => c.js('document.body.dataset.pha');
 const chup1 = async (c, n) => { if (!daChup.has(n)) { daChup.add(n); await W(260); await c.chup(n); } };
 async function kiemMan(c) { // mọi thứ cần bấm phải nằm trong màn hình và không đè nhau
   const h = await c.js(`(()=>{if(document.querySelector('.phu'))return null;const e=[...document.querySelectorAll('.gh,.q,[data-k=hqnut] button,#dau button,#chu,#gui button,.nhacluot')].filter(x=>x.offsetParent),r=e.map(x=>x.getBoundingClientRect());const ngoai=e.filter((x,i)=>r[i].top<-1||r[i].bottom>innerHeight+1||r[i].left<-1||r[i].right>innerWidth+1).map(x=>x.className||x.id||x.textContent);const de=[];for(let i=0;i<e.length;i++)for(let j=i+1;j<e.length;j++){const a=r[i],b=r[j];if(!e[i].contains(e[j])&&!e[j].contains(e[i])&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)de.push(e[i].textContent.trim().slice(0,12)+' | '+e[j].textContent.trim().slice(0,12))}const chat=document.getElementById('chat').hidden?null:document.getElementById('tin').clientHeight;return{ngoai,de:de.slice(0,4),chat}})()`);
+  const nt = await c.js("document.querySelectorAll('.tay .q').length"); if (nt > 2) { c.tayNhieu ??= {}; if (!c.tayNhieu[nt]) { c.tayNhieu[nt] = 1; await c.chup('tay' + nt); } }
   if (h && (h.ngoai.length || h.de.length || (h.chat !== null && h.chat < 60))) { await c.chup('loi-bo-cuc'); throw new Error('bố cục máy ' + c.k + ': ' + JSON.stringify(h)); }
   return h?.chat;
 }
@@ -16,7 +17,7 @@ try {
   if (!NGOI) await ds[2].bam('[data-l=xa][data-x="1"]');
   await a.bam('[data-l=mode][data-x=hq]'); await doi(() => ds[1].co('.luoihq'), 'đổi mode'); await W(150); if (!(await a.js("document.querySelector('[data-l=batdau]').disabled"))) throw new Error('3 người vẫn chia được bài');
   for (let i = 0; i < soMay; i++) { await a.bam('[data-l=may]'); await W(90); } await a.bam('[data-l=luot][data-x="30"]');
-  await W(200); await a.js('scrollTo(0,0)'); await a.chup('01-phong'); await a.bam('[data-l=hqdoc][data-x=kepharoi]'); await W(120); await a.js("document.querySelector('.luoihq').scrollIntoView()"); await a.chup('02-bai'); await a.bam('[data-l=batdau]');
+  await W(200); await a.js('scrollTo(0,0)'); await a.chup('01-phong'); await a.js("document.querySelector('.luoihq').scrollIntoView()"); await W(300); await a.chup('02-bai'); await a.bam('[data-l=hqdoc][data-x=soihu]'); await W(200); await a.chup('02-xemla'); await a.bam('#xemla button'); if (await a.js("document.getElementById('xemla').open")) throw new Error('không đóng được lá mở to'); await a.bam('[data-l=batdau]');
   await doi(() => ds[2].co('.la'), 'chia bài'); for (const c of ds) { await c.giu('.la', () => c === a ? c.chup('03-vai') : null); await W(80); await c.bam('[data-l=san]'); }
   let danh = 0, chon = 0, toi = 0, chatThap = 1e9; const laDung = {};
   await doi(async () => {
@@ -32,7 +33,10 @@ try {
       if (await c.co('.q') && !(await c.js("!!document.querySelector('.q.dachon')")) && /Lượt của bạn|để đưa/.test(goi)) { const n = await c.js("document.querySelectorAll('.q').length"), q = Math.random() * n | 0; await c.bam(`(document.querySelectorAll('.q')[${q}])`); await W(50); await kiemMan(c); }
       for (let b = 0; b < 5; b++) {
         if (await c.co('[data-l=hqdanh]:not(:disabled)')) break;
-        if (await c.co('.gh.duoc')) { if (!daChup.has('05-chon')) await chup1(c, '05-chon'); await c.bam(`(()=>{const g=[...document.querySelectorAll('.gh.duoc')];return g[Math.random()*g.length|0]})()`); } else if (await c.co('[data-l=hqd]')) { await chup1(c, '06-nguyen'); await c.bam('[data-l=hqd][data-x="1"]'); } else if (await c.co('[data-l=hql]')) { await chup1(c, '06-chonla'); await c.bam('[data-l=hql]'); } else break; await W(50);
+        if (await c.co('.gh.duoc')) { if (!daChup.has('05-chon')) { await chup1(c, '05-chon');
+          for (const n of [4, 6]) { // ép tay 4 và 6 lá để đo chỗ
+            const d = await c.js(`(()=>{const t=document.querySelector('.tay');if(!t)return null;const q=[...t.children];while(t.children.length<${n})t.append(q[t.children.length%q.length].cloneNode(true));t.className='tay ba'+(${n}>4?' dong':'');t.style.setProperty('--n',${n});const c=document.querySelector('#chat'),i=document.querySelector('#chu');return{chat:i?.offsetParent?i.getBoundingClientRect().top-c.getBoundingClientRect().top:null,tran:[...t.querySelectorAll('b')].some(b=>b.scrollWidth>b.parentElement.clientWidth+1)}})()`);
+            if (d) { await c.chup('tay-ep' + n); if (d.tran || d.chat !== null && d.chat < 60) throw new Error('tay ' + n + ' lá: ' + JSON.stringify(d)); } } } await c.bam(`(()=>{const g=[...document.querySelectorAll('.gh.duoc')];return g[Math.random()*g.length|0]})()`); } else if (await c.co('[data-l=hqd]')) { await chup1(c, '06-nguyen'); await c.bam('[data-l=hqd][data-x="1"]'); } else if (await c.co('[data-l=hql]')) { await chup1(c, '06-chonla'); await c.bam('[data-l=hql]'); } else break; await W(50);
       }
       const nut = await c.js("document.querySelector('[data-l=hqdanh]')?.textContent||''"); if (await c.co('[data-l=hqdanh]:not(:disabled)')) { await kiemMan(c); if (/undefined|null|NaN/.test(nut + goi)) throw new Error('chữ hỏng: ' + nut + ' / ' + goi); await chup1(c, 'nut-' + nut.split(' ').slice(0, 2).join('')); await c.bam('[data-l=hqdanh]'); /Soi|Xử|Vote lên|Xem lá|Đưa/.test(nut) && !/Đặt/.test(nut) ? chon++ : danh++; laDung[nut.split(' ').slice(0, 2).join(' ')] = 1; await W(130); }
     }

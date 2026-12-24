@@ -316,7 +316,7 @@ $('tinmoi').onclick = xuongCuoi;
 addEventListener('hashchange', () => { if (!V && maLink()) ve(); });
 
 ve();
-setTimeout(() => { for (const s of Object.values(TRANH)) new Image().src = s; }, 600); // tải sẵn tranh, tới lúc chia bài là có
+setTimeout(() => { for (const s of [...Object.values(TRANH), ...Object.keys(LAHQ).map(LATO)]) new Image().src = s; }, 600); // tải sẵn tranh, tới lúc chia bài là có
 // Lỡ tắt trình duyệt giữa ván thì mở lại link là vào đúng chỗ cũ.
 if (maLink() && kho.lay(HO + '-phong') === maLink() && kho.lay(HO + '-ten')) vaoPhong(maLink());
 }

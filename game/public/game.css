@@ -162,7 +162,7 @@ header .giodau{flex:1;font-size:40px;letter-spacing:0;font-variant-numeric:tabul
 .nk{-webkit-mask-image:linear-gradient(#0000,#000 26px);mask-image:linear-gradient(#0000,#000 26px);flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;overflow:hidden;font-size:15px;line-height:1.2;color:var(--mo)}.nk p:last-child,.nk .to{color:var(--chu)}.nk .rieng,.dsnk .rieng{color:var(--rieng)}
 [data-pha=ngay] #man>[data-k=hqban]{flex:1;min-height:0}
 [data-pha=ngay]:has(#chat:not([hidden])) #man>[data-k=hqban]{flex:none}[data-pha=ngay]:has(#chat:not([hidden])) .giuaban{height:clamp(46px,100dvh - 640px,130px);flex:none}
-.tay{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tay.ba{grid-template-columns:repeat(3,1fr)}
+.tay{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tay.ba{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}.tay.dong{grid-template-columns:repeat(4,minmax(0,1fr))}.tay.ba.dong .cat{display:none}.tay.ba.dong .q{min-height:42px;justify-content:center}
 .q{display:flex;align-items:center;gap:8px;min-height:62px;padding:5px 8px 5px 5px;border-radius:12px;border:2px solid var(--vien);background:#0b1615e6;text-align:left;line-height:1.1}
 .q img{width:48px;height:48px;flex:none}.q b{display:block;font-size:17px}.q small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--mo)}
 .tay.ba .q{flex-direction:column;gap:2px;text-align:center;padding:5px 3px}.tay.ba .q img{width:34px;height:34px}.tay.ba .q b{font-size:15px}.tay.ba .q small{display:none}
@@ -174,7 +174,6 @@ header .giodau{flex:1;font-size:40px;letter-spacing:0;font-variant-numeric:tabul
 .tinhq .lon{font-size:31px;line-height:1.12}
 .vaihet{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:12px 8px;text-align:center;line-height:1.15}.vaihet img{width:min(100%,82px);display:block;margin:0 auto 5px;border-radius:8px;box-shadow:0 4px 10px #000a}.vaihet b,.vaihet small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vaihet small{font-weight:700;font-size:15px}.vaihet .chet img{filter:grayscale(.9) brightness(.6)}
 #tin .hon,#tin .hon b{color:#b9a6d6;font-style:italic}
-.luoihq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.luoihq button{min-height:0;padding:6px 2px;display:grid;justify-items:center;gap:4px;font-size:14px;line-height:1.1}.luoihq img{width:52px}
 [data-pha=toi] .la{width:min(62vw,260px,38svh)}
 .dango .tay,.dango [data-k=hqnhac],.dango .giuaban,.dango .ln,.dango [data-k=hqnut]{display:none!important}
 /* Không có chat thì bàn chiếm hết chỗ trống, ghế và lá to hơn */
@@ -213,3 +212,12 @@ button.cuu{background:#2f7d5c;border-color:#2f7d5c}
 .dango .ng img,.dango .ng i,.dango [data-k=ndso],.dango [data-k=ndnut]{display:none!important}
 @media(max-height:700px){[data-man=nd] main{gap:7px}.lng{padding:5px;gap:4px 6px}[data-man=nd]:has(#chat:not([hidden])) .ng{--caola:34px;padding:3px 1px 2px;font-size:14px}[data-man=nd]:has(#chat:not([hidden])) [data-hang="3"] .ng{--caola:26px}[data-man=nd] #chat{padding:7px 9px}[data-man=nd] [data-k=ndnhac] .lon{font-size:26px}}
 @media(max-width:380px){.lng[style*='cot:5'] .ng b{font-size:13.5px;letter-spacing:-.02em}}
+/* Tranh cả lá: cắt sát phần hình khi làm ô nhỏ, mở to khi đọc */
+.cat{flex:none;display:block;width:50px;height:54px;overflow:hidden;border-radius:8px}.q .cat img{display:block;width:72px;height:auto;margin:-7px 0 0 -11px}
+.tay.ba .cat{width:100%;height:50px}.tay.ba .q .cat img{width:122%;height:100%;margin:0 0 0 -11%;object-fit:cover;object-position:50% 25%}.tay.ba .q{padding:4px 4px 5px}.tay.ba .q b{font-size:14px;line-height:1.1}
+.q.tat .cat img{filter:grayscale(1) brightness(.7)}
+.luoihq .o img{opacity:1!important;filter:none!important}.luoihq .o span{color:var(--chu)!important}
+#xemla{width:min(320px,86vw);padding:16px;border:1px solid var(--vien);border-radius:20px;background:#0b1a19;color:var(--chu);text-align:center}#xemla::backdrop{background:#040a0ac7}#xemla[open]{display:grid;gap:12px;justify-items:center}#xemla button{width:100%}
+.lato{position:relative;width:min(230px,38svh);container-type:inline-size}.lato img{display:block;width:100%;border-radius:12px}.lato b{position:absolute;inset:auto 0 3.5cqw;font:700 12cqw/1 "Grenze Gotisch",Georgia,serif}.lato small{display:block;margin-top:1cqw;font:500 max(5.6cqw,13px)/1.15 "Alegreya Sans",sans-serif;color:var(--mo)}
+@media(max-height:700px){.cat{width:42px;height:42px}.q .cat img{width:62px;margin:-6px 0 0 -10px}.tay.ba .cat{height:38px}}
+[data-pha=ngay]:has(#chat:not([hidden])):has(.tay.dong) .giuaban{height:clamp(46px,100dvh - 690px,100px)}
