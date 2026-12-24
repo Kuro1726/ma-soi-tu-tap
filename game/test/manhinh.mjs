@@ -51,7 +51,7 @@ try {
     await ds[2].js(`document.getElementById('tin').scrollTop=0`); await W(150); await a.go('#chu', 'Tin mới'); await a.bam('#gui button'); await W(300); await ds[2].chup('09d-tinmoi'); if (!(await ds[2].js(`!document.getElementById('tinmoi').hidden&&document.getElementById('tin').scrollTop<30`))) throw new Error('đang đọc tin cũ bị giật xuống');
   }
   await a.giu('.nho2', () => a.chup('10-nho')); await a.bam('[data-l=bophieu]'); await W(200); if (await a.js('document.body.dataset.pha') !== 'ban') throw new Error('một lần bấm đã bỏ phiếu'); await a.bam('[data-l=bophieu]'); await W(700); await a.chup('12-321'); await doi(() => a.co('.ghe.duoc'), 'mở phiếu'); await a.chup('13-phieu');
-  for (const c of ds) await c.bam('.ghe.duoc'); await doi(() => a.co('.mui'), 'kết quả'); await W(900); await a.js('scrollTo(0,0)'); await a.chup('14-ket'); await a.js('scrollTo(0,700)'); await a.chup('15-ke');
+  for (const c of ds) await c.bam('.ghe.duoc'); await doi(() => a.co('.mui'), 'kết quả'); await W(900); await a.js('scrollTo(0,0)'); await a.chup('14-keta'); await W(2600); await a.chup('14-ket'); await a.js('scrollTo(0,700)'); await a.chup('15-ke');
   for (const c of ds) if (await c.rong() > RONG) throw new Error('tràn ngang máy ' + c.k);
   const t = await a.js('__t'), tc = await ds[1].js('__t'); if (tc.length) throw new Error('máy không làm loa mà phát tiếng: ' + tc);
   console.log('Tiếng đã phát:', t.join(' '));

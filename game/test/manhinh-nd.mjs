@@ -20,6 +20,7 @@ try {
   await a.js("document.querySelector('.luoi.nd').scrollIntoView({block:'center'})"); await a.chup('02-vai'); await a.js("document.querySelector('.congtac').scrollIntoView({block:'center'})"); await a.chup('02-luat'); await a.bam('[data-l=batdau]');
   await doi(() => ds[2].co('.la'), 'chia bài'); for (const c of ds) { await c.giu('.la', () => c === a ? c.chup('03-vai') : null); await W(60); await c.bam('[data-l=san]'); }
   await doi(async () => {
+    if (process.env.MATTIENG && !daChup.has('mattieng') && await pha(a) === 'ndem') { daChup.add('mattieng'); await a.g('Network.enable'); await a.g('Network.setBlockedURLs', { urls: ['*/tieng/nd-*', '*/tieng/*-dong*', '*/tieng/ket*', '*/tieng/phieu*'] }); }
     for (const c of ds) {
       const p = await pha(c); if (p === 'ket' || !p.startsWith('n')) continue; if (c === ds[1] && p === 'nban' && !daChup.has('tailai')) { daChup.add('tailai'); await c.taiLai(['nban', 'nphieu', 'nbien', 'nxu', 'ndem', 'nthosan', 'ket']); continue; } await kiemMan(c, p);
       if (await c.co('.phu [data-l=ndtin]')) { await chup1(c, await c.js("document.querySelector('.phu [data-l=ndtin]').textContent") === 'Tiếp' ? '06-sang' : '07-chet'); await c.bam('.phu [data-l=ndtin]'); await W(60); await kiemMan(c, p); }
@@ -27,7 +28,7 @@ try {
       if (p === 'ndem' && !chet) {
         if (!(await c.co('.ng'))) { await chup1(c, '04-ngu'); continue; } const cau = await c.js("document.querySelector('[data-k=ndnhac] .lon')?.textContent||''"); if (!cau) continue; await chup1(c, 'dem-' + cau.replace(/[^\p{L} ]/gu, '').split(' ').slice(0, 3).join(''));
         if (!(await c.co('.ng.duoc')) && !(await c.co('[data-k=ndnut]'))) continue;
-        if (/Cắn/.test(cau)) { if (!(await c.co('.ng.dachon'))) { if (!NGOI && !(await c.js("document.getElementById('chat').hidden"))) { await c.go('#chu', 'Cắn người này nhé'); await c.bam('#gui button'); } await mot(c, '.ng.duoc'); d('cắn'); await W(150); await chup1(c, 'dem-soi-chon'); } continue; }
+        if (/Cắn/.test(cau)) { if (!(await c.co('.ng.dachon'))) { if (!NGOI && !(await c.js("document.getElementById('chat').hidden"))) { await c.go('#chu', 'Cắn người này nhé'); await c.bam('#gui button'); } await mot(c, '.ng.duoc'); d('cắn'); await W(150); await chup1(c, 'dem-soi-chon'); { const lac = await c.js("[...document.querySelectorAll('#tin>*')].some(e=>getComputedStyle(e).position==='fixed')"); if (lac) throw new Error('dòng chat nhảy khỏi khung'); } } continue; }
         if (await c.co('[data-l=ndcuu]') && Math.random() < .5) { await c.bam('[data-l=ndcuu]'); d('cứu'); await W(120); continue; }
         if (await c.co('.ng.duoc')) { await mot(c, '.ng.duoc:not(.dachon)'); await W(40); if (/Ghép/.test(cau)) await mot(c, '.ng.duoc:not(.dachon)'); await W(40); await kiemMan(c, 'chọn đêm'); if (/bình|cắn|làm gì/.test(cau) && Math.random() < .5) { await c.bam('.ng.dachon'); await W(40); await c.bam('[data-l=ndboqua]'); } else { if (!(await c.co('[data-l=ndlam]:not(:disabled)'))) continue; /* hết lượt giữa chừng */ await chup1(c, 'nut-' + (await c.js("document.querySelector('[data-l=ndlam]')?.textContent||''")).split(' ')[0]); if (await c.co('[data-l=ndlam]')) await c.bam('[data-l=ndlam]'); } } else await c.bam('[data-l=ndboqua]'); d(cau.split(' ')[0]); await W(120);
       } else if (p === 'ndem') await chup1(c, '08-chet-dem');
@@ -44,7 +45,7 @@ try {
   }, 'hết ván', 240000);
   if (await pha(a) !== 'ket') console.log(`Link thật chạy ${Math.round((Date.now() - t0) / 1000)} giây, ${JSON.stringify(dem)}`);
   else {
-    await W(900); await a.js('scrollTo(0,0)'); await a.chup('14-ket'); const chu = await a.chu(); if (/undefined|null|NaN/.test(chu)) throw new Error('chữ hỏng ở kết quả: ' + chu.match(/.{30}(undefined|null|NaN).{20}/s)?.[0]);
+    await W(900); await a.js('scrollTo(0,0)'); await a.chup('14-keta'); await W(2600); await a.chup('14-ket'); const chu = await a.chu(); if (/undefined|null|NaN/.test(chu)) throw new Error('chữ hỏng ở kết quả: ' + chu.match(/.{30}(undefined|null|NaN).{20}/s)?.[0]);
     for (const c of ds) if (await c.rong() > RONG) throw new Error('tràn ngang máy ' + c.k);
     const t = await a.js('__t'), t2 = await ds[1].js('__t'); if (t2.length) throw new Error('máy không làm loa mà phát tiếng: ' + t2); const l = t.filter(x => x.startsWith('LỖI')); if (l.length) throw new Error('tiếng hỏng: ' + l); if (!t.includes('nd-soi.mp3') || !t.includes('nen-dem.mp3')) throw new Error('thiếu tiếng: ' + t);
     await a.bam('[data-l=vanmoi]'); await doi(() => ds[1].co('.luoi.nd'), 'ván mới', 6000);

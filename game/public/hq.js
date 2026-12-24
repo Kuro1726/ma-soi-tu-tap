@@ -137,15 +137,32 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu }
       <div class="luoi luoihq">${Object.keys(LAHQ).map(k => `<button class="o" data-l="hqdoc" data-x="${k}"><img alt="" loading="lazy" src="${LATO(k)}"><span>${L(k)[0]}</span></button>`).join('')}</div></div>`;
   }
 
+  // ---------- Lá bài bay ra khi có người đánh ----------
+  // Bay từ chỗ người đánh, dừng giữa bàn cho cả nhóm nhìn, rồi về chỗ người nhận. Không chặn tay bấm; máy bật giảm chuyển động thì bỏ qua.
+  let doiBay = [], dangBay = false;
+  function bay(ds) { doiBay = doiBay.concat(ds).slice(-3); if (!dangBay) bayTiep(); }
+  function bayTiep() {
+    const x = doiBay.shift(); dangBay = !!x; if (!x) return;
+    if (document.hidden || matchMedia('(prefers-reduced-motion:reduce)').matches) { doiBay = []; dangBay = false; return; }
+    const tam = e => { const r = e?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; }, ghe = j => tam(document.querySelector(`.gh[data-x="${j}"]`));
+    const g = tam(document.querySelector('.vong')) || [innerWidth / 2, innerHeight * .42], a = ghe(x.tu) || g, b = x.den === undefined ? null : ghe(x.den), to = x.la === 'soihu';
+    const e = document.createElement('div'); e.className = 'labay'; e.innerHTML = `<div class="lato"><img alt="" src="${LATO(x.la)}"><b>${L(x.la)[0]}</b></div>`; document.body.append(e);
+    const o = ([X, Y], k, r = 0) => `translate(${X}px,${Y}px) translate(-50%,-50%) scale(${k}) rotate(${r}deg)`, s = to ? 1.7 : 1, dai = to ? 2300 : 1500;
+    const an = e.animate([{ transform: o(a, .25, -14), opacity: 0, easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: o(g, s, 0), opacity: 1, offset: .2, easing: 'linear' }, { transform: o(g, s * 1.03, 0), opacity: 1, offset: b ? .72 : .84, easing: 'ease-in' }, b ? { transform: o(b, .26, 6), opacity: .2 } : { transform: o(g, s * .92, 0), opacity: 0 }], { duration: dai, fill: 'both' });
+    an.onfinish = an.oncancel = () => { e.remove(); bayTiep(); };
+  }
+  const laBay = x => x.t === 'danh' ? { la: x.la, tu: x.i, den: x.la === 'hiepuoc' ? undefined : x.b !== undefined && x.la !== 'cupid' && x.la !== 'soitrang' ? x.b : x.a } : x.t === 'epvote' ? { la: 'vote', tu: x.a, den: x.b } : x.t === 'huy' ? { la: x.la, tu: x.i } : x.t === 'hu' ? { la: 'soihu', tu: x.i } : null;
+
   // ---------- Tin mới tới ----------
   let gioTin;
   function nhan(cu, m) {
-    const H = m.hq; if (!H) { laChon = null; chon = []; hang = []; xemAi = null; moSo = false; return; }
+    const H = m.hq; if (!H) { doiBay = []; laChon = null; chon = []; hang = []; xemAi = null; moSo = false; return; }
     const c = cu?.hq, lam = x => JSON.stringify([x?.cho, x?.luot, x?.ngay, x?.nkN]); if (lam(c) !== lam(H)) { chon = []; if (!H.nuoc) laChon = null; }
     if (laChon !== null && !H.tay.some(x => x.l === laChon)) laChon = null;
     if (cu?.pha !== m.pha) { xemAi = null; moSo = false; if (m.pha !== 'ngay') hang = []; }
-    if (!c || m.pha !== 'ngay') return;
-    const moi = H.nk.slice(Math.max(0, H.nk.length - (H.nkN - c.nkN))), vaoNgay = moi.some(x => x.t === 'ngay' && x.ngay > 1);
+    if (!c) return; const moi = H.nk.slice(Math.max(0, H.nk.length - (H.nkN - c.nkN))), bayRa = moi.map(laBay).filter(Boolean); if (m.pha === 'ket') { doiBay = []; document.querySelector('.labay')?.getAnimations()[0]?.cancel(); } else if (bayRa.length) setTimeout(() => bay(bayRa));
+    if (m.pha !== 'ngay') return;
+    const vaoNgay = moi.some(x => x.t === 'ngay' && x.ngay > 1);
     if (vaoNgay) hang.push({ tin: moi.filter(x => ['chet', 'yendem', 'tihi'].includes(x.t)).map(chu) });
     for (const x of moi) if (x.t === 'soira' && x.i === m.toi || x.t === 'tihira' || x.t === 'matlagi' || x.t === 'xemtay' && x.i === m.toi) hang.push({ rieng: true, tin: [chu(x)] });
     hang = hang.filter(x => x.tin.length);

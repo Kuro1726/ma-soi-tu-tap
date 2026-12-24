@@ -19,12 +19,12 @@ async function trang(k, hash = '') {
   const js = async e => { const r = await g('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(e + ': ' + r.exceptionDetails.exception?.description); return r.result?.value; };
   await g('Runtime.enable'); await g('Page.enable'); await g('Emulation.setFocusEmulationEnabled', { enabled: true });
   await g('Emulation.setDeviceMetricsOverride', { width: RONG, height: CAO, deviceScaleFactor: 1, mobile: true });
-  await g('Page.addScriptToEvaluateOnNewDocument', { source: `window.__t=[];{const p=HTMLMediaElement.prototype,o=p.play;p.play=function(){const f=this.src.split('/').pop(),m=this.muted;const r=o.call(this);r.then(()=>m||__t.push(f),e=>e.name==='AbortError'||f.startsWith('nen-')||__t.push('LỖI '+f+' '+e.name));return r}}` });
+  await g('Page.addScriptToEvaluateOnNewDocument', { source: `window.__t=[];{const p=HTMLMediaElement.prototype,o=p.play;p.play=function(){const f=this.dataset.f&&!this.muted?this.dataset.f+'.mp3':this.src.split('/').pop(),m=this.muted;const r=o.call(this);r.then(()=>m||__t.push(f),e=>e.name==='AbortError'||f.startsWith('nen-')||__t.push('LỖI '+f+' '+e.name));return r}}` });
   await g('Page.navigate', { url: `${GOC}/?may=${k}${hash}` }); for (let i = 0; i < 80 && !(await js(`document.readyState==="complete"&&!!document.getElementById("tenToi")`)); i++) await W(100);
   const diem = s => js(`(()=>{const e=${s};if(!e||e.disabled)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);
   const chuot = (type, [x, y]) => g('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
   const c = { k, js, g, async bam(s) { const e = s.startsWith('(') ? s : `document.querySelector(${JSON.stringify(s)})`, p = await diem(e); if (!p) return false; await chuot('mousePressed', p); await chuot('mouseReleased', p); return true; },
-    async giu(s, lam) { const p = await diem(`document.querySelector(${JSON.stringify(s)})`); await chuot('mousePressed', p); await W(650); await lam?.(); await chuot('mouseReleased', p); },
+    async giu(s, lam) { const p = await diem(`document.querySelector(${JSON.stringify(s)})`); if (!p) return; await chuot('mousePressed', p); await W(650); await lam?.(); await chuot('mouseReleased', p); },
     async go(s, t) { await js(`document.querySelector('${s}').value=''`); await c.bam(s); await g('Input.insertText', { text: t }); },
     // Tải lại trang giữa ván (có cuộc gọi, lỡ tay vuốt): phải tự vào lại đúng chỗ cũ, không về màn đầu.
     async taiLai(cho) { await js('window.__cu=1'); await g('Page.reload'); let r;

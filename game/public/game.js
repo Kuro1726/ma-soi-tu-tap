@@ -43,7 +43,21 @@ addEventListener('click', () => {
   if (moTieng) return; moTieng = true;
   for (const a of [loi, nen]) { if (a === loi) a.src = 'tieng/mo.mp3'; a.muted = true; a.play().then(() => { if (a.muted) a.pause(); }).catch(() => {}).finally(() => { a.muted = false; if (a === nen) chinhNen(); }); }
 }, true);
-const noi = f => { if (!moTieng || !laLoa()) return; loi.muted = false; loi.src = `tieng/${f}.mp3`; loi.play().catch(() => {}); };
+// Máy làm loa tải sẵn câu dẫn của bộ đang chơi, để wifi chập chờn giữa đêm loa không bị im.
+const CAU = {
+  on: 'dung gayroi-dong gayroi hoikin-dong hoikin ket-chandoi ket-dan-chandoi ket-dan ket-khong ket-soi ket-theosoi-chandoi ket-theosoi matngu-dong matngu mo nbmn nhanban-dong nhanban phieu sang say-dong say soi-dong soi theosoi-dong theosoi tientri-dong tientri trom-dong trom',
+  nd: 'nd-baove-dong nd-baove nd-bienho nd-capdoi-dong nd-capdoi nd-cupid-dong nd-cupid nd-dem-khong nd-dem-treo nd-phuthuy-dong nd-phuthuy nd-sang-chet nd-sang-yen nd-soi nd-thosan nd-tientri nd-xu mo soi-dong tientri-dong phieu ket-dan ket-soi ket-doi ket-khong',
+  hq: 'hq-bd hq-cobe hq-hu-chet hq-hu-khong hq-quantoa hq-sang-chet hq-sang-yen hq-toi-chet hq-toi-khong ket-dan ket-soi',
+}, daNap = {}; let dangNap = false;
+async function napTieng() {
+  if (dangNap || !moTieng || !V || !laLoa()) return; dangNap = true;
+  for (const f of CAU[V.mode].split(' ')) if (!daNap[f]) try { const r = await fetch(`tieng/${f}.mp3`); if (r.ok) daNap[f] = URL.createObjectURL(await r.blob()); } catch { break; }
+  dangNap = false;
+}
+function noi(f, lai) {
+  if (!moTieng || !laLoa()) return; loi.muted = false; loi.dataset.f = f; loi.src = daNap[f] || `tieng/${f}.mp3`;
+  loi.play().catch(e => { if (e.name === 'NotSupportedError' && !lai) setTimeout(() => { if (loi.dataset.f === f) noi(f, true); }, 400); }); // tải hụt thì thử lại một lần
+}
 // Nhạc nền theo cảnh, chỉ phát ở máy đang làm loa. Âm lượng đã chỉnh sẵn trong file vì iPhone không cho chỉnh.
 function chinhNen() {
   let f = '';
@@ -56,7 +70,7 @@ function chinhNen() {
 const TIENG_KET = { 'Dân thắng': 'dan', 'Sói thắng': 'soi', 'Không ai thắng': 'khong', 'Cặp đôi thắng': 'doi', 'Kẻ Chán Đời thắng': 'chandoi', 'Kẻ Theo Sói thắng': 'theosoi', 'Dân và Kẻ Chán Đời cùng thắng': 'dan-chandoi', 'Kẻ Theo Sói và Kẻ Chán Đời cùng thắng': 'theosoi-chandoi' };
 function tieng() {
   const b = V.buoc, dem = V.pha === 'dem';
-  chinhNen();
+  chinhNen(); napTieng();
   if (V.pha !== 'xem' && V.pha !== 'ket' && (V.hq || V.nd)) { // Hành Quyết và Nhiều Đêm: máy chủ báo câu cần đọc
     const t = V.tieng, k = V.mode + t?.k; if (k === khoaTieng) return; khoaTieng = k; if (t && nay() - t.luc < 2500) noi(t.f); return;
   }
