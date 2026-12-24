@@ -179,3 +179,14 @@ Ludos ghi Ma Sói Hành Quyết là sản phẩm độc quyền, đăng ký bả
 6. Nhiều Night.
 7. Hành Quyết, sau khi bảng lá bài đủ.
 8. Gọi thoại trong app, nếu cần.
+
+## Chờ user trả lời (ghi đêm 25/12/2026)
+
+1. Nhiều Đêm: cặp đôi khác phe chỉ thắng khi còn đúng hai người họ, không thắng chung với phe gốc. Giữ không?
+2. Nhiều Đêm: hai người yêu không biết vai của nhau. Giữ không?
+3. Nhiều Đêm: hòa phiếu thì không treo ai (One Night thì cùng chết). Giữ không?
+4. Tranh 15 lá vai và 18 lá Hành Quyết: lá nào chưa ưng?
+5. Nhạc nền tự tạo: nghe ổn không? (Claude không nghe được tiếng.)
+6. Mã QR: quét thử bằng điện thoại thật có vào phòng không?
+7. Hai repo private `ma-oi-ga-cu`, `via-he-tycoon-cu`: xóa hay giữ? 12 repo public khác còn email thật trong commit: có sửa không?
+8. Ảnh chụp bài Hành Quyết thật (26/12/2026) để so 24 lá.
