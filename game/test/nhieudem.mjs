@@ -31,6 +31,7 @@ thu('Sói bằng số Dân thì thắng', () => { const o = ban([S, D, D, D, D, 
 thu('Treo cổ qua biện hộ', () => { const o = ban([S, D, D, D, D, D]); o.goi(S); o.lam(0, { a: 1 }); o.phieu([2, null, 0, 0, 0, 2]); assert.equal(o.p.pha, 'nbien'); assert.equal(o.g.bi, 0); assert.equal(o.gui(2, 'san'), null); assert(o.gui(0, 'san')); assert.equal(o.gui(0, 'xu', { treo: false }), null); o.xu([null, null, true, true, true, false]); assert.equal(o.p.pha, 'ket'); assert.equal(o.p.kq.ketQua, 'Dân thắng'); });
 thu('Được tha', () => { const o = ban([S, D, D, D, D, D]); o.goi(S); o.lam(0, { a: 1 }); o.phieu([2, null, 3, 2, 2, 2]); o.gui(2, 'san'); o.xu([true, null, null, true, false, false]); assert(o.g.song[2]); assert.equal(o.p.pha, 'ndem'); assert.equal(o.p.tieng.f, 'nd-dem-khong'); });
 thu('Hòa phiếu không ai bị treo', () => { const o = ban([S, D, D, D, D, D]); o.goi(S); o.lam(0, { a: 1 }); o.phieu([2, null, 0, 0, 2, -1]); assert.equal(o.p.pha, 'ndem'); assert.equal(o.g.nk.findLast(x => x.t === 'khongtreo').vi, 'hoa'); });
+thu('Chọn treo xong sớm thì chốt lúc đọc xong câu', () => { const o = ban([S, D, D, D, D, D]); o.goi(S); o.lam(0, { a: 1 }); o.phieu([2, null, 0, 2, 2, -1]); o.toi(() => o.p.pha === 'nxu'); const t = o.p.tu; for (const i of [0, 3, 4, 5]) o.gui(i, 'xu', { treo: true }); assert(N.moc(o.p) - t <= 5000); });
 thu('Thợ Săn bắn, chưa bắn thì chưa được xem bài', () => { const o = ban([S, 'thosan', D, D, D, D, D], { vai: ['thosan'] }); o.goi(S); o.lam(0, { a: 1 }); o.toi(() => o.p.pha === 'nthosan'); assert.equal(o.xem(1).lo[0], null); assert.equal(o.lam(2, { a: 0 }), null); assert.equal(o.lam(1, { a: 1 }), null); assert(o.lam(1, { a: 0 })); assert.equal(o.p.kq.ketQua, 'Dân thắng'); assert.deepEqual(o.p.kq.thang, [1, 2, 3, 4, 5, 6]); });
 thu('Kênh chat', () => { const o = ban([S, S, D, D, D, D, D, D], { soi: 2 }); o.goi(S); assert(o.gui(0, 'chat', { chu: 'cắn ai' })); assert.equal(o.gui(2, 'chat', { chu: 'a' }), null); assert.equal(P.xem(o.p, 1, o.now).chat.length, 1); assert.equal(P.xem(o.p, 2, o.now).chat.length, 0); o.lam(0, { a: 2 }); o.lam(1, { a: 2 }); o.sang(); assert(o.gui(2, 'chat', { chu: 'tôi chết' })); assert.equal(P.xem(o.p, 3, o.now).chat.length, 0); assert.equal(P.xem(o.p, 2, o.now).chat.length, 2); });
 
@@ -49,7 +50,7 @@ function doiBiMat(p, i, q) {
   const A = JSON.stringify(P.xem(s, i, 1)), B = JSON.stringify(P.xem(p, i, 1)); let k = 0; while (A[k] === B[k] && k < A.length) k++;
   assert(A === B, `…${A.slice(k - 60, k + 60)}… khác …${B.slice(k - 60, k + 60)}… lộ cho người ${i} (${p.g.vai[i]}) ở pha ${p.pha}`); lanThu++;
 }
-for (let v = 0; v < SO; v++) {
+let chiMay = 0; for (let v = 0; v < SO; v++) {
   const q = may(9e7 + v), n = 6 + v % 10, that = 1 + v % 5; let now = 1000; const p = P.tao('TEST', now);
   for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i), ten: 'N' + i, xa: true }, now); P.nhan(p, 0, { t: 'mode', mode: 'nd' }, now, q); assert(P.xem(p, 0, now).loi);
   while (p.nguoi.length < n) assert(P.nhan(p, 0, { t: 'may' }, now, q)); for (const k of ['loVai', 'tuBaoVe', 'demDau', 'bienHo']) P.nhan(p, 0, { t: 'nd', [k]: q() < .5 }, now, q);
@@ -57,6 +58,7 @@ for (let v = 0; v < SO; v++) {
   assert.equal(P.nhan(p, 0, { t: 'batdau' }, now, q), 'all', P.xem(p, 0, now).loi);
   for (let b = 0; p.pha !== 'ket'; b++) {
     if (b > 9000) throw new Error('phòng kẹt ở ' + p.pha); const i = Math.floor(q() * that), h = P.xem(p, i, now).nd; if (q() < .25) doiBiMat(p, i, q);
+    if (!p.dung && ['nban', 'nphieu', 'nxu'].includes(p.pha) && p.g.song.every((s, j) => !s || p.nguoi[j].may)) { const cho = N.moc(p) - p.tu; assert(cho <= { nban: 60000, nphieu: 7000, nxu: 5000 }[p.pha], 'chỉ còn người máy mà vẫn chờ ' + cho + ' ở ' + p.pha); chiMay++; }
     if (p.pha === 'xem') P.nhan(p, i, { t: 'san' }, now, q); else if (q() < .03) P.matMang(p, tk(i), now); else if (p.nguoi[i].mat && q() < .3) P.vao(p, { tk: tk(i) }, now);
     else if (h.viec?.can && q() < .7) { const w = h.viec, a = lay(w.duoc, q), b2 = lay(w.duoc.filter(j => j !== a), q); assert(P.nhan(p, i, { t: 'lam', ...(w.can === 'cupid' ? { a, b: b2 } : w.can === 'phuthuy' ? w.nan !== null && q() < .5 ? { cuu: true } : w.duoc.length && q() < .4 ? { a } : { boQua: true } : { a }) }, now, q), 'việc gửi xuống máy bị từ chối: ' + JSON.stringify(w)); }
     else if (p.pha === 'nphieu' && h.song[i]) assert(P.nhan(p, i, { t: 'phieu', j: lay([-1, ...h.song.map((s, j) => s && j !== i ? j : -1)], q) }, now, q)); else if (p.pha === 'nxu' && h.song[i] && h.bi !== i) P.nhan(p, i, { t: 'xu', treo: q() < .6 }, now, q);
@@ -67,4 +69,4 @@ for (let v = 0; v < SO; v++) {
   for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i) }, now); P.nhan(p, p.nguoi.findIndex(x => x.id === p.chu), { t: 'vanmoi' }, now, q); assert.equal(p.pha, 'cho'); assert(!p.g);
 }
 console.log('Thắng:', JSON.stringify(thang), '\nSố đêm:', JSON.stringify(soDem)); if (hong) process.exit(1);
-console.log(`Đạt: ${dat} luật Nhiều Đêm, ${SO} ván cả phòng, ${lanThu} lần thử lộ bài`);
+console.log(`Đạt: ${dat} luật Nhiều Đêm, ${SO} ván cả phòng, ${lanThu} lần thử lộ bài, ${chiMay} lần kiểm tra không bắt người chết chờ`);

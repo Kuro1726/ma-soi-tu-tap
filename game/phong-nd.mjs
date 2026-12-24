@@ -154,6 +154,7 @@ function vaoBan(p, now, rng) {
     else if (g.vai[i] === 'soi' && rng() < .22) p.lich.push({ luc: now + 12000 + rng() * 25000, i, a: lay(song(g).filter(j => g.vai[j] !== 'soi'), rng), ra: 'soi' });
   }
   p.lich.sort((a, b) => a.luc - b.luc);
+  if (song(g).every(i => p.nguoi[i].may)) p.han = Math.min(p.han, Math.max(now + GIO.ndMay, ...p.lich.map(l => l.luc + GIO.ndMay / 4))); // chỉ còn người máy: đừng bắt người chết ngồi chờ
 }
 function mayNoi(p, l) {
   const g = p.g; ghi(g, { t: 'noi', i: l.i, a: l.a, ra: l.ra });
@@ -163,9 +164,15 @@ const ghet = (p, i, j) => p.g.cap?.includes(i) && p.g.cap.includes(j) ? -9 : p.g
 function vaoPhieu(p, now, rng) {
   const g = p.g; p.lich = []; pha(p, 'nphieu', now, GIO.nd321 + GIO.ndPhieu); noi(p, 'phieu', now); g.phieu = g.vai.map(() => null);
   for (const i of song(g)) if (p.nguoi[i].may) { const kh = song(g).filter(j => j !== i).map(j => [ghet(p, i, j) + rng() * .8, j]).sort((a, b) => b[0] - a[0])[0]; g.phieu[i] = kh[0] > .6 ? kh[1] : -1; }
+  duPhieu(p, now);
+}
+// Ai cần chọn đã chọn hết thì chốt, nhưng không sớm hơn lúc đọc xong câu gọi.
+function duPhieu(p, now) {
+  const g = p.g, xu = p.pha === 'nxu', a = xu ? g.xu : g.phieu;
+  g.som = song(g).every(k => (xu && k === g.bi) || a[k] !== null || p.nguoi[k].mat) ? Math.max(now, p.tu + (xu ? GIO.ndXuIt : GIO.nd321)) : null;
 }
 function hetPhieu(p, now, rng) {
-  const g = p.g, dem = {}; g.phieu.forEach(j => { if (j !== null && j >= 0) dem[j] = (dem[j] || 0) + 1; }); ghi(g, { t: 'phieu', phieu: g.phieu });
+  const g = p.g, dem = {}; g.som = null; g.phieu.forEach(j => { if (j !== null && j >= 0) dem[j] = (dem[j] || 0) + 1; }); ghi(g, { t: 'phieu', phieu: g.phieu });
   const m = Math.max(0, ...Object.values(dem)), top = Object.keys(dem).filter(j => dem[j] === m).map(Number);
   if (top.length !== 1) { ghi(g, { t: 'khongtreo', vi: top.length ? 'hoa' : 'khong' }); g.treo = false; return sauChet(p, [], 'dem', now, rng); }
   g.bi = top[0]; if (!g.luat.bienHo) return treo(p, now, rng);
@@ -174,9 +181,10 @@ function hetPhieu(p, now, rng) {
 function vaoXu(p, now, rng) {
   const g = p.g; g.som = null; pha(p, 'nxu', now, GIO.ndXu); noi(p, 'nd-xu', now); g.xu = g.vai.map(() => null);
   for (const i of song(g)) if (i !== g.bi && p.nguoi[i].may) g.xu[i] = ghet(p, i, g.bi) + rng() * .7 > .75;
+  duPhieu(p, now);
 }
 function hetXu(p, now, rng) {
-  const g = p.g, t = g.xu.filter(x => x === true).length, h = g.xu.filter(x => x === false).length; ghi(g, { t: 'xu', a: g.bi, xu: g.xu, treo: t, tha: h });
+  const g = p.g; g.som = null; const t = g.xu.filter(x => x === true).length, h = g.xu.filter(x => x === false).length; ghi(g, { t: 'xu', a: g.bi, xu: g.xu, treo: t, tha: h });
   if (t > h) return treo(p, now, rng); g.treo = false; ghi(g, { t: 'khongtreo', vi: 'tha' }); sauChet(p, [], 'dem', now, rng);
 }
 function treo(p, now, rng) { const g = p.g; g.treo = true; sauChet(p, giet(g, [[g.bi, 'treo']]), 'dem', now, rng); }
@@ -198,7 +206,7 @@ function mayDem(p, i, rng) {
 const duSan = p => p.nguoi.every((x, i) => p.san[i] || !p.g.song[i] || x.may || x.mat);
 export function moc(p) {
   if (!p.han) return Infinity; const a = [p.han];
-  if (p.pha !== 'xem' && p.g.som != null && ['ndem', 'nthosan', 'nbien'].includes(p.pha)) a.push(p.g.som);
+  if (p.pha !== 'xem' && p.g.som != null && ['ndem', 'nthosan', 'nbien', 'nphieu', 'nxu'].includes(p.pha)) a.push(p.g.som);
   if (p.pha === 'nban' && p.lich.length) a.push(p.lich[0].luc);
   return Math.min(...a);
 }
@@ -228,8 +236,8 @@ export function nhan(p, i, m, now, rng) {
     case 'the': if (p.pha !== 'nban' || !s || (m.vai !== null && !g.vai.includes(m.vai))) return null; p.the[i] = m.vai; return 'all';
     case 'them': if (!chu || p.pha !== 'nban') return null; p.han += 60000; return 'all';
     case 'bophieu': if (!chu || p.pha !== 'nban') return null; vaoPhieu(p, now, rng); return 'all';
-    case 'phieu': if (p.pha !== 'nphieu' || !s || !Number.isInteger(m.j) || m.j === i || (m.j !== -1 && !g.song[m.j])) return null; g.phieu[i] = m.j; if (now >= p.tu + GIO.nd321 && song(g).every(k => g.phieu[k] !== null || p.nguoi[k].mat)) hetPhieu(p, now, rng); return 'all';
-    case 'xu': if (p.pha !== 'nxu' || !s || i === g.bi || typeof m.treo !== 'boolean') return null; g.xu[i] = m.treo; if (now >= p.tu + 5000 && song(g).every(k => k === g.bi || g.xu[k] !== null || p.nguoi[k].mat)) hetXu(p, now, rng); return 'all';
+    case 'phieu': if (p.pha !== 'nphieu' || !s || !Number.isInteger(m.j) || m.j === i || (m.j !== -1 && !g.song[m.j])) return null; g.phieu[i] = m.j; duPhieu(p, now); if (g.som === now) hetPhieu(p, now, rng); return 'all';
+    case 'xu': if (p.pha !== 'nxu' || !s || i === g.bi || typeof m.treo !== 'boolean') return null; g.xu[i] = m.treo; duPhieu(p, now); if (g.som === now) hetXu(p, now, rng); return 'all';
   }
   return null;
 }
