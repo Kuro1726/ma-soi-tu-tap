@@ -180,6 +180,10 @@ Ludos ghi Ma Sói Hành Quyết là sản phẩm độc quyền, đăng ký bả
 7. Hành Quyết, sau khi bảng lá bài đủ.
 8. Gọi thoại trong app, nếu cần.
 
+## Màn rộng (laptop, máy tính bảng nằm ngang)
+
+Từ 900px, lúc đang chơi, chat đứng riêng bên phải và bàn chơi rộng ra. Ở phòng chờ và màn kết quả thì từ 1100px, và cột chính đứng yên khi chat hiện ra (trước đó nó bị đẩy sang trái làm bấm trượt). `game.js` đặt `data-chat` = khong, duoi, ben. Thử bằng `RONG=1280 node test/manhinh-nd.mjs <thư mục> 12 640`.
+
 ## Người máy (đo ngày 25/12/2026)
 
 Người máy xét mọi khả năng ai là Sói rồi cập nhật theo lá đánh, phiếu, lời soi, người chết; chỉ dùng điều người ngồi đó biết. Tỉ lệ Sói thắng:

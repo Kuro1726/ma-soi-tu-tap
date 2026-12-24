@@ -23,7 +23,7 @@ try {
     if (process.env.MATTIENG && !daChup.has('mattieng') && await pha(a) === 'ndem') { daChup.add('mattieng'); await a.g('Network.enable'); await a.g('Network.setBlockedURLs', { urls: ['*/tieng/nd-*', '*/tieng/*-dong*', '*/tieng/ket*', '*/tieng/phieu*'] }); }
     for (const c of ds) {
       const p = await pha(c); if (p === 'ket' || !p.startsWith('n')) continue; if (c === ds[1] && p === 'nban' && !daChup.has('tailai')) { daChup.add('tailai'); await c.taiLai(['nban', 'nphieu', 'nbien', 'nxu', 'ndem', 'nthosan', 'ket']); continue; } await kiemMan(c, p);
-      if (await c.co('.phu [data-l=ndtin]')) { await chup1(c, await c.js("document.querySelector('.phu [data-l=ndtin]').textContent") === 'Tiếp' ? '06-sang' : '07-chet'); await c.bam('.phu [data-l=ndtin]'); await W(60); await kiemMan(c, p); }
+      if (await c.co('.phu [data-l=ndtin]')) { await chup1(c, await c.js("document.querySelector('.phu [data-l=ndtin]')?.textContent") === 'Tiếp' ? '06-sang' : '07-chet'); await c.bam('.phu [data-l=ndtin]'); await W(60); await kiemMan(c, p); }
       const chet = await c.co('.ng.minh.chet'), d = k => { dem[k] = (dem[k] || 0) + 1; };
       if (p === 'ndem' && !chet) {
         if (!(await c.co('.ng'))) { await chup1(c, '04-ngu'); continue; } const cau = await c.js("document.querySelector('[data-k=ndnhac] .lon')?.textContent||''"); if (!cau) continue; await chup1(c, 'dem-' + cau.replace(/[^\p{L} ]/gu, '').split(' ').slice(0, 3).join(''));

@@ -260,9 +260,10 @@ function vKet() {
     ['ke', `<div class="tam"><h2>Chuyện đêm qua</h2><ol class="ke">${k.nk.map(x => `<li>${esc(x.chu)}</li>`).join('')}</ol></div>`]];
 }
 let dinh = true; // đang đứng ở tin cuối
+const manRong = matchMedia('(min-width:900px)'), manRat = matchMedia('(min-width:1100px)'); for (const m of [manRong, manRat]) m.addEventListener('change', () => veChat());
 const xuongCuoi = () => { dinh = true; $('tin').scrollTop = $('tin').scrollHeight; $('tinmoi').hidden = true; };
 function veChat() {
-  const c = $('chat'); c.hidden = !V?.moChat; if (c.hidden) return;
+  const c = $('chat'); c.hidden = !V?.moChat; document.body.dataset.chat = c.hidden ? 'khong' : (['cho', 'ket', 'xem'].includes(V.pha) ? manRat : manRong).matches ? 'ben' : 'duoi'; if (c.hidden) return;
   const maToi = V.pha === 'ngay' && !V.hq.ai[V.toi].song || V.nd && V.pha !== 'ket' && !V.nd.song[V.toi], soiToi = V.pha === 'ndem' && V.nd.viec?.vai === 'soi', o = $('chu'); o.disabled = !!V.biCam; o.placeholder = V.biCam ? 'Pháp Sư Câm: hôm nay bạn không được nói' : maToi ? 'Chỉ người đã chết đọc được' : soiToi ? 'Chỉ bầy Sói đọc được' : 'Nhắn cho cả bàn';
   const nhan = x => { const y = V.nguoi[x.i]; return ['ban', 'nban'].includes(V.pha) && y?.the && y.ten === x.ten ? ` <small class="nhanla ${mau(y.the)}">${ten(y.the)}</small>` : ''; };
   const h = V.chat.map(x => `<p class="${x.i === V.toi ? 'toi2' : ''}${x.ma ? ' hon' : x.soi ? ' bay' : ''}"><b>${esc(x.ten)}</b>${nhan(x)}<b>:</b> ${esc(x.chu)}</p>`).join('') || `<p class="nho">${maToi ? 'Người chết nói với nhau ở đây.' : soiToi ? 'Bàn với đồng bọn ở đây.' : ['ban', 'ngay', 'nban'].includes(V.pha) ? 'Ai là Sói? Nhắn câu đầu tiên đi.' : 'Chưa ai nhắn gì.'}</p>`, t = $('tin');
