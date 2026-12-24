@@ -1,0 +1,26 @@
+// Máy chủ khởi động lại giữa ván: sau mỗi bước, ghi phòng ra rồi đọc lại như Durable Object. Ván phải diễn ra y hệt ván không khởi động lại.
+import assert from 'node:assert/strict'; import { serialize, deserialize } from 'node:v8'; import * as P from '../phong.mjs'; import { Chay } from '../chay.mjs';
+const may = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const tk = i => String(i).padStart(32, 'a'), SO = +(process.argv[2] || 60); let toNhat = 0, buoc = 0;
+function lam(p, i, now, q, rng) { // một người bấm một việc hợp lệ nào đó
+  const v = P.xem(p, i, now), lay = a => a[Math.floor(q() * a.length)], gui = m => P.nhan(p, i, m, now, rng);
+  if (v.hq?.hoi) { const x = lay(v.hq.hoi); return gui({ t: 'chon', m: x }); }
+  if (v.hq?.nuoc) { const l = lay(Object.keys(v.hq.nuoc)); if (l === undefined) return gui({ t: 'danh' }); return gui({ t: 'danh', l: +l, m: lay(v.hq.nuoc[l]) }); }
+  const w = v.nd?.viec; if (w?.can) { const a = lay(w.duoc), b = lay(w.duoc.filter(j => j !== a)); return gui({ t: 'lam', ...(w.can === 'cupid' ? { a, b } : a === undefined || q() < .2 ? { boQua: true } : { a }) }); }
+  if (p.pha === 'nphieu' || p.pha === 'phieu') return gui({ t: 'phieu', j: Math.floor(q() * p.nguoi.length) }); if (p.pha === 'nxu') return gui({ t: 'xu', treo: q() < .6 });
+  if (q() < .1) return gui({ t: 'chat', chu: 'câu số ' + Math.floor(q() * 99) }); return gui({ t: 'san' });
+}
+function choi(mode, n, that, hat, lai) {
+  const rng = may(hat), q = may(hat + 1); let now = 1000, p = P.tao('TEST', now); const vet = [];
+  for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i), ten: 'N' + i, xa: i % 2 === 0 }, now); P.nhan(p, 0, { t: 'mode', mode }, now, rng); while (p.nguoi.length < n) assert(P.nhan(p, 0, { t: 'may' }, now, rng));
+  assert.equal(P.nhan(p, 0, { t: 'batdau' }, now, rng), 'all');
+  for (let b = 0; p.pha !== 'ket'; b++) {
+    assert(b < 9000, 'kẹt ở ' + p.pha); lam(p, Math.floor(q() * that), now, q, rng); now = Math.max(now + 300, Math.min(P.hen(p), now + 8000)); P.tick(p, now, rng);
+    if (lai) { const d = serialize(p); toNhat = Math.max(toNhat, d.length); p = deserialize(d); buoc++; } vet.push(p.pha);
+  }
+  return JSON.stringify([vet, p.kq, P.xem(p, 0, now)]);
+}
+for (const [mode, ds] of [['on', [4, 7, 10]], ['hq', [5, 7, 9]], ['nd', [6, 10, 15]]]) for (let v = 0; v < SO; v++) { const n = ds[v % 3], that = 1 + v % 4, A = choi(mode, n, that, v * 7 + 5, false), B = choi(mode, n, that, v * 7 + 5, true); assert(A === B, `${mode} ${n} người, ván ${v}: khởi động lại thì ván đi khác`); }
+// Khởi động lại xong, người không quay lại phải được tính là rớt mạng.
+{ const p = P.tao('TEST', Date.now()); for (let i = 0; i < 3; i++) P.vao(p, { tk: tk(i), ten: 'N' + i }, Date.now()); const c = new Chay(p, { ma: 'TEST', ds: () => [{ tk: tk(1), gui() {}, dong() {} }], luu() {}, hen() {}, xoa() {} }); c.kiemLai(); assert.deepEqual(p.nguoi.map(x => !!x.mat), [true, false, true]); }
+console.log(`Đạt: ${SO * 3} ván khởi động lại sau mỗi bước (${buoc} lần) vẫn y hệt; phòng nặng nhất ${(toNhat / 1024).toFixed(0)} KB`);

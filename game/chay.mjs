@@ -7,6 +7,8 @@ export const MA = /^[A-Z]{4}$/;
 // moiTruong: { ma, ds(): các kết nối {tk, gui, dong}, luu(p), hen(luc), xoa() }
 export class Chay {
   constructor(p, moiTruong) { this.p = p; this.mt = moiTruong; }
+  // Máy chủ vừa khởi động lại: ai không còn đường truyền thì tính là rớt mạng, không thì cả bàn ngồi chờ người đã đi mất.
+  kiemLai() { if (!this.p) return; const co = new Set(this.mt.ds().map(k => k.tk)), now = Date.now(); for (const x of this.p.nguoi) if (!x.may && !x.mat && !co.has(x.tk)) P.matMang(this.p, x.tk, now); }
   async nhan(c, raw) {
     if (typeof raw !== 'string' || raw.length > 1200) return;
     let m; try { m = JSON.parse(raw); } catch { return; }

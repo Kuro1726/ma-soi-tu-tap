@@ -2,6 +2,7 @@
 // Các pha: xem (nhìn lá vai) → ndem (đêm, gọi từng vai) → nban (cãi nhau) → nphieu (chỉ tay) → nbien (biện hộ) → nxu (treo hay tha) → ndem ... → ket.
 // nthosan chen vào giữa khi Thợ Săn chết.
 import { GIO } from './gio.mjs';
+import { kha } from './nguoimay-nd.mjs';
 export const IT = 6, NHIEU = 15, SOI_NHIEU = 5;
 export const DAC_BIET = ['tientri', 'baove', 'phuthuy', 'thosan', 'cupid'];
 const THU_TU = ['cupid', 'capdoi', 'baove', 'soi', 'tientri', 'phuthuy'];
@@ -91,7 +92,7 @@ function lam(p, i, m, now, rng) {
   const ds = duoc(p, i), v = x.can, ok = j => Number.isInteger(j) && ds.includes(j);
   if (v === 'cupid') { if (!ok(m.a) || !ok(m.b) || m.a === m.b) return false; g.cap = [m.a, m.b]; x.can = null; ghi(g, { t: 'cap', i, a: m.a, b: m.b, rieng: [i] }); for (const k of g.cap) ghi(g, { t: 'yeu', i: k, a: g.cap.find(j => j !== k), rieng: [k] }); }
   else if (v === 'baove') { if (m.boQua) { ghi(g, { t: 'nghi', i, rieng: [i] }); } else { if (!ok(m.a)) return false; g.bao = m.a; ghi(g, { t: 'bao', i, a: m.a, rieng: [i] }); } x.can = null; }
-  else if (v === 'tientri') { if (!ok(m.a)) return false; x.can = null; const ra = g.vai[m.a] === 'soi' ? 'soi' : 'dan'; x.tin.push({ t: 'soi', a: m.a, ra }); ghi(g, { t: 'soi', i, a: m.a, ra, rieng: [i] }); p.nghi[i][m.a] = ra === 'soi' ? 9 : -3; }
+  else if (v === 'tientri') { if (!ok(m.a)) return false; x.can = null; const ra = g.vai[m.a] === 'soi' ? 'soi' : 'dan'; x.tin.push({ t: 'soi', a: m.a, ra }); ghi(g, { t: 'soi', i, a: m.a, ra, rieng: [i] }); }
   else if (v === 'soi') { if (!ok(m.a)) return false; g.soiChon[i] = m.a; for (const k of giu(g, 'soi')) if (p.nguoi[k].may) g.soiChon[k] = m.a; }
   else if (v === 'phuthuy') {
     if (m.cuu) { if (!g.cuu || g.cuuDem || g.nan === null) return false; g.cuuDem = true; ghi(g, { t: 'cuu', i, a: g.nan, rieng: [i] }); if (!g.doc) x.can = null; }
@@ -156,11 +157,10 @@ function vaoBan(p, now, rng) {
   p.lich.sort((a, b) => a.luc - b.luc);
   if (song(g).every(i => p.nguoi[i].may)) p.han = Math.min(p.han, Math.max(now + GIO.ndMay, ...p.lich.map(l => l.luc + GIO.ndMay / 4))); // chỉ còn người máy: đừng bắt người chết ngồi chờ
 }
-function mayNoi(p, l) {
-  const g = p.g; ghi(g, { t: 'noi', i: l.i, a: l.a, ra: l.ra });
-  for (const k of song(g)) if (k !== l.i) { const N = p.nghi[k]; if (k === l.a) { if (l.ra === 'soi') N[l.i] = 9; } else if (Math.abs(N[l.a]) < 3 && N[l.i] < 3) N[l.a] += l.ra === 'soi' ? 2 : -1; }
-}
-const ghet = (p, i, j) => p.g.cap?.includes(i) && p.g.cap.includes(j) ? -9 : p.g.vai[i] === 'soi' ? (p.g.vai[j] === 'soi' ? -5 : Math.max(...p.nghi.map((N, k) => p.g.song[k] && p.g.vai[k] !== 'soi' ? N[j] : 0)) * .5) : p.nghi[i][j];
+const mayNoi = (p, l) => { ghi(p.g, { t: 'noi', i: l.i, a: l.a, ra: l.ra }); };
+// Mức muốn treo j của người máy i. p.nghi là cảm tính riêng, từ 0 đến 1.
+const nghiNgo = (p, i, j) => (kha(p.g, i)[j] - p.g.vai.filter(v => v === 'soi').length / p.g.vai.length) * 6 + p.nghi[i][j] * .5;
+const ghet = (p, i, j) => p.g.cap?.includes(i) && p.g.cap.includes(j) ? -9 : p.g.vai[i] === 'soi' && p.g.vai[j] === 'soi' ? -5 : nghiNgo(p, i, j);
 function vaoPhieu(p, now, rng) {
   const g = p.g; p.lich = []; pha(p, 'nphieu', now, GIO.nd321 + GIO.ndPhieu); noi(p, 'phieu', now); g.phieu = g.vai.map(() => null);
   for (const i of song(g)) if (p.nguoi[i].may) { const kh = song(g).filter(j => j !== i).map(j => [ghet(p, i, j) + rng() * .8, j]).sort((a, b) => b[0] - a[0])[0]; g.phieu[i] = kh[0] > .6 ? kh[1] : -1; }
@@ -196,9 +196,9 @@ function mayDem(p, i, rng) {
   switch (x.can) {
     case 'cupid': { const [a, b] = xao(ds, rng); lam(p, i, { a, b }, p.tu, rng); break; }
     case 'baove': lam(p, i, { a: lay(ds, rng) }, p.tu, rng); break;
-    case 'tientri': lam(p, i, { a: nhat(ds.filter(j => Math.abs(p.nghi[i][j]) < 3)) ?? lay(ds, rng) }, p.tu, rng); break;
+    case 'tientri': lam(p, i, { a: nhat(ds.filter(j => !g.nk.some(x => x.t === 'soi' && x.i === i && x.a === j))) ?? lay(ds, rng) }, p.tu, rng); break;
     case 'soi': { const nguoi = giu(g, 'soi').find(k => !p.nguoi[k].may && g.soiChon[k] !== undefined), kia = giu(g, 'soi').find(k => g.soiChon[k] !== undefined); g.soiChon[i] = g.soiChon[nguoi ?? kia] ?? lay(ds.filter(j => !g.cap?.includes(i) || !g.cap.includes(j)), rng) ?? ds[0]; break; }
-    case 'phuthuy': if (g.cuu && g.nan !== null && (g.nan === i || rng() < .5)) lam(p, i, { cuu: true }, p.tu, rng); if (x.can) { const j = nhat(ds); lam(p, i, g.doc && j !== undefined && p.nghi[i][j] > 2.6 ? { a: j } : { boQua: true }, p.tu, rng); }
+    case 'phuthuy': if (g.cuu && g.nan !== null && (g.nan === i || rng() < .5)) lam(p, i, { cuu: true }, p.tu, rng); if (x.can) { const j = nhat(ds); lam(p, i, g.doc && j !== undefined && nghiNgo(p, i, j) > 2.8 ? { a: j } : { boQua: true }, p.tu, rng); }
   }
 }
 

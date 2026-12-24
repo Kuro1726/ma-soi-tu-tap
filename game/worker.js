@@ -23,11 +23,12 @@ export class Room extends DurableObject {
     ctx.blockConcurrencyWhile(async () => { this.p = await ctx.storage.get('phong'); });
   }
   chay(ma) {
-    const s = this.ctx.storage;
-    return this.c ||= new Chay(this.p, {
+    const s = this.ctx.storage; if (this.c) return this.c;
+    this.c = new Chay(this.p, {
       ma: ma || this.p?.ma, ds: () => this.ctx.getWebSockets().filter(w => w.readyState === 1).map(boc),
       luu: p => s.put('phong', p), hen: luc => { s.setAlarm(luc); }, xoa: () => { this.c = null; this.p = null; s.deleteAll(); }
     });
+    this.c.kiemLai(); return this.c;
   }
   async fetch(req) {
     if (this.ctx.getWebSockets().length >= 24) return new Response(null, { status: 429 });

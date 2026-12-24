@@ -15,6 +15,7 @@ export const TEN = {
 const DIEM = { vote: 1, daobac: 1, thitruong: 2, nhansoi: 2 };
 export const IT = 5, NHIEU = 9, DU = 7, NGUYEN = 3; // đủ 7 vote thì chết, đủ 3 dấu Cursed thì chết
 const SOI = { 5: 2, 6: 2, 7: 2, 8: 3, 9: 3 };
+export const soSoi = n => SOI[n];
 export const boVai = n => [...Array(SOI[n]).fill('soi'), ...Array(n - SOI[n]).fill('dan')];
 
 const xao = (a, rng) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
