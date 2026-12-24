@@ -1,0 +1,52 @@
+// Nối chủ trò với đường truyền. Bản trên máy (server.mjs) và bản Cloudflare (worker.js) dùng chung lớp này.
+import * as P from './phong.mjs';
+
+export const rng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+export const MA = /^[A-Z]{4}$/;
+
+// moiTruong: { ma, ds(): các kết nối {tk, gui, dong}, luu(p), hen(luc), xoa() }
+export class Chay {
+  constructor(p, moiTruong) { this.p = p; this.mt = moiTruong; }
+  async nhan(c, raw) {
+    if (typeof raw !== 'string' || raw.length > 1200) return;
+    let m; try { m = JSON.parse(raw); } catch { return; }
+    if (!m || typeof m !== 'object') return;
+    const now = Date.now(), loi = ma => c.gui(JSON.stringify({ t: 'loi', ma }));
+    if (this.p) this.gio(now);
+    if (m.t === 'vao') {
+      if (typeof m.tk !== 'string' || !/^[a-f0-9]{32}$/.test(m.tk)) return loi('sai');
+      if (!this.p) { if (!m.tao) return loi('khongco'); this.p = P.tao(this.mt.ma, now); }
+      else if (m.tao && !this.p.nguoi.some(x => x.tk === m.tk)) return loi('trung');
+      const i = P.vao(this.p, m, now);
+      if (typeof i === 'string') { c.tk = 'cho'; return loi(i); }
+      for (const k of this.mt.ds()) if (k !== c && k.tk === m.tk) { k.tk = null; k.dong(4002, 'thay'); }
+      c.tk = m.tk; this.p.cham = now;
+      return this.xong();
+    }
+    if (!this.p || !c.tk || c.tk === 'cho') return;
+    const i = this.p.nguoi.findIndex(x => x.tk === c.tk); if (i < 0) return;
+    const ai = P.nhan(this.p, i, m, now, rng);
+    if (m.t === 'roi' && ai) { c.gui('{"t":"daroi"}'); c.tk = null; }
+    if (ai) await this.xong(ai === 'toi' ? c.tk : null);
+  }
+  async roi(c) {
+    const tk = c.tk; c.tk = null;
+    if (!this.p || !tk || tk === 'cho' || this.mt.ds().some(k => k !== c && k.tk === tk)) return;
+    P.matMang(this.p, tk, Date.now()); await this.xong();
+  }
+  gio(now) { if (P.tick(this.p, now, rng) === 'xoa') { for (const k of this.mt.ds()) k.dong(4003, 'het'); this.p = null; this.mt.xoa(); return false; } return true; }
+  async tick() { if (this.p && this.gio(Date.now())) await this.xong(); }
+  // Trong đêm, việc của ai chỉ gửi lại cho người đó, để máy khác không biết có người vừa bấm.
+  async xong(tk = null) {
+    const now = Date.now(), p = this.p;
+    if (P.hen(p) <= now) { if (!this.gio(now)) return; tk = null; }
+    for (const k of this.mt.ds()) {
+      if (!k.tk) continue;
+      if (k.tk === 'cho') { if (p.pha === 'cho') { k.tk = null; k.gui('{"t":"moivao"}'); } continue; }
+      if (tk && k.tk !== tk) continue;
+      const i = p.nguoi.findIndex(x => x.tk === k.tk);
+      if (i < 0) { k.tk = null; k.gui('{"t":"daroi"}'); } else k.gui(JSON.stringify(P.xem(p, i, now)));
+    }
+    this.mt.hen(P.hen(p)); await this.mt.luu(p);
+  }
+}

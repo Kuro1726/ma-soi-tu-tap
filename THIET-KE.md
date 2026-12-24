@@ -1,0 +1,144 @@
+# Ma Sói tụ tập: bản thiết kế
+
+Trạng thái: luật One Night cơ bản đã duyệt, mẫu hình đã làm ở `mau-hinh/` (xem `mau-hinh/MAU-THAM-KHAO.md`), đang chờ user duyệt. Cập nhật 24/12/2026.
+
+**Duyệt luật bằng cách bấm ở [trang Duyệt luật Ma Sói](https://claude.ai/artifact/EvDHrqKLVhtwZwTLok8QQD)**, không cần đọc file này. Mã nguồn trang nằm ở `duyet-luat/`.
+
+## Đã chốt với user
+
+- Mỗi người một điện thoại, mở bằng link web. Chơi được khi ngồi cùng chỗ, khi mỗi người một nơi, và khi lẫn cả hai.
+- App làm quản trò, đọc lời dẫn tiếng Việt. Ai cũng được chơi.
+- Ba mode: One Night, Nhiều Night, Hành Quyết. Làm One Night trước.
+- Số người không cố định, nên phòng chỉ hiện mode hợp với số người đang có.
+- Hình ảnh cổ tích u ám. Hình tự vẽ, không lấy từ bộ bài có sẵn.
+- Bạn bè chơi trước, phát hành tính sau.
+
+## Làm sao cho giống ngoài đời
+
+1. **Nói chuyện thật.** Điện thoại chỉ thay lá bài. Nói dối và cãi nhau bằng miệng, ở bàn hoặc qua cuộc gọi nhóm. Chat chữ chỉ để giúp người ở xa.
+2. **Lá bài úp.** Giữ ngón tay để hé xem, thả ra là úp lại.
+3. **Nhắm mắt thật.** Ban đêm mọi người cầm máy và nhắm mắt. Máy chủ phòng đọc lời gọi từng vai. Người được gọi mở mắt và chạm trên máy mình.
+4. **Bỏ phiếu bằng tay.** App đếm 3, 2, 1, cả bàn cùng chỉ tay, rồi mỗi người chạm tên người mình vừa chỉ.
+
+## Chơi online
+
+Cùng một phòng, cùng một luật. Mỗi người tự chọn **"Tôi ngồi ở bàn"** hoặc **"Tôi ở xa"** khi vào phòng, nên nhóm lẫn cả hai vẫn chơi được.
+
+| | Ngồi ở bàn | Ở xa |
+|---|---|---|
+| Giọng dẫn | Chỉ máy chủ phòng phát | Phát trên máy của từng người |
+| Ban đêm | Nhắm mắt thật | Màn hình tối, chỉ người được gọi thấy nút |
+| Bỏ phiếu | Chỉ tay rồi chạm | Chạm. Mọi phiếu hiện cùng lúc |
+| Nói chuyện | Trực tiếp | Cuộc gọi nhóm và chat chữ |
+
+- **Bàn chung trên màn hình:** mọi người ngồi quanh bàn tròn, theo cùng một thứ tự trên mọi máy. Phiếu hiện thành mũi tên từ người này sang người kia, thay cho chỉ tay.
+- **Thẻ "Tôi nhận là...":** ai cũng đặt được một thẻ vai công khai trước mặt mình hoặc người khác để dễ theo dõi khi cãi nhau. Thẻ chỉ để nói, không ảnh hưởng luật.
+- **Tiếng nói, đợt đầu:** nhóm tự gọi qua Discord, Messenger hoặc Zalo. App nhắc cả nhóm im lặng khi vào đêm. Cần thử trên iPhone xem giọng dẫn và cuộc gọi có tranh nhau loa không.
+- **Tiếng nói, đợt sau:** gọi ngay trong app, tự tắt mic khi vào đêm và tắt mic người chết. Phần này tốn công nhất của kiểu online và có thể phát sinh phí máy chủ, nên chỉ làm khi cách gọi ngoài bất tiện.
+- **Chat chữ (user đã duyệt):**
+  - Mở khi trong phòng có người ở xa. Cả nhóm ngồi cùng bàn thì mặc định tắt.
+  - Khóa vào ban đêm và lúc bỏ phiếu, trừ kênh Sói ở Nhiều Night.
+  - Nhiều Night: Sói có kênh riêng ban đêm. Người chết có kênh riêng, người sống không thấy.
+  - Hành Quyết: người bị Pháp Sư Câm cũng bị khóa chat hôm đó. Người chết có kênh riêng.
+  - One Night không có kênh Sói, vì Sói chỉ được nhận mặt nhau, không được bàn bạc.
+- App không ngăn được người ở xa nhắn riêng cho nhau. Chỗ này dựa vào tin nhau, giống như ngoài đời.
+
+## Chống lộ vai
+
+- Mọi máy có cùng một màn hình tối trong đêm, kể cả máy đang có việc. Không rung, không tiếng chạm.
+- Mỗi vai được gọi trong thời gian cố định, kể cả khi lá đó nằm giữa bàn hoặc người giữ vai đã chết.
+- Có tiếng gió, tiếng dế nền để che tiếng động.
+- Máy chủ giữ toàn bộ bí mật, mỗi máy chỉ nhận phần của mình. Mở công cụ lập trình trên trình duyệt cũng không xem được vai người khác.
+- Rớt mạng hoặc lỡ tắt trình duyệt thì mở lại link là về đúng chỗ cũ.
+
+## Mode 1: One Night (3-10 người)
+
+Luật đầy đủ ở [LUAT-ONE-NIGHT.md](LUAT-ONE-NIGHT.md): thứ tự gọi, từng vai, bảng ai thắng, bộ vai gợi ý theo số người.
+
+## Mode 2: Nhiều Night (từ 6 người)
+
+- Bộ vai đầu tiên: Dân Làng, Ma Sói, Tiên Tri, Bảo Vệ, Phù Thủy, Thợ Săn, Cupid. Thêm vai sau khi chơi thử.
+- App gợi ý bộ vai theo số người, chủ phòng sửa được.
+- Các tùy chọn nhà nào cũng cãi nhau: lộ vai khi chết hay không, Bảo Vệ có được tự bảo vệ không, đêm đầu có người chết không.
+- Người chết được xem toàn bộ ván nhưng không được nói.
+
+## Mode 3: Hành Quyết (5-9 người)
+
+Nguồn: lời kể của user, [luật PDF của Ludos](https://drive.google.com/file/d/1Gsln8_soTcTp-AbxT2BICBVPBKO8AwvH/view), [ảnh trên trang sản phẩm](https://ludosgames.vn/ma-soi-hanh-quyet-board-game), [video của Ludos](https://www.youtube.com/watch?v=Kjfjas8Yf6M), [video của Board Game Đây](https://www.youtube.com/watch?v=qjYaimaGV5c).
+
+| Số người | Cơ bản | Nâng cao |
+|---|---|---|
+| 5 | 3 Dân, 2 Sói | - |
+| 6 | 4 Dân, 2 Sói | - |
+| 7 | 5 Dân, 2 Sói | 3 Dân, 1 Thiên Sứ, 2 Sói, 1 Kẻ Phản Bội |
+| 8 | 5 Dân, 3 Sói | 4 Dân, 1 Thiên Sứ, 2 Sói, 1 Kẻ Phản Bội |
+| 9 | 6 Dân, 3 Sói | 5 Dân, 1 Thiên Sứ, 2 Sói, 1 Kẻ Phản Bội |
+
+- Mỗi người 2 lá trên tay. Tới lượt phải đánh 1 lá rồi rút 1 lá.
+- Sói Hú nằm trong 10 lá cuối của xấp bài.
+- Đủ 7 vote thì chết ngay. Khi Sói Hú lộ ra, người nhiều vote nhất chết. Hòa thì người giữ Quan Tòa chọn ai chết; không ai giữ Quan Tòa thì không ai chết.
+- Ban đêm chia mỗi người còn sống 1 lá Night, trong đó đúng 1 lá Vuốt Sói. Dân nhận Vuốt Sói thì chết, Sói thì không.
+- Sói thắng khi số Sói bằng số Dân. Dân thắng khi hết Sói. Kẻ Phản Bội không được tính, Thiên Sứ tính là Dân.
+- Tiên Tri soi Thiên Sứ ra Sói, soi Kẻ Phản Bội ra Dân.
+
+Diễn biến, theo [trang luật của Ludos](https://ludosgames.vn/luat-choi-ma-soi-hanh-quyet) (đọc ngày 25/12/2026):
+
+- Đi theo chiều kim đồng hồ. Sau một đêm, bắt đầu từ người bên trái người vừa chết.
+- Hết đêm thì gom hết bài Day trước mặt, trên tay và bài đã bỏ, xào lại, rồi trộn 9 lá với Sói Hú để dưới đáy. Người còn sống được chia bài mới, không giữ bài qua đêm.
+- Dấu Trăng và Cursed giữ qua ngày. Các dấu khác trả về.
+- Người chết không lộ vai và không được nói cho tới hết ván. Bản hộp để người chết đầu tiên làm quản trò; trong game app làm thay.
+- Kẻ Phá Rối và số lá từng loại: tìm lại ngày 25/12/2026 vẫn không có nguồn nào ghi.
+
+### Bảng lá bài
+
+Bộ thật có 57 lá, 24 loại. Luật PDF, trang bán hàng và hai video đều không ghi mỗi loại mấy lá, trừ Tiên Tri 3 và Sói Hú 1. **Cột "Số lá" bên dưới là đề xuất của tôi, không phải số thật.** Cơ sở: bộ thật chỉ có 1 dấu Target và 2 dấu Lover nên Thợ Săn và Cupid để 1 lá; có 6 dấu Cursed nên Phù Thủy để nhiều. Khi mượn được bộ thật thì đếm và sửa lại.
+
+| Lá | Số lá | Tác dụng | Nguồn |
+|---|---|---|---|
+| Vote | 13 | +1 vote | Chắc |
+| Thị Trưởng | 2 | +2 vote | Chắc |
+| Dao Bạc | 3 | +1 vote, Sói không được đánh lên đồng đội | Chắc |
+| Nhẫn Sói | 2 | +2 vote, người đó rút ngay 1 lá từ xấp bài | User kể. Ghi chú trên lá có câu "Nhẫn Sói không thể bị...", phần sau bị che |
+| Trục Xuất | 2 | Đánh lên người đang 0 vote. Hôm đó người ấy không vote ai và không bị ai vote | Chắc |
+| Cấm | 2 | Lượt tới người đó bỏ lá này và mất lượt | Chắc |
+| Bảo Vệ | 3 | Đêm đó không bị Vuốt Sói | Chắc |
+| Hiệp Ước | 2 | Rút 2 lá, đưa người khác 1, giữ 1, cuối lượt không rút | Chắc |
+| Tiên Tri | 3 | Người được đánh lên soi một người chưa có dấu Trăng. Dùng xong bỏ khỏi ván | Chắc, cả số lượng |
+| Cupid | 1 | Hai người được chọn không thể tăng vote cho nhau hết hôm đó | Chắc |
+| Sói Hú | 1 | Kết thúc ngày | Chắc, cả số lượng |
+| Tiều Phu | 3 | Hủy một lá trước mặt người khác, trừ lá Vote | Khá chắc |
+| Cô Bé Ti Hí | 2 | Đêm không ai chết thì được bí mật xem 1 lá Night | Khá chắc, chữ mờ |
+| Phù Thủy | 5 | Đặt hoặc bỏ 1 dấu Cursed trước một người, đủ 3 dấu thì chết và hết ngày | Chắc |
+| Ân Xá | 2 | Hủy 1 lá Vote trước mặt một người | Khá chắc, số lá hơi mờ |
+| Điềm Báo | 2 | Chuyển 1 lá Vote từ người này sang người khác | Dòng ghi chú không đọc được |
+| Pháp Sư Câm | 1 | Người đó không được nói hết hôm đó | Khá chắc, chữ mờ |
+| Lạm Quyền | 2 | Người có lá Vote phải đánh theo ý bạn. Không có lá Vote thì phải cho bạn xem hết bài trên tay | User kể |
+| Thợ Săn | 1 | Đặt dấu Target. Khi hết ban ngày, Target nhận thêm nửa số vote của Thợ Săn, làm tròn xuống, rồi mới xét ai nhiều vote nhất | User kể, khớp phụ lục luật |
+| Ba Chĩa | 1 | Một người mất 1 lá trên tay, bốc ngẫu nhiên | User kể |
+| Sói Trắng | 1 | Đặt giữa hai người ngồi cạnh nhau. Đêm đó ai trong hai người nhận Vuốt Sói thì chết, kể cả Sói. Bảo Vệ vẫn cứu được | User kể |
+| Tu Sĩ | 1 | Đặt trước một người. Không ai tác động được lên người đó cho tới lượt của họ | User kể |
+| Quan Tòa | 1 | Đặt trước một người. Hết ban ngày mà có từ 2 người trở lên bằng vote cao nhất, người đó chọn ai trong số họ bị treo cổ | User kể. Người giữ Quan Tòa cũng nằm trong nhóm hòa thì vẫn được chọn, và được chọn người khác (user chốt) |
+| Kẻ Phá Rối | 1 | - | Lá màu tím hình mũ chú hề, user cho biết tên. **Chưa biết tác dụng** |
+
+## Kỹ thuật
+
+- Web, chơi dọc trên điện thoại. Dùng lại cách tạo phòng trên Cloudflare đã chạy ở `ben-nhau` và `di-ve-phia-nhau`. Hai game đó chỉ chuyển tin giữa hai máy; game này cần viết thêm phần máy chủ giữ luật và bí mật.
+- Luật từng mode viết tách khỏi giao diện để kiểm thử tự động bằng nhiều người chơi giả.
+- Cần mạng (Wi-Fi hoặc 4G). Chưa làm kiểu không mạng.
+- Chơi online không cần máy chủ riêng: phòng ở xa và phòng ở bàn dùng chung một phần máy chủ.
+- Giọng dẫn làm sẵn thành file âm thanh, vì giọng đọc có sẵn trên từng điện thoại không đều. Thử `edge-tts` trong danh mục trước. Nếu phát hành công khai thì đổi sang giọng có quyền sử dụng rõ ràng hoặc tự thu.
+
+## Khi phát hành công khai
+
+Ludos ghi Ma Sói Hành Quyết là sản phẩm độc quyền, đăng ký bản quyền năm 2020. Trước khi phát hành mode 3 cần xin phép họ, hoặc đổi tên và thiết kế lại bộ lá bài. Hai mode kia tránh dùng tên, hình và lời luật của các bộ đang bán.
+
+## Thứ tự làm
+
+1. ~~Duyệt luật One Night cơ bản~~ xong 24/12/2026.
+2. Xem 2-3 game cùng loại làm đẹp, ghi lại vì sao đẹp.
+3. Làm mẫu: lá Ma Sói, lá Tiên Tri, cảnh vào đêm có giọng dẫn. **User duyệt.**
+4. One Night bộ cơ bản, chơi trọn ván cả ở bàn lẫn online, rồi nhóm chơi thử.
+5. One Night: Mở rộng, Vai thêm, Ma Cà Rồng, Ngoài Hành Tinh (user chốt thứ tự). Duyệt từng vai của gói trước khi làm gói đó.
+6. Nhiều Night.
+7. Hành Quyết, sau khi bảng lá bài đủ.
+8. Gọi thoại trong app, nếu cần.

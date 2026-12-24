@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071519"><meta name="robots" content="noindex">
+<title>Ma Sói tụ tập</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="canh.css"><link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="canh" id="canh" data-canh="chieu" aria-hidden="true"><div class="san" id="san"></div><div class="mi tr"></div><div class="mi du"></div><div class="toi"></div></div>
+<main>
+  <header id="dau"></header>
+  <div id="man"></div>
+  <section id="chat" hidden><h2>Trò chuyện</h2><div id="tin"></div><button id="tinmoi" type="button" hidden>Có tin mới</button>
+    <form id="gui"><input id="chu" maxlength="160" autocomplete="off" placeholder="Nhắn cho cả bàn" aria-label="Lời nhắn"><button>Gửi</button></form></section>
+</main>
+<div id="bao" role="status"></div>
+<script src="ve.js"></script><script src="bai.js"></script><script src="game.js"></script>
+</body>
+</html>

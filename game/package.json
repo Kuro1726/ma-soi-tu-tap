@@ -1,0 +1,11 @@
+{
+  "name": "ma-soi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ma Sói tụ tập: mỗi người một máy, app làm quản trò",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/chutro.mjs && node test/mang.mjs"
+  }
+}

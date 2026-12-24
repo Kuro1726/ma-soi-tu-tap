@@ -1,0 +1,44 @@
+"""Tạo giọng dẫn bằng edge-tts (mượn bản có sẵn trong video-studio) rồi xử lý bằng FFmpeg.
+Chạy từ thư mục game:  ../../../../video-studio/.venv/Scripts/python.exe tools/tao-giong.py
+Chỉ tạo những câu còn thiếu. Muốn làm lại câu nào thì chuyển file mp3 của câu đó đi chỗ khác."""
+import asyncio, os, subprocess, sys, tempfile, edge_tts
+TEN = {'nhanban': 'Kẻ Nhân Bản', 'soi': 'Ma Sói', 'theosoi': 'Kẻ Theo Sói', 'hoikin': 'Hội Kín', 'tientri': 'Tiên Tri', 'trom': 'Kẻ Trộm', 'gayroi': 'Kẻ Gây Rối', 'say': 'Kẻ Say', 'matngu': 'Người Mất Ngủ'}
+CAU = {
+ 'mo': 'Đêm xuống rồi. Cả làng, nhắm mắt lại.',
+ 'nhanban': 'Kẻ Nhân Bản, mở mắt ra. Hãy xem lá của một người và trở thành vai đó. Nếu vai mới có việc phải làm, hãy làm ngay.',
+ 'soi': 'Ma Sói, mở mắt ra và tìm đồng bọn. Nếu chỉ có một mình, bạn được xem một lá ở giữa bàn.',
+ 'theosoi': 'Kẻ Theo Sói, mở mắt ra. Hãy xem ai là Ma Sói.',
+ 'hoikin': 'Hội Kín, mở mắt ra và nhận ra nhau.',
+ 'tientri': 'Tiên Tri, mở mắt ra. Hãy xem bài của một người, hoặc hai lá ở giữa bàn.',
+ 'trom': 'Kẻ Trộm, mở mắt ra. Bạn có thể đổi lá của mình với một người, rồi xem lá mới.',
+ 'gayroi': 'Kẻ Gây Rối, mở mắt ra. Bạn có thể tráo lá của hai người khác.',
+ 'say': 'Kẻ Say, mở mắt ra. Hãy đổi lá của mình với một lá ở giữa bàn.',
+ 'matngu': 'Người Mất Ngủ, mở mắt ra. Hãy xem lại lá của mình.',
+ 'nbmn': 'Kẻ Nhân Bản, nếu bạn đã thành Người Mất Ngủ, hãy mở mắt ra và xem lại lá của mình.',
+ **{f'{k}-dong': f'{t}, nhắm mắt lại.' for k, t in TEN.items()},
+ 'sang': 'Trời sáng rồi. Cả làng, thức dậy. Đêm qua, ai là Sói?',
+ 'motphut': 'Còn một phút.', 'phieu': 'Hết giờ. Ba. Hai. Một. Chỉ tay!', 'dung': 'Tạm dừng. Có người mất kết nối.',
+ 'ket-dan': 'Dân làng thắng.', 'ket-soi': 'Phe Sói thắng.', 'ket-khong': 'Không ai thắng.', 'ket-chandoi': 'Kẻ Chán Đời thắng.', 'ket-theosoi': 'Kẻ Theo Sói thắng.',
+ 'ket-dan-chandoi': 'Dân làng và Kẻ Chán Đời cùng thắng.', 'ket-theosoi-chandoi': 'Kẻ Theo Sói và Kẻ Chán Đời cùng thắng.',
+}
+RA = os.path.join(os.path.dirname(__file__), '..', 'public', 'tieng')
+LOC = 'silenceremove=start_periods=1:start_threshold=-45dB,bass=g=4:f=140,aecho=0.85:0.5:55|110|190:0.16|0.10|0.06,loudnorm=I=-17:TP=-2,apad=pad_dur=0.3'
+async def mot(k, t, sem, tam):
+    ra = os.path.join(RA, k + '.mp3')
+    if os.path.exists(ra): return True
+    async with sem:
+        for lan in range(6):
+            tho = os.path.join(tam, k + '.mp3')
+            try:
+                await asyncio.wait_for(edge_tts.Communicate(t, 'vi-VN-NamMinhNeural', rate='-16%', pitch='-14Hz').save(tho), 20)
+                if os.path.getsize(tho) < 2000: raise ValueError('rỗng')
+                subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tho, '-af', LOC, '-ac', '1', '-ar', '44100', '-b:a', '64k', ra], check=True)
+                print('ok', k, flush=True); return True
+            except Exception as e:
+                print('lỗi', k, type(e).__name__, flush=True); await asyncio.sleep(3 + 3 * lan)
+    return False
+async def main():
+    sem = asyncio.Semaphore(2)
+    with tempfile.TemporaryDirectory() as tam: r = await asyncio.gather(*(mot(k, t, sem, tam) for k, t in CAU.items()))
+    print(f'Có {sum(r)}/{len(CAU)} câu', flush=True)
+sys.stdout.reconfigure(encoding='utf-8'); asyncio.run(main())

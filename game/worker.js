@@ -1,0 +1,48 @@
+// Bản chạy trên Cloudflare: Worker phục vụ file tĩnh, mỗi phòng là một Durable Object giữ toàn bộ bí mật.
+import { DurableObject } from 'cloudflare:workers';
+import { Chay, MA } from './chay.mjs';
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname !== '/ws') return env.ASSETS.fetch(req);
+    const ma = (url.searchParams.get('p') || '').toUpperCase();
+    if (req.headers.get('Upgrade') !== 'websocket' || req.headers.get('Origin') !== url.origin || !MA.test(ma)) return new Response('Bad request', { status: 400 });
+    return env.ROOM.get(env.ROOM.idFromName(ma)).fetch(req);
+  }
+};
+
+const boc = ws => ({
+  get tk() { return ws.deserializeAttachment()?.tk || null; }, set tk(tk) { ws.serializeAttachment({ ...ws.deserializeAttachment(), tk }); },
+  gui(s) { try { ws.send(s); } catch {} }, dong(code, why) { try { ws.close(code, why); } catch {} }, ws
+});
+export class Room extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+    ctx.blockConcurrencyWhile(async () => { this.p = await ctx.storage.get('phong'); });
+  }
+  chay(ma) {
+    const s = this.ctx.storage;
+    return this.c ||= new Chay(this.p, {
+      ma: ma || this.p?.ma, ds: () => this.ctx.getWebSockets().filter(w => w.readyState === 1).map(boc),
+      luu: p => s.put('phong', p), hen: luc => { s.setAlarm(luc); }, xoa: () => { this.c = null; this.p = null; s.deleteAll(); }
+    });
+  }
+  async fetch(req) {
+    if (this.ctx.getWebSockets().length >= 24) return new Response(null, { status: 429 });
+    this.chay(new URL(req.url).searchParams.get('p').toUpperCase());
+    const [client, ws] = Object.values(new WebSocketPair());
+    this.ctx.acceptWebSocket(ws); ws.serializeAttachment({ tk: null });
+    return new Response(null, { status: 101, webSocket: client });
+  }
+  sach(ws) { // Tối đa 40 tin mỗi 5 giây một máy
+    const a = ws.deserializeAttachment() || {}, now = Date.now();
+    if (now - (a.tu || 0) > 5000) { a.tu = now; a.dem = 0; }
+    a.dem++; ws.serializeAttachment(a); return a.dem <= 40;
+  }
+  async webSocketMessage(ws, m) { if (this.sach(ws)) await this.chay().nhan(boc(ws), m); }
+  async webSocketClose(ws) { await this.chay().roi(boc(ws)); }
+  async webSocketError(ws) { await this.chay().roi(boc(ws)); }
+  async alarm() { await this.chay().tick(); }
+}

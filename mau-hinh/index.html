@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mẫu hình Ma Sói</title>
+<meta name="claude:search" content="Mẫu hình cho game Ma Sói tụ tập: cảnh làng vào đêm có giọng dẫn tiếng Việt, lá bài Ma Sói và lá Tiên Tri theo kiểu giấy cắt nhiều lớp. Bấm Vào đêm để nghe quản trò dẫn, giữ ngón tay trên lá bài để xem. Tranh cổ tích u ám, trăng lớn, rừng tối. Còn gọi là Werewolf, One Night.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--nen:#0b1615;--chu:#e6efd6;--mo:#a9bfb2;--soi:#ff7a62;--dan:#9fe0bd;--lua:#e8513a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.ten,.loi{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button{font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid #ffffff38;background:#0b1615b8;color:var(--chu);cursor:pointer;touch-action:manipulation;white-space:nowrap}
+button.chinh{background:var(--lua);border-color:var(--lua);color:#160503}
+button[aria-pressed=true]{background:var(--chu);color:#0b1615}
+button:focus-visible,.la:focus-visible{outline:3px solid var(--chu);outline-offset:3px}
+
+.canh{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#071519;container-type:size;isolation:isolate}
+.san{position:absolute;bottom:calc((100cqh - max(177.8cqw,100cqh))*.5);left:50%;width:max(100cqw,56.25cqh);aspect-ratio:9/16;transform:translateX(-50%)}
+.san img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transition:opacity 2.4s ease,transform 3.2s cubic-bezier(.3,.05,.2,1);user-select:none;-webkit-user-drag:none}
+.san .trang{width:78%;height:auto;left:11%;top:4%;inset-block-end:auto}
+.san .soi,.san .mat{width:88%;height:auto;left:6%;top:25%}
+.san .mat{transition:opacity .5s ease,transform 3.2s cubic-bezier(.3,.05,.2,1)}
+.san .s1,.san .s2{width:156%;height:auto;left:-28%;top:47%}
+.san .s2{top:68%;opacity:.8}
+.san .cau{width:56%;height:auto;left:22%;top:38%}
+.am{position:absolute;inset:0;transition:opacity 2.4s ease;background:linear-gradient(#0000 36%,#c4503a 50%,#e0743f 62%,#6b2c2a 82%,#2a1416)}
+
+/* Mặc định là chiều tà */
+.dem,.sang,.mat,.cau,.soi{opacity:0}.am{opacity:.5}
+.trang{transform:translateY(95%)}
+.soi,.mat{transform:translateY(80%)}
+.trai{transform:translateX(-34%)}.phai{transform:translateX(34%)}
+.cau{transform:translateY(34%) scale(.4)}
+[data-canh=dem] .dem,[data-canh=soi] .dem,[data-canh=soi2] .dem,[data-canh=tien] .dem{opacity:1}
+[data-canh=dem] .am,[data-canh=soi] .am,[data-canh=soi2] .am,[data-canh=tien] .am{opacity:0}
+[data-canh=dem] .trang,[data-canh=soi] .trang,[data-canh=soi2] .trang,[data-canh=tien] .trang{transform:none}
+[data-canh=dem] :is(.trai,.phai),[data-canh=soi] :is(.trai,.phai),[data-canh=soi2] :is(.trai,.phai),[data-canh=tien] :is(.trai,.phai){transform:none}
+:is([data-canh=dem],[data-canh=soi],[data-canh=soi2],[data-canh=tien]) .d{opacity:0;transition-duration:.5s;transition-delay:calc(var(--i)*.55s + .4s)}
+[data-canh=soi] :is(.soi,.mat),[data-canh=soi2] :is(.soi,.mat){transform:none}[data-canh=soi] .soi,[data-canh=soi2] .soi{opacity:1}
+[data-canh=soi] .mat{opacity:1;transition-delay:1.5s,0s}
+[data-canh=tien] .cau{opacity:1;transform:none}
+[data-canh=sang] .sang{opacity:1}[data-canh=sang] .am{opacity:.12}
+[data-canh=sang] .trang{transform:translateY(-70%);opacity:0}
+[data-canh=soi2] .soi{transition-delay:0s,1.2s}
+[data-canh=soi2] :is(.soi,.mat){transform:translateY(80%)}
+
+.mi{position:absolute;inset-inline:-30%;height:62%;background:#030808;transition:transform 1s cubic-bezier(.6,0,.3,1);z-index:2}
+.mi.tr{top:0;border-radius:0 0 50% 50%/0 0 34% 34%;transform:translateY(-102%)}
+.mi.du{bottom:0;border-radius:50% 50% 0 0/34% 34% 0 0;transform:translateY(102%)}
+.nham .mi{transform:none}
+
+.lop{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));pointer-events:none}
+.lop button{pointer-events:auto}
+.dau{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:clamp(40px,12cqw,58px);text-shadow:0 2px 14px #0009;transition:opacity .8s}
+.dau p{margin:4px 0 0;font-size:17px;text-shadow:0 1px 8px #000c}
+.chay h1,.chay .dau p{opacity:0}
+.day{position:relative;padding-top:60px;text-align:center}
+.day::before{content:"";position:absolute;inset:0 -20px -40px;background:linear-gradient(#0000,#040a0ae0 55%);z-index:-1}
+.loi{font-size:clamp(30px,8.6cqw,42px);min-height:2.1em;display:grid;place-content:center;margin-bottom:16px;transition:opacity .4s}
+.nut{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nut .chinh{min-width:150px}
+
+.bai{padding:44px 20px 72px;max-width:900px;margin:auto;width:100%}
+h2{font-size:38px}
+.bai>p{margin:8px 0 26px;color:var(--mo);max-width:56ch}
+.hang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,32px)}
+.la{appearance:none;display:block;width:100%;height:auto;min-height:0;padding:0;border:0;background:none;aspect-ratio:2/3;perspective:1200px;container-type:inline-size;border-radius:5.7cqw;-webkit-touch-callout:none;user-select:none;touch-action:pan-y}
+.trong{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.1,.2,1)}
+.up .trong{transform:rotateY(180deg)}.up.he .trong{transform:rotateY(0)}
+.mat1,.mat2{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mat2{transform:rotateY(180deg)}
+.la img{display:block;width:100%;height:100%;pointer-events:none}
+.ten{position:absolute;inset:auto 0 5.6cqw;text-align:center;font-size:14cqw;color:var(--chu)}
+.phe{display:block;font:500 max(5.2cqw,13px)/1.1 "Alegreya Sans",system-ui,sans-serif;margin-top:.8cqw}
+.bai .nut{margin-top:26px}
+@media(min-width:900px){
+  body{display:grid;grid-template-columns:minmax(380px,56.25vh) minmax(0,1fr);height:100vh}
+  .canh{height:100vh;position:sticky;top:0}
+  .bai{align-self:center;padding:40px clamp(24px,4vw,64px);max-width:860px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .s1{animation:troi 26s ease-in-out infinite alternate}.s2{animation:troi 19s ease-in-out infinite alternate-reverse}
+  @keyframes troi{from{translate:-7% 0}to{translate:7% 0}}
+  .cau{animation:nhap 5s ease-in-out infinite alternate}@keyframes nhap{from{translate:0 -1.5%}to{translate:0 2.5%}}
+  [data-canh=soi] :is(.soi,.mat){animation:tho 4.6s ease-in-out infinite alternate}@keyframes tho{from{scale:1}to{scale:1.025}}
+}
+@media(prefers-reduced-motion:reduce){.san img,.mi,.trong{transition-duration:.01s;transition-delay:0s}}
+</style>
+</head>
+<body>
+<section class="canh" id="canh" data-canh="chieu" aria-label="Cảnh vào đêm">
+  <div class="san" id="san"></div>
+  <div class="mi tr"></div><div class="mi du"></div>
+  <div class="lop">
+    <div class="dau"><div><h1>Ma Sói</h1><p>Mẫu cảnh vào đêm. Bật tiếng lên nhé.</p></div></div>
+    <div class="day"><p class="loi" id="loi" aria-live="polite">Mặt trời sắp lặn</p>
+      <div class="nut"><button class="chinh" id="vao">Vào đêm</button></div></div>
+  </div>
+</section>
+<section class="bai">
+  <h2>Hai lá bài mẫu</h2>
+  <p>Mỗi vai một bức tranh, khung viền theo màu của phe. Khi chơi thật bài luôn úp, giữ ngón tay mới thấy, buông ra là úp lại.</p>
+  <div class="hang" id="hang"></div>
+  <div class="nut"><button id="thu" aria-pressed="false">Thử úp bài như lúc chơi</button></div>
+</section>
+<script src="ve.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),anh=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const C=Ve.canh,lop=[['chieu',C.chieu()],['dem',C.dem()],['sang',C.sang()],['trang',C.trang()],['nui',C.nui()],['s1',C.suong()],['soi',C.soi()],['mat',C.mat()],['rung',C.rung()],['s2',C.suong()],['lang',C.lang()],...[3,1,4,0,2].map((n,i)=>['d',C.den(n),i]),['am'],['cau',C.cau()],['trai',C.trai()],['phai',C.phai()]];
+$('san').innerHTML=lop.map(([c,s,i])=>s?`<img class="${c}" alt="" draggable="false" ${i===undefined?'':`style="--i:${i}"`} src="${anh(s)}">`:`<div class="${c}"></div>`).join('');
+
+const lung=anh(Ve.lung());
+$('hang').innerHTML=[['Ma Sói','Phe Sói','var(--soi)',Ve.baiSoi()],['Tiên Tri','Phe Dân','var(--dan)',Ve.baiTien()]].map(([t,p,m,s])=>`<button class="la" aria-label="Lá ${t}, ${p}"><span class="trong"><span class="mat1"><img alt="" src="${anh(s)}"><span class="ten">${t}<span class="phe" style="color:${m}">${p}</span></span></span><span class="mat2"><img alt="" src="${lung}"></span></span></button>`).join('');
+for(const l of document.querySelectorAll('.la')){
+  const mo=()=>l.classList.add('he'),dong=()=>l.classList.remove('he');
+  l.onpointerdown=mo;l.onpointerup=l.onpointerleave=l.onpointercancel=l.onblur=dong;l.oncontextmenu=e=>e.preventDefault();
+  l.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();mo()}};l.onkeyup=dong;
+}
+$('thu').onclick=()=>{const u=$('thu').getAttribute('aria-pressed')!=='true';$('thu').setAttribute('aria-pressed',u);$('thu').textContent=u?'Lật ngửa lại':'Thử úp bài như lúc chơi';document.querySelectorAll('.la').forEach(l=>l.classList.toggle('up',u))};
+
+// Kịch bản: [cảnh, file tiếng, lời hiện trên màn, nghỉ sau lời (giây), nhắm mắt?]
+const KICH=[['dem','dem','Cả làng, nhắm mắt lại',2.6,1],['soi','soi','Ma Sói, mở mắt ra',4],['soi2','soi2','Ma Sói, nhắm mắt lại',2.4],['tien','tien','Tiên Tri, mở mắt ra',4],['dem','tien2','Tiên Tri, nhắm mắt lại',2],['sang','sang','Trời sáng rồi',2.5]];
+// Dùng lại đúng một thẻ tiếng đã mở khóa bằng cú bấm, vì iPhone chặn thẻ mới tạo giữa chừng.
+let luot=0;const tieng=new Audio();
+const nen=new Audio('tieng/nen-dem.mp3');nen.loop=true;
+const nghi=s=>new Promise(r=>setTimeout(r,s*1000));
+const doc=f=>new Promise(r=>{let x;const xong=()=>{clearTimeout(x);r()};tieng.src=`tieng/nam-${f}.mp3`;tieng.onended=xong;tieng.onerror=()=>{x=setTimeout(xong,3000)};x=setTimeout(xong,14000);tieng.play().catch(()=>{clearTimeout(x);x=setTimeout(xong,3000)})});
+const amNen=(den,s)=>{const tu=nen.volume,t0=performance.now(),l=luot;const b=()=>{if(l!==luot)return;const k=Math.min(1,(performance.now()-t0)/(s*1000));nen.volume=tu+(den-tu)*k;k<1?setTimeout(b,60):den||nen.pause()};b()};
+function dung(){luot++;tieng.pause();nen.pause();const c=$('canh');c.dataset.canh='chieu';c.classList.remove('nham','chay');$('loi').textContent='Mặt trời sắp lặn';$('vao').textContent='Vào đêm';$('vao').classList.add('chinh')}
+$('vao').onclick=async()=>{
+  const c=$('canh');if(c.classList.contains('chay'))return dung();
+  const l=++luot;c.classList.add('chay');$('vao').textContent='Dừng';$('vao').classList.remove('chinh');
+  tieng.src=`tieng/nam-dem.mp3`;tieng.muted=true;tieng.play().then(()=>{tieng.pause();tieng.muted=false}).catch(()=>{tieng.muted=false});
+  nen.currentTime=0;nen.volume=0;nen.play().catch(()=>{});amNen(1,4);
+  for(const[canh,f,loi,cho,nham]of KICH){
+    c.dataset.canh=canh;$('loi').textContent=loi;
+    if(canh==='sang')amNen(0,7);
+    await nghi(nham?1.4:.7);if(l!==luot)return;
+    await doc(f);if(l!==luot)return;
+    if(nham){c.classList.add('nham');await nghi(1.7);if(l!==luot)return;c.classList.remove('nham')}
+    await nghi(cho);if(l!==luot)return;
+  }
+  c.classList.remove('chay');$('loi').textContent='Đêm qua, ai là Sói?';$('vao').textContent='Xem lại';$('vao').classList.add('chinh');
+};
+}
+</script>
+</body>
+</html>
