@@ -180,6 +180,17 @@ Ludos ghi Ma Sói Hành Quyết là sản phẩm độc quyền, đăng ký bả
 7. Hành Quyết, sau khi bảng lá bài đủ.
 8. Gọi thoại trong app, nếu cần.
 
+## Người máy (đo ngày 25/12/2026)
+
+Người máy xét mọi khả năng ai là Sói rồi cập nhật theo lá đánh, phiếu, lời soi, người chết; chỉ dùng điều người ngồi đó biết. Tỉ lệ Sói thắng:
+
+| Bộ | Số người | Trước | Sau |
+|---|---|---|---|
+| Hành Quyết (toàn máy) | 5 / 6 / 7 / 8 / 9 | 85 / 74 / 63 / 90 / 84 | 67 / 49 / 29 / 69 / 49 |
+| Nhiều Đêm (có vài người bấm bừa) | 6-7 / 8-10 / 11-15 | 67 / 67 / 79 | 60 / 54 / 44 |
+
+Số này để chỉnh người máy, chưa phải cân bằng khi toàn người thật chơi. Có số lá thật của Hành Quyết thì đo lại bằng `node test/hanhquyet.mjs 600`.
+
 ## Chờ user trả lời (ghi đêm 25/12/2026)
 
 1. Nhiều Đêm: cặp đôi khác phe chỉ thắng khi còn đúng hai người họ, không thắng chung với phe gốc. Giữ không?
@@ -190,3 +201,4 @@ Ludos ghi Ma Sói Hành Quyết là sản phẩm độc quyền, đăng ký bả
 6. Mã QR: quét thử bằng điện thoại thật có vào phòng không?
 7. Hai repo private `ma-oi-ga-cu`, `via-he-tycoon-cu`: xóa hay giữ? 12 repo public khác còn email thật trong commit: có sửa không?
 8. Ảnh chụp bài Hành Quyết thật (26/12/2026) để so 24 lá.
+9. Hành Quyết: lá bay ra bàn dừng khoảng 1,5 giây, nhanh hay chậm quá?
