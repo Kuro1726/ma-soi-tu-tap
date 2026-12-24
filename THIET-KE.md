@@ -74,6 +74,8 @@ Tôi tự chọn, chờ user xác nhận:
 
 ## Mode 3: Hành Quyết (5-9 người)
 
+Tranh 24 lá Hành Quyết đã vẽ xong ngày 25/12/2026 (18 lá mới trong `tools/ve-vai.js`, 6 lá trùng vai dùng lại tranh vai). Lá có dấu (?) thì đổi được luật mà không phải vẽ lại.
+
 Nguồn: lời kể của user, [luật PDF của Ludos](https://drive.google.com/file/d/1Gsln8_soTcTp-AbxT2BICBVPBKO8AwvH/view), [ảnh trên trang sản phẩm](https://ludosgames.vn/ma-soi-hanh-quyet-board-game), [video của Ludos](https://www.youtube.com/watch?v=Kjfjas8Yf6M), [video của Board Game Đây](https://www.youtube.com/watch?v=qjYaimaGV5c).
 
 | Số người | Cơ bản | Nâng cao |

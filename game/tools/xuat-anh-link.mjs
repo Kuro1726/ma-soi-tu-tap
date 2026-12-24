@@ -1,0 +1,13 @@
+// Xuất ảnh hiện kèm khi gửi link (og.jpg) và biểu tượng màn hình chính (icon.png) từ tranh lá bài. Chạy: node tools/xuat-anh-link.mjs
+import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f));
+const pub = fileURLToPath(new URL('../public/', import.meta.url)), tam = fs.mkdtempSync(path.join(os.tmpdir(), 'anhlink-')), la = k => pathToFileURL(pub + 'la/' + k + '.webp').href;
+const font = '<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@700&display=block" rel="stylesheet">';
+const chup = (ten, w, h, html) => { const f = path.join(tam, ten + '.html'), ra = path.join(tam, ten + '.png'); fs.writeFileSync(f, `<!DOCTYPE html><meta charset="utf-8">${font}<style>*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 30%,#2f6b60,#0b1c1b 72%);color:#e6efd6}</style>${html}`);
+  execFileSync(exe, ['--headless=new', '--hide-scrollbars', '--allow-file-access-from-files', `--user-data-dir=${path.join(tam, 'p')}`, `--window-size=${w},${h + 200}`, '--virtual-time-budget=5000', `--screenshot=${ra}`, pathToFileURL(f).href], { stdio: 'ignore' }); return ra; };
+const ff = (...a) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...a]);
+const og = chup('og', 1200, 630, `<style>.l{position:absolute;width:250px;border-radius:16px;box-shadow:0 18px 40px #000a}h1{position:absolute;inset:432px 0 auto;text-align:center;font:700 128px/1 "Grenze Gotisch";text-shadow:0 6px 24px #000}p{position:absolute;inset:560px 0 auto;text-align:center;font:500 34px/1 "Alegreya Sans";text-shadow:0 2px 10px #000}.m{position:absolute;inset:300px 0 0;background:linear-gradient(#0000,#071312 55%)}</style>
+${[['cupid', 40, 90, -14], ['hq-soihu', 240, 45, -7], ['tientri', 710, 45, 7], ['phuthuy', 910, 90, 14], ['soi', 475, 20, 0]].map(([k, x, y, g]) => `<img class="l" src="${la(k)}" style="left:${x}px;top:${y}px;rotate:${g}deg">`).join('')}<div class="m"></div><h1>Ma Sói</h1><p>One Night, Nhiều Đêm, Hành Quyết. Mỗi người một điện thoại.</p>`);
+ff('-i', og, '-vf', 'crop=1200:630:0:0', '-q:v', '4', pub + 'og.jpg');
+const ic = chup('icon', 512, 512, `<img src="${la('soi')}" style="position:absolute;width:660px;left:-74px;top:-90px">`); ff('-i', ic, '-vf', 'crop=512:512:0:0,scale=256:256', pub + 'icon.png');
+fs.rmSync(tam, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); console.log('Xong og.jpg và icon.png');
