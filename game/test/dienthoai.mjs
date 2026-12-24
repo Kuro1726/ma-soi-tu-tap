@@ -1,0 +1,36 @@
+// Mở Chrome ẩn làm nhiều điện thoại giả, bấm như người thật. Dùng chung cho manhinh.mjs và manhinh-hq.mjs.
+// Tham số: <thư mục ảnh> [số người máy] [cao]; biến môi trường RONG, GOC (thử bản trên mạng), NGOI=1 (cả nhóm ngồi chung bàn).
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ra = process.argv[2], soMay = +(process.argv[3] ?? 1), CAO = +(process.argv[4] ?? 780), RONG = +(process.env.RONG || 390), LECH = soMay + (process.env.NGOI ? 50 : 0) + (+process.env.LECH || 0), PORT = 8300 + LECH, CDP = 9400 + LECH, W = ms => new Promise(r => setTimeout(r, ms));
+fs.mkdirSync(ra, { recursive: true });
+const GOC = process.env.GOC || `http://localhost:${PORT}`; // GOC=https://... để thử bản đã đưa lên mạng, chạy đúng tốc độ thật
+const sv = process.env.GOC ? null : spawn(process.execPath, [fileURLToPath(new URL('../server.mjs', import.meta.url))], { env: { ...process.env, PORT, NHANH: process.env.NHANH || '4' }, stdio: ['ignore', 'pipe', 'inherit'] });
+if (sv) await new Promise(r => sv.stdout.once('data', r));
+const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f));
+const cr = spawn(exe, ['--headless=new', '--mute-audio', '--remote-debugging-port=' + CDP, '--user-data-dir=' + path.join(ra, 'ho-so-' + LECH), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const loi = [], t0 = Date.now();
+async function trang(k, hash = '') {
+  const t = await (await fetch(`http://127.0.0.1:${CDP}/json/new?about:blank`, { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
+  let id = 0; const cho = {}; ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) cho[d.id](d.result || d); else if (d.method === 'Runtime.exceptionThrown') loi.push(`máy ${k}: ` + (d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text)); };
+  const g = (method, params = {}) => new Promise(r => { cho[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
+  const js = async e => { const r = await g('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(e + ': ' + r.exceptionDetails.exception?.description); return r.result?.value; };
+  await g('Runtime.enable'); await g('Page.enable'); await g('Emulation.setFocusEmulationEnabled', { enabled: true });
+  await g('Emulation.setDeviceMetricsOverride', { width: RONG, height: CAO, deviceScaleFactor: 1, mobile: true });
+  await g('Page.addScriptToEvaluateOnNewDocument', { source: `window.__t=[];{const p=HTMLMediaElement.prototype,o=p.play;p.play=function(){const f=this.src.split('/').pop(),m=this.muted;const r=o.call(this);r.then(()=>m||__t.push(f),e=>e.name==='AbortError'||f.startsWith('nen-')||__t.push('LỖI '+f+' '+e.name));return r}}` });
+  await g('Page.navigate', { url: `${GOC}/?may=${k}${hash}` }); for (let i = 0; i < 80 && !(await js(`document.readyState==="complete"&&!!document.getElementById("tenToi")`)); i++) await W(100);
+  const diem = s => js(`(()=>{const e=${s};if(!e||e.disabled)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);
+  const chuot = (type, [x, y]) => g('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  const c = { k, js, g, async bam(s) { const e = s.startsWith('(') ? s : `document.querySelector(${JSON.stringify(s)})`, p = await diem(e); if (!p) return false; await chuot('mousePressed', p); await chuot('mouseReleased', p); return true; },
+    async giu(s, lam) { const p = await diem(`document.querySelector(${JSON.stringify(s)})`); await chuot('mousePressed', p); await W(650); await lam?.(); await chuot('mouseReleased', p); },
+    async go(s, t) { await js(`document.querySelector('${s}').value=''`); await c.bam(s); await g('Input.insertText', { text: t }); },
+    async chup(n) { fs.writeFileSync(path.join(ra, `${LECH}-${n}.png`), Buffer.from((await g('Page.captureScreenshot', { captureBeyondViewport: false })).data, 'base64')); },
+    canh: () => js(`document.getElementById('canh').dataset.canh`), co: s => js(`!!document.querySelector(${JSON.stringify(s)})`), chu: () => js(`document.getElementById('man').innerText`), rong: () => js('document.documentElement.scrollWidth') };
+  return c;
+}
+const doi = async (f, ten, ms = 45000) => { const t = Date.now(); while (!(await f())) { if (Date.now() - t > ms) throw new Error('chờ quá lâu: ' + ten); await W(120); } };
+for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${CDP}/json`); break; } catch { await W(150); } }
+const dong = () => { cr.kill(); sv?.kill(); };
+export { ra, soMay, CAO, RONG, LECH, W, GOC, sv, loi, t0, trang, doi, dong };

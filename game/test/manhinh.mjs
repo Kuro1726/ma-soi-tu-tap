@@ -1,38 +1,9 @@
 // Ba điện thoại giả cùng chơi trọn một ván bằng cách bấm thật trên màn hình, thêm người máy cho đủ bàn.
 // node test/manhinh.mjs <thư mục ảnh> [số người máy]
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-const ra = process.argv[2], soMay = +(process.argv[3] ?? 1), CAO = +(process.argv[4] ?? 780), RONG = +(process.env.RONG || 390), LECH = soMay + (process.env.NGOI ? 50 : 0), PORT = 8300 + LECH, CDP = 9400 + LECH, W = ms => new Promise(r => setTimeout(r, ms));
-fs.mkdirSync(ra, { recursive: true });
-const GOC = process.env.GOC || `http://localhost:${PORT}`; // GOC=https://... để thử bản đã đưa lên mạng, chạy đúng tốc độ thật
-const sv = process.env.GOC ? null : spawn(process.execPath, [fileURLToPath(new URL('../server.mjs', import.meta.url))], { env: { ...process.env, PORT, NHANH: '4' }, stdio: ['ignore', 'pipe', 'inherit'] });
-if (sv) await new Promise(r => sv.stdout.once('data', r));
-const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f));
-const cr = spawn(exe, ['--headless=new', '--mute-audio', '--remote-debugging-port=' + CDP, '--user-data-dir=' + path.join(ra, 'ho-so-' + LECH), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
-const loi = [], t0 = Date.now(); let hong = null;
-async function trang(k, hash = '') {
-  const t = await (await fetch(`http://127.0.0.1:${CDP}/json/new?about:blank`, { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-  let id = 0; const cho = {}; ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) cho[d.id](d.result || d); else if (d.method === 'Runtime.exceptionThrown') loi.push(`máy ${k}: ` + (d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text)); };
-  const g = (method, params = {}) => new Promise(r => { cho[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
-  const js = async e => { const r = await g('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(e + ': ' + r.exceptionDetails.exception?.description); return r.result?.value; };
-  await g('Runtime.enable'); await g('Page.enable'); await g('Emulation.setFocusEmulationEnabled', { enabled: true });
-  await g('Emulation.setDeviceMetricsOverride', { width: RONG, height: CAO, deviceScaleFactor: 1, mobile: true });
-  await g('Page.addScriptToEvaluateOnNewDocument', { source: `window.__t=[];{const p=HTMLMediaElement.prototype,o=p.play;p.play=function(){const f=this.src.split('/').pop(),m=this.muted;const r=o.call(this);r.then(()=>m||__t.push(f),e=>e.name==='AbortError'||f==='nen-dem.mp3'||__t.push('LỖI '+f+' '+e.name));return r}}` });
-  await g('Page.navigate', { url: `${GOC}/?may=${k}${hash}` }); for (let i = 0; i < 80 && !(await js(`document.readyState==="complete"&&!!document.getElementById("tenToi")`)); i++) await W(100);
-  const diem = s => js(`(()=>{const e=${s};if(!e||e.disabled)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);
-  const chuot = (type, [x, y]) => g('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
-  const c = { k, js, g, async bam(s) { const e = s.startsWith('(') ? s : `document.querySelector(${JSON.stringify(s)})`, p = await diem(e); if (!p) return false; await chuot('mousePressed', p); await chuot('mouseReleased', p); return true; },
-    async giu(s, lam) { const p = await diem(`document.querySelector(${JSON.stringify(s)})`); await chuot('mousePressed', p); await W(650); await lam?.(); await chuot('mouseReleased', p); },
-    async go(s, t) { await js(`document.querySelector('${s}').value=''`); await c.bam(s); await g('Input.insertText', { text: t }); },
-    async chup(n) { fs.writeFileSync(path.join(ra, `${LECH}-${n}.png`), Buffer.from((await g('Page.captureScreenshot', { captureBeyondViewport: false })).data, 'base64')); },
-    canh: () => js(`document.getElementById('canh').dataset.canh`), co: s => js(`!!document.querySelector(${JSON.stringify(s)})`), chu: () => js(`document.getElementById('man').innerText`), rong: () => js('document.documentElement.scrollWidth') };
-  return c;
-}
-const doi = async (f, ten, ms = 45000) => { const t = Date.now(); while (!(await f())) { if (Date.now() - t > ms) throw new Error('chờ quá lâu: ' + ten); await W(120); } };
+import { ra, soMay, CAO, RONG, W, sv, loi, t0, trang, doi, dong } from './dienthoai.mjs';
+let hong = null;
 try {
-  await (async () => { for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${CDP}/json`); return; } catch { await W(150); } } })();
   const a = await trang(1); await a.go('#tenToi', 'An'); await a.chup('01-vao'); await a.bam('[data-l=tao]'); await doi(() => a.co('.maLon'), 'tạo phòng');
   const ma = await a.js(`document.querySelector('.maLon').textContent`), ds = [a];
   for (const [k, t] of [[2, 'Bình'], [3, '<b>Chi</b>']]) { const c = await trang(k, '#' + ma); await c.go('#tenToi', t); await c.bam('[data-l=vao]'); await doi(() => c.co('.maLon'), 'vào phòng'); ds.push(c); }
@@ -84,10 +55,12 @@ try {
   for (const c of ds) if (await c.rong() > RONG) throw new Error('tràn ngang máy ' + c.k);
   const t = await a.js('__t'), tc = await ds[1].js('__t'); if (tc.length) throw new Error('máy không làm loa mà phát tiếng: ' + tc);
   console.log('Tiếng đã phát:', t.join(' '));
+  if (fs.existsSync(new URL('../public/tieng/nen-ngay.mp3', import.meta.url))) for (const f of ['nen-cho', 'nen-dem', 'nen-ngay', 'nen-phieu']) if (!t.includes(f + '.mp3')) throw new Error('thiếu nhạc ' + f);
+  if (t.filter(f => f === 'nen-dem.mp3').length > 1) throw new Error('nhạc đêm bị phát lại từ đầu');
   const cu = await a.chu(); await a.js('window.__cu=1'); await a.g('Page.reload'); await doi(() => a.js("!window.__cu&&!!document.querySelector('.mui')").catch(() => false), 'tải lại trang vào đúng chỗ cũ'); if ((await a.chu()) !== cu) throw new Error('tải lại thấy khác');
   await a.js("window.__c=[];addEventListener('click',e=>__c.push([e.clientX|0,e.clientY|0,e.target.outerHTML.slice(0,80)]),true)"); const dr = await a.js("JSON.stringify(document.querySelector('[data-l=vanmoi]').getBoundingClientRect())");
   await a.bam('[data-l=vanmoi]'); try { await doi(() => ds[1].co('.maLon'), 'ván mới', 6000); } catch (e) { await a.chup('loi-vanmoi'); console.log('chẩn đoán', dr, JSON.stringify(await a.js('__c')), await a.js("document.body.dataset.pha+' '+document.querySelector('[data-l=vanmoi]')?.getBoundingClientRect().top"), 'máy 2:', await ds[1].js("document.body.dataset.pha+' '+document.getElementById('man').innerText.slice(0,60)")); throw e; }
   console.log(`Đạt: trọn ván ${3 + soMay} người, ${viec} lượt bấm ban đêm, ${Math.round((Date.now() - t0) / 1000)} giây`);
 } catch (e) { hong = e; console.log('HỎNG:', e.message); }
 if (loi.length) { console.log('Lỗi trang:', [...new Set(loi)].join('\n')); hong ||= 1; }
-cr.kill(); sv?.kill(); process.exit(hong ? 1 : 0);
+dong(); process.exit(hong ? 1 : 0);

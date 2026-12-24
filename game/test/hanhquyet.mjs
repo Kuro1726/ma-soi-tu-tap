@@ -1,0 +1,118 @@
+// Luật Hành Quyết: thử từng lá, rồi cho máy tự chơi. Chạy: node test/hanhquyet.mjs [số ván mỗi cỡ bàn]
+import assert from 'node:assert/strict';
+import * as H from '../hanhquyet.mjs';
+import * as May from '../nguoimay.mjs';
+import * as P from '../phong.mjs';
+const { LA, HU, SO_LA } = H, SO = +(process.argv[2] || 1500);
+const may = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const lay = (a, r) => a[Math.floor(r() * a.length)];
+
+assert.equal(LA.length, 57); assert.equal(Object.keys(SO_LA).length, 24);
+
+// ---------- Từng lá ----------
+const r = may(7);
+// Bàn sạch: người 0 tới lượt, cầm lá cần thử. vai mặc định: 0,1 là Sói, còn lại Dân.
+function ban(la, n = 6) {
+  const g = H.taoVan(n, r, ['soi', 'soi', ...Array(n - 2).fill('dan')]);
+  g.bai = LA.map((_, l) => l).filter(l => l !== HU); g.bai.push(HU); g.tay = Array.from({ length: n }, () => []); g.truoc = Array.from({ length: n }, () => []); g.luot = 0;
+  g.lay = (loai) => { const k = g.bai.findIndex(l => LA[l] === loai); assert(k >= 0, 'hết lá ' + loai); return g.bai.splice(k, 1)[0]; };
+  g.dat = (i, ...ds) => ds.forEach(x => g.truoc[i].push(g.lay(x))); g.cam = (i, ...ds) => ds.map(x => { const l = g.lay(x); g.tay[i].push(l); return l; });
+  g.l = g.cam(0, la)[0]; return g;
+}
+const o = (g, i) => g.truoc[i].map(l => LA[l]).sort().join(), thu = {
+  vote() { const g = ban('vote'); assert(H.danh(g, 0, g.l, { a: 3 }, r)); assert.equal(H.soVote(g, 3), 1); assert.equal(g.luot, 1); assert.equal(g.tay[0].length, 1); },
+  'đủ 7 vote'() { const g = ban('vote'); g.dat(3, ...Array(6).fill('vote')); H.danh(g, 0, g.l, { a: 3 }, r); assert(!g.song[3]); assert.equal(g.pha, 'dem'); },
+  thitruong() { const g = ban('thitruong'); H.danh(g, 0, g.l, { a: 0 }, r); assert.equal(H.soVote(g, 0), 2); },
+  daobac() { const g = ban('daobac'); assert(!H.danh(g, 0, g.l, { a: 1 }, r)); assert(H.danh(g, 0, g.l, { a: 2 }, r)); assert.equal(H.soVote(g, 2), 1); },
+  nhansoi() { const g = ban('nhansoi'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(H.soVote(g, 2), 2); assert.equal(g.tay[2].length, 1); },
+  trucxuat() { const g = ban('trucxuat'); g.dat(3, 'vote'); assert(!H.danh(g, 0, g.l, { a: 3 }, r)); H.danh(g, 0, g.l, { a: 1 }, r); assert.deepEqual(H.nuoc(g, 1, 'vote'), []); assert(!H.nuoc(g, 2, 'vote').some(m => m.a === 1)); },
+  cam() { const g = ban('cam'); H.danh(g, 0, g.l, { a: 1 }, r); assert.equal(g.luot, 2); assert.equal(o(g, 1), ''); },
+  baove() { const g = ban('baove'); H.danh(g, 0, g.l, { a: 4 }, r); g.pha = 'dem'; g.dem = { vuot: 4 }; g.sau = 0; H.hetDem(g, r); assert(g.song[4]); },
+  hiepuoc() { const g = ban('hiepuoc'); H.danh(g, 0, g.l, {}, r); assert.equal(g.cho.loai, 'hiepuoc'); assert.equal(g.tay[0].length, 2); H.chon(g, 0, { l: g.tay[0][0], a: 3 }, r); assert.equal(g.tay[0].length, 1); assert.equal(g.tay[3].length, 1); assert.equal(g.luot, 1); },
+  tientri() { const g = ban('tientri'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(g.cho.ai, 2); assert(H.chon(g, 2, 1, r)); assert.equal(g.trang[1], 1); assert.equal(g.trang[2], 2); assert.equal(g.nk.find(x => x.t === 'soira').ra, 'soi'); assert(g.loai.includes(g.l)); assert(!H.nuoc(g, 3, 'tientri').some(m => m.a === 2)); },
+  cupid() { const g = ban('cupid'); H.danh(g, 0, g.l, { a: 1, b: 2 }, r); assert(!H.nuoc(g, 1, 'vote').some(m => m.a === 2)); assert(H.nuoc(g, 1, 'vote').some(m => m.a === 1)); },
+  tieuphu() { const g = ban('tieuphu'); g.dat(2, 'vote', 'baove'); g.dat(0, 'cam'); assert.equal(H.nuoc(g, 0, 'tieuphu').length, 1); H.danh(g, 0, g.l, { a: 2, l: g.truoc[2][1] }, r); assert.equal(o(g, 2), 'vote'); },
+  cobe() { const g = ban('cobe'); H.danh(g, 0, g.l, { a: 0 }, r); g.pha = 'dem'; g.dem = { vuot: 1 }; g.sau = 5; H.hetDem(g, r); assert.equal(g.cho.loai, 'cobe'); assert(!H.chon(g, 0, 1, r)); H.chon(g, 0, { a: 1, b: 3 }, r); const x = g.nk.find(x => x.t === 'tihira'); assert.equal(x.vuot, 1); assert.deepEqual(x.rieng, [0]); assert.equal(g.ngay, 2); },
+  phuthuy() { const g = ban('phuthuy'); g.cursed[3] = 2; H.danh(g, 0, g.l, { a: 3, d: 1 }, r); assert(!g.song[3]); assert.equal(g.pha, 'dem'); const h = ban('phuthuy'); h.cursed[2] = 1; H.danh(h, 0, h.l, { a: 2, d: -1 }, r); assert.equal(h.cursed[2], 0); },
+  anxa() { const g = ban('anxa'); g.dat(2, 'vote', 'thitruong'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(o(g, 2), 'thitruong'); },
+  diembao() { const g = ban('diembao'); g.dat(0, 'vote'); g.dat(2, 'vote'); assert(H.nuoc(g, 0, 'diembao').every(m => m.a !== 0)); assert(H.nuoc(g, 0, 'diembao').some(m => m.b === 0)); H.danh(g, 0, g.l, { a: 2, b: 4 }, r); assert.equal(o(g, 4), 'vote'); assert.equal(o(g, 2), ''); },
+  phapsucam() { const g = ban('phapsucam'); H.danh(g, 0, g.l, { a: 3 }, r); assert.equal(o(g, 3), 'phapsucam'); },
+  lamquyen() { const g = ban('lamquyen'); g.cam(2, 'vote'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(g.cho.ai, 0); H.chon(g, 0, 4, r); assert.equal(H.soVote(g, 4), 1); assert.equal(g.tay[2].length, 0); const h = ban('lamquyen'); h.cam(2, 'cam'); H.danh(h, 0, h.l, { a: 2 }, r); assert.deepEqual(h.nk.find(x => x.t === 'xemtay').bai, ['cam']); },
+  thosan() { const g = ban('thosan'); g.dat(0, 'vote', 'thitruong', 'vote', 'vote'); g.dat(3, 'vote', 'vote', 'vote', 'vote'); H.danh(g, 0, g.l, { a: 3 }, r); assert.deepEqual(H.phieuCuoi(g).slice(0, 4), [5, 0, 0, 6]); },
+  bachia() { const g = ban('bachia'); g.cam(2, 'cam', 'vote'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(g.tay[2].length, 1); assert(g.nk.filter(x => x.t.startsWith('matla') && x.la).every(x => x.rieng?.join() === '2')); },
+  soitrang() { const g = ban('soitrang', 7); g.vai[2] = 'soi'; H.danh(g, 0, g.l, { a: 1, b: 2 }, r); g.pha = 'dem'; g.dem = { vuot: 1 }; g.sau = 0; H.hetDem(g, r); assert(!g.song[1]); },
+  tusi() { const g = ban('tusi'); H.danh(g, 0, g.l, { a: 3 }, r); assert(!H.nuoc(g, 1, 'vote').some(m => m.a === 3)); g.cam(1, 'vote'); g.cam(2, 'vote'); H.tuDong(g, r); H.tuDong(g, r); if (g.luot === 3) assert.equal(o(g, 3).includes('tusi'), false); },
+  quantoa() { const g = ban('vote'); g.dat(5, 'quantoa'); g.dat(2, 'vote', 'vote'); g.dat(3, 'vote'); g.bai = [HU]; H.danh(g, 0, g.l, { a: 3 }, r); assert.equal(g.cho.loai, 'quantoa'); assert.equal(g.cho.ai, 5); H.chon(g, 5, 3, r); assert(!g.song[3]); },
+  'hòa không Quan Tòa'() { const g = ban('vote'); g.dat(2, 'vote'); g.bai = [HU]; H.danh(g, 0, g.l, { a: 3 }, r); assert.equal(H.conSong(g).length, 6); assert.equal(g.pha, 'dem'); },
+  kepharoi() { const g = ban('kepharoi'); g.dat(2, 'vote', 'baove'); assert(H.nuoc(g, 0, 'kepharoi').every(m => LA[m.l] !== 'vote')); H.danh(g, 0, g.l, { a: 2, l: g.truoc[2][1], b: 4 }, r); assert.equal(o(g, 4), 'baove'); },
+  'lá không đánh được thì hủy'() { const g = ban('anxa'); assert(H.danh(g, 0, g.l, undefined, r)); assert(g.nk.some(x => x.t === 'huy')); },
+  'sói không chết vì Vuốt Sói'() { const g = ban('vote'); g.pha = 'dem'; g.dem = { vuot: 0 }; g.sau = 5; H.hetDem(g, r); assert(g.song[0]); assert.equal(g.ngay, 2); assert.equal(g.luot, 0); }
+};
+let hong = 0; for (const [t, f] of Object.entries(thu)) try { f(); } catch (e) { hong++; console.log(`HỎNG ${t}: ${String(e.message).split('\n').slice(0, 6).join(' ')}`); }
+console.log(`Từng lá: ${Object.keys(thu).length - hong}/${Object.keys(thu).length} đạt`);
+
+// ---------- Máy tự chơi ----------
+// Dùng đúng người máy sẽ ngồi trong game.
+function kiem(g) {
+  const all = [...g.bai, ...g.bo, ...g.loai, ...g.tay.flat(), ...g.truoc.flat()].sort((a, b) => a - b);
+  assert.equal(all.length, 57, 'mất hoặc thừa lá'); assert(all.every((l, k) => l === k), 'lá trùng');
+  if (g.pha === 'ngay' && !g.cho) { assert(g.song[g.luot], 'tới lượt người chết'); assert(H.conSong(g).every(i => H.soVote(g, i) < H.DU), 'đủ 7 vote mà còn sống'); }
+}
+const cot = [], huyTong = {}, danhTong = {};
+for (let n = H.IT; n <= H.NHIEU; n++) {
+  const k = { soi: 0, dan: 0 }, vi = {}; let ngay = 0, luot = 0, dai = 0, maxNgay = 0;
+  for (let v = 0; v < SO; v++) {
+    const q = may(n * 1e6 + v); let g = H.taoVan(n, q), b = 0; const nghi = May.taoNghi(n, q); let doc = 0;
+    while (!g.thang) {
+      if (++b > 5000) throw new Error('ván không kết thúc');
+      if (v % 50 === 0) g = JSON.parse(JSON.stringify(g)); // ván phải sống sót khi lưu và nạp lại
+      if (g.pha === 'ngay' && !g.cho && g.tay[g.luot].length) {
+        const i = g.luot, { l, m } = May.danh(g, i, nghi, q); danhTong[LA[l]] = (danhTong[LA[l]] || 0) + 1; if (!m) huyTong[LA[l]] = (huyTong[LA[l]] || 0) + 1;
+        assert(H.danh(g, i, l, m, q), 'nước hợp lệ bị từ chối ' + LA[l]); luot++;
+      } else if (g.cho) assert(H.chon(g, g.cho.ai, May.chon(g, nghi, q), q), 'người máy chọn sai ' + g.cho?.loai);
+      else assert(H.tuDong(g, q), 'kẹt ở ' + g.pha + ' ' + g.cho?.loai);
+      for (; doc < g.nk.length; doc++) { const x = g.nk[doc]; May.hoc(g, nghi, x); if (x.t === 'soira') g.nk.push(May.noi(g, x, q)); }
+      kiem(g);
+    }
+    k[g.thang]++; ngay += g.ngay; maxNgay = Math.max(maxNgay, g.ngay); for (const c of g.chet) vi[c.vi] = (vi[c.vi] || 0) + 1;
+  }
+  const chet = Object.values(vi).reduce((a, b) => a + b, 0);
+  cot.push({ 'số người': n, 'Sói thắng %': Math.round(k.soi / SO * 100), 'ngày/ván': +(ngay / SO).toFixed(1), 'lượt/ngày': +(luot / ngay).toFixed(1), 'nhiều ngày nhất': maxNgay, 'chết vì': Object.entries(vi).sort((a, b) => b[1] - a[1]).map(([a, b]) => `${a} ${Math.round(b / chet * 100)}%`).join(', ') });
+}
+console.table(cot);
+console.log('Lá bị hủy vì không đánh được:', Object.entries(huyTong).map(([a, b]) => `${a} ${(b / danhTong[a] * 100).toFixed(1)}%`).join(', ') || 'không có');
+
+// ---------- Cả phòng ----------
+// Người thật bấm bừa, người máy tự chơi, có người rớt mạng. Đổi thứ người xem không được biết thì màn hình phải y nguyên.
+const tk = i => String(i).repeat(32).slice(0, 32); let van = 0, lanThu = 0;
+function doiBiMat(p, i, q) {
+  const s = JSON.parse(JSON.stringify(p)), g = s.g, kh = g.vai.map((_, j) => j).filter(j => j !== i);
+  if (!g.cho) { // xào bài trên tay người khác với phần rút còn lại, giữ chỗ của Sói Hú
+    const hu = g.bai.indexOf(HU), kho = [...g.bai.filter(l => l !== HU), ...kh.flatMap(j => g.tay[j])].sort(() => q() - .5);
+    for (const j of kh) g.tay[j] = g.tay[j].map(() => kho.pop()); if (hu >= 0) kho.splice(hu, 0, HU); g.bai = kho;
+  }
+  if (g.vai[i] === 'dan') { const v = kh.map(j => g.vai[j]).sort(() => q() - .5); kh.forEach((j, k) => { g.vai[j] = v[k]; }); }
+  if (g.dem && g.dem.vuot !== i) g.dem.vuot = kh.filter(j => g.song[j] && j !== i)[0];
+  const A = JSON.stringify(P.xem(s, i, 1)), B = JSON.stringify(P.xem(p, i, 1)); let k = 0; while (A[k] === B[k] && k < A.length) k++;
+  assert(A === B, `…${A.slice(k - 60, k + 40)}… khác …${B.slice(k - 60, k + 40)}… lộ bài cho người ${i} ở pha ${p.pha}`); lanThu++;
+}
+for (let v = 0; v < SO / 3; v++) {
+  const q = may(5e7 + v), n = 5 + v % 5, that = 1 + v % 4; let now = 1000; const p = P.tao('TEST', now);
+  for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i), ten: 'N' + i, xa: true }, now); P.nhan(p, 0, { t: 'mode', mode: 'hq' }, now, q); assert(P.xem(p, 0, now).loi);
+  while (p.nguoi.length < n) P.nhan(p, 0, { t: 'may' }, now, q); assert.equal(P.nhan(p, 0, { t: 'batdau' }, now, q), 'all');
+  for (let b = 0; p.pha !== 'ket'; b++) {
+    if (b > 6000) throw new Error('phòng kẹt ở ' + p.pha);
+    const i = Math.floor(q() * that), h = P.xem(p, i, now).hq; if (q() < .2) doiBiMat(p, i, q);
+    if (p.pha === 'xem') P.nhan(p, i, { t: 'san' }, now, q);
+    else if (q() < .05) { P.matMang(p, tk(i), now); } else if (p.nguoi[i].mat && q() < .3) P.vao(p, { tk: tk(i) }, now);
+    else if (h.nuoc && q() < .8) { const l = +lay(Object.keys(h.nuoc), q); if (l >= 0) assert.equal(P.nhan(p, i, { t: 'danh', l, m: lay(h.nuoc[l], q) }, now, q), 'all', 'nước gửi xuống máy bị từ chối'); }
+    else if (h.hoi) assert.equal(P.nhan(p, i, { t: 'chon', m: lay(h.hoi, q) }, now, q), 'all');
+    else { if (!h.nuoc) for (const x of [{ t: 'danh', l: 3, m: { a: 1 } }, { t: 'chon', m: { a: 0 } }, { t: 'danh' }, { t: 'chon', m: null }]) assert.equal(P.nhan(p, i, x, now, q), null, 'đánh khi không tới lượt'); P.nhan(p, i, { t: 'san' }, now, q); }
+    if (p.pha === 'ngay') { const truoc = p.chat.length, song = p.g.song[i], r = P.nhan(p, i, { t: 'chat', chu: 'a' }, now, q); if (r && !song) { assert(p.chat.at(-1).ma); for (let j = 0; j < that; j++) if (p.g.song[j]) assert(!P.xem(p, j, now).chat.some(x => x.ma), 'người sống đọc được lời người chết'); } else if (r) assert(!p.chat.at(-1).ma); else assert.equal(p.chat.length, truoc); }
+    const k = P.hen(p); assert(Number.isFinite(k)); now = Math.max(now + 200, Math.min(k, now + 15000)); assert.notEqual(P.tick(p, now, q), 'xoa');
+  }
+  const k = P.xem(p, 0, now); assert(/thắng/.test(k.kq.ketQua)); assert.equal(k.hq.vaiHet.length, n); van++;
+  for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i) }, now); P.nhan(p, p.nguoi.findIndex(x => x.id === p.chu), { t: 'vanmoi' }, now, q); assert.equal(p.pha, 'cho'); assert(!p.g);
+}
+console.log(`Cả phòng: ${van} ván, ${lanThu} lần thử lộ bài`);
+if (hong) process.exit(1); console.log(`Đạt: ${SO * 5} ván máy tự chơi, không mất lá, không kẹt`);

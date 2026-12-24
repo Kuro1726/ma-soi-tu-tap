@@ -13,7 +13,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 const PORT = Number(process.env.PORT || 8095);
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 // Chỉ dùng khi kiểm tra: NHANH=4 cho đêm chạy nhanh gấp bốn.
-if (Number(process.env.NHANH) > 1) for (const k of Object.keys(GIO)) if (!['matMang', 'doiChu', 'roiPhong', 'xoa', 'xem'].includes(k)) GIO[k] /= Number(process.env.NHANH);
+if (Number(process.env.NHANH) > 1) for (const k of Object.keys(GIO)) if (!['matMang', 'doiChu', 'roiPhong', 'xoa', 'xem', 'hqRot', 'toi'].includes(k)) GIO[k] /= Number(process.env.NHANH);
 const MAX = 4096, phong = new Map(); // mã phòng -> { chay, kn: Set, giờ }
 
 const server = http.createServer((req, res) => {

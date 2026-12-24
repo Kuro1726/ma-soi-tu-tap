@@ -32,13 +32,19 @@ const TRANH = (() => {
     thosan: m => `<path d="M210 190Q420 380 210 590" fill="none" stroke="${D}" stroke-width="22" stroke-linecap="round"/><path d="M210 190V590" stroke="${D}" stroke-width="4"/><path d="M150 390H470" stroke="${D}" stroke-width="13" stroke-linecap="round"/><path d="M500 390l-62-32v64Z" fill="${m}"/><path d="M150 390l-34-26M150 390l-34 26M178 390l-34-26M178 390l-34 26" stroke="${K}" stroke-width="10" stroke-linecap="round"/>`,
     chandoi: m => `<path d="M262 620Q250 430 300 330Q334 262 392 286" fill="none" stroke="${D}" stroke-width="17" stroke-linecap="round"/><path d="M258 520Q180 500 158 430Q236 432 262 500ZM270 440Q330 430 360 468Q318 498 268 468Z" fill="${K}"/><g transform="translate(410 330) rotate(24)"><path d="M0-62Q52-62 56-8Q52 58 0 74Q-52 58-56-8Q-52-62 0-62Z" fill="${m}"/><path d="M-40-26Q0 24 40-26M-26 10Q0 44 26 10" stroke="${D}" stroke-width="7" fill="none" stroke-linecap="round"/></g><path d="M440 520q26 6 22 32q-28 2-22-32ZM386 580q26-8 34 16q-26 14-34-16Z" fill="${m}"/>`
   };
+  // Hai lá Night của Hành Quyết
+  Object.assign(H, {
+    vuot: m => [0, 1, 2, 3].map(i => `<path d="M${190 + i * 66} ${232 + Math.abs(i - 1.4) * 26}Q${238 + i * 58} 400 ${176 + i * 60} ${590 - Math.abs(i - 1.6) * 22}Q${196 + i * 58} 400 ${166 + i * 66} ${250 + Math.abs(i - 1.4) * 26}Z" fill="${m}" stroke="${D}" stroke-width="9" stroke-linejoin="round"/>`).join(''),
+    an: () => { const n = nha(300, 570, 250, 320, 2, K, D); return n.than + `<g fill="#f3b765">${n.den}</g>`; }
+  });
+  const LOAI = { vuot: 'soi', an: 'dan' };
   const lam = v => {
     if (v === 'soi') return Ve.baiSoi(); if (v === 'tientri') return Ve.baiTien();
-    const m = PHE[VAI[v].phe][1];
+    const phe = LOAI[v] || VAI[v].phe, m = PHE[phe][1];
     return khung(`<rect width="600" height="800" fill="url(#troi)"/>${sao(600, 460, 60, v.length * 7)}${trang(300, 360, 190)}
       <path d="${thong(60, 730, 250, 3)}${thong(128, 740, 170, 5)}${thong(545, 730, 270, 9)}${thong(478, 742, 160, 12)}" fill="#0d2a27"/>${H[v](m)}
       <path d="M0 716Q150 676 300 700T600 702V800H0Z" fill="#0a1716"/>`, m,
-      doc('troi', VAI[v].phe === 'soi' ? '#6b2a24' : VAI[v].phe === 'rieng' ? '#4a3a24' : '#123a3c', '#2f6a62') + defTrang);
+      doc('troi', phe === 'soi' ? '#6b2a24' : phe === 'rieng' ? '#4a3a24' : '#123a3c', '#2f6a62') + defTrang);
   };
-  return { ...Object.fromEntries(Object.keys(VAI).map(v => [v, anhSvg(lam(v))])), lung: anhSvg(Ve.lung()) };
+  return { ...Object.fromEntries([...Object.keys(VAI), 'vuot', 'an'].map(v => [v, anhSvg(lam(v))])), lung: anhSvg(Ve.lung()) };
 })();

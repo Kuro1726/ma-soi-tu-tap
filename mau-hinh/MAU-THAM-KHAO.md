@@ -15,4 +15,4 @@ Xem ngày 24/12/2026. Chỉ học cách làm, không chép hình.
 
 ## Tiếng
 - Giọng: `edge-tts` có sẵn trong `video-studio/.venv`, giọng NamMinh, đọc chậm 20%, hạ tông, thêm vang nhẹ. Giọng nữ HoaiMy bị máy chủ ngắt liên tục ngày 24/12/2026, thử lại sau. Dịch vụ này không chính thức, trước khi phát hành phải đổi nguồn giọng.
-- Nhạc: Night Ambient 3 của AlkaKrab (`game/03-sfx`), được dùng trong game kể cả thương mại, không được chia sẻ lại file nhạc rời.
+- Nhạc: tự tạo bằng code (`game/tools/tao-nhac.mjs`), thay cho bản của AlkaKrab từ ngày 25/12/2026 để dùng được trong repo công khai.

@@ -87,38 +87,63 @@ Diễn biến, theo [trang luật của Ludos](https://ludosgames.vn/luat-choi-m
 - Hết đêm thì gom hết bài Day trước mặt, trên tay và bài đã bỏ, xào lại, rồi trộn 9 lá với Sói Hú để dưới đáy. Người còn sống được chia bài mới, không giữ bài qua đêm.
 - Dấu Trăng và Cursed giữ qua ngày. Các dấu khác trả về.
 - Người chết không lộ vai và không được nói cho tới hết ván. Bản hộp để người chết đầu tiên làm quản trò; trong game app làm thay.
-- Kẻ Phá Rối và số lá từng loại: tìm lại ngày 25/12/2026 vẫn không có nguồn nào ghi.
+- Số lá từng loại: tìm lại ngày 25/12/2026 vẫn không có nguồn nào ghi.
 
 ### Bảng lá bài
 
-Bộ thật có 57 lá, 24 loại. Luật PDF, trang bán hàng và hai video đều không ghi mỗi loại mấy lá, trừ Tiên Tri 3 và Sói Hú 1. **Cột "Số lá" bên dưới là đề xuất của tôi, không phải số thật.** Cơ sở: bộ thật chỉ có 1 dấu Target và 2 dấu Lover nên Thợ Săn và Cupid để 1 lá; có 6 dấu Cursed nên Phù Thủy để nhiều. Khi mượn được bộ thật thì đếm và sửa lại.
+User sẽ nhờ bạn chụp thẻ thật ngày 26/12/2026. Có ảnh thì đối chiếu lại cả 24 lá, nhất là Nhẫn Sói, Tiều Phu, Ân Xá, Điềm Báo, Cô Bé Ti Hí, Pháp Sư Câm, và đếm số lá.
+
+Bộ thật có 57 lá, 24 loại. Luật PDF, trang bán hàng và hai video đều không ghi mỗi loại mấy lá. Cột "Số lá" ghép từ ba nguồn, sửa ngày 25/12/2026:
+
+- **Chắc:** Tiên Tri 3, Sói Hú 1.
+- **User nhớ:** Dao Bạc, Thị Trưởng, Nhẫn Sói, Tiều Phu, Trục Xuất, Bảo Vệ, Cô Bé Ti Hí mỗi loại 1; Phù Thủy 3. Tu Sĩ, Cấm, Lạm Quyền "nhiều", Ba Chĩa "khá nhiều" (tôi đặt 4, 4, 4, 3).
+- **Tôi đặt:** các lá còn lại. Vote 16 là phần bù cho đủ 57.
 
 | Lá | Số lá | Tác dụng | Nguồn |
 |---|---|---|---|
-| Vote | 13 | +1 vote | Chắc |
-| Thị Trưởng | 2 | +2 vote | Chắc |
-| Dao Bạc | 3 | +1 vote, Sói không được đánh lên đồng đội | Chắc |
-| Nhẫn Sói | 2 | +2 vote, người đó rút ngay 1 lá từ xấp bài | User kể. Ghi chú trên lá có câu "Nhẫn Sói không thể bị...", phần sau bị che |
-| Trục Xuất | 2 | Đánh lên người đang 0 vote. Hôm đó người ấy không vote ai và không bị ai vote | Chắc |
-| Cấm | 2 | Lượt tới người đó bỏ lá này và mất lượt | Chắc |
-| Bảo Vệ | 3 | Đêm đó không bị Vuốt Sói | Chắc |
+| Vote | 16 | +1 vote | Chắc |
+| Thị Trưởng | 1 | +2 vote | Chắc |
+| Dao Bạc | 1 | +1 vote, Sói không được đánh lên đồng đội | Chắc |
+| Nhẫn Sói | 1 | +2 vote, người đó rút ngay 1 lá từ xấp bài | User kể. Ghi chú trên lá có câu "Nhẫn Sói không thể bị...", phần sau bị che |
+| Trục Xuất | 1 | Đánh lên người đang 0 vote. Hôm đó người ấy không vote ai và không bị ai vote | Chắc |
+| Cấm | 4 | Lượt tới người đó bỏ lá này và mất lượt | Chắc |
+| Bảo Vệ | 1 | Đêm đó không bị Vuốt Sói | Chắc |
 | Hiệp Ước | 2 | Rút 2 lá, đưa người khác 1, giữ 1, cuối lượt không rút | Chắc |
 | Tiên Tri | 3 | Người được đánh lên soi một người chưa có dấu Trăng. Dùng xong bỏ khỏi ván | Chắc, cả số lượng |
 | Cupid | 1 | Hai người được chọn không thể tăng vote cho nhau hết hôm đó | Chắc |
 | Sói Hú | 1 | Kết thúc ngày | Chắc, cả số lượng |
-| Tiều Phu | 3 | Hủy một lá trước mặt người khác, trừ lá Vote | Khá chắc |
-| Cô Bé Ti Hí | 2 | Đêm không ai chết thì được bí mật xem 1 lá Night | Khá chắc, chữ mờ |
-| Phù Thủy | 5 | Đặt hoặc bỏ 1 dấu Cursed trước một người, đủ 3 dấu thì chết và hết ngày | Chắc |
+| Tiều Phu | 1 | Hủy một lá trước mặt người khác, trừ lá Vote | Khá chắc |
+| Cô Bé Ti Hí | 1 | Đêm không ai chết thì được bí mật xem 2 lá Night | User kể ngày 25/12/2026, chờ ảnh thẻ |
+| Phù Thủy | 3 | Đặt hoặc bỏ 1 dấu Cursed trước một người, đủ 3 dấu thì chết và hết ngày | Chắc |
 | Ân Xá | 2 | Hủy 1 lá Vote trước mặt một người | Khá chắc, số lá hơi mờ |
-| Điềm Báo | 2 | Chuyển 1 lá Vote từ người này sang người khác | Dòng ghi chú không đọc được |
+| Điềm Báo | 2 | Chuyển 1 lá Vote từ người này sang người khác. Không được chuyển lá Vote đang ở trước mặt chính mình | User kể ngày 25/12/2026, chờ ảnh thẻ |
 | Pháp Sư Câm | 1 | Người đó không được nói hết hôm đó | Khá chắc, chữ mờ |
-| Lạm Quyền | 2 | Người có lá Vote phải đánh theo ý bạn. Không có lá Vote thì phải cho bạn xem hết bài trên tay | User kể |
+| Lạm Quyền | 4 | Người có lá Vote phải đánh theo ý bạn. Không có lá Vote thì phải cho bạn xem hết bài trên tay. Người bị ép đánh Vote không được rút bù | User kể, bổ sung ngày 25/12/2026 |
 | Thợ Săn | 1 | Đặt dấu Target. Khi hết ban ngày, Target nhận thêm nửa số vote của Thợ Săn, làm tròn xuống, rồi mới xét ai nhiều vote nhất | User kể, khớp phụ lục luật |
-| Ba Chĩa | 1 | Một người mất 1 lá trên tay, bốc ngẫu nhiên | User kể |
+| Ba Chĩa | 3 | Một người mất 1 lá trên tay, bốc ngẫu nhiên. Lá đó không lật ra cho cả bàn thấy | User kể, bổ sung ngày 25/12/2026 |
 | Sói Trắng | 1 | Đặt giữa hai người ngồi cạnh nhau. Đêm đó ai trong hai người nhận Vuốt Sói thì chết, kể cả Sói. Bảo Vệ vẫn cứu được | User kể |
-| Tu Sĩ | 1 | Đặt trước một người. Không ai tác động được lên người đó cho tới lượt của họ | User kể |
+| Tu Sĩ | 4 | Đặt trước một người. Không ai tác động được lên người đó cho tới lượt của họ | User kể |
 | Quan Tòa | 1 | Đặt trước một người. Hết ban ngày mà có từ 2 người trở lên bằng vote cao nhất, người đó chọn ai trong số họ bị treo cổ | User kể. Người giữ Quan Tòa cũng nằm trong nhóm hòa thì vẫn được chọn, và được chọn người khác (user chốt) |
-| Kẻ Phá Rối | 1 | - | Lá màu tím hình mũ chú hề, user cho biết tên. **Chưa biết tác dụng** |
+| Kẻ Phá Rối | 1 | Chuyển một lá đang ngửa trước mặt một người sang trước mặt người khác, trừ lá Vote | User kể ngày 25/12/2026. Lá màu tím hình mũ chú hề |
+
+### Bản chơi được (25/12/2026)
+
+Bộ vai cơ bản (Dân, Sói), 5 đến 9 người, có người máy, tranh lá là hình tạm tự vẽ. Chủ phòng chọn One Night hay Hành Quyết ở phòng chờ. Các file trong `game/`: `hanhquyet.mjs` (luật), `phong-hq.mjs` (lượt, giờ, ai thấy gì), `nguoimay.mjs`, `public/hq.js` (màn hình), `public/bai-hq.js` (lời và tranh 24 lá). Thử bằng `node test/hanhquyet.mjs` và `node test/manhinh-hq.mjs`.
+
+Tôi tự chọn, chờ user xác nhận:
+
+- Sói biết đồng bọn ngay khi xem lá vai, không có đoạn nhắm mắt mở mắt.
+- Mỗi lượt có giờ (30 đến 120 giây, mặc định 60). Hết giờ app đánh hộ một lá ngẫu nhiên. Rớt mạng thì chờ 20 giây rồi đánh hộ.
+- Ba Chĩa: người bị mất lá không rút bù, và chỉ họ biết đó là lá gì.
+- Hết sạch bài trên tay (vì Lạm Quyền, Ba Chĩa) thì tới lượt chỉ rút 1 lá.
+- Tiều Phu, Ba Chĩa và Lạm Quyền không dùng lên chính mình. Các lá đặt khác được đặt trước mặt mình.
+- Người đang có Tu Sĩ cũng không bị chọn để soi hay nhận lá Hiệp Ước.
+- Ngày không ai chết: đêm vẫn diễn ra, ngày sau bắt đầu từ người bên trái người vừa đánh cuối.
+- Người chết có kênh chat riêng, hết ván mới lộ ra. Pháp Sư Câm khóa chat của người đó; ngồi cùng bàn thì tự giác.
+
+Máy tự chơi: một ngày khoảng 25 lượt, một ván 1 đến 3 ngày. Người máy Sói thắng 65 đến 90%, vì người máy phe Dân suy luận kém; chưa dùng để chỉnh số lá được.
+
+Chưa làm: Thiên Sứ, Kẻ Phản Bội, tranh lá hoàn chỉnh.
 
 ## Kỹ thuật
 

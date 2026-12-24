@@ -1,6 +1,3 @@
 node_modules/
 .wrangler/
 *.log
-
-# Nhạc nền: giấy phép không cho phát lại file gốc, chỉ giữ trên máy
-nen-dem.mp3
