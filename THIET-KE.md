@@ -55,12 +55,22 @@ Cùng một phòng, cùng một luật. Mỗi người tự chọn **"Tôi ngồ
 
 Luật đầy đủ ở [LUAT-ONE-NIGHT.md](LUAT-ONE-NIGHT.md): thứ tự gọi, từng vai, bảng ai thắng, bộ vai gợi ý theo số người.
 
-## Mode 2: Nhiều Night (từ 6 người)
+## Mode 2: Nhiều Đêm (6 đến 15 người)
 
-- Bộ vai đầu tiên: Dân Làng, Ma Sói, Tiên Tri, Bảo Vệ, Phù Thủy, Thợ Săn, Cupid. Thêm vai sau khi chơi thử.
-- App gợi ý bộ vai theo số người, chủ phòng sửa được.
-- Các tùy chọn nhà nào cũng cãi nhau: lộ vai khi chết hay không, Bảo Vệ có được tự bảo vệ không, đêm đầu có người chết không.
-- Người chết được xem toàn bộ ván nhưng không được nói.
+Chơi được từ 25/12/2026. File trong `game/`: `phong-nd.mjs` (luật và nhịp ván), `public/nd.js` (màn hình), thử bằng `node test/nhieudem.mjs` và `node test/manhinh-nd.mjs`.
+
+User đã duyệt: vai Dân, Sói, Tiên Tri, Bảo Vệ, Phù Thủy, Thợ Săn, Cupid; người chết không lộ vai; Bảo Vệ được tự bảo vệ mình nhưng không giữ một người hai đêm liền; đêm đầu có thể có người chết. Chủ phòng đổi được ba luật này.
+
+Bộ gợi ý: 6 người 1 Sói, 7 đến 10 người 2 Sói, 11 đến 14 người 3 Sói, 15 người 4 Sói.
+
+Tôi tự chọn, chờ user xác nhận:
+
+- Thứ tự gọi: Cupid và cặp đôi (đêm đầu), Bảo Vệ, Ma Sói, Tiên Tri, Phù Thủy. Vai đã chết vẫn được gọi, thời gian chờ ngẫu nhiên, để không lộ.
+- Sói bằng số người còn lại là thắng ngay. Cả bầy chọn khác nhau thì lấy người được chọn nhiều nhất, bằng nhau thì bốc thăm. Hết giờ mà chưa chọn thì app chọn hộ.
+- Phù Thủy thấy ai bị cắn khi còn bình cứu, được tự cứu, dùng được cả hai bình trong một đêm.
+- Ban ngày: cãi nhau (tự động 3 đến 5 phút), chỉ tay, người bị chỉ nhiều nhất được 45 giây biện hộ, rồi cả làng chọn treo hay tha. Hòa phiếu thì không treo ai. Tắt được bước biện hộ.
+- Thợ Săn chết kiểu gì cũng được bắn. Cặp đôi khác phe chỉ thắng khi còn đúng hai người họ; khi cả hai còn sống thì Sói chưa thắng.
+- Người chết thấy hết vai và mọi việc ban đêm, có kênh chat riêng. Lời Sói bàn với nhau chỉ hiện ban đêm.
 
 ## Mode 3: Hành Quyết (5-9 người)
 

@@ -208,5 +208,5 @@ const Ve = (() => {
     trai: () => svg(CW, CH, `<g filter="url(#bong)"><path d="${cayKho(40, 1480, 1240, 120, -.03, 7, { mep: 330, thua: .85 })}" fill="${M.den}"/><path d="M0 1420Q160 1400 300 1490T560 1600H0Z" fill="${M.den}"/></g>`),
     phai: () => svg(CW, CH, `<g filter="url(#bong)"><path d="${cayKho(872, 1500, 1120, 104, .03, 29, { huong: -1, mep: -590, thua: .85 })}" fill="${M.den}"/><path d="M900 1430Q740 1410 600 1500T340 1600H900Z" fill="${M.den}"/></g>`)
   };
-  return { M, NHA, CW, CH, baiSoi, baiTien, lung, canh: canhDem, dung: { khung, doc, defTrang, trang, sao, thong, nha, SOI, nuaSoi } };
+  return { M, NHA, CW, CH, baiSoi, baiTien, lung, canh: canhDem, dung: { khung, doc, tron, guong, defTrang, trang, sao, thong, rungThong, nha, SOI, nuaSoi, dauSoi, matSoi, defSoi } };
 })();

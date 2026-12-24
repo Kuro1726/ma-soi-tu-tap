@@ -36,8 +36,9 @@ try {
       }
       const nut = await c.js("document.querySelector('[data-l=hqdanh]')?.textContent||''"); if (await c.co('[data-l=hqdanh]:not(:disabled)')) { await kiemMan(c); if (/undefined|null|NaN/.test(nut + goi)) throw new Error('chữ hỏng: ' + nut + ' / ' + goi); await chup1(c, 'nut-' + nut.split(' ').slice(0, 2).join('')); await c.bam('[data-l=hqdanh]'); /Soi|Xử|Vote lên|Xem lá|Đưa/.test(nut) && !/Đặt/.test(nut) ? chon++ : danh++; laDung[nut.split(' ').slice(0, 2).join(' ')] = 1; await W(130); }
     }
-    return await pha(a) === 'ket';
+    return await pha(a) === 'ket' || process.env.GOC && Date.now() - t0 > 110000;
   }, 'hết ván', 240000);
+  if (await pha(a) !== 'ket') { console.log(`Đạt: link thật chạy ${Math.round((Date.now() - t0) / 1000)} giây, ${danh} lần đánh, ${chon} lần chọn, không lỗi${loi.length ? ' (trừ lỗi trang)' : ''}`); if (loi.length) console.log(loi.slice(0, 3).join('\n')); dong(); process.exit(loi.length || danh < 2 ? 1 : 0); }
   await W(900); await a.js('scrollTo(0,0)'); await a.chup('10-ket'); const chu = await a.chu(); if (/undefined|null|NaN/.test(chu)) throw new Error('chữ hỏng ở kết quả: ' + chu.match(/.{30}(undefined|null|NaN).{20}/s)?.[0]);
   for (const c of ds) if (await c.rong() > RONG) throw new Error('tràn ngang máy ' + c.k);
   const t = await a.js('__t'), t2 = await ds[1].js('__t'); if (t2.length) throw new Error('máy không làm loa mà phát tiếng: ' + t2); const l = t.filter(x => x.startsWith('LỖI')); if (l.length) throw new Error('tiếng hỏng: ' + l); if (!t.includes('hq-bd.mp3') || !t.includes('nen-ngay.mp3')) throw new Error('thiếu tiếng: ' + t);

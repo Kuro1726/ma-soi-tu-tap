@@ -122,7 +122,7 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu }
   const loiVai = () => { const H = h(); return !dangGiu() ? 'Giữ ngón tay trên lá bài để xem. Đừng cho ai thấy.' : (H.dong.length ? `Đồng bọn: ${H.dong.map(T).join(', ')}. ` : '') + VAIHQ[H.vai][2]; };
   function vKet() {
     const V = xemV(), H = h(), k = V.kq, thang = k.thang.includes(toi());
-    return [['td', `<p class="lon">${k.ketQua}</p><p class="giua">${thang ? 'Bạn thắng.' : 'Bạn thua.'} Sói là ${H.vaiHet.map((v, i) => v === 'soi' ? T(i) : '').filter(Boolean).join(', ')}.</p>`],
+    return [['td', `<p class="lon">${k.ketQua}</p><p class="giua">${thang ? 'Bạn thắng.' : 'Bạn thua.'} Sói là ${H.vaiHet.map((v, i) => v === 'soi' ? t2(i) : '').filter(Boolean).join(', ')}.</p>`],
       ['nut', `<div class="hang">${laChu() ? nut('vanmoi', 'Ván mới', 'class="chinh"') : '<p class="giua">Chờ chủ phòng mở ván mới</p>'}</div>`],
       ['hqvai', `<div class="vaihet">${H.vaiHet.map((v, i) => `<div class="${H.ai[i].song ? '' : 'chet'}"><img alt="" src="${TRANH[v]}"><b>${T(i)}</b><small class="${VAIHQ[v][1]}">${VAIHQ[v][0]}</small></div>`).join('')}</div>`],
       ['ke', `<div class="tam"><h2>Chuyện đã xảy ra</h2><div class="dsnk het">${H.nk.map(dong).join('')}</div></div>`]];

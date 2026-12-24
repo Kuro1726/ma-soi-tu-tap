@@ -1,6 +1,6 @@
 # Ma Sói tụ tập
 
-Chơi Ma Sói khi cả nhóm tụ tập mà không có bộ bài, hoặc chơi online. Mỗi người một điện thoại, app làm quản trò. Có hai bộ: One Night (3 đến 10 người) và Hành Quyết (5 đến 9 người).
+Chơi Ma Sói khi cả nhóm tụ tập mà không có bộ bài, hoặc chơi online. Mỗi người một điện thoại, app làm quản trò. Có ba bộ: One Night (3 đến 10 người), Nhiều Đêm (6 đến 15 người) và Hành Quyết (5 đến 9 người).
 
 Chơi: https://ma-soi-tu-tap.anhtupham17-work.workers.dev
 

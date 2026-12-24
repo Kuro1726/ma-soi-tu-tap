@@ -23,6 +23,11 @@ CAU = {
  'hq-toi-chet': 'Một người đã chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.', 'hq-toi-khong': 'Không ai chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.',
  'hq-hu-chet': 'Sói hú. Người nhiều vote nhất đã chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.', 'hq-hu-khong': 'Sói hú. Hôm nay không ai bị treo cổ. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.',
  'hq-quantoa': 'Sói hú. Số vote bằng nhau. Quan Tòa, hãy chọn ai phải chết.', 'hq-cobe': 'Đêm nay không ai chết. Cô Bé Ti Hí được xem lén hai lá bài đêm.',
+ 'nd-cupid': 'Cupid, mở mắt ra. Hãy ghép đôi hai người.', 'nd-cupid-dong': 'Cupid, nhắm mắt lại.', 'nd-capdoi': 'Hai người vừa được ghép đôi, mở mắt ra và nhìn nhau.', 'nd-capdoi-dong': 'Cặp đôi, nhắm mắt lại.',
+ 'nd-baove': 'Bảo Vệ, mở mắt ra. Đêm nay bạn muốn bảo vệ ai?', 'nd-baove-dong': 'Bảo Vệ, nhắm mắt lại.', 'nd-soi': 'Ma Sói, mở mắt ra. Đêm nay các bạn muốn cắn ai?', 'nd-tientri': 'Tiên Tri, mở mắt ra. Đêm nay bạn muốn soi ai?',
+ 'nd-phuthuy': 'Phù Thủy, mở mắt ra. Bạn muốn cứu ai, hay đầu độc ai không?', 'nd-phuthuy-dong': 'Phù Thủy, nhắm mắt lại.', 'nd-thosan': 'Thợ Săn đã chết. Thợ Săn, hãy chọn một người để bắn.',
+ 'nd-bienho': 'Người bị chỉ nhiều nhất, hãy nói lời cuối.', 'nd-xu': 'Cả làng quyết định. Treo cổ, hay tha?', 'nd-dem-treo': 'Một người đã bị treo cổ. Đêm xuống rồi. Cả làng, nhắm mắt lại.', 'nd-dem-khong': 'Hôm nay không ai bị treo cổ. Đêm xuống rồi. Cả làng, nhắm mắt lại.',
+ 'nd-sang-chet': 'Trời sáng rồi. Đêm qua, có người đã chết.', 'nd-sang-yen': 'Trời sáng rồi. Đêm qua, không ai chết.', 'ket-doi': 'Cặp đôi thắng.',
  'ket-dan-chandoi': 'Dân làng và Kẻ Chán Đời cùng thắng.', 'ket-theosoi-chandoi': 'Kẻ Theo Sói và Kẻ Chán Đời cùng thắng.',
 }
 RA = os.path.join(os.path.dirname(__file__), '..', 'public', 'tieng')

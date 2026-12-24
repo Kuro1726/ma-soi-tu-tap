@@ -62,8 +62,12 @@ export function nhan(p, i, m, now, rng) {
   if (!ok) return null; dongBo(p, now, rng); return 'all';
 }
 
-export const bichat = (p, i) => p.pha === 'ngay' && p.g.song[i] && p.g.truoc[i].some(l => LA[l] === 'phapsucam');
+const bichat = (p, i) => p.pha === 'ngay' && p.g.song[i] && p.g.truoc[i].some(l => LA[l] === 'phapsucam');
 export const daChet = (p, i) => p.pha !== 'ket' && !!p.g && !p.g.song[i];
+
+export const TIN = ['danh', 'chon', 'san'];
+export const kenh = (p, i) => p.pha === 'ket' ? {} : p.pha !== 'ngay' || bichat(p, i) ? null : daChet(p, i) ? { ma: true } : {};
+export const doc = (p, i, x) => !x.ma || p.pha === 'ket' || daChet(p, i);
 
 // ---------- Những gì người i được thấy ----------
 const la = l => ({ l, la: LA[l] });
@@ -72,7 +76,7 @@ export function xem(p, i) {
   const r = {
     ngay: g.ngay, vai: g.vai[i], dong: H.laSoi(g, i) ? g.vai.map((_, j) => j).filter(j => j !== i && H.laSoi(g, j)) : [], tay: g.tay[i].map(la), luot: g.luot, conLa: g.bai.length, giay: luot(p) / 1000,
     ai: g.song.map((s, j) => ({ song: s, vote: H.soVote(g, j), tay: g.tay[j].length, truoc: g.truoc[j].map(la), cursed: g.cursed[j], trang: g.trang[j] })),
-    dich: g.dich, cap: H.aiCap(g).length ? g.cap : null, yeu: g.yeu, cho: g.cho ? { loai: g.cho.loai, ai: g.cho.ai, a: g.cho.a } : null, nkN: nk.length, nk: ket ? nk : nk.slice(-40), tieng: p.tieng
+    dich: g.dich, cap: H.aiCap(g).length ? g.cap : null, yeu: g.yeu, cam: bichat(p, i), cho: g.cho ? { loai: g.cho.loai, ai: g.cho.ai, a: g.cho.a } : null, nkN: nk.length, nk: ket ? nk : nk.slice(-40)
   };
   if (p.pha === 'ngay' && !g.cho && g.luot === i) r.nuoc = Object.fromEntries(g.tay[i].map(l => [l, H.nuoc(g, i, LA[l])]));
   if (g.cho?.ai === i) r.hoi = g.cho.chon.map(x => typeof x === 'number' ? { a: x } : x);
