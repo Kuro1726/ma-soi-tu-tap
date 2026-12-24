@@ -223,3 +223,4 @@ button.cuu{background:#2f7d5c;border-color:#2f7d5c}
 [data-pha=ngay]:has(#chat:not([hidden])):has(.tay.dong) .giuaban{height:clamp(46px,100dvh - 690px,100px)}
 #dau .maDau{font:700 25px/1 "Alegreya Sans",system-ui,sans-serif;letter-spacing:.1em}
 .qr{width:min(100%,46svh)}.qr svg{display:block;width:100%;border-radius:10px}
+.cach{text-align:left;line-height:1.3}.cach h2{text-align:center}.cach ol{margin:10px 0 12px;padding-left:22px;display:grid;gap:9px}.cach li::marker{color:var(--vang,#f3b765);font-weight:700}#xemla{max-height:92svh;overflow-y:auto}

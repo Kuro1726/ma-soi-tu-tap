@@ -9,7 +9,7 @@ try {
   for (const [k, t] of [[2, 'Bình'], [3, '<b>Chi</b>']]) { const c = await trang(k, '#' + ma); await c.go('#tenToi', t); await c.bam('[data-l=vao]'); await doi(() => c.co('.maLon'), 'vào phòng'); ds.push(c); }
   const NGOI = !!process.env.NGOI; // NGOI=1: cả nhóm ngồi cùng bàn, không có chat
   if (!NGOI) await ds[2].bam('[data-l=xa][data-x="1"]'); for (let i = 0; i < soMay; i++) { await a.bam('[data-l=may]'); await W(100); }
-  await W(200); await a.js('scrollTo(0,0)'); await a.chup('02-phong'); await a.bam('[data-l=qr]'); await W(150); if (!(await a.js("document.querySelector('#xemla[open] .qr svg path').getAttribute('d').length>500"))) throw new Error('không hiện mã QR'); await a.chup('02-qr'); await a.bam('#xemla button'); {
+  await W(200); await a.js('scrollTo(0,0)'); await a.chup('02-phong'); await a.bam('[data-l=cachchoi]'); await W(150); if (!(await a.co('#xemla[open] .cach li'))) throw new Error('không mở được cách chơi'); await a.chup('02-cach'); await a.bam('#xemla button'); await a.bam('[data-l=qr]'); await W(150); if (!(await a.js("document.querySelector('#xemla[open] .qr svg path').getAttribute('d').length>500"))) throw new Error('không hiện mã QR'); await a.chup('02-qr'); await a.bam('#xemla button'); {
     const dem = () => a.js("document.getElementById('boDem').textContent"), bat = () => a.js("document.querySelector('[data-l=batdau]').disabled"), day = 6 + soMay;
     const o = (v, k = 0) => `.luoi [data-x=${v}][data-thu="${k}"]`, sang = async (v, k, m = a) => await m.js(`document.querySelector(${JSON.stringify(o(v, k))}).getAttribute('aria-pressed')`) === 'true';
     await a.js("document.querySelector('.bobai').scrollIntoView();window.__o=document.querySelector('.luoi .o')"); await a.chup('03-bo');

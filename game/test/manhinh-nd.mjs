@@ -16,7 +16,7 @@ try {
   if (!NGOI) await ds[2].bam('[data-l=xa][data-x="1"]');
   await a.bam('[data-l=mode][data-x=nd]'); await doi(() => ds[1].co('.luoi.nd'), 'đổi mode'); await W(150); if (!(await a.js("document.querySelector('[data-l=batdau]').disabled"))) throw new Error('3 người vẫn chia được bài');
   for (let i = 0; i < soMay; i++) { await a.bam('[data-l=may]'); await W(70); }
-  await W(200); await a.js('scrollTo(0,0)'); await a.chup('01-phong'); await a.bam('[data-l=ndvai][data-x=cupid]'); await W(120); if (await a.js("document.querySelector('[data-l=batdau]').disabled")) { await a.bam('[data-l=ndgoiy]'); await W(100); }
+  await W(200); await a.js('scrollTo(0,0)'); await a.chup('01-phong'); await a.bam('[data-l=cachchoi]'); await W(150); await a.chup('01-cach'); await a.bam('#xemla button'); await a.bam('[data-l=ndvai][data-x=cupid]'); await W(120); if (await a.js("document.querySelector('[data-l=batdau]').disabled")) { await a.bam('[data-l=ndgoiy]'); await W(100); }
   await a.js("document.querySelector('.luoi.nd').scrollIntoView({block:'center'})"); await a.chup('02-vai'); await a.js("document.querySelector('.congtac').scrollIntoView({block:'center'})"); await a.chup('02-luat'); await a.bam('[data-l=batdau]');
   await doi(() => ds[2].co('.la'), 'chia bài'); for (const c of ds) { await c.giu('.la', () => c === a ? c.chup('03-vai') : null); await W(60); await c.bam('[data-l=san]'); }
   await doi(async () => {
@@ -34,7 +34,7 @@ try {
       else if (p === 'nban') {
         if (chet) { await chup1(c, '09-chet-ngay'); if (!NGOI && !dem.hon) { dem.hon = 1; await c.go('#chu', 'Người chết nói'); await c.bam('#gui button'); await W(200); if (!(await c.co('#tin .hon'))) throw new Error('người chết không thấy tin của mình'); for (const e of ds) if (e !== c && await e.co('.ng.minh:not(.chet)') && await e.co('#tin .hon')) throw new Error('người sống đọc được tin người chết'); } continue; }
         if (!daChup.has('05-ngay')) { if (!NGOI) { await c.go('#chu', 'Tôi là <i>Tiên Tri</i> đấy'); await c.bam('#gui button'); } await c.bam('[data-l=mothe]'); await W(80); await chup1(c, '05-nhan'); await c.bam('.phu [data-l=the]'); await W(150); await chup1(c, '05-ngay'); await c.bam('.soghi'); await W(80); await chup1(c, '05-so'); await c.bam('.phu [data-l=ndso]'); await c.giu('#dau [data-giu], [data-k=nutban] [data-giu]', () => chup1(c, '05-nho')); }
-        if (!(await c.js("document.querySelector('[data-l=san]').getAttribute('aria-pressed')==='true'"))) { await c.bam('[data-l=san]'); d('sẵn sàng'); }
+        if (!(await c.js("document.querySelector('[data-l=san]')?.getAttribute('aria-pressed')!=='false'"))) { await c.bam('[data-l=san]'); d('sẵn sàng'); }
       } else if (p === 'nphieu') { if (await c.co('#so3')) { await chup1(c, '10-321'); continue; } if (chet) continue; if (!(await c.co('.ng.dachon,[data-l=ndkhong][aria-pressed=true]'))) { if (Math.random() < .85) await mot(c, '.ng.duoc'); else await c.bam('[data-l=ndkhong]'); d('phiếu'); await W(100); await chup1(c, '10-phieu'); } }
       else if (p === 'nbien') { await chup1(c, await c.co('[data-l=san]') ? '11-bienho-toi' : '11-bienho'); if (await c.co('[data-l=san]')) { await c.bam('[data-l=san]'); d('biện hộ'); } }
       else if (p === 'nxu') { await chup1(c, await c.co('[data-l=ndxu]') ? '12-xu' : '12-xu-toi'); if (await c.co('[data-l=ndxu]') && !(await c.co('[data-l=ndxu][aria-pressed=true]'))) { await c.bam(`[data-l=ndxu][data-x="${Math.random() < .7 ? 1 : 0}"]`); d('xử'); } }

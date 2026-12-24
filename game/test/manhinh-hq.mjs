@@ -17,7 +17,7 @@ try {
   if (!NGOI) await ds[2].bam('[data-l=xa][data-x="1"]');
   await a.bam('[data-l=mode][data-x=hq]'); await doi(() => ds[1].co('.luoihq'), 'đổi mode'); await W(150); if (!(await a.js("document.querySelector('[data-l=batdau]').disabled"))) throw new Error('3 người vẫn chia được bài');
   for (let i = 0; i < soMay; i++) { await a.bam('[data-l=may]'); await W(90); } await a.bam('[data-l=luot][data-x="30"]');
-  await W(200); await a.js('scrollTo(0,0)'); await a.chup('01-phong'); await a.js("document.querySelector('.luoihq').scrollIntoView()"); await W(300); await a.chup('02-bai'); await a.bam('[data-l=hqdoc][data-x=soihu]'); await W(200); await a.chup('02-xemla'); await a.bam('#xemla button'); if (await a.js("document.getElementById('xemla').open")) throw new Error('không đóng được lá mở to'); await a.bam('[data-l=batdau]');
+  await W(200); await a.js('scrollTo(0,0)'); await a.chup('01-phong'); await a.bam('[data-l=cachchoi]'); await W(150); await a.chup('01-cach'); await a.bam('#xemla button'); await a.js("document.querySelector('.luoihq').scrollIntoView()"); await W(300); await a.chup('02-bai'); await a.bam('[data-l=hqdoc][data-x=soihu]'); await W(200); await a.chup('02-xemla'); await a.bam('#xemla button'); if (await a.js("document.getElementById('xemla').open")) throw new Error('không đóng được lá mở to'); await a.bam('[data-l=batdau]');
   await doi(() => ds[2].co('.la'), 'chia bài'); for (const c of ds) { await c.giu('.la', () => c === a ? c.chup('03-vai') : null); await W(80); await c.bam('[data-l=san]'); }
   let danh = 0, chon = 0, toi = 0, chatThap = 1e9; const laDung = {};
   await doi(async () => {

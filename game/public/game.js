@@ -1,4 +1,9 @@
 {
+const CACHCHOI = {
+  on: ['One Night', ['Mỗi người giữ tay lên lá để xem vai. Giữa bàn còn ba lá úp.', 'Đêm xuống, tất cả nhắm mắt. App đọc tới vai nào thì vai đó mở mắt và làm việc trên máy mình.', 'Có vai đổi được lá của người khác, nên sáng ra bạn có thể đã thành vai khác mà không biết.', 'Cả bàn cãi nhau tìm Sói. Nói dối thoải mái.', 'Đếm ngược xong, mọi người cùng chỉ một người. Ai nhiều phiếu nhất thì chết, bằng phiếu thì cùng chết.'], '<b>Dân thắng</b> khi có ít nhất một Sói chết. <b>Sói thắng</b> khi không Sói nào chết. Phe của bạn tính theo lá cuối cùng.'],
+  nd: ['Nhiều Đêm', ['Mỗi người giữ tay lên lá để xem vai. Sói biết mặt nhau.', 'Đêm xuống, tất cả nhắm mắt. Sói chọn một người để cắn, các vai khác dùng sức mạnh của mình.', 'Sáng ra app báo ai chết. Người chết không lộ vai và không nói nữa.', 'Cả làng cãi nhau rồi cùng chỉ một người. Người bị chỉ nhiều nhất nói lời cuối, sau đó cả làng chọn treo hay tha.', 'Hết ngày lại tới đêm, cứ thế cho tới khi một phe thắng.'], '<b>Dân thắng</b> khi hết Sói. <b>Sói thắng</b> khi số Sói bằng số người còn lại.'],
+  hq: ['Hành Quyết', ['Mỗi người có một vai kín và hai lá bài trên tay.', 'Tới lượt thì đánh một lá rồi rút một lá. Phần lớn lá đánh lên một người, nhiều nhất là lá Vote.', 'Đủ 7 vote là chết ngay.', 'Ai rút trúng Sói Hú thì hết ngày: người đang nhiều vote nhất chết.', 'Ban đêm mỗi người nhận một lá kín, trong đó có một lá Vuốt Sói. Dân nhận phải thì chết, Sói thì không sao.', 'Sáng ra chia bài mới và chơi tiếp.'], '<b>Dân thắng</b> khi hết Sói. <b>Sói thắng</b> khi số Sói bằng số Dân.'],
+};
 const linkPhong = () => location.origin + location.pathname + '#' + V.ma;
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -171,7 +176,7 @@ function vCho() {
   const c = laChu(), toi = V.nguoi[V.toi], n = V.nguoi.length;
   return [
     ['ma', `<p class="giua">Đưa mã này cho cả nhóm</p><p class="maLon">${V.ma}</p><div class="hang" style="margin-top:12px">${nut('moi', 'Gửi link mời')}${nut('qr', 'Hiện mã QR')}</div>`],
-    ['mode', `<div class="tam"><h2>Chơi bộ nào?</h2><div class="hang ba">${[['on', 'One Night'], ['nd', 'Nhiều Đêm'], ['hq', 'Hành Quyết']].map(([k, t]) => nut('mode', t, `data-x="${k}" aria-pressed="${V.mode === k}" ${c ? '' : 'disabled'}`)).join('')}</div><p class="nho" style="margin-top:8px">${MODE[V.mode]}</p></div>`],
+    ['mode', `<div class="tam"><h2>Chơi bộ nào?</h2><div class="hang ba">${[['on', 'One Night'], ['nd', 'Nhiều Đêm'], ['hq', 'Hành Quyết']].map(([k, t]) => nut('mode', t, `data-x="${k}" aria-pressed="${V.mode === k}" ${c ? '' : 'disabled'}`)).join('')}</div><p class="nho" style="margin-top:8px">${MODE[V.mode]}</p>${nut('cachchoi', 'Cách chơi', 'style="margin-top:10px"')}</div>`],
     ['nguoi', `<div class="tam"><h2>${n} người trong phòng</h2><ul class="nguoi">${V.nguoi.map((x, j) => `<li><b>${esc(x.ten)}${j === V.toi ? ' (bạn)' : ''}</b><small class="${x.mat ? 'mat' : ''}">${x.mat ? 'mất mạng' : x.may ? 'người máy' : (x.xa ? 'ở xa' : 'ở bàn') + (j === V.chu ? ', chủ phòng' : '')}${x.diem ? `, thắng ${x.diem}` : ''}</small>${c && j !== V.toi ? nut('duoi', 'Mời ra', `data-x="${x.id}"`) : ''}</li>`).join('')}</ul>
       ${c ? `<div class="hang" style="margin-top:10px">${nut('may', 'Thêm người máy', n >= V.toiDa ? 'disabled' : '')}</div>` : ''}</div>`],
     ['cho', `<div class="tam"><h2>Bạn đang ngồi đâu?</h2><div class="hang">${nut('xa', 'Ở bàn chung', `data-x="0" aria-pressed="${!toi.xa}"`)}${nut('xa', 'Ở xa', `data-x="1" aria-pressed="${toi.xa}"`)}</div><p class="nho" style="margin-top:8px">${toi.xa ? 'Máy bạn tự đọc lời dẫn. Có khung trò chuyện ban ngày.' : V.loa === V.toi ? 'Máy bạn là loa của cả bàn. Đặt giữa bàn và bật to tiếng.' : `Lời dẫn phát từ máy ${esc(V.nguoi[V.loa]?.ten || 'chủ phòng')}.`}</p>${laLoa() ? `<div class="hang" style="margin-top:10px">${nut('nhac', coNhac ? 'Nhạc nền đang bật' : 'Nhạc nền đang tắt', `aria-pressed="${coNhac}"`)}</div>` : ''}</div>`],
@@ -265,6 +270,7 @@ const LAM = {
   ...hq.LAM, ...nd.LAM,
   tao: () => luuTen() && taoPhong(), vao: () => luuTen() && vaoPhong(maLink()),
   vaoma: () => { const m = $('maPhong').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(m)) return bao('Mã phòng gồm 4 chữ cái.'); if (luuTen()) vaoPhong(m); },
+  cachchoi() { const d = $('xemla'), [t, viec, thang] = CACHCHOI[V.mode]; d.innerHTML = `<div class="cach"><h2>${t}</h2><ol>${viec.map(x => `<li>${x}</li>`).join('')}</ol><p>${thang}</p></div><button>Đã hiểu</button>`; if (!d.open) d.showModal(); d.scrollTop = 0; },
   qr() { const d = $('xemla'); d.innerHTML = `<div class="qr">${QR.svg(linkPhong())}</div><p>Mở máy ảnh, đưa vào mã này là vào phòng <b>${V.ma}</b>.</p><button>Đóng</button>`; if (!d.open) d.showModal(); },
   async moi() { const url = linkPhong(); try { if (navigator.share) await navigator.share({ title: 'Ma Sói', text: `Vào chơi Ma Sói, phòng ${V.ma}`, url }); else { await navigator.clipboard.writeText(url); bao('Đã chép link mời.'); } } catch (e) { if (e.name !== 'AbortError') bao(url); } },
   xa: d => { xa = d.x === '1'; kho.ghi(HO + '-xa', d.x); loaTay = null; gui({ t: 'xa', xa }); },
