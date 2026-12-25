@@ -41,4 +41,4 @@
   [data-canh=soi] :is(.soi,.mat){animation:tho 4.6s ease-in-out infinite alternate}@keyframes tho{from{scale:1}to{scale:1.025}}
 }
 @media(prefers-reduced-motion:reduce){.san img,.mi{transition-duration:.01s;transition-delay:0s}}
-.canh .toi{position:absolute;inset:0;background:#040c0b;opacity:var(--toi,.35);transition:opacity 1.5s}
+.canh .toi{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#040c0b88 0%,#040c0be6 74%,#020808 100%);opacity:var(--toi,.35);transition:opacity 1.5s}
