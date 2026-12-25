@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Duyệt game Ma Sói</title>
+<meta name="claude:search" content="Trang duyệt game Ma Sói: chọn đáp án cho các câu hỏi về luật, chạm vào lá bài chưa ưng để ghi góp ý, nghe thử nhạc nền. Nền rừng đêm, chữ kiểu truyện cổ tích.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--nen:#071519;--tam:#102a29;--chu:#e6efd6;--mo:#b4c8bb;--lua:#e8513a;--dan:#9fe0bd;--vang:#efc56a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:clamp(38px,8vw,58px)}h2{font-size:34px}
+header{background:linear-gradient(#7a2f26,#33403a 78%,var(--nen));padding:34px 16px 44px;overflow:hidden}
+.trong{max-width:1080px;margin:auto}
+header .trong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center}
+.quat{display:flex;justify-content:center;padding:10px 0}.quat img{width:46%;border-radius:12px;box-shadow:0 12px 30px #000a;flex:none}.quat img:nth-child(1){transform:rotate(-9deg) translate(28%,6%)}.quat img:nth-child(2){z-index:1}.quat img:nth-child(3){transform:rotate(9deg) translate(-28%,6%)}
+header p{max-width:34em;margin:12px 0 0}
+#thanh{position:sticky;top:0;z-index:5;background:#0b1f20f5;border-bottom:1px solid #ffffff22}#thanh .trong{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px}
+section{padding:34px 16px 10px}section>.trong>p{margin:8px 0 18px;color:var(--mo);max-width:38em}
+button{font:inherit;font-weight:700;color:var(--chu);background:#0b1f20;border:2px solid #ffffff33;border-radius:12px;min-height:46px;padding:6px 14px;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+button[aria-pressed=true]{background:var(--lua);border-color:var(--lua);color:#160806}
+.cau{background:var(--tam);border-radius:16px;padding:16px;margin-bottom:12px}.cau b{display:block;font-size:19px;line-height:1.3}.cau p{margin:4px 0 0;color:var(--mo)}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+textarea{width:100%;margin-top:10px;font:inherit;color:var(--chu);background:#071519;border:1px solid #ffffff33;border-radius:10px;padding:9px 12px;min-height:48px;resize:vertical}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.luoi button{padding:0;border-width:3px;border-color:transparent;background:none;border-radius:14px;overflow:hidden;position:relative;text-align:center}.luoi img{display:block;width:100%;height:auto}.luoi span{position:absolute;inset:auto 4px 5.5%;font-size:17px;line-height:1.1}
+.luoi button.che{border-color:var(--lua)}.luoi button.che::after{content:"Vẽ lại";position:absolute;top:8px;right:8px;background:var(--lua);color:#160806;border-radius:8px;padding:2px 9px}
+h3{margin:22px 0 10px;font-size:20px}audio{width:100%;margin-top:10px}
+dialog{border:0;border-radius:18px;background:var(--tam);color:var(--chu);padding:18px;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}dialog::backdrop{background:#000b}dialog img{display:block;height:min(48dvh,440px);margin:auto;border-radius:12px}dialog p{margin:10px 0 0}
+footer{padding:26px 16px 50px}
+@media(max-width:640px){header .trong{grid-template-columns:minmax(0,1fr)}.quat{order:-1;max-width:270px;margin:auto}.luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="trong"><div><h1>Duyệt game Ma Sói</h1><p>Bấm đáp án, chạm vào lá chưa ưng, nghe thử nhạc. Câu nào chưa muốn trả lời thì bỏ qua. Xong thì nhắn Claude "đọc câu trả lời đi".</p></div><div class="quat"><img src="la/soi.webp" alt=""><img src="la/cupid.webp" alt=""><img src="la/hq-daobac.webp" alt=""></div></div></header>
+<div id="thanh"><div class="trong"><span id="tinh" role="status">Đang mở phần lưu…</span><button id="chep" type="button">Chép</button></div></div>
+<section><div class="trong"><h2>Câu hỏi</h2><p>Đáp án đầu tiên là cách game đang chạy.</p><div id="cau"></div></div></section>
+<section><div class="trong"><h2>Tranh lá bài</h2><p>Chạm vào lá chưa ưng để đánh dấu và ghi muốn sửa gì. Lá không đánh dấu là giữ nguyên.</p><div id="tranh"></div></div></section>
+<section><div class="trong"><h2>Nhạc nền</h2><p>Nhạc do Claude tự tạo bằng máy nên không vướng bản quyền. Trong game nhạc nhỏ đi khi có giọng dẫn.</p><div id="nhac"></div></div></section>
+<footer><div class="trong">Ngày 26/12 nhớ gửi ảnh chụp bộ Hành Quyết thật để so tên, chữ và số lượng của 24 loại lá.</div></footer>
+<dialog id="to"><img id="toAnh" alt=""><p id="toLoi"></p><textarea id="toGhi" maxlength="600" aria-label="Muốn sửa gì" placeholder="Muốn sửa gì? Ví dụ: mặt sáng hơn"></textarea><div class="nut"><button id="toChe" type="button">Vẽ lại lá này</button><button id="toDong" type="button">Đóng</button></div></dialog>
+<script src="du-lieu.js"></script>
+<script>{
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KQ={},cho={};let db=null,xong=0,hong=0,mo=null;
+const oNut=(id,ds)=>`<div class="nut">${ds.map(x=>`<button type="button" data-id="${id}" data-kq="${e(x)}" aria-pressed="false">${e(x)}</button>`).join('')}</div>`,oGhi=id=>`<textarea id="g-${id}" data-ghi="${id}" maxlength="600" aria-label="Ghi thêm" placeholder="Ghi thêm nếu muốn"></textarea>`;
+$('cau').innerHTML=CAU.map(([id,h,g,ds])=>`<div class="cau"><b>${e(h)}</b><p>${e(g)}</p>${oNut(id,ds)}${oGhi(id)}</div>`).join('');
+$('nhac').innerHTML=NHAC.map(([id,t,g])=>`<div class="cau"><b>${e(t)}</b><p>${e(g)}</p><audio controls preload="none" src="tieng/${id}.mp3"></audio>${oNut(id,['Ổn',id.startsWith('nen-')?'Đổi bài khác':'Đổi giọng khác'])}${oGhi(id)}</div>`).join('');
+$('tranh').innerHTML=TRANH.map(([ten,ds])=>`<h3>${e(ten)}</h3><div class="luoi">${ds.map(([k,t])=>`<button type="button" data-la="${k}" aria-label="${e(t)}"><img src="la/${k}.webp" alt="${e(t)}" loading="lazy" width="440" height="660"><span>${e(t)}</span></button>`).join('')}</div>`).join('');
+const LA=Object.fromEntries(TRANH.flatMap(x=>x[1]));
+function ve(id){const k=KQ[id]||{};document.querySelectorAll(`[data-id="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.kq===k.kq));const g=$('g-'+id);if(g&&g!==document.activeElement)g.value=k.ghi||'';
+ document.querySelector(`[data-la="${id}"]`)?.classList.toggle('che',k.kq==='Vẽ lại');if(mo===id){$('toChe').setAttribute('aria-pressed',k.kq==='Vẽ lại');if($('toGhi')!==document.activeElement)$('toGhi').value=k.ghi||''}}
+const co=()=>Object.entries(KQ).filter(([,k])=>k.kq||k.ghi);
+function tinh(){const c=co(),q=[...CAU,...NHAC].filter(x=>KQ[x[0]]?.kq).length,v=c.filter(([i])=>LA[i]).length;$('tinh').textContent=`${q}/${CAU.length+NHAC.length} câu, ${v} lá cần sửa. `+(db&&!hong?'Đã lưu.':xong?'Không lưu được, bấm Chép rồi dán cho Claude.':'Đang mở phần lưu…')}
+const dang={};async function luu(id){if(!db){return tinh()}if(dang[id]){dang[id]=2;return}dang[id]=1;try{await db.doc('tl/'+id).set({kq:KQ[id].kq||'',ghi:KQ[id].ghi||''});hong=0}catch{hong=1}const lai=dang[id]===2;dang[id]=0;tinh();if(lai)luu(id)}
+function dat(id,x){KQ[id]={...KQ[id],...x};ve(id);tinh();luu(id)}
+function ghi(id,v){KQ[id]={...KQ[id],ghi:v};if(LA[id]&&v.trim())KQ[id].kq='Vẽ lại';ve(id);clearTimeout(cho[id]);cho[id]=setTimeout(()=>luu(id),600)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-id]'),l=ev.target.closest('[data-la]');if(b)dat(b.dataset.id,{kq:KQ[b.dataset.id]?.kq===b.dataset.kq?'':b.dataset.kq});
+ if(l){mo=l.dataset.la;$('toAnh').src=`la/${mo}.webp`;$('toAnh').alt=LA[mo];$('toLoi').textContent=LA[mo];$('toGhi').value=KQ[mo]?.ghi||'';ve(mo);$('to').showModal();$('toDong').focus()}});
+document.addEventListener('input',ev=>{const g=ev.target.dataset?.ghi;if(g)ghi(g,ev.target.value)});$('toGhi').addEventListener('input',()=>ghi(mo,$('toGhi').value));
+$('toChe').onclick=()=>dat(mo,{kq:KQ[mo]?.kq==='Vẽ lại'?'':'Vẽ lại'});$('toDong').onclick=()=>$('to').close();$('to').onclick=ev=>{if(ev.target===$('to'))$('to').close()};$('to').onclose=()=>mo=null;
+$('nhac').addEventListener('play',ev=>document.querySelectorAll('audio').forEach(a=>a!==ev.target&&a.pause()),true);
+$('chep').onclick=async()=>{const ten=Object.fromEntries([...CAU,...NHAC].map(x=>[x[0],x[1]])),s=co().map(([i,k])=>`${ten[i]||LA[i]||i}: ${[k.kq,k.ghi].filter(Boolean).join('. ')}`).join('\n')||'Chưa trả lời câu nào';try{await navigator.clipboard.writeText(s);$('chep').textContent='Đã chép'}catch{$('chep').textContent='Không chép được'}setTimeout(()=>$('chep').textContent='Chép',2000)};
+(async()=>{try{db=await window.claude?.use?.('db')||null}catch{db=null}xong=1;tinh();if(!db)return;for(const[id]of co())luu(id);db.collection('tl').onSnapshot(s=>{for(const d of s.docs){if(dang[d.id]||document.activeElement?.dataset?.ghi===d.id||(mo===d.id&&document.activeElement===$('toGhi')))continue;KQ[d.id]={...d.data()};ve(d.id)}tinh()},()=>{hong=1;tinh()})})();
+}</script></body></html>

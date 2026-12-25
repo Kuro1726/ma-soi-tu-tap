@@ -199,6 +199,8 @@ Số này để chỉnh người máy, chưa phải cân bằng khi toàn ngư�
 
 ## Chờ user trả lời (ghi đêm 25/12/2026)
 
+Trang bấm chọn cho user: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã nguồn `duyet-sang/`, tranh và nhạc chép từ `game/public`). Đọc câu trả lời: db_list, slug 4264bbaf-878b-4549-bee1-c2ababc95d42, collection `tl`, mỗi mục có `kq` và `ghi`.
+
 1. Nhiều Đêm: cặp đôi khác phe chỉ thắng khi còn đúng hai người họ, không thắng chung với phe gốc. Giữ không?
 2. Nhiều Đêm: hai người yêu không biết vai của nhau. Giữ không?
 3. Nhiều Đêm: hòa phiếu thì không treo ai (One Night thì cùng chết). Giữ không?
