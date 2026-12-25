@@ -1,30 +1,72 @@
-# Ma Sói tụ tập
+# Ma Sói · Werewolf for one room and many phones
 
-Chơi Ma Sói khi cả nhóm tụ tập mà không có bộ bài, hoặc chơi online. Mỗi người một điện thoại, app làm quản trò. Có ba bộ: One Night (3 đến 10 người), Nhiều Đêm (6 đến 15 người) và Hành Quyết (5 đến 9 người).
+**English** · [Tiếng Việt](README.vi.md)
 
-Chơi: https://ma-soi-tu-tap.anhtupham17-work.workers.dev
+A browser game that replaces both the deck of cards and the narrator. Everyone opens a link on their own phone, the app deals the roles, calls the night, runs the vote and counts the result.
 
-| Thư mục | Nội dung |
+**[Play it live](https://ma-soi-tu-tap.anhtupham17-work.workers.dev)** (Vietnamese UI, no install, no account). Alone? Create a room and tap "Thêm người máy" to add bots.
+
+<p align="center"><img src="docs/gameplay.webp" width="300" alt="Gameplay: a player lies in chat, tells the truth and is not believed, then takes revenge by stacking seven votes"></p>
+
+## Three modes
+
+| One Night | Many Nights | Execution |
+|:---:|:---:|:---:|
+| <img src="landing/anh/on.webp" width="220" alt="One Night: discussion with chat"> | <img src="landing/anh/nd.webp" width="220" alt="Many Nights: day discussion"> | <img src="landing/anh/hq.webp" width="220" alt="Execution: a card table with vote counters"> |
+| 3-10 players, 10 min | 6-15 players, 25 min | 5-9 players, 25 min |
+| Roles get swapped while you sleep | Classic nights and hangings | A card game: seven votes kill |
+
+<p align="center"><img src="docs/cards.webp" width="760" alt="Eight of the card illustrations"></p>
+
+## Engineering notes
+
+- **The server keeps every secret.** Each phone receives only what its player may see, so opening dev tools does not reveal a role. The tests try to break this thousands of times per run.
+- **Timing gives nothing away.** One Night calls take a fixed time even when the role is in the middle of the table. Many Nights adds a random delay when someone finishes early.
+- **One rules core, three hosts.** The rules are plain functions over JSON state with no knowledge of the network. The same files run in local Node, on Cloudflare and inside the tests.
+- **Phones drop out.** Each room is a Cloudflare Durable Object that saves its state. Players can reload and return to the same seat, and a match survives a server restart.
+- **No runtime dependencies.** Vanilla JavaScript, WebSocket, CSS animation, and a hand-written QR code generator.
+- **Assets made from code.** The card art is drawn by scripts, and the background music is synthesised from original melodies.
+
+## Tests
+
+`npm test` simulates full matches and checks the rules, the secrets and the network code.
+
+| What | Per run |
 |---|---|
-| `game/` | Game đang chạy, cách chạy trong [game/README.md](game/README.md) |
-| `duyet-luat/` | Trang duyệt luật và bộ tính luật One Night (game dùng chung `one-night.js`) |
-| `mau-hinh/` | Cảnh mẫu, công thức hình và tiếng |
-| `LUAT-ONE-NIGHT.md`, `THIET-KE.md` | Luật đã chốt và thiết kế |
+| One Night matches, with players dropping mid-night | 6,000 |
+| Execution matches played by bots | 25,500 |
+| Many Nights matches in a full room | 900 |
+| Restarts, one after every step of 180 matches | about 15,600 |
+| Malformed messages sent to the server logic | about 212,000 |
 
-## Chạy thử
+## Run it
 
-Cần Node 22 trở lên, không phải cài thêm gì.
+Needs Node 22 or newer. Nothing to install.
 
 ```
 cd game
 npm start
 ```
 
-Mở http://localhost:8095, tạo phòng rồi bấm "Thêm người máy" để thử một mình. Kiểm tra: `npm test`.
+Open http://localhost:8095. Run the tests with `npm test`.
 
-## Nhạc và giọng
+## Where to look
 
-- Nhạc nền (sáu file `nen-*.mp3`) là nhạc của dự án: giai điệu tự viết, âm thanh tự tổng hợp bằng code trong `game/tools/tao-nhac.mjs`, không dùng file âm thanh của người khác. Chạy lại file đó để tạo lại nhạc (cần ffmpeg).
-- Giọng dẫn được tạo bằng edge-tts, xem `game/tools/tao-giong.py`.
+| Path | What it is |
+|---|---|
+| [`game/phong.mjs`](game/phong.mjs) | Room, chat and the One Night mode |
+| [`game/phong-nd.mjs`](game/phong-nd.mjs) | Many Nights: rules and flow |
+| [`game/hanhquyet.mjs`](game/hanhquyet.mjs) | Execution: card rules |
+| [`game/worker.js`](game/worker.js) | Cloudflare Worker and Durable Object |
+| [`game/public/`](game/public) | The client |
+| [`game/test/`](game/test) | Tests and match simulations |
 
-Đây là dự án làm cho bạn bè chơi, không liên quan tới Bézier Games hay Ludos Games.
+Code comments and design notes are in Vietnamese.
+
+## How it was made
+
+Game design, rules decisions, art direction and playtesting by Phạm Anh Tú. The code was written with Claude Code, an AI coding tool.
+
+## Rights
+
+A non-commercial project made for friends, not affiliated with Bézier Games or Ludos Games. Game names and rules belong to their owners. No open-source licence is granted: feel free to read the code, please ask before reusing it.

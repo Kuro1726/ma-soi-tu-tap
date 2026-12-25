@@ -12,4 +12,4 @@ Mỗi lần cập nhật: tăng `BAN` ở cả `phong.mjs` và `public/game.js`,
 
 `phong.mjs` là chủ trò (luật, giờ giấc, ai được thấy gì). `chay.mjs` nối chủ trò với mạng. `server.mjs` và `worker.js` là hai nơi chạy. `public/` là màn hình chơi.
 
-Chưa có: tranh thật cho 10 lá (đang dùng tranh tạm), mã QR, các gói mở rộng, Nhiều Night, Hành Quyết.
+Đã có đủ ba chế độ, mã QR và tranh cho mọi lá. Chưa có: các gói mở rộng.
