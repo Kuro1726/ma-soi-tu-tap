@@ -68,7 +68,7 @@ Tôi tự chọn, chờ user xác nhận:
 - Thứ tự gọi: Cupid và cặp đôi (đêm đầu), Bảo Vệ, Ma Sói, Tiên Tri, Phù Thủy. Vai đã chết vẫn được gọi, thời gian chờ ngẫu nhiên, để không lộ.
 - Sói bằng số người còn lại là thắng ngay. Cả bầy chọn khác nhau thì lấy người được chọn nhiều nhất, bằng nhau thì bốc thăm. Hết giờ mà chưa chọn thì app chọn hộ.
 - Phù Thủy thấy ai bị cắn khi còn bình cứu, được tự cứu, dùng được cả hai bình trong một đêm.
-- Ban ngày: cãi nhau (tự động 3 đến 5 phút), chỉ tay, người bị chỉ nhiều nhất được 45 giây biện hộ, rồi cả làng chọn treo hay tha. Hòa phiếu thì không treo ai. Tắt được bước biện hộ.
+- Ban ngày: cãi nhau (tự động 3 đến 5 phút), chỉ tay, người bị chỉ nhiều nhất được 45 giây biện hộ, rồi cả làng chọn treo hay tha. Hòa phiếu thì mặc định không treo ai, chủ phòng đổi được. Tắt được bước biện hộ.
 - Thợ Săn chết kiểu gì cũng được bắn. Cặp đôi khác phe chỉ thắng khi còn đúng hai người họ; khi cả hai còn sống thì Sói chưa thắng.
 - Người chết thấy hết vai và mọi việc ban đêm, có kênh chat riêng. Lời Sói bàn với nhau chỉ hiện ban đêm.
 
@@ -145,7 +145,7 @@ Bộ vai cơ bản (Dân, Sói), 5 đến 9 người, có người máy, tranh l
 Tôi tự chọn, chờ user xác nhận:
 
 - Sói biết đồng bọn ngay khi xem lá vai, không có đoạn nhắm mắt mở mắt.
-- Mỗi lượt có giờ (30 đến 120 giây, mặc định 60). Hết giờ app đánh hộ một lá ngẫu nhiên. Rớt mạng thì chờ 20 giây rồi đánh hộ.
+- Mỗi lượt có giờ (10 đến 60 giây, mặc định 20). Hết giờ app đánh hộ một lá ngẫu nhiên. Rớt mạng thì chờ 10 giây rồi đánh hộ.
 - Ba Chĩa: người bị mất lá không rút bù, và chỉ họ biết đó là lá gì.
 - Hết sạch bài trên tay (vì Lạm Quyền, Ba Chĩa) thì tới lượt chỉ rút 1 lá.
 - Tiều Phu, Ba Chĩa và Lạm Quyền không dùng lên chính mình. Các lá đặt khác được đặt trước mặt mình.
@@ -208,6 +208,12 @@ Số này để chỉnh người máy, chưa phải cân bằng khi toàn ngư�
 - Lá bay (`public/bay.js`): bộ bài về tay khi rút, từ tay ra giữa bàn rồi về người nhận hoặc chồng bỏ. User thấy 1,5 giây là vừa; nay 1,3 giây cộng 0,4 giây rút.
 - Ba loại lá chức năng (user kể): dùng ngay (không dấu), đặt trước mặt có tác dụng ban ngày (mặt trời), ban đêm (mặt trăng). Tôi xếp: mặt trời là Trục Xuất, Cấm, Cupid, Pháp Sư Câm, Thợ Săn, Tu Sĩ, Quan Tòa; mặt trăng là Bảo Vệ, Cô Bé Ti Hí, Sói Trắng. Chờ ảnh thẻ để đối chiếu.
 - Số lá trên tay từng người hiện ngay trên ghế.
+
+## Giao diện mới (25/12/2026, Antigravity dựng, Claude chỉnh và thử)
+
+- Phòng chờ: mã phòng, ba lá bài chọn chế độ, lưới người chơi gọn, nút là biểu tượng. Câu giải thích dài chuyển vào nút dấu hỏi.
+- Hành Quyết: lá trên tay có tranh; mỗi ghế ghi số vote (đếm tới 7) và số lá; giữa bàn là bộ bài và chồng bỏ.
+- Đã thử bằng Chrome ở 360x640, 390x700, 1280x560, 1366x700. Chưa thử trên điện thoại thật.
 
 ## Luật Nhiều Đêm đối chiếu luật gốc (user chốt 25/12/2026: theo luật gốc, luật gốc không có thì cho chọn)
 
