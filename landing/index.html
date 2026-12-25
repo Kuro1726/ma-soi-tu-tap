@@ -31,7 +31,7 @@ nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:26px;pad
 nav b{font:700 27px/1 "Grenze Gotisch",Georgia,serif;margin-right:auto}
 nav a:not(.nut){text-decoration:none;color:var(--mo);padding:10px 0}nav a:hover{color:#fff}
 .nut{display:inline-grid;place-items:center;min-height:52px;padding:0 28px;border-radius:13px;font-weight:700;font-size:18px;text-decoration:none;background:linear-gradient(#ef6348,#c93b27);color:#190503;border:1px solid #ff9c8788;box-shadow:0 8px 24px #e8513a55,inset 0 1px 0 #ffd5c977,inset 0 -2px 0 #6b1910}
-.nut.phu{background:#0b1c1ad0;color:var(--chu);border-color:#e6efd640;box-shadow:0 6px 18px #0007}
+button.nut{font-family:inherit;color:var(--chu)}.nut.phu{background:#0b1c1ad0;color:var(--chu);border-color:#e6efd640;box-shadow:0 6px 18px #0007}
 nav .nut{min-height:44px;padding:0 20px;font-size:16px}
 :is(a,button):focus-visible{outline:3px solid var(--vang);outline-offset:3px;border-radius:10px}
 .khoi{max-width:1240px;margin:auto;padding:clamp(64px,10vw,130px) var(--le)}
@@ -40,25 +40,112 @@ nav .nut{min-height:44px;padding:0 20px;font-size:16px}
 .dau p{font-size:clamp(19px,2vw,24px);max-width:23em;margin:22px 0 30px;text-shadow:0 1px 10px #000}
 .hang{display:flex;flex-wrap:wrap;gap:12px}
 .quat{position:relative;width:min(100%,340px);margin:auto;perspective:1400px}
-.quat>img{position:absolute;inset:0 0 auto;width:100%;aspect-ratio:2/3;border-radius:16px;box-shadow:0 16px 40px #000b;transform-origin:50% 110%;transform:rotate(var(--g))}
-.lat{position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;background:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:inherit;color:inherit}
+.quat>img{position:absolute;inset:0 0 auto;width:100%;aspect-ratio:2/3;border-radius:16px;box-shadow:0 16px 40px #000b;transform-origin:50% 110%;transform:rotate(var(--g));animation:quatBen .72s cubic-bezier(.22,1,.36,1) .2s backwards}
+.quat>img:nth-of-type(2){animation-delay:.28s}
+.lat{position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;background:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:inherit;color:inherit;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;animation:quatGiua .66s cubic-bezier(.22,1,.36,1) .04s backwards}
 .lat span{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s cubic-bezier(.3,.7,.2,1);box-shadow:0 20px 50px #000d}
 .lat img{width:100%;height:100%;pointer-events:none}.lat .ngua{transform:rotateY(-180deg)}
 .lat.mo .ngua{transform:none}.lat.mo .up{transform:rotateY(180deg)}
 .lat b{position:absolute;inset:auto 0 6.5%;text-align:center;font:700 34px/1 "Grenze Gotisch",Georgia,serif;color:#f5f6e8}
 .quat p{position:relative;margin:20px 0 0;text-align:center;font-size:18px;min-height:3em}
+@keyframes quatGiua{from{opacity:0;transform:translateY(52px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes quatBen{from{opacity:0;transform:translateY(46px) rotate(0deg) scale(.9)}to{opacity:1;transform:rotate(var(--g))}}
 
+/* Ván One Night tí hon: Ai là Sói? */
+.doan-dau{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.doan-dau{position:relative}.doan-dau::before{content:"";position:absolute;inset:-40px calc(var(--le)*-1) -60px;z-index:-1;background:radial-gradient(closest-side,#06100fc0 30%,#06100f00)}
+.doan-dau p,.hoitreo{text-shadow:0 1px 3px #04100e,0 0 14px #04100ed0}
+.doan-dau p{color:var(--chu);font-size:20px;max-width:30em}
+.hoitreo{margin:22px 0 0;font:700 28px/1.15 "Grenze Gotisch",Georgia,serif;color:var(--vang)}
+.ban3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px;align-items:end}
+.nguoi{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center}
+.nguoi[aria-disabled="true"]{cursor:default}
+.loi{position:relative;width:100%;padding:14px 16px;border-radius:16px;background:#0c1f1de8;border:1px solid #e6efd63a;box-shadow:0 10px 24px #0009,inset 0 1px 0 #e6efd61c;font-size:17px;line-height:1.4;color:#f2f5e6;text-align:left}
+.loi::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#0c1f1d;border-right:1px solid #e6efd63a;border-bottom:1px solid #e6efd63a;transform:translateX(-50%) rotate(45deg)}
+.loi b{display:block;font:700 22px/1.05 "Grenze Gotisch",Georgia,serif;color:var(--vang);margin-bottom:4px}
+.ban3.an-cho .loi{opacity:0;transform:translateY(14px) scale(.96)}
+.ban3.da-hien .loi{opacity:1;transform:none;transition:opacity .48s cubic-bezier(.22,1,.36,1),transform .48s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*260ms)}
+.ban3 .nguoi:nth-child(1){--i:0}.ban3 .nguoi:nth-child(2){--i:1}.ban3 .nguoi:nth-child(3){--i:2}
+.the-nho{position:relative;width:min(100%,182px);aspect-ratio:2/3;perspective:1000px;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.nguoi:not([aria-disabled="true"]):hover .the-nho,.nguoi:not([aria-disabled="true"]):focus-visible .the-nho{transform:translateY(-8px) rotate(-1.5deg)}
+.the-quay{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.nguoi.mo .the-quay{transform:rotateY(180deg)}
+.the-quay .mat-up,.the-quay .mat-ngua{position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 32px #000b}
+.the-quay .mat-up{transform:rotateY(0deg)}
+.the-quay .mat-ngua{transform:rotateY(180deg);container-type:inline-size}
+.the-quay img{width:100%;height:100%}
+.the-quay .mat-ngua b{position:absolute;inset:auto 7cqw 3.5cqw;height:15cqw;display:grid;place-items:center;text-align:center;font:700 13cqw/1 "Grenze Gotisch",Georgia,serif;color:#f5f6e8;white-space:nowrap}
+.nguoi.chon .mat-ngua{box-shadow:0 0 0 2px var(--vang),0 16px 36px #000d}
+.nguoi.la-soi .mat-ngua{box-shadow:0 0 0 2px var(--lua),0 16px 36px #e8513a44}
+.nguoi.dung .mat-ngua{box-shadow:0 0 0 2px #9fe0bd,0 16px 36px #9fe0bd33}
+.dau-chon{position:absolute;top:-11px;left:50%;z-index:2;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,6px);transition:opacity .3s ease,transform .3s ease}
+.nguoi.chon .dau-chon,.nguoi.la-soi .dau-chon{opacity:1;transform:translate(-50%,0)}
+.nguoi.chon .dau-chon{background:#3a120f;border:1px solid #ff8c78aa;color:#ffd0c6}
+.nguoi.dung .dau-chon{background:#103227;border:1px solid #9fe0bdaa;color:#c7f7dc}
+.nguoi.la-soi:not(.chon) .dau-chon{background:#3a120f;border:1px solid #ff8c78aa;color:#ffd0c6}
+.kq-doan{scroll-margin:84px 0 20px;margin-top:26px;padding:18px 22px;border-radius:16px;background:#0b1c1ae8;border:1px solid #e6efd630;opacity:0;transform:translateY(10px);transition:opacity .38s ease,transform .38s ease}
+.kq-doan.hien{opacity:1;transform:none}
+.kq-doan:empty,.kq-doan.trong{padding:0;border-color:transparent;background:transparent;margin-top:0;min-height:0}
+.kq-doan p{font-size:20px;line-height:1.45;color:#f5f6e8;max-width:44em}
+.kq-doan.dung-roi{border-color:#9fe0bd66}.kq-doan.sai-roi{border-color:#ff8c7866}
+.kq-nut{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.kq-nut[hidden]{display:none}
+
+.che>div{position:relative}.che>div::before{content:"";position:absolute;inset:-60px calc(max(var(--le),0px)*-1);z-index:-1;background:radial-gradient(closest-side,#06100fe0 35%,#06100f00)}
 .dt{width:100%;height:auto;border-radius:26px;border:6px solid #081312;outline:1px solid #e6efd63a;box-shadow:0 22px 54px #000c}
 .buoc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px;padding:0;list-style:none}
 .buoc h3{margin:22px 0 6px}.buoc p,.che p{color:var(--mo)}
 .buoc li:nth-child(even){margin-top:46px}
+.buoc li:nth-child(1){--i:0}.buoc li:nth-child(2){--i:1}.buoc li:nth-child(3){--i:2}.buoc li:nth-child(4){--i:3}
+.buoc.an-cho li{opacity:0;transform:translateY(28px)}
+.buoc.da-hien li{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*130ms)}
 
 .che{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:clamp(28px,6vw,90px);align-items:center;margin-top:clamp(56px,9vw,110px)}
 .che:nth-of-type(even){grid-template-columns:minmax(0,310px) minmax(0,1fr)}.che:nth-of-type(even) .dt{order:-1}
 .che h3{font-size:clamp(46px,6.4vw,82px)}
 .che p{font-size:20px;margin:14px 0 22px;max-width:29em;color:var(--chu)}
 .che strong{display:block;font:700 27px/1.15 "Grenze Gotisch",Georgia,serif;color:var(--vang)}
-.la3{display:flex;gap:12px;margin-top:26px}.la3 .la{width:min(30%,128px)}
+/* Màu riêng từng chế độ: One Night tím bạc, Nhiều Đêm hổ phách, Hành Quyết đỏ rượu */
+.che.m-on h3{color:#e6dffa}.che.m-on strong{color:#c4b6ea}
+.che.m-nd h3{color:#f7d794}.che.m-nd strong{color:#efa945}
+.che.m-hq h3{color:#f29ca6;text-shadow:0 2px 18px #3b0812,0 2px 10px #000a}.che.m-hq strong{color:#e66b7a}
+.la3{display:flex;gap:12px;margin-top:26px}.la3>*{width:min(30%,128px);flex:0 0 auto}
+/* One Night: hai lá tráo chỗ cho nhau */
+.m-on .la3>.la:nth-child(1){position:relative;z-index:2}
+.m-on .la3>.la:nth-child(2){position:relative;z-index:1}
+.m-on.trao-1 .la3>.la:nth-child(1){animation:traoA .76s cubic-bezier(.4,0,.2,1) forwards}
+.m-on.trao-1 .la3>.la:nth-child(2){animation:traoB .76s cubic-bezier(.4,0,.2,1) forwards}
+.m-on.trao-0 .la3>.la:nth-child(1){animation:veA .76s cubic-bezier(.4,0,.2,1) forwards}
+.m-on.trao-0 .la3>.la:nth-child(2){animation:veB .76s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes traoA{0%{transform:translate(0,0) rotate(0deg) scale(1)}45%{transform:translate(calc(50% + 6px),-18px) rotate(-6deg) scale(1.06)}100%{transform:translate(calc(100% + 12px),0) rotate(0deg) scale(1)}}
+@keyframes traoB{0%{transform:translate(0,0) rotate(0deg) scale(1)}45%{transform:translate(calc(-50% - 6px),14px) rotate(5deg) scale(.95)}100%{transform:translate(calc(-100% - 12px),0) rotate(0deg) scale(1)}}
+@keyframes veA{0%{transform:translate(calc(100% + 12px),0) rotate(0deg) scale(1)}45%{transform:translate(calc(50% + 6px),14px) rotate(5deg) scale(.95)}100%{transform:translate(0,0) rotate(0deg) scale(1)}}
+@keyframes veB{0%{transform:translate(calc(-100% - 12px),0) rotate(0deg) scale(1)}45%{transform:translate(calc(-50% - 6px),-18px) rotate(-6deg) scale(1.06)}100%{transform:translate(0,0) rotate(0deg) scale(1)}}
+/* Nhiều Đêm: vết cào xé qua lá rồi lá úp xuống */
+.la-nd{position:relative;aspect-ratio:2/3;perspective:800px}
+.the-nd{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d}
+.the-nd .la{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.the-nd .la:first-child{transform:rotateY(0deg)}
+.the-nd .sau{transform:rotateY(180deg)}
+.vet-cao{position:absolute;inset:-8%;pointer-events:none;z-index:3}
+.vet-cao svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform-origin:80% 20%}
+.m-nd.chay .the-nd{animation:caoUp 1.05s cubic-bezier(.3,.7,.2,1) forwards}
+.m-nd.chay .vet-cao .c1{animation:vetX .46s cubic-bezier(.15,.85,.3,1) .04s forwards}
+.m-nd.chay .vet-cao .c2{animation:vetX .46s cubic-bezier(.15,.85,.3,1) .1s forwards}
+.m-nd.chay .vet-cao .c3{animation:vetX .46s cubic-bezier(.15,.85,.3,1) .16s forwards}
+@keyframes vetX{0%{opacity:0;transform:translate(28%,-28%) scale(.35)}28%{opacity:1;transform:translate(0,0) scale(1.04)}72%{opacity:.92;transform:translate(-3%,3%) scale(1)}100%{opacity:0;transform:translate(-6%,6%) scale(.96)}}
+@keyframes caoUp{0%{transform:none}12%{transform:translate(-4px,2px) rotate(-3deg)}22%{transform:translate(4px,-2px) rotate(2.5deg)}32%{transform:translate(-2px,1px) rotate(-1deg)}42%{transform:none}100%{transform:rotateY(180deg)}}
+/* Hành Quyết: 7 lá vote rơi chồng lên nhau, lá thứ 7 thì rung */
+.chong-vote{position:relative;aspect-ratio:2/3}
+.chong-vote .v-la{position:absolute;inset:0;width:100%;height:100%;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg))}
+.chong-vote .v-so{position:absolute;top:-10px;right:-8px;z-index:9;min-width:34px;height:24px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:#8f2130;border:1px solid #f7b5be88;color:#fff3f4;font:700 13px/1 "Alegreya Sans",system-ui,sans-serif;box-shadow:0 4px 12px #000b;opacity:0;transform:scale(.5)}
+.m-hq.an-cho .chong-vote .v-la:not(:first-child){opacity:0}
+.m-hq.chay .chong-vote{animation:rung7 .38s ease-out .72s both}
+.m-hq.chay .chong-vote .v-la{animation:roiVote .22s cubic-bezier(.22,.85,.32,1) calc(var(--k)*85ms) both}
+.m-hq.chay .chong-vote .v-so{animation:hienSo .26s cubic-bezier(.2,1.2,.4,1) .72s forwards}
+@keyframes roiVote{0%{opacity:0;transform:translate(var(--dx,0px),calc(var(--dy,0px) - 38px)) rotate(calc(var(--r,0deg) - 7deg)) scale(1.1)}100%{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg)) scale(1)}}
+@keyframes rung7{0%,100%{transform:none}18%{transform:translate(-5px,1px) rotate(-2.5deg)}38%{transform:translate(5px,-1px) rotate(2.5deg)}58%{transform:translate(-3px,1px) rotate(-1.5deg)}78%{transform:translate(3px,0) rotate(1deg)}}
+@keyframes hienSo{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
 /* Lá bài có tên ở dải đáy và dấu mặt trời, mặt trăng ở góc, chữ co theo bề ngang lá */
 .la{position:relative;display:block;container-type:inline-size;aspect-ratio:2/3}
 .la img{width:100%;height:100%;border-radius:5.5cqw;box-shadow:0 10px 24px #000a}
@@ -78,9 +165,29 @@ nav .nut{min-height:44px;padding:0 20px;font-size:16px}
 .tab{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
 .tab button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #e6efd63a;background:#0b1c1ad8;color:var(--chu);font:700 17px "Alegreya Sans",system-ui,sans-serif}
 .tab button[aria-pressed=true]{background:#e6efd6;color:#0a1615}
-.day{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px var(--le) 22px;margin-inline:calc(var(--le)*-1);scrollbar-color:#e6efd655 transparent}
+.day{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px var(--le) 22px;margin-inline:calc(var(--le)*-1);scrollbar-color:#e6efd655 transparent}
 .day figure{flex:0 0 clamp(158px,17vw,206px);margin:0;scroll-snap-align:center}
-.day figcaption{font-size:16px;line-height:1.35;color:var(--mo);margin-top:12px}
+.la-nut{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.la-nut:hover,.la-nut:focus-visible{transform:translateY(-6px)}
+.chu-la{display:block;font-size:16px;line-height:1.35;color:var(--mo);margin-top:12px}
+/* Khung phóng to lá bài */
+dialog.phong{width:min(calc(100vw - 24px),640px);max-width:none;max-height:calc(100svh - 24px);padding:0;border:0;background:transparent;color:var(--chu);overflow:visible}
+dialog.phong::backdrop{background:#040c0bd9}
+.phong-hop{position:relative;max-height:calc(100svh - 24px);overflow-y:auto;padding:26px;border-radius:22px;background:#0a1917;border:1px solid #e6efd63a;box-shadow:0 24px 64px #000e;opacity:0;transform:scale(.92) translateY(14px);transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+dialog.phong.mo .phong-hop{opacity:1;transform:none}
+.phong-dong{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:1px solid #e6efd630;background:#0f2421;color:var(--chu);font-size:26px;line-height:1;display:grid;place-items:center}
+.phong-than{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;padding-right:16px}
+.phong-the .la{width:100%}
+.phong-nhan{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#132b28;border:1px solid #e6efd630;color:var(--vang);margin-bottom:10px}
+.phong-nhan[hidden]{display:none}
+.phong-nhan .luc{width:18px;height:18px}
+.phong-chu h3{font-size:clamp(32px,4.5vw,44px);margin-bottom:8px}
+.phong-tom{font-weight:700;color:var(--vang);font-size:18px;margin-bottom:8px}
+.phong-tom[hidden]{display:none}
+.phong-mota{font-size:19px;line-height:1.5;color:#dce5d4}
+.phong-dieu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid #e6efd61f}
+.phong-dieu .nut{min-height:44px;padding:0 16px;font-size:16px}
+.phong-so{font-size:15px;color:var(--mo);font-weight:700}
 
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 60px;margin:36px 0 0}
 dt{font:700 27px/1.1 "Grenze Gotisch",Georgia,serif;margin-bottom:6px;color:#f5f6e8}dd{margin:0;color:var(--mo);max-width:32em}
@@ -92,19 +199,37 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   nav{gap:14px;background:linear-gradient(#06100ff7 72%,#06100f00)}nav a:not(.nut){display:none}
   .dau{grid-template-columns:1fr;gap:26px;text-align:center;padding-top:4px}.dau p{margin:14px auto 22px}.hang{justify-content:center}
   .quat{width:min(54vw,230px,25svh);order:-1;margin-top:18px}.quat p{font-size:16px;margin-top:14px}.lat b{font-size:25px}
+  .ban3{grid-template-columns:1fr;gap:14px;align-items:stretch}
+  .nguoi{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:14px;text-align:left}
+  .the-nho{width:86px;order:-1}
+  .loi{padding:12px 14px;font-size:16px}
+  .loi::after{left:-7px;bottom:auto;top:50%;transform:translateY(-50%) rotate(135deg)}
+  .kq-doan p{font-size:18px}
   .buoc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:calc(var(--le)*-1);padding:8px var(--le) 20px}.buoc li{flex:0 0 min(66vw,270px);scroll-snap-align:center}.buoc li:nth-child(even){margin-top:0}
   .che,.che:nth-of-type(even){grid-template-columns:1fr;gap:28px}.che .dt,.che:nth-of-type(even) .dt{order:2;width:min(74vw,290px);margin:auto}
   .xem{grid-template-columns:1fr;text-align:center}.xem p{margin-inline:auto}.phim{width:min(78vw,320px);margin:auto}
   #chedo{background:linear-gradient(#06100f00,#06100fcc 5%,#06100fcc 95%,#06100f00)}
   dl{grid-template-columns:1fr;gap:24px}
 }
+@media(max-width:600px){
+  .phong-hop{padding:18px}
+  .phong-than{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;padding-right:0;padding-top:10px}
+  .phong-the{width:min(54vw,190px)}
+  .phong-mota{font-size:17px}
+  .phong-dieu .nut{padding:0 12px;font-size:15px}
+}
 @media(max-width:820px) and (max-height:700px){.quat{width:17svh;margin-top:10px}.quat p{margin-top:12px;min-height:0;width:240px;margin-left:calc(50% - 120px)}.lat b{font-size:17px}.dau{gap:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lat span{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lat,.lat span,.quat>img,.loi,.the-nho,.the-quay,.dau-chon,.kq-doan,.buoc li,.la-nut,.phong-hop,.the-nd,.vet-cao svg,.chong-vote,.chong-vote .v-la,.chong-vote .v-so,.m-on .la3>.la{animation:none!important;transition:none!important}
+  .ban3.an-cho .loi,.buoc.an-cho li,.m-hq.an-cho .chong-vote .v-la{opacity:1!important;transform:none!important}
+  .chong-vote .v-so{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
 <canvas id="canh" aria-hidden="true"></canvas>
-<nav><b>Ma Sói</b><a href="#van">Một ván</a><a href="#chedo">Ba chế độ</a><a href="#labai">Lá bài</a><a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Vào chơi</a></nav>
+<nav><b>Ma Sói</b><a href="#doan">Đoán Sói</a><a href="#van">Một ván</a><a href="#chedo">Ba chế độ</a><a href="#labai">Lá bài</a><a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Vào chơi</a></nav>
 
 <header class="khoi dau" data-c="chieu">
   <div><h1>Ma Sói</h1><p>Cả hội ngồi quanh bàn, mỗi người một điện thoại. Không cần bộ bài, không ai phải làm quản trò.</p>
@@ -113,6 +238,32 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
     <button class="lat" id="lat" aria-label="Giữ để xem vai"><span class="up"><img alt="" src="la/lung.webp"></span><span class="ngua"><img id="anhvai" alt="" src="la/soi.webp"><b id="tenvai"></b></span></button>
     <p id="loivai" aria-live="polite">Giữ tay lên lá để xem vai của bạn.</p></div>
 </header>
+
+<section id="doan" data-c="dem" aria-labelledby="td-doan"><div class="khoi">
+  <div class="doan-dau"><h2 id="td-doan">Ai là Sói?</h2><p>Một ván One Night tí hon, chơi trong 20 giây. Nghe ba người khai rồi đoán.</p></div>
+  <p class="hoitreo" id="hoitreo">Treo cổ ai?</p>
+  <div class="ban3" id="ban3" role="group" aria-labelledby="hoitreo">
+    <button type="button" class="nguoi" data-ai="linh" aria-pressed="false">
+      <span class="loi"><b>Linh</b>“Tui là Tiên Tri. Tui soi Nam rồi, Nam là Sói!”</span>
+      <span class="the-nho"><span class="the-quay"><span class="mat-up"><img alt="Lá bài úp của Linh" src="la/lung.webp"></span><span class="mat-ngua"><img alt="" loading="lazy" src="la/trom.webp"><b aria-hidden="true">Kẻ Trộm</b></span></span><span class="dau-chon" aria-hidden="true"></span></span>
+    </button>
+    <button type="button" class="nguoi" data-ai="nam" aria-pressed="false">
+      <span class="loi"><b>Nam</b>“Tui là Dân mà. Linh xạo đó.”</span>
+      <span class="the-nho"><span class="the-quay"><span class="mat-up"><img alt="Lá bài úp của Nam" src="la/lung.webp"></span><span class="mat-ngua"><img alt="" loading="lazy" src="la/dan.webp"><b aria-hidden="true">Dân Làng</b></span></span><span class="dau-chon" aria-hidden="true"></span></span>
+    </button>
+    <button type="button" class="nguoi" data-ai="ha" aria-pressed="false">
+      <span class="loi"><b>Hà</b>“Tui là Kẻ Trộm. Hồi đêm tui đổi lá với Linh.”</span>
+      <span class="the-nho"><span class="the-quay"><span class="mat-up"><img alt="Lá bài úp của Hà" src="la/lung.webp"></span><span class="mat-ngua"><img alt="" loading="lazy" src="la/soi.webp"><b aria-hidden="true">Ma Sói</b></span></span><span class="dau-chon" aria-hidden="true"></span></span>
+    </button>
+  </div>
+  <div class="kq-doan trong" id="kqHop">
+    <p id="kqDoan" aria-live="polite"></p>
+    <div class="kq-nut" id="kqNut" hidden>
+      <a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Rủ bạn chơi thật</a>
+      <button type="button" class="nut phu" id="doanLai">Đoán lại</button>
+    </div>
+  </div>
+</div></section>
 
 <section class="khoi xem" id="trailer" data-c="chieu">
   <div><h2>Nói dối thì thắng, nói thật thì bị treo cổ</h2><p>49 giây, ba ván của một nhóm bạn, quay từ game thật. Nên bật tiếng.</p></div>
@@ -131,9 +282,9 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
 
 <section class="khoi" id="chedo" data-c="soi">
   <h2>Ba kiểu chơi, chung một phòng</h2>
-  <article class="che"><div><h3>One Night</h3><p>Chỉ một đêm. Có kẻ tráo lá trong lúc bạn nhắm mắt, nên sáng dậy chưa chắc bạn còn là Dân. Chơi quen rồi thì bật Daybreak để có thêm 11 vai.</p><strong>3-10 người, khoảng 10 phút</strong><div class="la3" data-la="trom gayroi soidau"></div></div><img class="dt" alt="Màn ban ngày của One Night" src="anh/on.webp" width="780" height="1560" loading="lazy"></article>
-  <article class="che"><div><h3>Nhiều Đêm</h3><p>Kiểu Ma Sói quen thuộc. Đêm nào Sói cũng cắn một người, ngày nào làng cũng treo một người, tới khi một phe thắng.</p><strong>6-15 người, khoảng 25 phút</strong><div class="la3" data-la="tientri phuthuy thosan"></div></div><img class="dt" alt="Màn ban ngày của Nhiều Đêm" src="anh/nd.webp" width="780" height="1560" loading="lazy"></article>
-  <article class="che"><div><h3>Hành Quyết</h3><p>Mỗi lượt đánh một lá. Dồn đủ 7 vote thì người đó chết ngay. Rút trúng Sói Hú là hết ngày.</p><strong>5-9 người, khoảng 25 phút</strong><div class="la3" data-la="hq-vote hq-soihu hq-cuoptrang"></div></div><img class="dt" alt="Bàn Hành Quyết giữa ván" src="anh/hq.webp" width="780" height="1560" loading="lazy"></article>
+  <article class="che m-on"><div><h3>One Night</h3><p>Chỉ một đêm. Có kẻ tráo lá trong lúc bạn nhắm mắt, nên sáng dậy chưa chắc bạn còn là Dân. Chơi quen rồi thì bật Daybreak để có thêm 11 vai.</p><strong>3-10 người, khoảng 10 phút</strong><div class="la3" data-la="trom gayroi soidau"></div></div><img class="dt" alt="Màn ban ngày của One Night" src="anh/on.webp" width="780" height="1560" loading="lazy"></article>
+  <article class="che m-nd"><div><h3>Nhiều Đêm</h3><p>Kiểu Ma Sói quen thuộc. Đêm nào Sói cũng cắn một người, ngày nào làng cũng treo một người, tới khi một phe thắng.</p><strong>6-15 người, khoảng 25 phút</strong><div class="la3" data-la="tientri phuthuy thosan"></div></div><img class="dt" alt="Màn ban ngày của Nhiều Đêm" src="anh/nd.webp" width="780" height="1560" loading="lazy"></article>
+  <article class="che m-hq"><div><h3>Hành Quyết</h3><p>Mỗi lượt đánh một lá. Dồn đủ 7 vote thì người đó chết ngay. Rút trúng Sói Hú là hết ngày.</p><strong>5-9 người, khoảng 25 phút</strong><div class="la3" data-la="hq-vote hq-soihu hq-cuoptrang"></div></div><img class="dt" alt="Bàn Hành Quyết giữa ván" src="anh/hq.webp" width="780" height="1560" loading="lazy"></article>
 </section>
 
 <section class="toi2" id="labai" data-c="soi"><div class="khoi">
@@ -154,6 +305,25 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
 </section>
 
 <section class="khoi cuoi" data-c="sang"><h2>Sáng rồi. Ai là Sói?</h2><a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Tạo phòng</a></section>
+<dialog id="xemla" class="phong" aria-labelledby="xl-ten">
+  <div class="phong-hop">
+    <button type="button" class="phong-dong" id="xl-dong" aria-label="Đóng">×</button>
+    <div class="phong-than">
+      <div class="phong-the" id="xl-the"></div>
+      <div class="phong-chu">
+        <span class="phong-nhan" id="xl-nhan" hidden></span>
+        <h3 id="xl-ten"></h3>
+        <p class="phong-tom" id="xl-tom" hidden></p>
+        <p class="phong-mota" id="xl-mota"></p>
+      </div>
+    </div>
+    <div class="phong-dieu">
+      <button type="button" class="nut phu" id="xl-truoc" aria-label="Lá trước">← Trước</button>
+      <span class="phong-so" id="xl-so"></span>
+      <button type="button" class="nut phu" id="xl-sau" aria-label="Lá sau">Sau →</button>
+    </div>
+  </div>
+</dialog>
 <footer><p>Làm để nhóm bạn chơi chung. Luật theo các bộ bài One Night Ultimate Werewolf, Ultimate Werewolf và Hành Quyết. Đây không phải sản phẩm của các nhà phát hành đó.</p></footer>
 
 <script src="anh/nen/nen.js"></script><script src="bai.js"></script><script src="bai-hq.js"></script>
@@ -202,22 +372,151 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   const nhin = new IntersectionObserver(ds => { for (const d of ds) if (d.isIntersecting && d.target.dataset.c !== canh) doi(d.target.dataset.c); }, { rootMargin: '-45% 0px -45% 0px' });
   document.querySelectorAll('[data-c]').forEach(e => nhin.observe(e));
 
-  // Lá giữ để xem, mỗi lần một vai khác.
+  // Lá giữ để xem, mỗi lần một vai khác + nghiêng nhẹ lá giữa theo chuột.
   const VAI1 = Object.keys(VAI).filter(v => VAI[v].viec); let truoc = '';
   const mo = () => { if ($('lat').classList.contains('mo')) return; let v; do v = VAI1[Math.random() * VAI1.length | 0]; while (v === truoc); if (!truoc) v = 'soi'; truoc = v; $('anhvai').src = TRANH[v]; $('tenvai').textContent = VAI[v].ten; $('loivai').textContent = VAI[v].viec; $('lat').classList.add('mo'); };
   const up = () => $('lat').classList.remove('mo');
   $('lat').addEventListener('pointerdown', mo); for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, up);
   $('lat').addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); mo(); } }); $('lat').addEventListener('keyup', up); $('lat').addEventListener('contextmenu', e => e.preventDefault());
+  if (!giam && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const dau = document.querySelector('.dau'), lat = $('lat'); let rx = 0, ry = 0, raf = 0;
+    const dat = () => { raf = 0; lat.style.setProperty('--rx', rx.toFixed(2) + 'deg'); lat.style.setProperty('--ry', ry.toFixed(2) + 'deg'); };
+    dau.addEventListener('pointermove', e => { const r = lat.getBoundingClientRect(), dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * 1.4))), dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * 1.4))); ry = dx * 8; rx = -dy * 6; if (!raf) raf = requestAnimationFrame(dat); });
+    dau.addEventListener('pointerleave', () => { rx = 0; ry = 0; if (!raf) raf = requestAnimationFrame(dat); });
+  }
+
+  // Ván One Night tí hon: Ai là Sói?
+  const KQ = {
+    ha: 'Đúng rồi! Hà đổi lá với Linh mà giấu lá mới. Linh là Sói lúc đi ngủ, sáng dậy Hà mới là Sói.',
+    linh: 'Linh có nói dối, nhưng lá Sói đã qua tay Hà lúc nửa đêm. Sói thắng.',
+    nam: 'Nam nói thật mà không ai tin. Sói thắng.'
+  };
+  const ban3 = $('ban3'), nutNguoi = [...ban3.querySelectorAll('.nguoi')], kqHop = $('kqHop'), kqDoan = $('kqDoan'), kqNut = $('kqNut'), doanLai = $('doanLai');
+  let daDoan = false, henDoan = [];
+  const xoaHen = () => { henDoan.forEach(clearTimeout); henDoan = []; };
+  const chonNguoi = btn => {
+    if (daDoan) return;
+    daDoan = true; xoaHen();
+    const ai = btn.dataset.ai, dung = ai === 'ha';
+    nutNguoi.forEach(b => { b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    btn.classList.add('chon', 'mo');
+    if (dung) btn.classList.add('dung');
+    const nhan = btn.querySelector('.dau-chon');
+    nhan.textContent = dung ? 'Đúng Sói!' : 'Bị treo';
+    const khac = nutNguoi.filter(b => b !== btn);
+    const hienKq = () => {
+      const nutHa = ban3.querySelector('[data-ai="ha"]');
+      nutHa.classList.add('la-soi');
+      if (!dung) nutHa.querySelector('.dau-chon').textContent = 'Sói thật';
+      kqDoan.textContent = KQ[ai];
+      kqHop.className = 'kq-doan hien ' + (dung ? 'dung-roi' : 'sai-roi'); doi(dung ? 'sang' : 'soi'); requestAnimationFrame(() => kqHop.scrollIntoView({ block: 'nearest', behavior: giam ? 'auto' : 'smooth' }));
+      kqNut.hidden = false;
+    };
+    if (giam) { khac.forEach(b => b.classList.add('mo')); hienKq(); }
+    else {
+      henDoan.push(setTimeout(() => khac[0].classList.add('mo'), 420));
+      henDoan.push(setTimeout(() => khac[1].classList.add('mo'), 680));
+      henDoan.push(setTimeout(hienKq, 880));
+    }
+  };
+  nutNguoi.forEach(b => b.addEventListener('click', () => chonNguoi(b)));
+  doanLai.addEventListener('click', () => {
+    xoaHen(); daDoan = false;
+    nutNguoi.forEach(b => { b.classList.remove('mo', 'chon', 'dung', 'la-soi'); b.removeAttribute('aria-disabled'); b.setAttribute('aria-pressed', 'false'); b.querySelector('.dau-chon').textContent = ''; });
+    kqDoan.textContent = ''; kqHop.className = 'kq-doan trong'; kqNut.hidden = true; doi('dem');
+    nutNguoi[0].focus();
+  });
+
+  // Hiện lần lượt khi cuộn tới: bong bóng lời khai + các bước một ván.
+  if (!giam && 'IntersectionObserver' in window) {
+    const hienDan = (el, nguong) => {
+      el.classList.add('an-cho');
+      const ob = new IntersectionObserver(ds => {
+        if (ds.some(d => d.isIntersecting)) { el.classList.remove('an-cho'); el.classList.add('da-hien'); ob.disconnect(); }
+      }, { threshold: nguong });
+      ob.observe(el);
+    };
+    hienDan(ban3, .22);
+    hienDan(document.querySelector('.buoc'), .15);
+  }
 
   // k là tên vai, hoặc 'hq-' và tên lá Hành Quyết.
   const la1 = k => { const h = k.startsWith('hq-') && k.slice(3), ten = h ? LAHQ[h][0] : VAI[k].ten; return `<span class="la"><img alt="" loading="lazy" src="${h ? LATO(h) : TRANH[k]}">${h ? DAULUC(h) : ''}<b${ten.length > 10 ? ' class="dai"' : ''}>${ten}</b></span>`; };
-  const la = (k, chu) => `<figure>${la1(k)}<figcaption>${chu}</figcaption></figure>`;
-  document.querySelectorAll('[data-la]').forEach(e => e.innerHTML = e.dataset.la.split(' ').map(la1).join(''));
+  const veCheDo = () => {
+    document.querySelectorAll('[data-la]').forEach(e => {
+      const ds = e.dataset.la.split(' '), che = e.closest('.che');
+      if (che?.classList.contains('m-nd')) {
+        e.innerHTML = ds.map((k, i) => i !== 1 ? la1(k) : `<span class="la-nd"><span class="the-nd">${la1(k)}<span class="la sau"><img alt="" loading="lazy" src="la/lung.webp"></span></span><span class="vet-cao" aria-hidden="true"><svg class="c1" viewBox="0 0 120 180"><path fill="#e83b2e" d="M98 16 Q60 64 16 116 Q54 74 92 26 Z"/></svg><svg class="c2" viewBox="0 0 120 180"><path fill="#ff6b57" d="M108 42 Q64 94 12 148 Q58 102 100 50 Z"/></svg><svg class="c3" viewBox="0 0 120 180"><path fill="#c8241e" d="M106 74 Q72 116 30 162 Q66 124 98 82 Z"/></svg></span></span>`).join('');
+      } else if (che?.classList.contains('m-hq')) {
+        const lech = [[0,0,0],[-2,-2,-3],[2,-3,2],[-3,-4,-2],[3,-5,3],[-1,-6,-2],[2,-7,4]];
+        const chong = lech.map(([dx, dy, r], i) => `<span class="la v-la" style="--k:${i};--dx:${dx}px;--dy:${dy}px;--r:${r}deg"><img alt="" loading="lazy" src="${LATO('vote')}">${DAULUC('vote')}<b>${LAHQ.vote[0]}</b></span>`).join('') + '<span class="v-so" aria-hidden="true">×7</span>';
+        e.innerHTML = `<span class="chong-vote">${chong}</span>` + ds.slice(1).map(la1).join('');
+      } else e.innerHTML = ds.map(la1).join('');
+    });
+  };
+  veCheDo();
+
+  // Chuyển động riêng của ba chế độ: chạy một lần khi cuộn tới và khi rê chuột.
+  if (!giam) {
+    const cheOn = document.querySelector('.che.m-on'), cheNd = document.querySelector('.che.m-nd'), cheHq = document.querySelector('.che.m-hq');
+    const datChay = (el, ham, khoaMs) => {
+      let khoa = 0;
+      const chay1 = () => { const now = performance.now(); if (now < khoa) return; khoa = now + khoaMs; ham(); };
+      if ('IntersectionObserver' in window) {
+        const ob = new IntersectionObserver(ds => { if (ds.some(d => d.isIntersecting)) { ob.disconnect(); chay1(); } }, { threshold: .35 });
+        ob.observe(el);
+      }
+      el.addEventListener('mouseenter', chay1);
+    };
+    let onTrao = false;
+    datChay(cheOn, () => { onTrao = !onTrao; cheOn.classList.remove('trao-1', 'trao-0'); void cheOn.offsetWidth; cheOn.classList.add(onTrao ? 'trao-1' : 'trao-0'); }, 800);
+    datChay(cheNd, () => { cheNd.classList.remove('chay'); void cheNd.offsetWidth; cheNd.classList.add('chay'); }, 1100);
+    cheHq.classList.add('an-cho');
+    datChay(cheHq, () => { cheHq.classList.remove('an-cho', 'chay'); void cheHq.offsetWidth; cheHq.classList.add('chay'); }, 1150);
+  }
+
+  // Xem trước lá bài + bấm để phóng to kèm chức năng.
   $('dauLa').innerHTML = `<span>${DAULUC('vote')}Tác dụng ban ngày</span><span>${DAULUC('baove')}Tác dụng ban đêm</span><span>Không có dấu: đánh là dùng ngay</span>`;
   const ON = ['soi', 'theosoi', 'tientri', 'trom', 'gayroi', 'say', 'matngu', 'hoikin', 'dan', 'thosan', 'chandoi', 'nhanban'], DB = ['linhgac', 'soidau', 'soitri', 'soingu', 'trituc', 'dieutra', 'phepdoi', 'khokhao', 'vachmat', 'gackho', 'vesi'], ND = Object.keys(VIECND);
-  const veDay = b => { $('day').innerHTML = b === 'nd' ? ND.map(v => la(v, VIECND[v])).join('') : b === 'hq' ? Object.keys(LAHQ).map(k => la('hq-' + k, LAHQ[k][2])).join('') : (b === 'db' ? DB : ON).map(v => la(v, VAI[v].viec)).join(''); $('day').scrollLeft = 0; $('dauLa').hidden = b !== 'hq'; };
+  let dsHien = [], dangMo = -1, nutMo = null;
+  const layDs = b => b === 'nd'
+    ? ND.map(v => ({ k: v, ten: VAI[v].ten, mota: VIECND[v], phe: PHE[VAI[v].phe], tom: '', luc: '' }))
+    : b === 'hq'
+      ? Object.keys(LAHQ).map(k => ({ k: 'hq-' + k, ten: LAHQ[k][0], mota: LAHQ[k][2], phe: null, tom: LAHQ[k][1], luc: LAHQ[k][4] || '' }))
+      : (b === 'db' ? DB : ON).map(v => ({ k: v, ten: VAI[v].ten, mota: VAI[v].viec, phe: PHE[VAI[v].phe], tom: '', luc: '' }));
+  const veDay = b => {
+    dsHien = layDs(b);
+    $('day').innerHTML = dsHien.map((x, i) => `<figure><button type="button" class="la-nut" data-i="${i}" aria-label="${x.ten}: xem chức năng">${la1(x.k)}<span class="chu-la">${x.mota}</span></button></figure>`).join('');
+    $('day').scrollLeft = 0; $('dauLa').hidden = b !== 'hq';
+  };
   document.querySelector('.tab').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); veDay(b.dataset.b); };
   veDay('on');
+
+  const dlg = $('xemla'), xlThe = $('xl-the'), xlTen = $('xl-ten'), xlNhan = $('xl-nhan'), xlTom = $('xl-tom'), xlMota = $('xl-mota'), xlSo = $('xl-so');
+  const hienLa = i => {
+    dangMo = (i + dsHien.length) % dsHien.length;
+    const x = dsHien[dangMo], h = x.k.startsWith('hq-') && x.k.slice(3);
+    xlThe.innerHTML = la1(x.k);
+    xlTen.textContent = x.ten;
+    xlMota.textContent = x.mota;
+    xlTom.hidden = !x.tom; xlTom.textContent = x.tom;
+    if (x.phe) { xlNhan.hidden = false; xlNhan.style.color = x.phe[1]; xlNhan.textContent = x.phe[0]; }
+    else if (h) { xlNhan.hidden = false; xlNhan.style.color = ''; xlNhan.innerHTML = x.luc ? `${DAULUC(h)}${x.luc === 'ngay' ? 'Tác dụng ban ngày' : 'Tác dụng ban đêm'}` : 'Đánh là dùng ngay'; }
+    else xlNhan.hidden = true;
+    xlSo.textContent = `${dangMo + 1} / ${dsHien.length}`;
+  };
+  const moLa = (i, nut) => {
+    nutMo = nut || null; hienLa(i);
+    if (!dlg.open) { dlg.showModal(); if (giam) dlg.classList.add('mo'); else requestAnimationFrame(() => dlg.classList.add('mo')); }
+  };
+  const dongLa = () => { if (dlg.open) dlg.close(); };
+  $('day').addEventListener('click', e => { const b = e.target.closest('.la-nut'); if (b) moLa(+b.dataset.i, b); });
+  $('xl-dong').addEventListener('click', dongLa);
+  $('xl-truoc').addEventListener('click', () => hienLa(dangMo - 1));
+  $('xl-sau').addEventListener('click', () => hienLa(dangMo + 1));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dongLa(); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); hienLa(dangMo - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); hienLa(dangMo + 1); } });
+  dlg.addEventListener('close', () => { dlg.classList.remove('mo'); if (nutMo && nutMo.isConnected) nutMo.focus(); });
 
   // Trailer: nút to ở giữa bấm là phát có tiếng.
   $('phat').onclick = () => { $('phat').hidden = true; $('phim').play().catch(() => { $('phat').hidden = false; }); };
