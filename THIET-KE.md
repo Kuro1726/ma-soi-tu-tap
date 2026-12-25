@@ -159,7 +159,7 @@ User gửi ảnh thẻ thật và tự đếm số lá ngày 25/12/2026. Cộng 
 | Pháp Sư Câm | 1 | Đặt trước một người, không được nói cho tới hết sáng đó. Dấu mặt trời | Ảnh thẻ |
 | Lạm Quyền | 3 | Người có lá Vote phải đánh theo ý bạn. Không có lá Vote thì phải cho bạn xem hết bài trên tay. Người bị ép đánh Vote không được rút bù | User kể, bổ sung ngày 25/12/2026 |
 | Thợ Săn | 1 | Đặt trước một người. Người đó thành Thợ Săn và đưa dấu Target cho người khác. Khi Hành Quyết, Target thêm nửa số vote của Thợ Săn, làm tròn xuống. Dấu mặt trời | Ảnh thẻ |
-| Ba Chĩa | 3 | Một người mất 1 lá trên tay, bốc ngẫu nhiên. Lá đó không lật ra cho cả bàn thấy | User kể, bổ sung ngày 25/12/2026 |
+| Ba Chĩa | 3 | Lấy ngẫu nhiên 1 lá trên tay người khác về tay mình. Lá đó không lật ra cho cả bàn thấy | User kể, sửa ngày 25/12/2026 (trước đó ghi nhầm là bỏ lá đó đi) |
 | Sói Trắng | 1 | Đặt giữa hai người ngồi cạnh nhau. Đêm đó ai trong hai người nhận Vuốt Sói thì chết, kể cả Sói. Bảo Vệ vẫn cứu được | User kể |
 | Tu Sĩ | 3 | Đặt trước một người. Không ai tác động được lên người đó cho tới lượt của họ | User kể |
 | Quan Tòa | 1 | Đặt trước một người. Hết ban ngày mà có từ 2 người trở lên bằng vote cao nhất, người đó chọn ai trong số họ bị treo cổ | User kể. Người giữ Quan Tòa cũng nằm trong nhóm hòa thì vẫn được chọn, và được chọn người khác (user chốt) |
@@ -174,7 +174,7 @@ Tôi tự chọn, chờ user xác nhận:
 
 - Mỗi lượt có giờ (10 đến 60 giây, mặc định 20). Hết giờ app đánh hộ một lá ngẫu nhiên. Rớt mạng thì chờ 10 giây rồi đánh hộ.
 - Cướp Trăng: lượt thêm cũng tính là lượt tới của người đó, nên lá Cấm làm mất lượt này và Tu Sĩ hết hạn. Đánh xong không rút bài. Đủ 7 vote trong lượt này thì chết ngay như thường.
-- Ba Chĩa: người bị mất lá không rút bù, và chỉ họ biết đó là lá gì.
+- Ba Chĩa: người bị lấy không rút bù; chỉ họ và người lấy biết đó là lá gì. Người lấy vẫn rút 1 lá cuối lượt như thường (app chọn, thẻ thật chưa rõ).
 - Hết sạch bài trên tay (vì Lạm Quyền, Ba Chĩa) thì tới lượt chỉ rút 1 lá.
 - Tiều Phu, Ba Chĩa và Lạm Quyền không dùng lên chính mình. Các lá đặt khác được đặt trước mặt mình.
 - Người đang có Tu Sĩ cũng không bị chọn để soi hay nhận lá Hiệp Ước.
@@ -197,9 +197,9 @@ Người máy tự chơi 150 ván mỗi ô (số lá theo bộ thật), tỉ l�
 
 | Số người | Cơ bản | Thêm Phản Bội | Thêm Thiên Sứ | Cả hai | Cả hai, tắt luật "Thiên Sứ chết thì Dân thua" |
 |---|---|---|---|---|---|
-| 7 | 29 | 67 | 83 | 81 | 76 |
-| 8 | 57 | 49 | 72 | 60 | 55 |
-| 9 | 43 | 34 | 64 | 54 | 44 |
+| 7 | 23 | 73 | 79 | 78 | 79 |
+| 8 | 59 | 56 | 67 | 57 | 53 |
+| 9 | 41 | 31 | 57 | 57 | 44 |
 
 Bàn 7 và 8 người nghiêng về Sói, bàn 9 người cân hơn. Người máy phe Dân suy luận kém nên người thật chơi sẽ khác.
 

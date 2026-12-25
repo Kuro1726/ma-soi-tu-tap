@@ -19,7 +19,7 @@ const LAHQ = {
   phapsucam: ['Pháp Sư Câm', 'Cấm nói hôm nay', 'Người đó không được nói hết hôm nay.', 'tim', 'ngay'],
   lamquyen: ['Lạm Quyền', 'Ép họ đánh Vote', 'Người có lá Vote phải đánh theo ý bạn. Không có thì bạn được xem bài trên tay họ.', 'tim'],
   thosan: ['Thợ Săn', 'Họ ngắm 1 người', 'Đặt trước một người: họ thành Thợ Săn và ngắm một người khác. Lúc Sói Hú, người bị ngắm thêm nửa số vote của Thợ Săn, làm tròn xuống.', 'do', 'ngay'],
-  bachia: ['Ba Chĩa', 'Họ mất 1 lá', 'Một người mất ngẫu nhiên 1 lá trên tay.', 'tim'],
+  bachia: ['Ba Chĩa', 'Lấy 1 lá của họ', 'Lấy ngẫu nhiên 1 lá trên tay một người về tay mình.', 'tim'],
   soitrang: ['Sói Trắng', 'Đặt giữa 2 người', 'Đặt giữa hai người ngồi cạnh nhau. Đêm nay ai trong hai người nhận Vuốt Sói thì chết, kể cả Sói.', 'dem', 'toi'],
   tusi: ['Tu Sĩ', 'Không ai động vào', 'Không ai tác động lên người đó cho tới lượt của họ.', 'xanh', 'ngay'],
   quantoa: ['Quan Tòa', 'Xử khi hòa vote', 'Lúc Sói Hú mà hòa vote, người giữ lá này chọn ai chết.', 'vang', 'ngay'],

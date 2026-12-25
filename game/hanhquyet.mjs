@@ -115,7 +115,7 @@ export function danh(g, i, l, m, rng) {
     case 'anxa': { const v = g.truoc[a].find(x => LA[x] === 'vote'); go(g, a, v); g.bo.push(v); break; }
     case 'diembao': { const v = g.truoc[a].find(x => LA[x] === 'vote'); go(g, a, v); g.truoc[b].push(v); break; }
     case 'kepharoi': go(g, a, m.l); g.truoc[b].push(m.l); if (LA[m.l] === 'soitrang') g.cap = [b, ben(g, b)]; break;
-    case 'bachia': { const k = Math.floor(rng() * g.tay[a].length), x = g.tay[a].splice(k, 1)[0]; g.bo.push(x); ghi(g, { t: 'matla', i: a }); ghi(g, { t: 'matlagi', i: a, la: LA[x], rieng: [a] }); break; }
+    case 'bachia': { const k = Math.floor(rng() * g.tay[a].length), x = g.tay[a].splice(k, 1)[0]; g.tay[i].push(x); ghi(g, { t: 'matla', i: a, b: i }); ghi(g, { t: 'matlagi', i: a, b: i, la: LA[x], rieng: [a, i] }); break; }
     case 'tientri': g.loai.push(l); bo = false; g.cho = { loai: 'soi', ai: a, chon: conSong(g).filter(j => j !== a && !g.trang[j] && !co(g, j, 'tusi')) }; break;
     case 'lamquyen': {
       const v = g.tay[a].find(x => LA[x] === 'vote'), dich = v === undefined ? [] : nuoc(g, a, 'vote').map(x => x.a);
