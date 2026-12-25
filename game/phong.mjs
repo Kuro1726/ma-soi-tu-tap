@@ -45,9 +45,10 @@ export function loiBo(p) {
 }
 
 // ---------- Vào, ra ----------
-export function vao(p, { tk, ten: t, xa }, now) {
+const MAGOI = /^[a-f0-9]{8}$/;
+export function vao(p, { tk, ten: t, xa, goi }, now) {
   let i = p.nguoi.findIndex(x => x.tk === tk);
-  if (i >= 0) { p.nguoi[i].mat = null; p.nguoi[i].vang = false; tiepTuc(p, now); return i; }
+  if (i >= 0) { p.nguoi[i].mat = null; p.nguoi[i].vang = false; if (typeof goi === 'string' && MAGOI.test(goi) && p.nguoi[i].goi === goi) ; else delete p.nguoi[i].goi; /* rớt mạng rồi vào lại thì cuộc gọi vẫn còn, tải lại trang thì mất */ tiepTuc(p, now); return i; }
   if (p.pha !== 'cho') return 'dangchoi';
   if (p.nguoi.length >= TOI_DA[p.mode]) return 'day';
   t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Khách';
@@ -362,6 +363,7 @@ export function nhan(p, i, m, now, rng) {
   const x = p.nguoi[i], chu = x.id === p.chu, cho = p.pha === 'cho'; p.cham = now;
   if (kia(p) && p.g && kia(p).TIN.includes(m.t) && !['xem', 'ket'].includes(p.pha)) return kia(p).nhan(p, i, m, now, rng);
   switch (m.t) {
+    case 'goi': if (m.s === null && x.goi) { delete x.goi; return 'all'; } if (typeof m.s !== 'string' || !MAGOI.test(m.s) || !duocGoi(p, i)) return null; x.goi = m.s; return 'all';
     case 'xa': if (!cho) return null; x.xa = !!m.xa; return 'all';
     case 'roi': if (!cho) return null; bo(p, i); return 'all';
     case 'may': return chu && cho && themMay(p) ? 'all' : null;
@@ -417,17 +419,29 @@ export function nhan(p, i, m, now, rng) {
 const coXa = p => p.nguoi.some(x => x.xa && !x.may);
 const moChat = (p, i) => !p.tap && coXa(p) && (kia(p) && p.g ? !!kia(p).kenh(p, i) : ['cho', 'ban', 'ket'].includes(p.pha));
 
+// Gọi bằng giọng. Người ở xa ai cũng vào được. Người ngồi ở bàn chỉ một máy (máy làm loa) nối cả bàn, hai máy cạnh nhau là hú.
+const loaCua = p => { const tren = p.nguoi.filter(x => !x.may && !x.xa && !x.mat); return tren.find(x => x.id === p.chu) || tren[0]; };
+const duocGoi = (p, i) => !p.tap && !p.nguoi[i].may && coXa(p) && (p.nguoi[i].xa || loaCua(p) === p.nguoi[i]);
+export const trongGoi = (p, i) => !!p.nguoi[i]?.goi && duocGoi(p, i);
+// Giọng của i có được tới tai j không: theo đúng luật của chat. Đêm và lúc bỏ phiếu im hẳn, kể cả bầy Sói, vì nói thành tiếng là lộ.
+const nghe = (p, i, j) => {
+  if (!moChat(p, i) || biCam(p, i)) return false; if (!p.g || !kia(p)) return true;
+  const k = kia(p).kenh(p, i); return !k.soi && (!k.ma || kia(p).doc(p, j, { i, ma: true }));
+};
+
 // ---------- Những gì một người được thấy ----------
 export function xem(p, i, now) {
-  const d = p.dem, tren = p.nguoi.filter(x => !x.may && !x.xa && !x.mat), loa = tren.find(x => x.id === p.chu) || tren[0];
+  const d = p.dem, loa = loaCua(p);
   const r = {
     t: 'xem', soBan: BAN, now, ma: p.ma, pha: p.pha, toi: i, chu: p.nguoi.findIndex(x => x.id === p.chu), loa: loa ? p.nguoi.indexOf(loa) : -1, tu: p.tu, han: p.han, dung: !!p.dung, d321: GIO.dem321,
-    nguoi: p.nguoi.map((x, j) => ({ id: x.id, ten: x.ten, xa: x.xa, may: x.may, mat: !!x.mat, diem: x.diem, san: !!p.san?.[j], the: p.the?.[j] ?? null, daBo: p.pha === 'phieu' && p.phieu[j] !== null })),
+    nguoi: p.nguoi.map((x, j) => ({ id: x.id, ten: x.ten, xa: x.xa, may: x.may, ...(trongGoi(p, j) ? { goi: x.goi } : {}), mat: !!x.mat, diem: x.diem, san: !!p.san?.[j], the: p.the?.[j] ?? null, daBo: p.pha === 'phieu' && p.phieu[j] !== null })),
     cau: { ...p.cau, phutThat: phut(p) }, mode: p.mode, loi: p.pha === 'cho' ? (kia(p) ? kia(p).loi(p) : loiBo(p)) : null,
     // Người chết nói chuyện ở kênh riêng, hết ván mới lộ ra.
     chat: p.g && kia(p) ? p.chat.filter(x => kia(p).doc(p, i, x)) : p.chat, moChat: moChat(p, i) || (['ngay', 'nban', 'nbien'].includes(p.pha) && coXa(p) && !p.tap), tap: !!p.tap, toiDa: TOI_DA[p.mode], ...(p.pha === 'cho' && p.mode === 'nd' ? { can: ND.canCan(p) } : {})
   };
   if (p.g && kia(p)) { r[p.mode] = kia(p).xem(p, i); r.lucDau = r[p.mode].vai; r.tieng = p.tieng; if (r.hq?.cam || (r.nd && ['nban', 'nbien'].includes(p.pha) && r.nd.cam === i && r.nd.song[i])) r.biCam = true; if (p.pha.startsWith('n') && p.pha !== 'ngay') Object.assign(r, { d321: ND.dem321(p), tre321: ND.tre321(p) }); }
+  if (duocGoi(p, i)) r.duocGoi = true;
+  if (trongGoi(p, i)) r.noi = p.nguoi.filter((x, j) => j !== i && trongGoi(p, j) && nghe(p, i, j)).map(x => x.id);
   if (p.ban) { r.lucDau = p.ban.goc[i]; r.soGiua = p.ban.giua.length; }
   if (d && (p.pha !== 'dem' || d.v[i])) Object.assign(r, { khien: d.khien || [], lat: d.lat || {}, coBua: Object.keys(d.bua || {}).map(Number) }); // khiên, lá ngửa và bùa úp nằm ngay trên bàn, ai mở mắt cũng thấy
   if (biCam(p, i)) r.biCam = true;

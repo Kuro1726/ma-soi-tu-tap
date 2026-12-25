@@ -10,7 +10,7 @@ export class Chay {
   // Máy chủ vừa khởi động lại: ai không còn đường truyền thì tính là rớt mạng, không thì cả bàn ngồi chờ người đã đi mất.
   kiemLai() { if (!this.p) return; P.nangCap(this.p); const co = new Set(this.mt.ds().map(k => k.tk)), now = Date.now(); for (const x of this.p.nguoi) if (!x.may && !x.mat && !co.has(x.tk)) P.matMang(this.p, x.tk, now); }
   async nhan(c, raw) {
-    if (typeof raw !== 'string' || raw.length > 1200) return;
+    if (typeof raw !== 'string' || raw.length > (raw.startsWith('{"t":"tin"') ? 12000 : 1200)) return;
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     const now = Date.now(), loi = ma => c.gui(JSON.stringify({ t: 'loi', ma }));
@@ -26,10 +26,20 @@ export class Chay {
       return this.xong();
     }
     if (!this.p || !c.tk || c.tk === 'cho') return;
+    if (m.t === 'goi' && m.s) { let ds = null; try { ds = await this.mt.ice?.(); } catch {} c.gui(JSON.stringify({ t: 'ice', ds })); if (!this.p || !c.tk) return; }
     const i = this.p.nguoi.findIndex(x => x.tk === c.tk); if (i < 0) return;
+    if (m.t === 'tin') return this.chuyen(i, m);
     const ai = P.nhan(this.p, i, m, now, rng);
     if (m.t === 'roi' && ai) { c.gui('{"t":"daroi"}'); c.tk = null; }
     if (ai) await this.xong(ai === 'toi' ? c.tk : null);
+  }
+  // Lời hẹn nối cuộc gọi: chỉ chuyển giữa hai người đang trong cuộc gọi, không lưu lại.
+  chuyen(i, m) {
+    const p = this.p, a = p.nguoi[i], j = p.nguoi.findIndex(x => x.id === m.den), b = p.nguoi[j];
+    if (j < 0 || j === i || !P.trongGoi(p, i) || !P.trongGoi(p, j) || m.s !== a.goi || m.cua !== b.goi) return;
+    const sd = m.sd && ['offer', 'answer'].includes(m.sd.type) && typeof m.sd.sdp === 'string' ? { type: m.sd.type, sdp: m.sd.sdp } : null; if (!sd && !m.xin) return;
+    const s = JSON.stringify({ t: 'tin', tu: a.id, s: a.goi, cua: b.goi, ...(Number.isInteger(m.n) ? { n: m.n } : {}), ...(sd ? { sd } : { xin: 1 }) });
+    for (const k of this.mt.ds()) if (k.tk === b.tk) k.gui(s);
   }
   async roi(c) {
     const tk = c.tk; c.tk = null;

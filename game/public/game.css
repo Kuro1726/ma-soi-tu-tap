@@ -496,3 +496,11 @@ body:has(.phu) .labay{display:none}
 .tinden p{text-shadow:0 1px 3px #000,0 0 10px #000c}.tinden .nho{color:var(--chu)}
 /* Hình lá chưa tải kịp thì ô lá vẫn đúng khổ để bấm được */
 :is(.ghe,.cho,.ng,.vaihet,.demsoi,.dsla,.chonla,.tapday,.lato) img:not(.anhket){aspect-ratio:auto 2/3;background:#14403a}
+/* Cuộc gọi: nút cạnh ô chat, nhãn ai đang nói nằm đè trên mép khung nên không xô bố cục */
+#gui #mic{flex:none;width:46px;padding:0;display:grid;place-items:center;border-radius:12px}#mic[hidden]{display:none!important}#mic .ic{width:23px;height:23px}
+#mic[data-tt=goi]{color:var(--rieng);border-color:var(--rieng)}#mic[data-tt=mo]{background:#2f8f63;border-color:#6fd6a3;color:#fff}#mic[data-tt=tat]{color:#ff9c86;border-color:#ff9c8677}#mic[data-tt=cam]{opacity:.45}
+#goi{position:absolute;right:10px;top:-15px;z-index:3}#goi[hidden]{display:none}
+#goi button{min-height:30px;padding:2px 12px;display:flex;align-items:center;gap:7px;border-radius:99px;font-size:14.5px;line-height:1.2;background:#0b1c1a;border:1px solid #6fd6a377;color:#e9f4e6;box-shadow:0 3px 10px #0009;position:relative}#goi button::after{content:"";position:absolute;inset:-8px 0}
+#goi .ic{width:15px;height:15px;color:#6fd6a3}#goi b,#goi span{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song{width:9px;height:9px;border-radius:50%;background:#6fd6a3;box-shadow:0 0 0 3px #6fd6a344}
+.dsgoi{min-width:min(280px,70vw)}.dsgoi p{display:flex;justify-content:space-between;gap:16px;margin:8px 0}.dsgoi .hang{margin-top:16px}

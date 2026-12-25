@@ -17,6 +17,13 @@ const boc = ws => ({
   get tk() { return ws.deserializeAttachment()?.tk || null; }, set tk(tk) { ws.serializeAttachment({ ...ws.deserializeAttachment(), tk }); },
   gui(s) { try { ws.send(s); } catch {} }, dong(code, why) { try { ws.close(code, why); } catch {} }, ws
 });
+// Mạng điện thoại hay chặn hai máy nối thẳng nhau, lúc đó tiếng phải đi vòng qua máy trung gian của Cloudflare.
+// Chưa đặt hai khóa TURN_KEY_ID và TURN_KEY_API_TOKEN thì chỉ nối thẳng.
+async function ice(env) {
+  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) return null;
+  const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`, { method: 'POST', headers: { Authorization: `Bearer ${env.TURN_KEY_API_TOKEN}`, 'Content-Type': 'application/json' }, body: '{"ttl":21600}', signal: AbortSignal.timeout(3000) });
+  return r.ok ? (await r.json()).iceServers : null;
+}
 export class Room extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -26,7 +33,7 @@ export class Room extends DurableObject {
   chay(ma) {
     const s = this.ctx.storage; if (this.c) return this.c;
     this.c = new Chay(this.p, {
-      ma: ma || this.p?.ma, ds: () => this.ctx.getWebSockets().filter(w => w.readyState === 1).map(boc),
+      ma: ma || this.p?.ma, ice: () => ice(this.env), ds: () => this.ctx.getWebSockets().filter(w => w.readyState === 1).map(boc),
       luu: p => s.put('phong', p), hen: luc => this.hen(luc), xoa: () => { clearTimeout(this.gio); this.c = null; this.p = null; s.deleteAll(); }
     });
     this.c.kiemLai(); return this.c;

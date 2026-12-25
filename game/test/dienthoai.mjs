@@ -10,7 +10,7 @@ const GOC = process.env.GOC || `http://localhost:${PORT}`; // GOC=https://... đ
 const sv = process.env.GOC ? null : spawn(process.execPath, [fileURLToPath(new URL('../server.mjs', import.meta.url))], { env: { ...process.env, PORT, NHANH: process.env.NHANH || '4' }, stdio: ['ignore', 'pipe', 'inherit'] });
 if (sv) await new Promise(r => sv.stdout.once('data', r));
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f));
-const cr = spawn(exe, ['--headless=new', '--mute-audio', '--remote-debugging-port=' + CDP, '--user-data-dir=' + path.join(ra, 'ho-so-' + LECH), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const cr = spawn(exe, ['--headless=new', '--mute-audio', ...(process.env.MIC ? ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] : []), '--remote-debugging-port=' + CDP, '--user-data-dir=' + path.join(ra, 'ho-so-' + LECH), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const loi = [], t0 = Date.now();
 async function trang(k, hash = '') {
   const t = await (await fetch(`http://127.0.0.1:${CDP}/json/new?about:blank`, { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
