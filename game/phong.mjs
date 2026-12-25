@@ -4,6 +4,7 @@ import ON from '../duyet-luat/one-night.js';
 import * as HQ from './phong-hq.mjs';
 import * as ND from './phong-nd.mjs';
 import { GIO } from './gio.mjs';
+import * as May from './nguoimay-on.mjs';
 const { VAI, ten, boVai, chia, vaiLa, xetThang } = ON;
 
 // Số bản. Máy đang mở bản khác số này sẽ tự tải lại ở phòng chờ. Phải giống BAN trong public/game.js.
@@ -66,9 +67,9 @@ function thuc(p, v) {
 }
 const ghi = (p, vai, chu) => p.dem.nk.push({ vai, chu });
 // Báo riêng cho một người. la: các lá họ được thấy, theo chỗ trên bàn.
-function bao(p, i, chu, la = {}, nghi) {
+function bao(p, i, chu, la = {}) {
   const d = p.dem.v[i]; d.tin.push(chu); Object.assign(d.la, la); p.dem.biet[i].push(chu);
-  if (nghi !== undefined) p.dem.nghi[i] = nghi;
+  Object.assign((p.dem.thay ||= {})[i] ||= {}, la);
 }
 const doi = (p, a, b) => { const lay = x => x[0] === 'n' ? [p.ban.nguoi, +x.slice(1)] : [p.ban.giua, +x.slice(1)], [A, i] = lay(a), [B, j] = lay(b);[A[i], B[j]] = [B[j], A[i]]; };
 const tenDs = (p, a) => a.map(i => T(p, i)).join(', ');
@@ -95,7 +96,7 @@ function vaoBuoc(p, now, rng) {
     else { bao(p, ai[0], 'Bạn chỉ có một mình. Lá Hội Kín kia ở giữa bàn.'); ghi(p, v, `${T(p, ai[0])} không thấy ai cùng hội.`); }
   } else if (v === 'matngu' || v === 'nbmn') {
     const i = ai[0], la = p.ban.nguoi[i].vai;
-    bao(p, i, `Lá của bạn bây giờ là ${ten(la)}.`, { [o(i)]: la }); ghi(p, v === 'nbmn' ? 'nhanban' : v, `${T(p, i)} xem lại lá mình: ${ten(la)}.`);
+    bao(p, i, `Lá của bạn bây giờ là ${ten(la)}.`, { [o(i)]: la }); if (VAI[la].phe !== 'dan') p.dem.doiPhe = { ...p.dem.doiPhe, [i]: la }; ghi(p, v === 'nbmn' ? 'nhanban' : v, `${T(p, i)} xem lại lá mình: ${ten(la)}.`);
   } else d.v[ai[0]].can = v === 'nhanban' ? 'mot' : v;
   for (const i of ai) if (p.nguoi[i].may) mayLam(p, i, rng);
 }
@@ -114,7 +115,7 @@ export function lam(p, i, m) {
     case 'mot': {
       if (!nguoiKhac(m.j)) return false;
       const v = d.nbVai = B.nguoi[m.j].vai; B.nguoi[i].chep = v; x.vai = v; x.can = null;
-      bao(p, i, `${T(p, m.j)} là ${ten(v)}. Bạn trở thành ${ten(v)}.`, { [o(m.j)]: v }, v === 'soi' ? m.j : undefined);
+      bao(p, i, `${T(p, m.j)} là ${ten(v)}. Bạn trở thành ${ten(v)}.`, { [o(m.j)]: v });
       ghi(p, vai, `${toi} xem lá của ${T(p, m.j)} và trở thành ${ten(v)}.`);
       if (['tientri', 'trom', 'gayroi', 'say'].includes(v)) x.can = v;
       else if (v === 'theosoi') thaySoi(p, i, vai);
@@ -127,7 +128,7 @@ export function lam(p, i, m) {
       ghi(p, vai, `${toi} là Sói duy nhất, xem một lá giữa bàn: ${ten(B.giua[m.k].vai)}.`); break;
     case 'tientri':
       if (nguoiKhac(m.j)) {
-        const v = B.nguoi[m.j].vai; bao(p, i, `${T(p, m.j)} là ${ten(v)}.`, { [o(m.j)]: v }, v === 'soi' ? m.j : undefined);
+        const v = B.nguoi[m.j].vai; bao(p, i, `${T(p, m.j)} là ${ten(v)}.`, { [o(m.j)]: v });
         ghi(p, vai, `${toi} xem lá của ${T(p, m.j)}: ${ten(v)}.`);
       } else if (Array.isArray(m.ks) && m.ks.length === 2 && m.ks.every(giua) && m.ks[0] !== m.ks[1]) {
         const v = m.ks.map(k => B.giua[k].vai); bao(p, i, `Hai lá giữa bàn là ${v.map(ten).join(' và ')}.`, { [og(m.ks[0])]: v[0], [og(m.ks[1])]: v[1] });
@@ -137,12 +138,12 @@ export function lam(p, i, m) {
     case 'trom': {
       if (!nguoiKhac(m.j)) return false;
       doi(p, o(i), o(m.j)); const v = B.nguoi[i].vai;
-      bao(p, i, `Bạn đổi lá với ${T(p, m.j)}. Lá mới của bạn là ${ten(v)}.`, { [o(i)]: v }); d.doiPhe = { ...d.doiPhe, [i]: v };
+      bao(p, i, `Bạn đổi lá với ${T(p, m.j)}. Lá mới của bạn là ${ten(v)}.`, { [o(i)]: v }); d.thay[i][o(m.j)] = v; d.doiPhe = { ...d.doiPhe, [i]: v };
       ghi(p, vai, `${toi} đổi lá với ${T(p, m.j)} và nhận ${ten(v)}.`); break;
     }
     case 'gayroi':
       if (!nguoiKhac(m.a) || !nguoiKhac(m.b) || m.a === m.b) return false;
-      doi(p, o(m.a), o(m.b)); bao(p, i, `Bạn đã tráo lá của ${T(p, m.a)} và ${T(p, m.b)}.`); ghi(p, vai, `${toi} tráo lá của ${T(p, m.a)} và ${T(p, m.b)}.`); break;
+      doi(p, o(m.a), o(m.b)); (d.trao ||= {})[i] = [m.a, m.b]; bao(p, i, `Bạn đã tráo lá của ${T(p, m.a)} và ${T(p, m.b)}.`); ghi(p, vai, `${toi} tráo lá của ${T(p, m.a)} và ${T(p, m.b)}.`); break;
     case 'say':
       if (!giua(m.k)) return false;
       doi(p, o(i), og(m.k)); bao(p, i, 'Bạn đã đổi lá với một lá giữa bàn. Bạn không biết lá mới là gì.');
@@ -166,34 +167,23 @@ function batDau(p, now, rng) {
   if (kia(p)) return kia(p).batDau(p, now, rng);
   if (loiBo(p)) return false;
   p.ban = chia(p.cau.bo, p.nguoi.length, rng);
-  Object.assign(p, { pha: 'xem', tu: now, han: now + GIO.xem, san: p.nguoi.map(x => x.may), the: p.nguoi.map(() => null), phieu: null, kq: null, dung: false, chat: [], lich: [], dem: null });
+  Object.assign(p, { pha: 'xem', tu: now, han: now + GIO.xem, san: p.nguoi.map(x => x.may), the: p.nguoi.map(() => null), phieu: null, kq: null, dung: false, chat: [], lich: [], dem: null, khai: {} });
   return true;
 }
 function vaoDem(p, now, rng) {
   const bo = [...p.ban.goc, ...p.ban.giua.map(l => l.vai)];
   p.pha = 'dem';
-  p.dem = { buoc: ['mo', ...THU_TU.filter(v => v === 'nbmn' ? bo.includes('nhanban') && bo.includes('matngu') : bo.includes(v))], k: 0, nbVai: null, nk: [], v: {}, biet: p.nguoi.map(() => []), nghi: {}, doiPhe: {} };
+  p.dem = { buoc: ['mo', ...THU_TU.filter(v => v === 'nbmn' ? bo.includes('nhanban') && bo.includes('matngu') : bo.includes(v))], k: 0, nbVai: null, nk: [], v: {}, biet: p.nguoi.map(() => []), thay: {}, doiPhe: {} };
   vaoBuoc(p, now, rng);
 }
 function vaoBan(p, now, rng) {
   Object.assign(p, { pha: 'ban', tu: now, han: now + phut(p) * 60000, san: p.nguoi.map(x => x.may) });
   // Người máy tự khai: phe Dân nói thật, phe Sói giả làm người khác.
-  p.lich = p.nguoi.flatMap((x, i) => {
-    if (!x.may) return [];
-    const g = p.ban.goc[i], nay = p.dem.doiPhe[i] || (g === 'nhanban' ? p.dem.nbVai : g), xau = VAI[nay].phe !== 'dan';
-    const the = xau ? chon(['dan', 'dan', ...p.cau.bo.filter(v => VAI[v].phe === 'dan' && v !== 'nhanban')], rng) : g;
-    const tin = xau ? '' : ' ' + p.dem.biet[i].filter(t => !t.startsWith('Lát nữa')).join(' ').replace(/Bạn/g, 'Tôi').replace(/bạn/g, 'tôi');
-    return [{ luc: now + 9000 + rng() * 25000, i, the, chu: `Tôi là ${ten(the)}.${tin}`.trim() }];
-  }).sort((a, b) => a.luc - b.luc);
+  p.lich = p.nguoi.flatMap((x, i) => x.may ? [{ luc: now + 9000 + rng() * 25000, ...May.khai(p, i, rng) }] : []).sort((a, b) => a.luc - b.luc); // phe Dân nói thật, phe Sói bịa
 }
 function vaoPhieu(p, now, rng) {
   Object.assign(p, { pha: 'phieu', tu: now, han: now + GIO.dem321 + GIO.phieu, phieu: p.nguoi.map(() => null), lich: [] });
-  p.nguoi.forEach((x, i) => {
-    if (!x.may) return;
-    const soi = p.dem.nghi, g = p.ban.goc[i], phe = VAI[p.dem.doiPhe[i] || g].phe;
-    const toCao = Object.entries(soi).filter(([k, j]) => p.nguoi[k].may && VAI[p.ban.goc[k]].phe === 'dan' && j !== i).map(e => e[1]);
-    p.phieu[i] = phe === 'dan' && soi[i] !== undefined ? soi[i] : phe === 'dan' && toCao.length && rng() < .75 ? chon(toCao, rng) : chon(khac(p, i), rng);
-  });
+  p.nguoi.forEach((x, i) => { if (x.may) p.phieu[i] = May.bau(p, i, rng); });
 }
 function vaoKet(p, now) {
   const cuoi = p.ban.nguoi.map(vaiLa), r = xetThang(cuoi, p.phieu);
@@ -237,7 +227,7 @@ export function tick(p, now, rng) {
     const c = p.nguoi.find(x => x.id === p.chu);
     if (c?.mat && c.mat + GIO.doiChu <= now) { const m = p.nguoi.find(x => !x.may && !x.mat); if (m) { p.chu = m.id; continue; } }
     if (p.pha === 'dem' && !p.dung && p.nguoi.some(x => x.mat && !x.vang && x.mat + GIO.matMang <= now)) { dungLai(p); continue; }
-    if (!kia(p) && p.lich?.length && p.lich[0].luc <= now) { const l = p.lich.shift(); p.the[l.i] = l.the; p.chat.push({ i: l.i, ten: T(p, l.i), chu: l.chu }); continue; }
+    if (!kia(p) && p.lich?.length && p.lich[0].luc <= now) { const l = p.lich.shift(); p.the[l.i] = l.the; (p.khai ||= {})[l.i] = { the: l.the, bao: l.bao || {} }; p.chat.push({ i: l.i, ten: T(p, l.i), chu: l.chu }); continue; }
     if (kia(p) && p.g && kia(p).moc(p) <= now) { kia(p).toiGio(p, now, rng); continue; }
     if (p.han && p.han <= now) {
       const d = p.dem;
@@ -308,7 +298,7 @@ export function nhan(p, i, m, now, rng) {
     case 'chat': {
       const t = typeof m.chu === 'string' ? m.chu.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
       if (!t || !moChat(p, i)) return null;
-      p.chat.push({ i, ten: x.ten, chu: t, ...(p.g && kia(p) ? kia(p).kenh(p, i) : {}) }); if (p.chat.length > 60) p.chat.shift(); return 'all';
+      p.chat.push({ i, ten: x.ten, chu: t, ...(p.g && kia(p) ? kia(p).kenh(p, i) : {}) }); if (p.pha === 'ban') May.nghe(p, i, t); if (p.chat.length > 60) p.chat.shift(); return 'all';
     }
   }
   return null;

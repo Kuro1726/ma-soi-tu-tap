@@ -195,6 +195,8 @@ Người máy xét mọi khả năng ai là Sói rồi cập nhật theo lá đ�
 | Hành Quyết (toàn máy) | 5 / 6 / 7 / 8 / 9 | 85 / 74 / 63 / 90 / 84 | 67 / 49 / 29 / 69 / 49 |
 | Nhiều Đêm (có vài người bấm bừa) | 6-7 / 8-10 / 11-15 | 67 / 67 / 79 | 60 / 54 / 44 |
 
+One Night (một người bấm bừa, còn lại là máy), tỉ lệ bắt được Sói: 4 đến 6 người từ 36-41% lên 44-50%, 7 người trở lên gần như cũ (37-45%). Trước đó người máy tin lời tố cáo bằng cách nhìn lá thật của người tố; nay chỉ dùng điều thấy trong đêm, vai mọi người nhận và lời nói (`nguoimay-on.mjs`), kể cả câu người thật gõ như "Tấm là Sói".
+
 Số này để chỉnh người máy, chưa phải cân bằng khi toàn người thật chơi. Có số lá thật của Hành Quyết thì đo lại bằng `node test/hanhquyet.mjs 600`.
 
 ## Chờ user trả lời (ghi đêm 25/12/2026)
