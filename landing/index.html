@@ -161,15 +161,15 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
 {
   const $ = i => document.getElementById(i);
   // Cảnh nền: các lớp đã vẽ sẵn (game/tools/ve-nen.mjs) ghép lên một canvas, chỉ vẽ lại lúc chuyển cảnh nên cuộn không tốn gì.
-  const cv = $('canh'), x = cv.getContext('2d', { alpha: false }), LOP = ['chieu', 'dem', 'sang', 'trang', 'nui', 'soi', 'mat', 'rung', 'den0', 'den1', 'den2', 'den3', 'den4', 'trai', 'phai'];
+  const cv = $('canh'), x = cv.getContext('2d', { alpha: false }), LOP = ['chieu', 'dem', 'sang', 'trang', 'nui', 'soi', 'mat', 'con', 'rung', 'den0', 'den1', 'den2', 'den3', 'den4', 'trai', 'phai'];
   // Mỗi cảnh ghi các lớp khác mặc định: [mờ, dịch ngang, dịch dọc], tính theo bề ngang cảnh.
   const AN = [0, 0, .7], NGOAI = { trai: [1, -.34, 0], phai: [1, .34, 0] }, DEM = { dem: [1, 0, 0], den0: [0, 0, 0], den1: [0, 0, 0], den2: [0, 0, 0], den3: [0, 0, 0], den4: [0, 0, 0] };
-  const CANH = { chieu: { ...NGOAI, trang: [1, 0, .74] }, dem: DEM, soi: { ...DEM, soi: [1, 0, 0], mat: [1, 0, 0] }, sang: { ...NGOAI, sang: [1, 0, 0], trang: [0, 0, -.55] } };
-  const dich = (c, l) => CANH[c][l] || (l === 'dem' || l === 'sang' ? [0, 0, 0] : l === 'soi' || l === 'mat' ? AN : [1, 0, 0]);
-  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches, HOP = HOPNEN, hinh = {}, lop = {}; let canh = 'chieu', chay = 0, bo = '', k = 1, W = 0, H = 0, chop = 0;
+  const CANH = { chieu: { ...NGOAI, trang: [1, 0, .74] }, dem: DEM, soi: { ...DEM, soi: [1, 0, 0], mat: [1, 0, 0], con: [1, 0, 0] }, sang: { ...NGOAI, sang: [1, 0, 0], trang: [0, 0, -.55] } };
+  const dich = (c, l) => CANH[c][l] || (l === 'dem' || l === 'sang' ? [0, 0, 0] : ['soi', 'mat', 'con'].includes(l) ? AN : [1, 0, 0]);
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches, HOP = HOPNEN, hinh = {}, lop = {}; let canh = 'chieu', chay = 0, bo = '', k = 1, W = 0, H = 0, chop = 0, nhinX = 0, nhinY = 0, toiX = 0, toiY = 0;
   const ve = () => {
     const R = Math.max(W * 1.08, H * .5625), X = (W - R) / 2, Y = (H - R * 16 / 9) / 2;
-    for (const l of LOP) { const [o, dx, dy] = lop[l].nay, h = hinh[l]; if (o < .01 || !h || (l === 'mat' && chop)) continue; const [a, b, r, c] = HOP[bo][l]; x.globalAlpha = o; x.drawImage(h, X + (a + dx) * R, Y + (b + dy) * R, r * R, c * R); }
+    for (const l of LOP) { let [o, dx, dy] = lop[l].nay; const h = hinh[l], mat = l === 'mat' || l === 'con'; if (o < .01 || !h || (mat && chop)) continue; if (l === 'con') { dx += nhinX * .024; dy += nhinY * .006; } const [a, b, r, c] = HOP[bo][l]; x.globalAlpha = o; x.drawImage(h, X + (a + dx) * R, Y + (b + dy) * R, r * R, c * R); }
     x.globalAlpha = .3; x.save(); x.translate(W / 2, H * .42); x.scale(W * .7071, H * .8202); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, '#040c0b88'); g.addColorStop(.74, '#040c0be6'); g.addColorStop(1, '#020808'); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); x.globalAlpha = 1;
   };
   const em = t => 1 - (1 - t) ** 3, buoc = t => {
@@ -179,7 +179,7 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   };
   const doi = c => {
     canh = c; const t = performance.now();
-    LOP.forEach(l => { const v = lop[l] ||= { nay: dich(c, l) }, den = i => l.startsWith('den') && DEM[l] && c !== 'chieu' && c !== 'sang' ? i : 0; v.goc = v.nay; v.den = dich(c, l); v.tu = t + (l.startsWith('den') ? den(+l[3] * 350 + 200) : l === 'mat' && c === 'soi' ? 1000 : 0); v.dai = giam ? 1 : l.startsWith('den') ? 400 : l === 'mat' ? 500 : 1500; if (giam) v.tu = t - 2; });
+    LOP.forEach(l => { const v = lop[l] ||= { nay: dich(c, l) }, den = i => l.startsWith('den') && DEM[l] && c !== 'chieu' && c !== 'sang' ? i : 0; v.goc = v.nay; v.den = dich(c, l); v.tu = t + (l.startsWith('den') ? den(+l[3] * 350 + 200) : (l === 'mat' || l === 'con') && c === 'soi' ? 1000 : 0); v.dai = giam ? 1 : l.startsWith('den') ? 400 : l === 'mat' || l === 'con' ? 500 : 1500; if (giam) v.tu = t - 2; });
     if (W && !chay) chay = requestAnimationFrame(buoc);
   };
   const nap = async b => {
@@ -192,7 +192,13 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
     cv.width = Math.round(w * k); cv.height = Math.round(h * k); x.setTransform(cv.width / w, 0, 0, cv.height / h, 0, 0); const b = h / w <= .9 ? 'd' : 'm'; if (b !== bo) { bo = b; for (const l of LOP) { hinh[l]?.close(); delete hinh[l]; } nap(b).catch(() => {}); } else if (HOP[bo]) ve();
   };
   doi('chieu'); co(); addEventListener('resize', co);
-  if (!giam) setInterval(() => { if (canh === 'soi' && !chay && !document.hidden) { chop = 1; ve(); setTimeout(() => { chop = 0; if (!chay) ve(); }, 140); } }, 5200); // Sói chớp mắt
+  // Mắt Sói liếc theo chuột, thỉnh thoảng chớp. Không có chuột thì mỗi lần chớp xong liếc sang chỗ khác.
+  let liec = 0; const theo = () => { const a = toiX - nhinX, b = toiY - nhinY; nhinX += a * .16; nhinY += b * .16; if (!chay) ve(); liec = Math.abs(a) + Math.abs(b) > .01 && canh === 'soi' ? requestAnimationFrame(theo) : 0; };
+  const nhinToi = (a, b) => { toiX = a; toiY = b; if (canh === 'soi' && !liec && !document.hidden) liec = requestAnimationFrame(theo); };
+  if (!giam) {
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') nhinToi(e.clientX / W * 2 - 1, e.clientY / H * 2 - 1); }, { passive: true });
+    setInterval(() => { if (canh !== 'soi' || chay || document.hidden) return; chop = 1; ve(); setTimeout(() => { chop = 0; if (!chay) ve(); if (!matchMedia('(hover:hover)').matches) nhinToi(Math.random() * 2 - 1, Math.random() * 2 - 1); }, 140); }, 5200);
+  }
   const nhin = new IntersectionObserver(ds => { for (const d of ds) if (d.isIntersecting && d.target.dataset.c !== canh) doi(d.target.dataset.c); }, { rootMargin: '-45% 0px -45% 0px' });
   document.querySelectorAll('[data-c]').forEach(e => nhin.observe(e));
 
