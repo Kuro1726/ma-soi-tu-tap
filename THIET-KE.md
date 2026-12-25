@@ -299,4 +299,4 @@ Trang bấm chọn: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã ngu�
 Còn chờ:
 
 - Thử trên điện thoại: giao diện, chuông tới lượt, mã QR.
-- Tranh 20 lá vẽ thêm (10 lá đợt trước, 9 lá của vai mới, Cướp Trăng).
+- Landing page: bản mẫu ở `landing/`, chờ user duyệt, chưa đưa lên link chơi. Trang dùng lại `ve.js`, `canh.css`, `bai.js`, `bai-hq.js`, `la/` của `game/public`. Ảnh màn hình chụp bằng `CHE=hq|nd|on node tools/chup-landing.mjs`.
