@@ -27,6 +27,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
       case 'chet': return `${i} ${{ dem: 'chết trong đêm', yeu: 'chết theo người yêu', ban: 'bị Thợ Săn bắn', treo: 'bị treo cổ' }[x.vi]}${vai}.`;
       case 'ban': return a ? `Thợ Săn ${i} ngắm ${a}.` : `Thợ Săn ${i} không bắn ai.`;
       case 'phieu': { const m = {}; x.phieu.forEach((j, k) => { if (j !== null) (m[j] ||= []).push(k === toi() ? 'Bạn' : esc(xemV().nguoi[k].ten)); }); return Object.entries(m).sort((p, q) => q[1].length - p[1].length).map(([j, k]) => +j < 0 ? `${ds(k)} bỏ qua.` : `${ds(k)} chỉ ${t2(+j)}.`).join(' '); }
+      case 'lai': return `Hòa phiếu: ${ds(x.ds.map(t2))}. Bỏ phiếu lại.`; case 'cungchet': return 'Hòa phiếu, cùng bị treo cổ.';
       case 'khongtreo': return { hoa: 'Hòa phiếu, không ai bị treo.', khong: 'Không ai bị treo.', tha: 'Cả làng tha.' }[x.vi];
       case 'xu': return `Xử ${a}: ${x.treo} treo, ${x.tha} tha.`; case 'noi': return `${i}: “Tôi soi ${a}, ra ${x.ra === 'soi' ? 'Ma Sói' : 'người tốt'}.”`;
       case 'cap': return `${x.i === toi() ? 'Bạn' : 'Cupid'} ghép ${a} và ${t2(x.b)}.`; case 'yeu': return x.i === toi() ? `Người yêu: ${a}.` : '';
@@ -42,7 +43,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
 
   function phuLop() {
     const G = g(), V = xemV();
-    if (dangGiu()) return ['ndphu', `<div class="phu tren"><p class="lon">${ten(G.vai)}</p><p>${VIEC[G.vai]}</p>${G.dong.length ? `<p>Đồng bọn: ${ds(G.dong.map(T))}.</p>` : ''}${G.yeu !== null ? `<p class="rieng">Người yêu: ${t2(G.yeu)}.</p>` : ''}${G.thuoc ? `<p class="rieng">Cứu: ${G.thuoc.cuu ? 'còn' : 'hết'} · Độc: ${G.thuoc.doc ? 'còn' : 'hết'}</p>` : ''}${G.nk.filter(x => x.rieng?.includes(toi()) && !['yeu', 'nghi'].includes(x.t)).slice(-7).map(x => `<p class="rieng">${chu(x)}</p>`).join('')}</div>`];
+    if (dangGiu()) return ['ndphu', `<div class="phu tren"><p class="lon">${ten(G.vai)}</p><p>${VIEC[G.vai]}</p>${G.dong.length ? `<p>Đồng bọn: ${ds(G.dong.map(T))}.</p>` : ''}${G.yeu !== null ? `<p class="rieng">Người yêu: ${t2(G.yeu)}${G.yeuVai ? ` (${ten(G.yeuVai)})` : ''}.</p>` : ''}${G.thuoc ? `<p class="rieng">Cứu: ${G.thuoc.cuu ? 'còn' : 'hết'} · Độc: ${G.thuoc.doc ? 'còn' : 'hết'}</p>` : ''}${G.nk.filter(x => x.rieng?.includes(toi()) && !['yeu', 'nghi'].includes(x.t)).slice(-7).map(x => `<p class="rieng">${chu(x)}</p>`).join('')}</div>`];
     if (hang.length) return ['ndphu', `<div class="phu tren tinhq">${hang[0].tin.map(x => `<p class="${hang[0].tin.length < 4 ? 'lon' : ''}">${x}</p>`).join('')}${hang[0].them ? `<p class="nho">${hang[0].them}</p>` : ''}${nut('ndtin', hang[0].rieng ? 'Đã hiểu' : 'Tiếp', 'class="chinh"')}</div>`];
     if (moSo) return ['ndphu', `<div class="phu duoi so"><h2>Nhật ký</h2><p class="nho">${boVai(G.bo)}.</p><div class="dsnk">${kin().map(dong).reverse().join('')}</div>${nut('ndso', 'Đóng')}</div>`];
     if (moThe()) return ['ndphu', `<div class="phu duoi"><h2>Bạn nhận là ai?</h2><div class="the">${Object.entries(G.bo).map(([v, k]) => nut('the', `<i class="${mau(v)}"></i>${ten(v)}${k > 1 ? ` ×${k}` : ''}`, `data-x="${v}" aria-pressed="${V.nguoi[toi()].the === v}"`)).join('')}</div>${nut('mothe', 'Đóng')}</div>`];
@@ -57,7 +58,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
     const G = g(), b = G.buoc, x = G.viec, mo = b.vai === 'mo';
     if (chet()) return [nhac(mo ? `Đêm ${G.dem}` : b.doan === 'goi' ? `${THUC[b.vai]} thức` : `Đêm ${G.dem}`, 'Bạn đã chết · Chỉ xem, đừng nói.'), ['ndluoi', luoi()], so(), phuLop()];
     if (!x) return [['dem', `<div class="dem"><p class="lon">${mo ? 'Cả làng nhắm mắt' : `${THUC[b.vai]} ${b.doan === 'goi' ? 'mở mắt' : 'nhắm mắt'}`}</p><p class="nho">${mo ? `${G.dem > 1 ? tinNgay() + ' ' : ''}Nghe gọi vai mới mở mắt.` : 'Không phải bạn.'}</p></div>`], phuLop()];
-    const c = x.can, lo = x.vai === 'soi' ? Object.fromEntries([toi(), ...G.dong].map(j => [j, 'soi'])) : {}, tin = x.tin.map(t => t.t === 'cap' ? `Người yêu: ${t2(t.a)}. Một người chết, người kia chết theo.` : `${T(t.a)} ${t.ra === 'soi' ? 'là Ma Sói' : 'không phải Sói'}.`);
+    const c = x.can, lo = x.vai === 'soi' ? Object.fromEntries([toi(), ...G.dong].map(j => [j, 'soi'])) : {}, tin = x.tin.map(t => t.t === 'cap' ? `Người yêu: ${t2(t.a)}${t.vai ? ` (${ten(t.vai)})` : ''}. Một người chết, người kia chết theo.` : `${T(t.a)} ${t.ra === 'soi' ? 'là Ma Sói' : 'không phải Sói'}.`);
     if (x.vai === 'soi') {
       chon = x.chon?.[toi()] === undefined ? [] : [x.chon[toi()]]; const ai = j => Object.entries(x.chon || {}).filter(([, y]) => y === j).map(([k]) => T(+k)), song = G.dong.filter(j => G.song[j]);
       return [nhac(c ? 'Cắn ai?' : 'Đêm đầu không cắn', c ? (song.length ? 'Cả bầy chọn cùng 1 người.' : 'Chạm để chọn.') : song.length ? `Đồng bọn: ${ds(song.map(T))}.` : 'Bạn là Sói duy nhất.'), ['ndluoi', luoi({ duoc: c ? x.duoc : null, lo, phu: j => { const a = ai(j); return a.length ? `<small class="soi">${a.length > 1 ? a.length + ' Sói' : a[0]}</small>` : ''; } })], phuLop()];
@@ -80,7 +81,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
   function vPhieu() {
     const V = xemV(), G = g(); if (V.now + (Date.now() - nhanLuc) < V.tu + V.d321) return [['321', '<div class="dem321"><p class="lon">Cùng chỉ tay</p><p class="so" id="so3"></p></div>']];
     chon = G.phieuToi === null || G.phieuToi < 0 ? [] : [G.phieuToi]; const song = G.song.filter(Boolean).length, da = G.daBo.filter((x, j) => x && G.song[j]).length;
-    return [nhac(chet() ? 'Đang bỏ phiếu' : 'Bạn chỉ ai?', `${da}/${song} đã chọn`), ['ndluoi', luoi({ duoc: chet() ? null : G.song.map((s, j) => s && j !== toi() ? j : -1).filter(j => j >= 0), phu: j => G.daBo[j] ? '<small class="dan">đã chọn</small>' : '' })], !chet() && ['ndnut', `<div class="hang">${nut('ndkhong', 'Không treo ai', `aria-pressed="${G.phieuToi === -1}"`)}</div>`], phuLop()];
+    return [nhac(chet() ? 'Đang bỏ phiếu' : G.lai ? 'Hòa phiếu, chỉ lại' : 'Bạn chỉ ai?', `${da}/${song} đã chọn`), ['ndluoi', luoi({ duoc: chet() ? null : G.duocChi, phu: j => G.daBo[j] ? '<small class="dan">đã chọn</small>' : '' })], !chet() && ['ndnut', `<div class="hang">${nut('ndkhong', 'Không treo ai', `aria-pressed="${G.phieuToi === -1}"`)}</div>`], phuLop()];
   }
   function vBien() {
     const G = g(), la = G.bi === toi();
@@ -104,7 +105,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
   }
 
   // ---------- Phòng chờ ----------
-  const LUAT = [['loVai', 'Lộ vai khi chết'], ['demDau', 'Đêm đầu có người chết'], ['tuBaoVe', 'Bảo Vệ tự cứu mình'], ['bienHo', 'Biện hộ trước khi treo']];
+  const LUAT = [['loVai', 'Lộ vai khi chết'], ['demDau', 'Đêm đầu có người chết'], ['tuBaoVe', 'Bảo Vệ tự cứu mình'], ['bienHo', 'Biện hộ trước khi treo'], ['bietVai', 'Người yêu biết vai của nhau']], HOA = { khong: 'Không treo ai', lai: 'Bỏ phiếu lại', chet: 'Cùng chết' };
   function luat() {
     const V = xemV(), c = V.cau.nd, chu = laChu(), n = V.nguoi.length, dan = n - c.soi - c.vai.length, kh = chu ? '' : 'disabled';
     return `<div class="tam bobai"><div class="dauBo"><h2>Bộ vai</h2><b class="${V.loi ? 'soi' : 'dan'}">${dan < 0 ? `thừa ${-dan}` : `${n} người`}</b></div>
@@ -113,7 +114,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
       <div class="luoi nd">${DB.map(v => `<button class="o ${mau(v)}" data-l="ndvai" data-x="${v}" aria-pressed="${c.vai.includes(v)}"><img alt="" src="${TRANH[v]}"><span>${ten(v)}</span></button>`).join('')}<button class="o dan soluong" data-l="ndvai" data-x="dan" aria-pressed="${dan > 0}"><img alt="" src="${TRANH.dan}"><span>${Math.max(0, dan)} Dân Làng</span></button></div>
       ${chu ? `<div class="hang">${nut('ndgoiy', 'Bộ gợi ý', `aria-pressed="${c.tuDong}"`)}</div>` : ''}</div>`;
   }
-  const luatNha = () => { const c = xemV().cau.nd, k = laChu() ? '' : 'disabled'; return `<div class="tam"><h2>Luật bàn</h2><div class="congtac">${LUAT.map(([l, t]) => `<button role="switch" aria-checked="${c[l]}" data-l="ndluat" data-x="${l}" ${k}><span>${t}</span><i></i></button>`).join('')}</div>${laChu() ? `<h2 class="mucNho">Thời gian bàn</h2><div class="the">${[0, 1, 2, 3, 5, 7].map(f => nut('ndphut', f ? f + 'p' : 'Tự động', `data-x="${f}" aria-pressed="${c.phut === f}"`)).join('')}</div>` : ''}</div>`; };
+  const luatNha = () => { const c = xemV().cau.nd, k = laChu() ? '' : 'disabled'; return `<div class="tam"><h2>Luật bàn</h2><div class="congtac">${LUAT.map(([l, t]) => `<button role="switch" aria-checked="${c[l]}" data-l="ndluat" data-x="${l}" ${k}><span>${t}</span><i></i></button>`).join('')}</div><h2 class="mucNho">Hòa phiếu thì</h2><div class="the deu">${Object.entries(HOA).map(([l, t]) => nut('ndhoa', t, `data-x="${l}" aria-pressed="${(c.hoa || 'khong') === l}" ${k}`)).join('')}</div>${laChu() ? `<h2 class="mucNho">Thời gian bàn</h2><div class="the">${[0, 1, 2, 3, 5, 7].map(f => nut('ndphut', f ? f + 'p' : 'Tự động', `data-x="${f}" aria-pressed="${c.phut === f}"`)).join('')}</div>` : ''}</div>`; };
   const loiVai = () => { const G = g(); return !dangGiu() ? 'Giữ tay lên lá để xem.' : (G.dong.length ? `Đồng bọn: ${ds(G.dong.map(T))}. ` : '') + VIEC[G.vai]; };
 
   // ---------- Tin mới tới ----------
@@ -132,7 +133,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
     ndchon: d => { const V = xemV(), j = +d.x, c = g().viec?.can; if (V.pha === 'nphieu') return gui({ t: 'phieu', j }); if (c === 'soi') return gui({ t: 'lam', a: j }); chon = chon.includes(j) ? chon.filter(x => x !== j) : c === 'cupid' ? [...chon.slice(-1), j] : [j]; ve(); },
     ndlam: () => gui({ t: 'lam', a: chon[0], b: chon[1] }), ndboqua: () => gui({ t: 'lam', boQua: true }), ndcuu: () => gui({ t: 'lam', cuu: true }), ndkhong: () => gui({ t: 'phieu', j: -1 }), ndxu: d => gui({ t: 'xu', treo: d.x === '1' }),
     ndso: () => { moSo = !moSo; ve(); }, ndtin: () => { hang.shift(); ve(); }, ndsoi: d => gui({ t: 'nd', soi: +d.x }), ndvai: d => { docVai = d.x; if (laChu() && d.x !== 'dan') gui({ t: 'nd', vai: d.x }); ve(); }, ndgoiy: () => gui({ t: 'nd', goiY: true }),
-    ndluat: d => gui({ t: 'nd', [d.x]: !xemV().cau.nd[d.x] }), ndphut: d => gui({ t: 'nd', phut: +d.x })
+    ndluat: d => gui({ t: 'nd', [d.x]: !xemV().cau.nd[d.x] }), ndhoa: d => gui({ t: 'nd', hoa: d.x }), ndphut: d => gui({ t: 'nd', phut: +d.x })
   };
   return { ndem: vDem, nban: vBan, nphieu: vPhieu, nbien: vBien, nxu: vXu, nthosan: vThoSan, vKet, luat, luatNha, loiVai, nhan, LAM };
 };

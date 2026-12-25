@@ -158,7 +158,7 @@ function rot(w) { if (w !== M.ws) return; M.ws = null; w.onclose = null; try { w
 const gui = m => { if (M.ws?.readyState === 1) M.ws.send(JSON.stringify(m)); else bao('Đang nối lại mạng, chờ một chút.'); };
 addEventListener('visibilitychange', () => { chinhNen(); if (document.hidden) return; giuSang(); if (M.ma && M.ws?.readyState !== 1) { M.thu = 0; clearTimeout(M.re); if (M.ws) { M.ws.onclose = null; M.ws.close(); } noiMang(); } });
 // Trang mở từ trước lần cập nhật thì tự tải lại một lần, chỉ ở phòng chờ. Đổi giao diện hay luật thì tăng số này cùng lúc với BAN trong phong.mjs.
-const BAN = '7';
+const BAN = '8';
 function canTaiLai(m) {
   if (!m.soBan || m.soBan === BAN || m.pha !== 'cho') return false;
   try { if (sessionStorage.getItem('ban') === m.soBan) return false; sessionStorage.setItem('ban', m.soBan); } catch { return false; }
@@ -240,9 +240,9 @@ const laChu = () => V.chu === V.toi, laHQ = () => V?.mode === 'hq', laND = () =>
 const hq = taoHQ({ $, esc, nut, gui, ve, bao, laLon, laChu, keu, xemV: () => V, dangGiu: () => he, daGiu: () => daHe });
 const nd = taoND({ esc, nut, gui, ve, xemV: () => V, dangGiu: () => he, laChu, ten, mau, moThe: () => moThe });
 const MODES = [
-  ['on', 'One Night', '3-10 người · 10 phút', 'la/tientri.webp'],
-  ['nd', 'Nhiều Đêm', '6-15 người · 25 phút', 'la/soi.webp'],
-  ['hq', 'Hành Quyết', '5-9 người · 25 phút', 'la/hq-vote.webp']
+  ['on', 'One Night', '3-10 người\n10 phút', 'la/tientri.webp'],
+  ['nd', 'Nhiều Đêm', '6-15 người\n25 phút', 'la/soi.webp'],
+  ['hq', 'Hành Quyết', '5-9 người\n25 phút', 'la/hq-vote.webp']
 ];
 function vCho() {
   const c = laChu(), toi = V.nguoi[V.toi], n = V.nguoi.length;
