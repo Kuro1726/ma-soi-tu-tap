@@ -6,6 +6,8 @@ try {
   const a = await trang(1); await W(700); await a.chup('nha');
   const dem = await a.js("(()=>{const r=[...document.querySelectorAll('.duoiNha>*')].map(x=>x.getBoundingClientRect());return{n:r.length,day:Math.max(...r.map(x=>x.bottom)),cao:Math.min(...r.map(x=>x.height))}})()");
   phai(dem.n === 3 && dem.cao >= 44, 'link trang đầu: ' + JSON.stringify(dem)); if (dem.day > CAO + 1) console.log(`Chú ý: link nằm dưới mép màn ${Math.round(dem.day - CAO)}px`); phai(await a.rong() <= RONG, 'trang đầu tràn ngang');
+  const lech = await a.js("(()=>{const r=document.querySelector('.nha').getBoundingClientRect();return Math.abs(r.left+r.right-document.documentElement.clientWidth)/2})()"); phai(lech < 9, `trang đầu lệch ${lech}px so với giữa màn`);
+  phai(await a.js("/github\\.com/.test(document.querySelector('.tacGia a')?.href)"), 'thiếu tên tác giả');
   await a.bam('.duoiNha [data-l=cachchoi]'); await W(250); await a.chup('cachchoi'); await a.bam('#xemla [data-x=hq]'); await W(250); phai(/Vote/.test(await a.js("document.querySelector('#xemla').innerText")), 'đổi chế độ trong Cách chơi'); await a.bam('#xemla>button:last-child'); phai(!(await a.co('#xemla[open]')), 'Cách chơi không đóng');
   await a.bam('.duoiNha [data-l=baoloi]'); await W(250); await a.chup('form'); phai(await a.js("gopyGui.disabled"), 'chưa gõ gì mà gửi được');
   const chu = 'Lá bài không lật, thử ' + Date.now(); await a.go('#gopyChu', chu); await a.bam('[data-l=donggopy]'); phai(!(await a.co('#gopy[open]')), 'không đóng'); await a.bam('.duoiNha [data-l=baoloi]'); phai(await a.js('gopyChu.value') === chu, 'đóng rồi mở lại thì mất chữ'); await a.chup('dango');
@@ -19,6 +21,7 @@ try {
     phai(/Bản \d+ · on · cho · 1 người/.test(may), 'thiếu thông tin màn: ' + may); phai(/^[A-Z]{4}$/.test(ma), 'không đọc được mã phòng: ' + ma); phai(!may.includes('Tênriêng') && !may.includes(ma), 'góp ý lộ tên hoặc mã phòng');
   }
   await a.g('Page.navigate', { url: GOC + '/rieng-tu' }); await W(900); phai(/90 ngày/.test(await a.js('document.body.innerText')), 'trang quyền riêng tư'); phai(await a.rong() <= RONG, 'quyền riêng tư tràn ngang'); await a.chup('riengtu');
+  await a.g('Page.navigate', { url: GOC + '/?gopy' }); await doi(() => a.co('#gopy[open]'), 'link góp ý từ trang giới thiệu', 5000);
   console.log(`Đạt: trang đầu, cách chơi, góp ý, quyền riêng tư ${RONG}×${CAO}`);
 } catch (e) { hong = e; console.log('HỎNG:', e.message); }
 if (loi.length) { console.log('Lỗi trang:', [...new Set(loi)].slice(0, 4).join('\n')); hong ||= 1; }

@@ -2,13 +2,13 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Chay, MA, ghiLoi, giu } from './chay.mjs';
 import { traDoan } from './doan.mjs';
-import { nhanGopY, luu, don } from './gopy.mjs';
+import { nhanGopY, luu, don, baoDiscord } from './gopy.mjs';
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // Địa chỉ mạng chỉ dùng để đếm số lần gửi trong một phút, không lưu lại.
-    if (url.pathname === '/gopy') return nhanGopY(req, { cat: g => luu(env.GOPY, g, Date.now()), chan: async () => (await env.CHAN.limit({ key: req.headers.get('CF-Connecting-IP') || '' })).success, hong: e => ghiLoi('gopy', e) });
+    if (url.pathname === '/gopy') return nhanGopY(req, { cat: async g => { const co = await luu(env.GOPY, g, Date.now()); if (co) ctx.waitUntil(giu('discord', () => baoDiscord(env.DISCORD_GOPY, g))); return co; }, chan: async () => (await env.CHAN.limit({ key: req.headers.get('CF-Connecting-IP') || '' })).success, hong: e => ghiLoi('gopy', e) });
     if (url.pathname !== '/ws') return traDoan(req, r => env.ASSETS.fetch(r));
     const ma = (url.searchParams.get('p') || '').toUpperCase();
     if (req.headers.get('Upgrade') !== 'websocket' || req.headers.get('Origin') !== url.origin || !MA.test(ma)) return new Response('Bad request', { status: 400 });

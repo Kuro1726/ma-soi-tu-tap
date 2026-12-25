@@ -11,7 +11,7 @@ body.m{--muc:#132622;--muc2:#1f3d37;--giay:#f6eedb;--vang:#f2c14e;--luc:#2f8a63;
 body.m[data-troi=dem]{--chu:#f6eedb;--mo:#bccabb;--bong:#0a1614;--soi:#ff8f76;--dan:#9fe0bd;--rieng:#f2c14e;--nutphu:#24443d;--nhat:#f6eedb17;--ghe:#1c3832f0}
 body.m[data-troi=ngay]{--chu:#132622;--mo:#2d4943;--bong:#dfe6d3;--soi:#a82318;--dan:#1c6245;--rieng:#6f3d0a;--nutphu:#132622;--nhat:#13262214;--ghe:#f8f2e2e0}
 /* Tấm và hộp luôn là mực rêu chữ giấy, ngày hay đêm cũng vậy. */
-body.m :is(.phu,.tam,#chat,#xemla,#gopy,.mchu,.mcanh){--chu:#f6eedb;--mo:#bccabb;--soi:#ff8f76;--dan:#9fe0bd;--rieng:#f2c14e;color:var(--chu)}
+body.m :is(.phu,.tam,#chat,#xemla,#xemnhanh,#gopy,.mchu,.mcanh){--chu:#f6eedb;--mo:#bccabb;--soi:#ff8f76;--dan:#9fe0bd;--rieng:#f2c14e;color:var(--chu)}
 /* Cảnh nền */
 body.m .canh{background-color:#0a1614}
 body.m[data-troi=dem] .san .cheNd{opacity:.3}
@@ -21,7 +21,7 @@ body.m[data-troi=ngay] .canh .toi{opacity:.06}
 body.m[data-troi=ngay] .canh .am{opacity:0}
 body.m[data-troi=ngay] .canh::after{opacity:1;background:linear-gradient(180deg,#f6efdaa3,#faf3de57 38%,#f2e9ce80 66%,#e8ddc2bd)}
 /* Đầu trang */
-body.m main{gap:0;position:fixed}
+body.m main{gap:0}
 body.m #dau{position:relative;display:grid;grid-template-columns:48px 1fr 48px;align-items:start;gap:8px;min-height:64px}
 body.m #dau .nutIcon{width:48px;height:48px;min-height:48px;border:0;border-radius:50%;background:var(--nhat);box-shadow:none;color:var(--chu)}
 body.m #dau .mgio{display:grid;justify-items:center;justify-self:center;align-content:center;gap:1px;min-height:62px;padding:0 14px;border:0;background:none;box-shadow:none;color:var(--chu);line-height:1;text-shadow:0 0 5px var(--bong),0 0 12px var(--bong)}

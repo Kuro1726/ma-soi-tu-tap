@@ -4,7 +4,7 @@
 - Thử một mình: tạo phòng, bấm "Thêm người máy". Muốn đóng nhiều người: mở thêm `?may=2`, `?may=3`.
 - Kiểm tra: `npm test` (luật và mạng), `node test/manhinh.mjs <thư mục ảnh> <số người máy> <chiều cao>` (bấm thật trên màn hình; `DB=1` bật Daybreak, `DB=dailoan` chọn bộ dựng sẵn), `node test/manhinh-luatnha.mjs`, `node test/manhinh-hq.mjs` và `node test/manhinh-nd.mjs` cùng tham số cho Hành Quyết và Nhiều Đêm.
 - Soi mọi màn: `CHE=on|hq|nd N=<số người> [XA=1] [RONG=360] node test/manhinh-canh.mjs <thư mục ảnh> 0 <chiều cao>` dựng từng cảnh rồi soi chữ tràn, đè nhau. Bấm chơi trọn ván: `test/manhinh.mjs` (One Night), `manhinh-hq.mjs`, `manhinh-nd.mjs`, `manhinh-tap.mjs`.
-- Đọc góp ý, báo lỗi người chơi gửi: `npm run gopy` (cần máy đã đăng nhập Cloudflare). Chạy trên máy thì góp ý in ra cửa sổ `npm start`. Thử form: `node test/manhinh-gopy.mjs <thư mục ảnh> 0 <chiều cao>`.
+- Đọc góp ý, báo lỗi người chơi gửi: `npm run gopy` (cần máy đã đăng nhập Cloudflare). Góp ý mới còn được nhắn vào Discord nếu đã đặt khóa bí mật `DISCORD_GOPY` (`wrangler secret put DISCORD_GOPY`, dán địa chỉ webhook của kênh). Chạy trên máy thì góp ý in ra cửa sổ `npm start`. Thử form: `node test/manhinh-gopy.mjs <thư mục ảnh> 0 <chiều cao>`.
 - `public/qr.js` tự vẽ mã QR vào phòng ngay trên máy, thử bằng `node test/qr.mjs`.
 - Sửa tranh lá bài: `tools/ve-vai.js`, rồi `node tools/xuat-la.mjs` để xuất lại `public/la/*.webp`. Nhân vật hiện lên ban đêm cắt từ cùng bản vẽ: `node tools/xuat-nhanvat.mjs` xuất `public/nv/*.webp`.
 - Tạo giọng còn thiếu: `tools/tao-giong.py`. Dịch vụ giọng không chính thức, phải đổi nguồn trước khi phát hành.

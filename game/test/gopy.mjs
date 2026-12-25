@@ -1,7 +1,7 @@
 // Góp ý: lọc lời gửi lên, chặn gửi từ trang khác và gửi dồn, giữ đúng hạn, lưu thật vào SQLite (cùng loại với D1).
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { soat, luu, don, nhanGopY, MOI_NGAY, GIU_NGAY, DAI } from '../gopy.mjs';
+import { soat, luu, don, nhanGopY, baoDiscord, MOI_NGAY, GIU_NGAY, DAI } from '../gopy.mjs';
 const S = m => soat(JSON.stringify(m));
 for (const x of [null, '', 'rác {', 'null', '[]', '5', '{"loai":"loi"}', '{"loai":"loi","chu":"   "}', '{"loai":"la","chu":"a"}', '{"loai":"loi","chu":{"a":1}}', '{"loai":["loi"],"chu":"a"}', JSON.stringify({ loai: 'loi', chu: 'a', ky: 'x'.repeat(20000) })]) assert.equal(soat(x), null, String(x).slice(0, 40));
 assert.deepEqual(S({ loai: 'y', chu: '  Thêm vai  ', ky: 'máy X', ten: 'An' }), { loai: 'y', chu: 'Thêm vai', ky: '' }, 'ý tưởng thì không giữ loại máy');
@@ -20,4 +20,8 @@ let nhan = [], loi = 0, cho = true; const hoi = async (m, { goc = 'https://a.b',
 const g = { loai: 'loi', chu: 'hỏng', ky: 'Bản 15' };
 assert.equal(await hoi(g), 200); assert.equal(await hoi(g, { goc: 'https://xau.com' }), 400); assert.equal(await hoi(g, { goc: null }), 400); assert.equal(await hoi(0, { method: 'GET' }), 405); assert.equal(await hoi({ loai: 'loi' }), 400);
 cho = false; assert.equal(await hoi(g), 429); cho = true; assert.equal(await hoi(g, { hong: 1 }), 500); assert.equal(loi, 1); assert.equal(nhan.length, 1);
+// Báo qua Discord: chỉ lời góp ý, không phần kỹ thuật, không réo cả kênh, lỗi không lộ địa chỉ bí mật.
+const DC = 'https://discord.com/api/webhooks/1/bimat'; let gui = null; const goi = async (u, o) => { gui = { u, b: JSON.parse(o.body) }; return { ok: true }; };
+assert.equal(await baoDiscord(undefined, g, goi), false); assert.equal(gui, null); assert(await baoDiscord(DC, { loai: 'loi', chu: '@everyone hỏng', ky: 'Bản 15 máy X' }, goi)); assert.equal(gui.u, DC); assert.equal(gui.b.content, '**BÁO LỖI**\n@everyone hỏng'); assert.deepEqual(gui.b.allowed_mentions, { parse: [] });
+for (const [dia, f] of [['https://xau.com/api/webhooks/1/bimat', goi], [DC, async () => ({ ok: false, status: 404 })], [DC, async u => { throw new Error(u); }]]) await assert.rejects(baoDiscord(dia, g, f), e => !/bimat/.test(e.stack));
 console.log('Đạt: góp ý lọc sạch, chặn trang khác và gửi dồn, đầy ngày thì dừng, quá 90 ngày thì xóa');
