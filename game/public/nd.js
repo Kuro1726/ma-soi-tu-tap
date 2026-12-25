@@ -1,4 +1,5 @@
 // Màn hình của mode Nhiều Đêm. Cả ván dùng chung một lưới người chơi trên mặt bàn, gói trong một màn hình.
+const MAU = new URLSearchParams(location.search).has('mau'); if (MAU) document.body.classList.add('mau');
 const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => {
   const NHOM = [['Phe Dân', ['tientri', 'tapsu', 'baove', 'phuthuy', 'thosan', 'cupid', 'hoikin', 'truonglang', 'hoangtu', 'thayte', 'thamtu', 'badong', 'phapsucam', 'gayroi', 'gali', 'kebenh', 'lycan', 'bansoi', 'gakho', 'chuhoa']], ['Phe Sói', ['soicon', 'soidon', 'theosoi', 'phapsusoi']], ['Chơi riêng', ['chandoi', 'giaochu', 'giangho']]], DB = NHOM.flatMap(x => x[1]); // cùng danh sách với DAC_BIET trong phong-nd.mjs
   let chon = [], moSo = false, moBo = false, moNha = false, hang = [], gioTin, docVai = null;
@@ -81,7 +82,19 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
   }
 
   // ---------- Ngày ----------
+  // Màn mẫu, mở bằng ?mau=1: một câu cần biết, người chơi, một nút chính. Chờ user duyệt rồi mới dùng cho các màn khác.
+  function vBanMau() {
+    const V = xemV(), G = g(), t = V.nguoi[toi()], ng = V.nguoi.map((x, j) => j).filter(j => !V.nguoi[j].may && G.song[j]), s = ng.filter(j => V.nguoi[j].san).length, n = V.nguoi.length, cot = n <= 4 ? 2 : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : n <= 12 ? 4 : 5;
+    const dem = G.nk.slice(G.nk.findLastIndex(x => x.t === 'sang')).filter(x => x.t === 'chet'), cau = dem.length ? `${ds(dem.map(x => T(x.i)))} chết trong đêm` : 'Đêm qua không ai chết';
+    return [['mdau', `<button class="mtin${dem.length ? ' chet' : ''}" data-l="ndso" aria-label="${cau}. Chạm xem nhật ký">${cau}</button>`],
+      ['mban', `<div class="mban" data-hang="${Math.ceil(n / cot)}" style="--cot:${cot};--hang:${Math.ceil(n / cot)}">${V.nguoi.map((x, j) => {
+        const lo = j === toi() && !chet() ? null : G.lo[j], song = G.song[j], nhan = song && x.the;
+        return `<div class="mng${j === toi() ? ' minh' : ''}${song ? '' : ' chet'}${song && x.san && !x.may ? ' mxong' : ''}"><span class="mla"><img alt="" src="${TRANH[lo || 'lung']}">${nhan ? `<i class="mnhan"><img alt="" src="${TRANH[x.the]}"></i>` : ''}${song && x.san && !x.may ? '<i class="msan" title="Sẵn sàng"></i>' : ''}</span><b>${T(j)}</b>${lo ? `<small class="${mau(lo)}">${ten(lo)}</small>` : nhan ? `<small>nhận ${ten(x.the)}</small>` : x.mat ? '<small class="soi">mất mạng</small>' : G.cam === j ? '<small>bị câm</small>' : ''}</div>`;
+      }).join('')}</div>`],
+      chet() ? ['ndnut', '<p class="giua mchet">Bạn đã chết. Chỉ xem, đừng nói.</p>'] : ['nutban', `<div class="mnut">${nut('mothe', t.the ? 'Đổi vai nhận' : 'Nhận vai', 'class="mphu"')}${nut('san', `<span>${t.san ? 'Chờ cả bàn' : 'Sẵn sàng bỏ phiếu'}</span><em>${s}/${ng.length}</em>`, `class="mchinh" style="--phan:${s / Math.max(1, ng.length)}" aria-pressed="${t.san}"`)}</div>`], phuLop()];
+  }
   function vBan() {
+    if (MAU) return vBanMau();
     const V = xemV(), t = V.nguoi[toi()], s = V.nguoi.filter((x, j) => x.san && !x.may && g().song[j]).length, n = V.nguoi.filter((x, j) => !x.may && g().song[j]).length;
     return [['ndluoi', luoi({ phu: j => the(j) + (V.nguoi[j].san && !V.nguoi[j].may ? '<i title="Sẵn sàng"></i>' : '') })], so(), chet() ? ['ndnut', '<p class="giua nho">Bạn đã chết · Chỉ xem, đừng nói.</p>'] : ['nutban', `<div class="hang ba">${nut('mothe', t.the ? ten(t.the) : 'Nhận vai')}<button class="nho2" data-giu>Nhớ vai</button>${nut('san', `Sẵn sàng ${s}/${n}`, `aria-pressed="${t.san}"`)}</div>`], phuLop()];
   }

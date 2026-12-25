@@ -160,7 +160,7 @@ i.soi{background:var(--soi)}i.dan{background:var(--dan)}i.rieng{background:var(-
 #tin p{overflow-wrap:anywhere}#tin b{color:var(--dan)}#tin .toi2 b{color:var(--rieng)}
 #gui{display:flex;gap:7px}#gui input{min-height:44px;padding:0 12px}#gui button{min-height:44px;padding:0 14px}
 #tinmoi{position:absolute;left:50%;translate:-50% 0;bottom:68px;min-height:40px;padding:4px 14px;font-size:14px;background:var(--rieng);border-color:var(--rieng);color:#140d04}
-#bao{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50% 0;background:var(--chu);color:#0b1615;font-weight:700;padding:10px 16px;border-radius:11px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:88vw;text-align:center;z-index:9;box-shadow:0 8px 24px #000b}
+#bao{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));translate:-50% 0;background:var(--chu);color:#0b1615;font-weight:700;padding:10px 16px;border-radius:11px;opacity:0;pointer-events:none;transition:opacity .25s;width:max-content;max-width:88vw;text-align:center;z-index:9;text-wrap:balance;box-shadow:0 8px 24px #000b}
 #bao.hien{opacity:1}
 
 /* Thẻ "nhận là" đứng cạnh tên */
@@ -264,7 +264,7 @@ main{display:flex;flex-direction:column}
 .gh.luot{border:2px solid #f7ca72;background:linear-gradient(180deg,#644718e8,#39250bf0);box-shadow:0 0 0 2px #f7ca7255,0 0 18px #f3b76588,inset 0 1px 0 #ffe8b055}
 .gh.duoc{border:2px solid var(--chu);background:linear-gradient(180deg,#1a423ae8,#0e2924f0);box-shadow:0 0 12px #9fe0bd44}
 .gh.dachon{border:2px solid var(--soi);background:linear-gradient(180deg,#822b22,#4d1611);box-shadow:0 0 14px #e8513a66}
-.gh.chet .vt{height:22px}.gh.mo{opacity:.42}.gh.chet{opacity:.48;background:#081211cc}.gh.chet b{text-decoration:line-through;color:var(--mo)}
+.gh.chet .vt{height:22px}.gh.mo>:not(.chan){opacity:.4}.gh.mo{position:relative;box-shadow:none}.gh .chan{position:absolute;inset:auto 3px 3px;padding:3px 2px;border-radius:7px;background:#1b0f0ee6;color:#ffd9b0;font:700 13px/1.1 "Alegreya Sans",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gh.chet{opacity:.48;background:#081211cc}.gh.chet b{text-decoration:line-through;color:var(--mo)}
 
 /* Giữa bàn: bộ bài úp (trái), nhật ký 1-2 dòng (giữa), chồng bỏ (phải) */
 .giuaban{flex:1;min-height:58px;display:flex;align-items:center;gap:8px;padding:3px 4px;border:0;background:none;box-shadow:none;text-align:left;font-weight:500;overflow:hidden}

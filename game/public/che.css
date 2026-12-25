@@ -913,7 +913,7 @@ body[data-gio=ngay] .gh.chet {
 }
 body[data-gio=ngay] .gh.chet b,
 body[data-gio=ngay] .gh.chet .vt { color: #4d3e38; }
-body[data-gio=ngay] .gh.mo { opacity: .62; }
+body[data-gio=ngay] .gh.mo>:not(.chan) { opacity: .62; }
 
 body[data-gio=ngay] .nk {
   background: rgba(250, 243, 230, .82);

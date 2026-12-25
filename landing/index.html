@@ -153,7 +153,6 @@ nav .nut{min-height:44px;padding:0 20px;font-size:16px}
 .la b{position:absolute;inset:auto 7cqw 3.5cqw;height:15cqw;display:grid;place-items:center;text-align:center;font:700 13cqw/1 "Grenze Gotisch",Georgia,serif;color:#f5f6e8;white-space:nowrap}.la b.dai{font-size:10.4cqw}
 .la .luc{position:absolute;top:5cqw;left:5cqw;width:21cqw;height:21cqw;padding:3.4cqw;border-radius:50%;background:#071312;box-shadow:0 0 0 1px #ffffff40,0 2px 8px #000}
 .luc.ngay{fill:#ffc861;stroke:#ffc861;stroke-width:2.2;stroke-linecap:round}.luc.toi{fill:#cfe6ff}
-.dauLa{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px;color:var(--chu)}.dauLa span{display:inline-flex;align-items:center;gap:8px}.dauLa .luc{width:24px;height:24px}.dauLa[hidden]{display:none}
 
 .xem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,6vw,90px);align-items:center}
 .xem p{font-size:20px;margin:18px 0 0;max-width:25em}
@@ -167,8 +166,11 @@ nav .nut{min-height:44px;padding:0 20px;font-size:16px}
 .tab button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid #e6efd63a;background:#0b1c1ad8;color:var(--chu);font:700 17px "Alegreya Sans",system-ui,sans-serif}
 .tab button[aria-pressed=true]{background:#e6efd6;color:#0a1615}
 .boOn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px;color:var(--mo)}.boOn[hidden]{display:none}.chonBo{display:inline-flex;padding:3px;border-radius:999px;border:1px solid #e6efd63a;background:#0b1c1ad8}.chonBo button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--chu);font:700 16px "Alegreya Sans",system-ui,sans-serif}.chonBo button[aria-pressed=true]{background:var(--vang);color:#0a1615}
-.day{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px var(--le) 22px;margin-inline:calc(var(--le)*-1);scrollbar-color:#e6efd655 transparent}
-.day figure{flex:0 0 clamp(158px,17vw,206px);margin:0;scroll-snap-align:center}
+.day{margin:14px 0 26px}.day figure{margin:0;min-width:0}
+.day-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:1000px}
+.day-het{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:14px}
+.day h3{margin:26px 0 12px;font-size:24px}.day h3:first-child{margin-top:6px}
+@media(max-width:640px){.day-4{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.day-4 figure:nth-child(4),.day-4 .chu-la{display:none}.day-het{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#xemHet{width:100%}}
 .la-nut{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;transition:transform .22s cubic-bezier(.22,1,.36,1)}
 .la-nut:hover,.la-nut:focus-visible{transform:translateY(-6px)}
 .chu-la{display:block;font-size:16px;line-height:1.35;color:var(--mo);margin-top:12px}
@@ -294,8 +296,8 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   <h2>Xem trước lá bài</h2>
   <div class="tab"><button aria-pressed="true" data-b="on">One Night</button><button aria-pressed="false" data-b="nd">Nhiều Đêm</button><button aria-pressed="false" data-b="hq">Hành Quyết</button></div>
   <div class="boOn" id="boOn"><span class="chonBo"><button aria-pressed="true" data-b="on">Vai gốc</button><button aria-pressed="false" data-b="db">Mở rộng Daybreak</button></span><span id="loiBo"></span></div>
-  <p class="dauLa" id="dauLa" hidden></p>
-  <div class="day" id="day" tabindex="0" aria-label="Các lá bài, cuộn ngang để xem"></div>
+  <div class="day" id="day"></div>
+  <button type="button" class="nut phu" id="xemHet" aria-expanded="false" aria-controls="day"></button>
 </div></section>
 
 <section class="toi2" id="hoi" data-c="dem"><div class="khoi">
@@ -480,23 +482,28 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   }
 
   // Xem trước lá bài + bấm để phóng to kèm chức năng.
-  $('dauLa').innerHTML = `<span>${DAULUC('vote')}Tác dụng ban ngày</span><span>${DAULUC('baove')}Tác dụng ban đêm</span><span>Không có dấu: đánh là dùng ngay</span>`;
   const ON = ['soi', 'theosoi', 'tientri', 'trom', 'gayroi', 'say', 'matngu', 'hoikin', 'dan', 'thosan', 'chandoi', 'nhanban'], DB = ['linhgac', 'soidau', 'soitri', 'soingu', 'trituc', 'dieutra', 'phepdoi', 'khokhao', 'vachmat', 'gackho', 'vesi'], ND = Object.keys(VIECND);
-  let dsHien = [], dangMo = -1, nutMo = null;
+  const TIEUBIEU = { on: ['soi', 'tientri', 'trom', 'gayroi'], db: ['soidau', 'linhgac', 'khokhao', 'vesi'], nd: ['tientri', 'phuthuy', 'thosan', 'cupid'], hq: ['hq-vote', 'hq-soihu', 'hq-cupid', 'hq-phuthuy'] };
+  const nhomCua = x => x.phe ? x.phe[0] : x.luc === 'ngay' ? 'Tác dụng ban ngày' : x.luc ? 'Tác dụng ban đêm' : 'Đánh là dùng ngay';
+  let dsHien = [], dangMo = -1, nutMo = null, boDang = 'on';
   const layDs = b => b === 'nd'
     ? ND.map(v => ({ k: v, ten: VAI[v].ten, mota: VIECND[v], phe: PHE[VAI[v].phe], tom: '', luc: '' }))
     : b === 'hq'
       ? Object.keys(LAHQ).map(k => ({ k: 'hq-' + k, ten: LAHQ[k][0], mota: LAHQ[k][2], phe: null, tom: LAHQ[k][1], luc: LAHQ[k][4] || '' }))
       : (b === 'db' ? DB : ON).map(v => ({ k: v, ten: VAI[v].ten, mota: VAI[v].viec, phe: PHE[VAI[v].phe], tom: '', luc: '' }));
-  const veDay = b => {
-    dsHien = layDs(b);
-    $('day').innerHTML = dsHien.map((x, i) => `<figure><button type="button" class="la-nut" data-i="${i}" aria-label="${x.ten}: xem chức năng">${la1(x.k)}<span class="chu-la">${x.mota}</span></button></figure>`).join('');
-    $('day').scrollLeft = 0; $('dauLa').hidden = b !== 'hq'; $('boOn').hidden = b !== 'on' && b !== 'db';
+  const veDay = (b, het = false) => {
+    boDang = b; dsHien = layDs(b);
+    const nhom = [...new Set(dsHien.map(nhomCua))]; dsHien = nhom.flatMap(t => dsHien.filter(x => nhomCua(x) === t)); // bấm Trước, Sau trong khung phóng to cũng đi theo nhóm
+    const o = (x, chu) => `<figure><button type="button" class="la-nut" data-i="${dsHien.indexOf(x)}" aria-label="${x.ten}: xem chức năng">${la1(x.k)}${chu ? `<span class="chu-la">${x.mota}</span>` : ''}</button></figure>`;
+    $('day').innerHTML = het ? nhom.map(t => `<h3>${t}</h3><div class="day-het">${dsHien.filter(x => nhomCua(x) === t).map(x => o(x)).join('')}</div>`).join('') : `<div class="day-4">${TIEUBIEU[b].map(k => o(dsHien.find(x => x.k === k), true)).join('')}</div>`;
+    $('xemHet').textContent = het ? 'Thu gọn' : `Xem cả ${dsHien.length} lá`; $('xemHet').setAttribute('aria-expanded', het);
+    $('boOn').hidden = b !== 'on' && b !== 'db';
     $('loiBo').textContent = b === 'db' ? 'Bật thêm khi chơi One Night để trộn 11 vai này vào.' : '12 vai có sẵn trong One Night.';
     for (const x of document.querySelectorAll('.tab button')) x.setAttribute('aria-pressed', x.dataset.b === (b === 'db' ? 'on' : b));
     for (const x of document.querySelectorAll('.chonBo button')) x.setAttribute('aria-pressed', x.dataset.b === b);
   };
   document.querySelector('.tab').onclick = $('boOn').onclick = e => { const b = e.target.closest('button'); if (b) veDay(b.dataset.b); };
+  $('xemHet').onclick = () => { const het = $('xemHet').getAttribute('aria-expanded') !== 'true'; veDay(boDang, het); if (!het) $('labai').scrollIntoView(); };
   // Cuộn xuống thì thanh trên đặc lại, để chữ trôi qua bên dưới không bị mờ dở dang.
   const thanh = document.querySelector('nav'), dacThanh = () => thanh.classList.toggle('dac', scrollY > 30); addEventListener('scroll', dacThanh, { passive: true }); dacThanh();
   veDay('on');

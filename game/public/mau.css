@@ -1,0 +1,56 @@
+/* Màn mẫu ban ngày (?mau=1). Một bộ màu cho cả game: mực rêu làm nền, giấy làm chữ, vàng là nút chính, đỏ chỉ dành cho Sói và cái chết. */
+body.mau[data-pha=nban]{--muc:#132622;--muc2:#1c3631;--giay:#f6eedb;--vang:#f2c14e;--do:#b3271b;--luc:#2f8a63}
+body.mau[data-pha=nban] main{gap:0}
+body.mau[data-pha=nban] #dau{position:relative;display:grid;grid-template-columns:48px 1fr 48px;align-items:start;gap:8px}
+body.mau[data-pha=nban] #dau .nutIcon{width:48px;height:48px;border-radius:50%;border:0;background:#13262214;box-shadow:none;color:var(--muc)}
+body.mau[data-pha=nban] #dau .mgio{display:grid;justify-items:center;justify-self:center;gap:0;padding:0 14px;border:0;background:none;box-shadow:none;color:var(--muc);line-height:1}
+body.mau[data-pha=nban] #dau .mgio small{font-size:16px;font-weight:700;color:#2d4943}
+body.mau[data-pha=nban] #dau .mgio b{font-size:46px;line-height:.95;color:var(--muc)}
+body.mau[data-pha=nban] #dau button.mgio::after{content:"";width:9px;height:9px;margin-top:3px;border:solid #2d4943;border-width:0 2px 2px 0;rotate:45deg}
+body.mau[data-pha=nban] #dau .mchu{position:absolute;z-index:6;top:78px;left:50%;translate:-50% 0;display:flex;gap:6px;padding:6px;border-radius:16px;background:var(--muc);box-shadow:0 10px 26px #0c1a1766}
+body.mau[data-pha=nban] #dau .mchu button{min-height:46px;padding:0 16px;border:0;border-radius:11px;background:var(--muc2);box-shadow:none;color:var(--giay);font-size:16px;white-space:nowrap}
+body.mau[data-pha=nban] #man{display:flex;flex-direction:column;min-height:0;flex:1;gap:10px}
+body.mau[data-pha=nban] #man .mtin{width:100%;min-height:44px;padding:4px 8px;border:0;background:none;box-shadow:none;color:var(--muc);font:700 clamp(25px,7.4vw,33px)/1.05 "Grenze Gotisch",Georgia,serif;text-align:center;text-wrap:balance}
+body.mau[data-pha=nban] #man>[data-k=mban]{flex:1 1 0;min-height:0;container-type:size}
+.mban{height:100%;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:clamp(6px,2.4cqh,18px) 0;--ho:clamp(6px,2.4cqh,18px);--cao:min(calc((100cqh - (var(--hang) - 1)*var(--ho))/var(--hang) - 40px),calc(100cqw/var(--cot)*1.27),150px)}
+.mng{flex:0 0 calc(100%/var(--cot));display:grid;justify-items:center;align-content:start;min-width:0;min-height:calc(var(--cao) + 40px);color:var(--muc);line-height:1.12;text-align:center}
+.mla{position:relative;display:block;height:var(--cao);aspect-ratio:2/3}
+.mla>img{width:100%;height:100%;object-fit:cover;border-radius:9px;box-shadow:0 5px 12px #1326224d}
+.mng b{max-width:calc(100% - 6px);margin-top:5px;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mng :is(b,small){text-shadow:0 0 3px #dfe6d3,0 0 7px #dfe6d3,0 0 12px #dfe6d3}
+.mng small{max-width:100%;font-size:13.5px;font-weight:700;color:#2d4943;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mng small.soi{color:var(--do)}
+.mng.minh .mla>img{outline:3px solid var(--vang);outline-offset:0}
+.mng.chet .mla{rotate:-6deg}.mng.chet .mla>img{filter:grayscale(.75) brightness(.72);box-shadow:none}.mng.chet b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--do)}
+.mnhan{position:absolute;right:-9px;bottom:-5px;width:clamp(28px,46%,38px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:2.5px solid var(--giay);background:var(--muc);box-shadow:0 2px 6px #13262280}
+.mnhan img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.25)}
+.msan{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--luc);border:2.5px solid var(--giay)}
+.msan::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--giay);border-width:0 2.5px 2.5px 0;rotate:42deg}
+@container (max-height:290px){.mban[data-hang="3"] .mxong b::after{content:" ✓";color:var(--luc)}}@container (max-height:180px){.mban .mxong b::after{content:" ✓";color:var(--luc)}}
+.mnut{display:grid;grid-template-columns:auto 1fr;gap:10px}
+body.mau[data-pha=nban] #man .mnut button{min-height:58px;border:0;border-radius:16px;box-shadow:none;font-size:17px}
+body.mau[data-pha=nban] #man .mphu{padding:0 18px;background:var(--muc);color:var(--giay)}
+body.mau[data-pha=nban] #man .mchinh{display:flex;align-items:center;justify-content:center;gap:12px;color:#1d1503;font-size:19px!important;white-space:nowrap;background:linear-gradient(90deg,#e2a728 calc(var(--phan)*100%),var(--vang) 0);box-shadow:0 4px 0 #a87615!important}
+body.mau[data-pha=nban] #man .mchinh[aria-pressed=true]{translate:0 3px;box-shadow:0 1px 0 #a87615!important}
+.mchinh em{font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;padding:5px 9px;border-radius:9px;background:#1d150326}
+body.mau[data-pha=nban] #man .mchet{margin:0;padding:16px;border-radius:16px;background:var(--muc);color:var(--giay);font-size:17px;font-weight:700}
+body.mau[data-pha=nban] #man .mtin.chet{color:var(--do)}
+/* Hết chỗ (mở chat, bật bàn phím, màn thấp) thì bỏ hình, giữ tên. */
+@container (max-height:180px){.mban .mla{display:none}.mban .mng{min-height:0}.mban{--ho:6px}}
+@container (max-height:290px){.mban:is([data-hang="3"],[data-hang="4"]) .mla{display:none}.mban:is([data-hang="3"],[data-hang="4"]) .mng{min-height:0}.mban:is([data-hang="3"],[data-hang="4"]){--ho:6px}}
+body.mau.dango[data-pha=nban] #man :is(.mnut,.mtin,.mchet){display:none}
+body.mau.dango[data-pha=nban] .mng small{display:none}
+@media(max-height:480px){body.mau[data-pha=nban] #man .mtin{display:none}body.mau[data-pha=nban] .mng small{display:none}body.mau[data-pha=nban] #dau .mgio small{display:none}}
+body.mau[data-pha=nban] #chat{border:0;border-radius:18px;background:var(--muc);box-shadow:none;color:var(--giay)}body.mau[data-pha=nban][data-chat=ben] #chat h2{display:block;color:var(--giay)}
+/* Chat gập lại thành một dòng tin mới nhất và ô nhập. Chạm vào tin, hoặc gõ chữ, thì mở ra. */
+body.mau[data-pha=nban][data-chat=duoi] #chat{flex:none;min-height:0;height:auto;margin-top:14px;padding:8px;gap:6px;border:0;border-radius:18px;background:var(--muc);box-shadow:none}
+body.mau[data-pha=nban] #chat h2{display:none}
+body.mau[data-pha=nban] #chat #tin{color:var(--giay);cursor:pointer}
+body.mau[data-pha=nban] #chat #tin :is(p,.nho){color:var(--giay)}body.mau[data-pha=nban] #chat #tin b{color:var(--vang)}
+body.mau[data-pha=nban][data-chat=duoi]:not(.mochat) #chat:not(:focus-within) #tin{flex:none;height:28px;min-height:0;overflow:hidden;padding:0 8px}
+body.mau[data-pha=nban][data-chat=duoi]:not(.mochat) #chat:not(:focus-within) #tin p{display:none;margin:0;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mau[data-pha=nban][data-chat=duoi]:not(.mochat) #chat:not(:focus-within) #tin p:last-child{display:block}
+body.mau[data-pha=nban][data-chat=duoi]:is(.mochat,:has(#chat:focus-within)) #chat #tin{flex:none;max-height:min(34svh,230px);min-height:96px}
+body.mau[data-pha=nban] #chat #gui :is(input,button){border:0;box-shadow:none;background:var(--muc2);color:var(--giay)}
+body.mau[data-pha=nban] #chat #gui input::placeholder{color:#c6d2c4}
+@media(max-height:700px){body.mau[data-pha=nban] #dau .mgio b{font-size:38px}body.mau[data-pha=nban] #man{gap:6px}body.mau[data-pha=nban] #man .mnut button{min-height:52px}}

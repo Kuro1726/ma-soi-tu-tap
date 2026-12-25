@@ -42,7 +42,7 @@ const tk = (() => { let t = kho.lay(HO + '-tk'); if (!/^[a-f0-9]{32}$/.test(t ||
 let V = null, lech = 0, chonTam = [], he = false, daHe = false, xa = kho.lay(HO + '-xa') === '1', loaTay = null, matMang = false;
 const nay = () => Date.now() + lech, maLink = () => (location.hash.match(/^#([A-Za-z]{4})$/)?.[1] || '').toUpperCase();
 const ten = v => VAI[v].ten, mau = v => VAI[v].phe;
-let gioBao; const bao = t => { $('bao').textContent = t; $('bao').classList.add('hien'); clearTimeout(gioBao); gioBao = setTimeout(() => $('bao').classList.remove('hien'), 3200); };
+let gioBao; const bao = (t, gan) => { const r = gan?.getBoundingClientRect(); $('bao').style.cssText = r ? `top:${r.top + r.height / 2}px;bottom:auto;translate:-50% -50%` : ''; $('bao').textContent = t; $('bao').classList.add('hien'); clearTimeout(gioBao); gioBao = setTimeout(() => $('bao').classList.remove('hien'), t ? 3200 + Math.max(0, t.length - 45) * 40 : 0); }; // câu dài thì để lâu hơn; gan: hiện ngay trên khối đó
 
 // ---------- Cảnh nền ----------
 {
@@ -213,11 +213,13 @@ const dauLa = j => `${V.khien?.includes(j) ? `<i class="dauLa" title="Có khiên
 const boVan = () => Object.keys(VAI).map(v => [v, V.cau.bo.filter(x => x === v).length]).filter(x => x[1]);
 const dongHo = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
+let moGio = false; // màn mẫu: chủ phòng chạm đồng hồ mới hiện hai nút của chủ phòng
 function dauTrang() {
   const loa = () => `<button class="nutIcon" data-l="loa" aria-pressed="${laLoa()}" aria-label="Loa ${laLoa() ? 'đang bật' : 'đang tắt'}">${IC.loa(laLoa())}</button>`;
   const vai = () => `<button class="nutIcon" data-giu aria-label="Vai của tôi">${IC.vai}</button>`;
   const hoi = Date.now() < hoiPhieu;
-  const h = V?.pha === 'ban' || V?.pha === 'nban'
+  const h = MAU && V?.pha === 'nban' ? `${vai()}<${laChu() ? 'button data-l="mgio" aria-label="Đồng hồ. Chạm để thêm giờ hoặc bỏ phiếu ngay"' : 'div'} class="mgio"><small>Ngày ${V.nd.dem}</small><b class="giodau" id="gio"></b></${laChu() ? 'button' : 'div'}>${loa()}${laChu() && moGio ? `<div class="mchu">${nut('them', 'Thêm 1 phút')}${nut('bophieu', hoi ? 'Chắc chưa?' : 'Bỏ phiếu ngay')}</div>` : ''}`
+    : V?.pha === 'ban' || V?.pha === 'nban'
     ? `<b class="giodau" id="gio"></b>${laChu() ? nut('them', '+1p', 'aria-label="Thêm 1 phút"') + nut('bophieu', hoi ? 'Chắc chưa?' : 'Bỏ phiếu', 'class="chinh"') : ''}${V.pha === 'nban' ? vai() : ''}${loa()}`
     : V?.pha === 'ngay' ? `<b class="giodau" id="gio"></b><span class="soSoi">${V.hq.co.length ? `${V.hq.soSoi} Sói${V.hq.co.includes('phanboi') ? ' + Phản Bội' : ''}${V.hq.co.includes('thiensu') ? ' + Thiên Sứ' : ''}` : `Ván có ${V.hq.soSoi} Sói`}</span>${vai()}${loa()}`
     : V?.nd && V.pha[0] === 'n' ? `<b class="giodau dem2">${V.pha === 'ndem' ? 'Đêm' : 'Ngày'} ${V.nd.dem}</b>${vai()}${loa()}`
@@ -433,6 +435,7 @@ function veChat() {
   // Đang đọc tin cũ thì không giật xuống cuối, chỉ báo có tin mới.
   if (t._h !== h) { const cuoi = dinh, soMoi = V.chat.length > (t._n || 0), cuaToi = soMoi && V.chat.at(-1).i === V.toi; t.innerHTML = h; t._h = h; t._n = V.chat.length; if (cuoi || cuaToi) xuongCuoi(); else if (soMoi) $('tinmoi').hidden = false; }
 }
+if (MAU) $('tin').addEventListener('click', () => { document.body.classList.toggle('mochat'); xuongCuoi(); });
 function nhip() {
   if (!V) return; const con = V.han ? V.han - nay() : 0; nhacLuot(con);
   if ($('gio')) { $('gio').textContent = dongHo(con); if (['ban', 'nban'].includes(V.pha) && con < 60500 && con > 58000 && nhac1 !== V.tu) { nhac1 = V.tu; if (con < 60000 && V.han - V.tu > 61000) noi('motphut'); } }
@@ -447,6 +450,7 @@ const luuTen = () => { const t = $('tenToi').value.trim(); if (!t) { bao('Nhập
 const LAM = {
   ...hq.LAM, ...nd.LAM,
   tap: () => { if (V) gui({ t: 'tap' }); else if (luuTen()) { taoPhong(); M.tap = true; } },
+  mgio: () => { moGio = !moGio; dauTrang(); },
   mic: () => Voi.bam(), roigoi: () => Voi.roi(),
   xemgoi() { const d = $('xemla'); d.innerHTML = `<div class="dsgoi"><h2>Đang gọi</h2>${Voi.ds().map(x => `<p>${esc(x.ten)}<small>${{ toi: Voi.mo ? 'mic bật' : 'mic tắt', xong: '', dang: 'đang nối', hong: 'không nối được' }[x.tt] || ''}</small></p>`).join('')}<div class="hang"><button data-l="roigoi" class="nutPhu">Rời cuộc gọi</button><button>Đóng</button></div></div>`; if (!d.open) d.showModal(); },
   baoloi, donggopy: () => $('gopy').close(), loaigopy: d => { loaiGop = d.x; veGop(); }, anhket: () => anhKet().catch(e => ghiLoi(e)), anhgui: () => guiAnh(),

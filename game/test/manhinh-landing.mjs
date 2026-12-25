@@ -11,12 +11,11 @@ try {
   if ((await c.js("Promise.all(['nanh','chan','nham','mo'].flatMap(t=>[`anh/tro-${t}.png`,`anh/tro-${t}-2x.png`]).map(u=>fetch(u).then(r=>r.ok)))")).includes(false)) throw new Error('thiếu ảnh con trỏ');
   await c.giu('#lat', async () => { if (!(await c.js("getComputedStyle(document.getElementById('lat')).cursor")).includes('tro-mo.png')) throw new Error('giữ lá mà mắt chưa mở'); });
   for (const [b, so] of [['on', 12], ['db', 11], ['nd', 0], ['hq', 25]]) {
-    await c.bam(`[data-b=${b}]`); await c.js("document.querySelectorAll('#day img').forEach(i=>i.loading='eager')");
+    await c.bam(`[data-b=${b}]`); if (await c.js("document.querySelectorAll('#day figure').length") !== 4) throw new Error('lúc đầu phải chỉ bày bốn lá'); if (await c.js("[...document.querySelectorAll('#day .chu-la')].filter(x=>x.textContent.trim().length>7).length") !== 4) throw new Error(`mục ${b}: có lá thiếu chức năng`); await W(500); await c.js("document.getElementById('labai').scrollIntoView()"); await c.chup('2-' + b + '-gon'); await c.bam('#xemHet'); await c.js("document.querySelectorAll('#day img').forEach(i=>i.loading='eager')");
     await doi(() => c.js("[...document.querySelectorAll('#day img')].every(i=>i.complete)"), 'tải lá ' + b, 15000);
     const [n, hong, ten] = await c.js("(()=>{const i=[...document.querySelectorAll('#day img')];return [i.length,i.filter(x=>!x.naturalWidth).length,[...document.querySelectorAll('#day b')].map(x=>x.textContent)]})()");
     if (hong || (so && n !== so)) throw new Error(`mục ${b}: ${n} lá, ${hong} lá hỏng hình`);
     if (b === 'nd' && ten.some(t => ['Sói Đầu Đàn', 'Lính Gác', 'Người Gác Kho'].includes(t))) throw new Error('lá Daybreak lẫn vào Nhiều Đêm');
-    if (await c.js("[...document.querySelectorAll('#day figcaption')].some(x=>x.textContent.trim().length<8)")) throw new Error(`mục ${b}: có lá thiếu chức năng`);
     console.log(b, n, 'lá'); await W(200); await c.chup('2-' + b);
   }
   // Ván đoán Sói: đoán sai, đoán lại, đoán đúng.

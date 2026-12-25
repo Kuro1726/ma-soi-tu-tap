@@ -28,7 +28,7 @@ async function trang(k, hash = '') {
     async bam(s) { const e = s.startsWith('(') ? s : `document.querySelector(${JSON.stringify(s)})`, p = await diem(e); if (!p) return false; await chuot('mousePressed', p); await chuot('mouseReleased', p); return true; },
     async giu(s, lam) {
       const p = await diem(`document.querySelector(${JSON.stringify(s)})`); if (!p) return;
-      const mat = async (can, luc) => { if (s !== '.la') return; let m; for (let i = 0; i < 40 && m !== can; i++) { if (i) await W(100); m = await js(`document.elementFromPoint(${p[0]},${p[1]})?.closest('.mat1,.mat2')?.className`); } /* thẻ nền lật chậm nên chờ */ if (m !== can) throw new Error(`lá vai ${luc} hiện ${m === 'mat1' ? 'mặt trước, lộ vai' : m === 'mat2' ? 'lưng bài' : m}`); };
+      const mat = async (can, luc) => { if (s !== '.la') return; let m; for (let i = 0; i < 40 && m !== can; i++) { if (i) await W(100); m = await js(`document.elementFromPoint(${p[0]},${p[1]})?.closest('.mat1,.mat2')?.className`); } /* thẻ nền lật chậm nên chờ */ if (m !== can && luc === 'sau khi thả tay' && !(await c.co('.la'))) return; /* hết giờ đúng lúc đang giữ, màn đã sang đoạn khác */ if (m !== can) throw new Error(`lá vai ${luc} hiện ${m === 'mat1' ? 'mặt trước, lộ vai' : m === 'mat2' ? 'lưng bài' : m}`); };
       await mat('mat2', 'lúc chưa giữ tay'); await chuot('mousePressed', p); await W(650); await mat('mat1', 'lúc đang giữ'); await lam?.(); await chuot('mouseReleased', p); await mat('mat2', 'sau khi thả tay');
     },
     async go(s, t) { await js(`document.querySelector('${s}').value=''`); await c.bam(s); await g('Input.insertText', { text: t }); },

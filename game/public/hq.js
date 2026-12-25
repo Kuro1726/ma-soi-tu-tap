@@ -49,13 +49,50 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
     return { hiepuoc: 'Đánh Hiệp Ước', cupid: `Cupid: ${a}, ${b}`, soitrang: `Sói Trắng: ${a}, ${b}`, diembao: `Chuyển Vote ${a} sang ${b}`, tieuphu: `Bỏ ${L(laO(m.a, m.l) || 'vote')[0]} của ${a}`, kepharoi: `Chuyển ${L(laO(m.a, m.l) || 'vote')[0]} sang ${b}`, phuthuy: `${m.d > 0 ? 'Nguyền' : 'Gỡ nguyền'} ${a}` }[v.loai] || `${t} ${LEN[v.loai] || 'lên'} ${a}`;
   }
 
+  // Vì sao không chọn được người j lúc này: [nhãn ngắn hiện ngay trên ghế khi do một lá đang chặn, câu đầy đủ khi chạm].
+  const LAVOTE = new Set(['vote', 'thitruong', 'daobac', 'nhansoi']);
+  function viSao(v, j) {
+    const H = h(), x = H.ai[j], A = T(j), a = t2(j), me = toi(), co = (i, la) => H.ai[i].truoc.some(l => l.la === la);
+    const ep = v.hoi && v.loai === 'lamquyen', ai = ep ? H.cho.a : me, chuyen = v.ke === 'b' ? laO(chon[0], chon[1]) : null; // chuyen: lá Kẻ Phá Rối đang cầm đi
+    if (!x.song) return ['', `${A} đã chết.`];
+    if (co(j, 'tusi')) return ['Tu Sĩ', `${A} đang được Tu Sĩ che, chưa ai chọn được.`];
+    if (LAVOTE.has(v.loai) || ep || v.loai === 'diembao' && v.ke === 'b') {
+      if (co(ai, 'trucxuat')) return ['', `${T(ai)} đang bị Trục Xuất nên hôm nay không vote được.`];
+      if (co(j, 'trucxuat')) return ['Trục Xuất', `${A} đang bị Trục Xuất nên hôm nay không nhận vote.`];
+      if (ai !== j && H.yeu.includes(ai) && H.yeu.includes(j)) return ['Cupid', `${T(ai)} và ${a} bị ghép Cupid, hôm nay không tăng vote cho nhau được.`];
+      if (v.loai === 'daobac') return ['', `${A} cùng phe Sói với bạn. Dao Bạc không đánh lên đồng bọn.`];
+    }
+    if (LAVOTE.has(chuyen) && co(j, 'trucxuat')) return ['Trục Xuất', `${A} đang bị Trục Xuất nên hôm nay không nhận vote.`];
+    if (v.loai === 'trucxuat' || chuyen === 'trucxuat') return ['', co(j, 'trucxuat') ? `${A} đã bị Trục Xuất rồi.` : `${A} đã có vote. Trục Xuất chỉ dùng cho người chưa có vote nào.`];
+    if (chuyen === 'thosan') return ['', `${A} đang bị ngắm nên không làm Thợ Săn được.`];
+    if (chuyen === 'soitrang' || v.loai === 'soitrang' && !chon.length) return ['', `Người ngồi cạnh ${a} đang được Tu Sĩ che.`];
+    const minh = j === me;
+    switch (v.loai) {
+      case 'soitrang': return ['', `${A} không ngồi cạnh ${t2(chon[0])}.`];
+      case 'anxa': return ['', `${A} không có lá Vote nào để bỏ.`];
+      case 'diembao': return ['', minh ? 'Điềm Báo không chuyển Vote của chính bạn được.' : co(j, 'vote') ? `Không ai nhận được lá Vote của ${a} lúc này.` : `${A} không có lá Vote nào để chuyển.`];
+      case 'bachia': case 'lamquyen': return ['', minh ? `${L(v.loai)[0]} không dùng lên chính bạn được.` : `${A} hết bài trên tay.`];
+      case 'tientri': return x.trang === 2 ? ['Trăng Tròn', `${A} có Trăng Tròn nên không được soi ai nữa.`] : ['', `Không còn ai để ${a} soi.`];
+      case 'soi': return ['', minh ? 'Bạn không soi chính mình được.' : `${A} đã có dấu Trăng nên không bị soi nữa.`];
+      case 'thosan': return ['', !v.hoi ? `Không còn ai để ${a} ngắm.` : 'Bạn không ngắm chính mình được.'];
+      case 'tieuphu': return ['', minh && !H.luat?.tpMinh ? 'Tiều Phu không dùng lên chính bạn được.' : `${A} không có lá nào bỏ được.`];
+      case 'kepharoi': return ['', `${A} không có lá nào chuyển được.`];
+      case 'cobe': return ['', minh ? 'Bạn biết lá đêm của mình rồi, chọn người khác.' : null];
+      case 'quantoa': return ['', `${A} không nằm trong nhóm hòa vote.`];
+      case 'hiepuoc': return ['', minh ? 'Lá này phải đưa cho người khác.' : null];
+    }
+    return ['', null];
+  }
+  let mocAi = null; // ghế mờ vừa chạm: chạm lần nữa thì mở bài của người đó
+
   // ---------- Bàn ----------
   function ghe(j, v) {
     const H = h(), V = xemV(), x = H.ai[j], ng = v?.ke === 'a' || v?.ke === 'b', duoc = ng && v.duoc.has(j), dc = v && chon.some((c, k) => c === j && (v.buoc[k] === 'a' || v.buoc[k] === 'b'));
     const lam = H.cho ? H.cho.ai : V.pha === 'ngay' ? H.luot : -1, khac = x.truoc.filter(l => l.la !== 'vote');
     const the = [...khac.map(l => l.la), ...(H.cap?.[1] === j ? ['soitrang'] : []), ...(H.yeu.includes(j) ? ['cupid'] : []), ...(H.dich === j && H.ai.some(y => y.song && y.truoc.some(l => l.la === 'thosan')) ? ['ngam'] : []), ...Array(x.cursed).fill('nguyen'), ...(x.trang ? [x.trang === 2 ? 'tron' : 'khuyet'] : [])];
+    const chan = ng && !duoc && !dc && viSao(v, j)[0];
     return `<button class="gh${j === toi() ? ' minh' : ''}${lam === j ? ' luot' : ''}${duoc ? ' duoc' : ''}${dc ? ' dachon' : ''}${x.song ? '' : ' chet'}${ng && !duoc && !dc ? ' mo' : ''}" data-l="hqai" data-x="${j}" aria-label="${T(j)}, ${x.song ? x.vote + ' vote, ' + x.tay + ' lá trên tay' : 'đã chết'}"><b>${T(j)}</b>${x.song ? `<span class="hso${x.vote >= 5 ? ' nguy' : ''}"><span class="sovote">${hinh('vote')}<i>${x.vote}</i></span><span class="sotay">${`<u></u>`.repeat(Math.max(1, Math.min(3, x.tay)))}<em>${x.tay}</em></span></span>` : ''}
-      <span class="vt">${x.song ? `${Array.from({ length: 7 }, (_, k) => `<s${k < x.vote ? ' class="co"' : ''}></s>`).join('')}` : 'Chết'}</span><span class="ln${the.length > 3 ? ' nhieu' : ''}">${x.song ? the.map(k => `<i>${hinh(k)}${DAULUC(k)}</i>`).join('') : ''}</span></button>`;
+      <span class="vt">${x.song ? `${Array.from({ length: 7 }, (_, k) => `<s${k < x.vote ? ' class="co"' : ''}></s>`).join('')}` : 'Chết'}</span><span class="ln${the.length > 3 ? ' nhieu' : ''}">${x.song ? the.map(k => `<i>${hinh(k)}${DAULUC(k)}</i>`).join('') : ''}</span>${chan ? `<em class="chan">${chan}</em>` : ''}</button>`;
   }
   // Hai hàng ghế quanh bàn, mình ở giữa hàng dưới, đi theo chiều kim đồng hồ: người kế tiếp ở bên trái mình.
   function vong(v, giua) {
@@ -229,12 +266,14 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
     clearTimeout(gioTin); if (hang[0] && !hang[0].rieng) gioTin = setTimeout(() => { if (hang[0] && !hang[0].rieng) { hang.shift(); ve(); } }, 5000);
   }
   const LAM = {
-    hqai: d => { const j = +d.x, v = viec(); if (v && (v.ke === 'a' || v.ke === 'b') && v.duoc.has(j)) chon.push(j); else if (v && chon.some((c, k) => c === j && v.buoc[k] !== 'l' && v.buoc[k] !== 'd')) chon = chon.slice(0, chon.indexOf(j)); else if (v && v.buoc.length === 1 && v.ds.some(m => m.a === j)) chon = [j]; else xemAi = xemAi === j ? null : j; ve(); },
+    hqai: d => { const j = +d.x, v = viec(); if (v && (v.ke === 'a' || v.ke === 'b') && v.duoc.has(j)) chon.push(j); else if (v && chon.some((c, k) => c === j && v.buoc[k] !== 'l' && v.buoc[k] !== 'd')) chon = chon.slice(0, chon.indexOf(j)); else if (v && v.buoc.length === 1 && v.ds.some(m => m.a === j)) chon = [j];
+      else { const s = v && (v.ke === 'a' || v.ke === 'b') && !v.duoc.has(j) && mocAi !== j && viSao(v, j)[1]; if (s) { bao(s, document.querySelector('.giuaban')); mocAi = j; return; } if (mocAi !== null) $('bao').classList.remove('hien'); xemAi = xemAi === j ? null : j; }
+      mocAi = null; ve(); },
     hqla: d => { const l = +d.x, H = h(); if (H.hoi?.length && H.cho.loai === 'hiepuoc') { if (H.hoi.some(m => m.l === l)) chon = chon[0] === l ? [] : [l]; } else if (H.nuoc) { laChon = laChon === l ? null : l; chon = []; } else { moLa(H.tay.find(x => x.l === l).la); return; } ve(); },
     hqd: d => { chon.push(+d.x); ve(); }, hql: d => { chon.push(+d.x); ve(); },
     hqdanh: () => { const v = viec(), H = h(); if (v?.hoi) { if (v.xong) gui({ t: 'chon', m: v.xong }); } else if (!H.tay.length) gui({ t: 'danh' }); else if (v && (v.xong || !v.ds.length)) gui({ t: 'danh', l: laChon, m: v.xong }); },
     hqnha: () => { moNha = !moNha; ve(); }, hqso: () => { moSo = !moSo; xemAi = null; ve(); }, hqtin: () => { hang.shift(); ve(); }, hqdoc: d => moLa(d.x), hqnc: d => gui({ t: 'cau', hq: d.x }), hqts: d => gui({ t: 'chon', m: { a: +d.x } }), hqvai: d => moVai(d.x),
     mode: d => gui({ t: 'mode', mode: d.x }), luot: d => gui({ t: 'cau', luot: +d.x })
   };
-  return { day, SOI, nangCao, luatNha, vNgay, vNhan, vToi, vKet, luat, loiVai, nhan, LAM };
+  return { thu: { dat(l, c) { laChon = l; chon = [...c]; }, viec, viSao }, day, SOI, nangCao, luatNha, vNgay, vNhan, vToi, vKet, luat, loiVai, nhan, LAM };
 };
