@@ -4,7 +4,7 @@ import * as H from './hanhquyet.mjs';
 import * as May from './nguoimay.mjs';
 import { GIO } from './gio.mjs';
 const { LA } = H;
-export const LUOT = [30, 60, 90, 120]; // giây cho một lượt
+export const LUOT = [10, 15, 20, 30, 60]; // giây cho một lượt
 
 export const loi = p => p.nguoi.length < H.IT ? `Hành Quyết cần ít nhất ${H.IT} người` : p.nguoi.length > H.NHIEU ? `Hành Quyết tối đa ${H.NHIEU} người` : null;
 export function batDau(p, now, rng) {
@@ -12,7 +12,7 @@ export function batDau(p, now, rng) {
   Object.assign(p, { g: H.taoVan(n, rng), nghi: May.taoNghi(n, rng), doc: 0, mayLuc: null, tieng: null, pha: 'xem', tu: now, han: now + GIO.xem, san: p.nguoi.map(x => x.may), the: p.nguoi.map(() => null), chat: [], lich: [], kq: null, ban: null, dem: null, phieu: null, dung: false });
   return true;
 }
-const luot = p => (p.cau.luot || 60) * 1000;
+const luot = p => (p.cau.luot || 20) * 1000;
 export const dangLam = p => p.g?.cho ? p.g.cho.ai : p.pha === 'ngay' ? p.g.luot : null;
 const duSan = p => p.nguoi.every((x, i) => p.san[i] || !p.g.song[i] || x.may || x.mat);
 
@@ -74,7 +74,7 @@ const la = l => ({ l, la: LA[l] });
 export function xem(p, i) {
   const g = p.g, ket = p.pha === 'ket', nk = g.nk.filter(x => !x.rieng || x.rieng.includes(i));
   const r = {
-    ngay: g.ngay, vai: g.vai[i], dong: H.laSoi(g, i) ? g.vai.map((_, j) => j).filter(j => j !== i && H.laSoi(g, j)) : [], tay: g.tay[i].map(la), luot: g.luot, conLa: g.bai.length, giay: luot(p) / 1000,
+    ngay: g.ngay, vai: g.vai[i], dong: H.laSoi(g, i) ? g.vai.map((_, j) => j).filter(j => j !== i && H.laSoi(g, j)) : [], tay: g.tay[i].map(la), luot: g.luot, conLa: g.bai.length, bo: g.bo.length, giay: luot(p) / 1000,
     ai: g.song.map((s, j) => ({ song: s, vote: H.soVote(g, j), tay: g.tay[j].length, truoc: g.truoc[j].map(la), cursed: g.cursed[j], trang: g.trang[j] })),
     dich: g.dich, cap: H.aiCap(g).length ? g.cap : null, yeu: g.yeu, cam: bichat(p, i), cho: g.cho ? { loai: g.cho.loai, ai: g.cho.ai, a: g.cho.a } : null, nkN: nk.length, nk: ket ? nk : nk.slice(-40)
   };

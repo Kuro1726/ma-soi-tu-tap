@@ -8,7 +8,7 @@ import * as May from './nguoimay-on.mjs';
 const { VAI, ten, boVai, chia, vaiLa, xetThang } = ON;
 
 // Số bản. Máy đang mở bản khác số này sẽ tự tải lại ở phòng chờ. Phải giống BAN trong public/game.js.
-export const BAN = '5';
+export const BAN = '6';
 export const IT = 3, NHIEU = 10;
 // Số lá mỗi vai có trong bộ gốc.
 export const CO = { soi: 2, theosoi: 1, hoikin: 2, tientri: 1, trom: 1, gayroi: 1, say: 1, matngu: 1, dan: 3, thosan: 1, chandoi: 1, nhanban: 1 };
@@ -17,7 +17,7 @@ const THU_TU = ['nhanban', 'soi', 'theosoi', 'hoikin', 'tientri', 'trom', 'gayro
 export { GIO };
 const TEN_MAY = ['Mèo Mun', 'Cú Già', 'Bà Ngoại', 'Chú Cuội', 'Tấm', 'Cám', 'Thỏ Nâu', 'Quạ Đen', 'Cáo Nhỏ', 'Ông Kẹ', 'Bờm', 'Cuội', 'Chằn Tinh', 'Thị Nở'];
 
-export const tao = (ma, now) => ({ ma, mode: 'on', pha: 'cho', nguoi: [], chu: null, so: 0, cau: { tuDong: true, nb: false, bo: [], phut: 0, luot: 60, nd: ND.caiDat() }, chat: [], han: null, cham: now });
+export const tao = (ma, now) => ({ ma, mode: 'on', pha: 'cho', nguoi: [], chu: null, so: 0, cau: { tuDong: true, nb: false, bo: [], phut: 0, luot: 20, nd: ND.caiDat() }, chat: [], han: null, cham: now });
 const o = i => 'n' + i, og = k => 'g' + k;
 const chon = (a, rng) => a[Math.floor(rng() * a.length)];
 const T = (p, i) => p.nguoi[i].ten;

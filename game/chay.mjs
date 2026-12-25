@@ -14,7 +14,7 @@ export class Chay {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     const now = Date.now(), loi = ma => c.gui(JSON.stringify({ t: 'loi', ma }));
-    if (this.p) this.gio(now);
+    if (this.p && P.hen(this.p) <= now && this.gio(now)) await this.xong(); // vừa có việc tới giờ thì cả bàn phải biết trước
     if (m.t === 'vao') {
       if (typeof m.tk !== 'string' || !/^[a-f0-9]{32}$/.test(m.tk)) return loi('sai');
       if (!this.p) { if (!m.tao) return loi('khongco'); this.p = P.tao(this.mt.ma, now); }
@@ -37,7 +37,7 @@ export class Chay {
     P.matMang(this.p, tk, Date.now()); await this.xong();
   }
   gio(now) { if (P.tick(this.p, now, rng) === 'xoa') { for (const k of this.mt.ds()) k.dong(4003, 'het'); this.p = null; this.mt.xoa(); return false; } return true; }
-  async tick() { if (this.p && this.gio(Date.now())) await this.xong(); }
+  async tick() { if (!this.p) return; const now = Date.now(); if (P.hen(this.p) > now) return this.mt.hen(P.hen(this.p)); if (this.gio(now)) await this.xong(); }
   // Trong đêm, việc của ai chỉ gửi lại cho người đó, để máy khác không biết có người vừa bấm.
   async xong(tk = null) {
     const now = Date.now(), p = this.p;

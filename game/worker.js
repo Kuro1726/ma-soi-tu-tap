@@ -26,9 +26,15 @@ export class Room extends DurableObject {
     const s = this.ctx.storage; if (this.c) return this.c;
     this.c = new Chay(this.p, {
       ma: ma || this.p?.ma, ds: () => this.ctx.getWebSockets().filter(w => w.readyState === 1).map(boc),
-      luu: p => s.put('phong', p), hen: luc => { s.setAlarm(luc); }, xoa: () => { this.c = null; this.p = null; s.deleteAll(); }
+      luu: p => s.put('phong', p), hen: luc => this.hen(luc), xoa: () => { clearTimeout(this.gio); this.c = null; this.p = null; s.deleteAll(); }
     });
     this.c.kiemLai(); return this.c;
+  }
+  // Alarm của Cloudflare có lúc gọi trễ gần một phút (đo được 50 giây), nên trong ván dùng đồng hồ thường.
+  // Alarm vẫn đặt để phòng khi máy chủ khởi động lại. Chờ lâu hơn 15 phút thì chỉ dùng alarm, cho phòng được ngủ.
+  hen(luc) {
+    this.ctx.storage.setAlarm(luc); clearTimeout(this.gio); const cho = luc - Date.now();
+    if (cho < 15 * 60e3) this.gio = setTimeout(() => this.c?.tick(), Math.max(0, cho) + 5);
   }
   async fetch(req) {
     if (this.ctx.getWebSockets().length >= 24) return new Response(null, { status: 429 });

@@ -1,28 +1,28 @@
-// 24 lá Hành Quyết: tên, lời ngắn trên lá, lời đầy đủ, nhóm màu. LATO: tranh cả lá; TRANHHQ: dấu nhỏ đặt trước mặt người chơi.
+// 24 lá Hành Quyết: tên, lời ngắn trên lá, lời đầy đủ, nhóm màu, lúc có tác dụng (ngay: mặt trời, toi: mặt trăng; không ghi: đánh là dùng ngay). LATO: tranh cả lá; TRANHHQ: dấu nhỏ đặt trước mặt người chơi.
 const LAHQ = {
   vote: ['Vote', '+1 vote', 'Đặt trước một người: người đó thêm 1 vote. Đủ 7 vote là chết.', 'do'],
   thitruong: ['Thị Trưởng', '+2 vote', 'Đặt trước một người: người đó thêm 2 vote.', 'do'],
   daobac: ['Dao Bạc', '+1 vote', 'Đặt trước một người: thêm 1 vote. Sói không được đánh lá này lên Sói.', 'do'],
   nhansoi: ['Nhẫn Sói', '+2 vote, họ rút 1', 'Đặt trước một người: thêm 2 vote, người đó rút ngay 1 lá.', 'do'],
-  trucxuat: ['Trục Xuất', 'Khỏi vote hôm nay', 'Đánh lên người đang 0 vote. Hôm nay họ không vote ai và không bị ai vote.', 'xanh'],
-  cam: ['Cấm', 'Mất lượt tới', 'Tới lượt mình, người đó bỏ lá này và mất lượt.', 'tim'],
-  baove: ['Bảo Vệ', 'Đêm nay không chết', 'Đêm nay người đó không chết vì Vuốt Sói.', 'dem'],
+  trucxuat: ['Trục Xuất', 'Khỏi vote hôm nay', 'Đánh lên người đang 0 vote. Hôm nay họ không vote ai và không bị ai vote.', 'xanh', 'ngay'],
+  cam: ['Cấm', 'Mất lượt tới', 'Tới lượt mình, người đó bỏ lá này và mất lượt.', 'tim', 'ngay'],
+  baove: ['Bảo Vệ', 'Đêm nay không chết', 'Đêm nay người đó không chết vì Vuốt Sói.', 'dem', 'toi'],
   hiepuoc: ['Hiệp Ước', 'Rút 2, cho 1', 'Rút 2 lá, đưa người khác 1 lá, giữ 1 lá.', 'vang'],
   tientri: ['Tiên Tri', 'Được soi 1 người', 'Đánh lên một người, kể cả mình. Người đó soi phe của một người chưa có dấu Trăng.', 'dem'],
-  cupid: ['Cupid', 'Hai người khỏi vote nhau', 'Chọn hai người. Hôm nay họ không tăng vote cho nhau được.', 'xanh'],
+  cupid: ['Cupid', 'Hai người khỏi vote nhau', 'Chọn hai người. Hôm nay họ không tăng vote cho nhau được.', 'xanh', 'ngay'],
   soihu: ['Sói Hú', 'Hết ngày', 'Rút trúng lá này thì hết ngày. Người nhiều vote nhất chết.', 'tim'],
   tieuphu: ['Tiều Phu', 'Bỏ 1 lá, trừ Vote', 'Bỏ một lá trước mặt người khác, trừ lá Vote.', 'xanh'],
-  cobe: ['Cô Bé Ti Hí', 'Xem lén 2 lá đêm', 'Nếu đêm nay không ai chết, người đó xem lén lá đêm của hai người.', 'dem'],
+  cobe: ['Cô Bé Ti Hí', 'Xem lén 2 lá đêm', 'Nếu đêm nay không ai chết, người đó xem lén lá đêm của hai người.', 'dem', 'toi'],
   phuthuy: ['Phù Thủy', '±1 dấu nguyền', 'Đặt hoặc gỡ 1 dấu nguyền của một người. Đủ 3 dấu là chết và hết ngày.', 'tim'],
   anxa: ['Ân Xá', 'Bỏ 1 lá Vote', 'Bỏ 1 lá Vote trước mặt một người.', 'xanh'],
   diembao: ['Điềm Báo', 'Chuyển 1 lá Vote', 'Chuyển 1 lá Vote của người khác sang một người. Không chuyển được Vote của mình.', 'xanh'],
-  phapsucam: ['Pháp Sư Câm', 'Cấm nói hôm nay', 'Người đó không được nói hết hôm nay.', 'tim'],
+  phapsucam: ['Pháp Sư Câm', 'Cấm nói hôm nay', 'Người đó không được nói hết hôm nay.', 'tim', 'ngay'],
   lamquyen: ['Lạm Quyền', 'Ép họ đánh Vote', 'Người có lá Vote phải đánh theo ý bạn. Không có thì bạn được xem bài trên tay họ.', 'tim'],
-  thosan: ['Thợ Săn', 'Ngắm 1 người', 'Ngắm một người. Lúc Sói Hú, họ thêm nửa số vote của bạn, làm tròn xuống.', 'do'],
+  thosan: ['Thợ Săn', 'Ngắm 1 người', 'Ngắm một người. Lúc Sói Hú, họ thêm nửa số vote của bạn, làm tròn xuống.', 'do', 'ngay'],
   bachia: ['Ba Chĩa', 'Họ mất 1 lá', 'Một người mất ngẫu nhiên 1 lá trên tay.', 'tim'],
-  soitrang: ['Sói Trắng', 'Đặt giữa 2 người', 'Đặt giữa hai người ngồi cạnh nhau. Đêm nay ai trong hai người nhận Vuốt Sói thì chết, kể cả Sói.', 'dem'],
-  tusi: ['Tu Sĩ', 'Không ai động vào', 'Không ai tác động lên người đó cho tới lượt của họ.', 'xanh'],
-  quantoa: ['Quan Tòa', 'Xử khi hòa vote', 'Lúc Sói Hú mà hòa vote, người giữ lá này chọn ai chết.', 'vang'],
+  soitrang: ['Sói Trắng', 'Đặt giữa 2 người', 'Đặt giữa hai người ngồi cạnh nhau. Đêm nay ai trong hai người nhận Vuốt Sói thì chết, kể cả Sói.', 'dem', 'toi'],
+  tusi: ['Tu Sĩ', 'Không ai động vào', 'Không ai tác động lên người đó cho tới lượt của họ.', 'xanh', 'ngay'],
+  quantoa: ['Quan Tòa', 'Xử khi hòa vote', 'Lúc Sói Hú mà hòa vote, người giữ lá này chọn ai chết.', 'vang', 'ngay'],
   kepharoi: ['Kẻ Phá Rối', 'Chuyển 1 lá, trừ Vote', 'Chuyển một lá đang ngửa trước mặt một người, trừ lá Vote, sang người khác.', 'tim']
 };
 const LATO = k => `la/${{ baove: 'baove', tientri: 'tientri', cupid: 'cupid', phuthuy: 'phuthuy', thosan: 'thosan', kepharoi: 'gayroi' }[k] || 'hq-' + k}.webp`;
@@ -65,3 +65,5 @@ const TRANHHQ = (() => {
   const o1 = (k, than) => { const [a, b] = NEN[LAHQ[k]?.[3] || 'tim']; return anhSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${LAHQ[k] ? '<rect width="120" height="120" rx="20" fill="url(#g)"/>' : ''}<g transform="translate(10 10)">${than}</g></svg>`); };
   return Object.fromEntries(Object.entries(H).map(([k, x]) => [k, o1(k, x)]));
 })();
+// Dấu ở góc lá đặt trước mặt người chơi: mặt trời là có tác dụng ban ngày, mặt trăng là ban đêm.
+const DAULUC = k => { const l = LAHQ[k]?.[4]; return l ? `<svg class="luc ${l}" viewBox="0 0 24 24" role="img" aria-label="${l === 'ngay' ? 'Tác dụng ban ngày' : 'Tác dụng ban đêm'}">${l === 'ngay' ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.9 2.9M16.9 16.9l2.9 2.9M4.2 19.8l2.9-2.9M16.9 7.1l2.9-2.9"/>' : '<path d="M20 14.5A9 9 0 1 1 9.5 4a7.2 7.2 0 0 0 10.5 10.5Z"/>'}</svg>` : ''; };
