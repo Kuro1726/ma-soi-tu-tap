@@ -170,7 +170,7 @@ User gửi ảnh thẻ thật và tự đếm số lá ngày 25/12/2026. Cộng 
 
 Bộ vai cơ bản (Dân, Sói), 5 đến 9 người, có người máy, tranh lá là hình tạm tự vẽ. Chủ phòng chọn One Night hay Hành Quyết ở phòng chờ. Các file trong `game/`: `hanhquyet.mjs` (luật), `phong-hq.mjs` (lượt, giờ, ai thấy gì), `nguoimay.mjs`, `public/hq.js` (màn hình), `public/bai-hq.js` (lời và tranh 24 lá). Thử bằng `node test/hanhquyet.mjs` và `node test/manhinh-hq.mjs`.
 
-Tôi tự chọn, chờ user xác nhận:
+User đã chốt qua trang câu hỏi (25/12/2026): hết giờ app đánh hộ một lá; mỗi lượt 20 giây là vừa; người bị Ba Chĩa không rút bù; người có Tu Sĩ không bị soi. Phần còn lại dưới đây tôi tự chọn, chờ user xác nhận:
 
 - Mỗi lượt có giờ (10 đến 60 giây, mặc định 20). Hết giờ app đánh hộ một lá ngẫu nhiên. Rớt mạng thì chờ 10 giây rồi đánh hộ.
 - Cướp Trăng: lượt thêm cũng tính là lượt tới của người đó, nên lá Cấm làm mất lượt này và Tu Sĩ hết hạn. Đánh xong không rút bài. Đủ 7 vote trong lượt này thì chết ngay như thường.
