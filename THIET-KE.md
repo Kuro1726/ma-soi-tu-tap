@@ -1,4 +1,4 @@
-# Ma Sói tụ tập: bản thiết kế
+# Wolf Hour (Ma Sói tụ tập): bản thiết kế
 
 Trạng thái: luật One Night cơ bản đã duyệt, mẫu hình đã làm ở `mau-hinh/` (xem `mau-hinh/MAU-THAM-KHAO.md`), đang chờ user duyệt. Cập nhật 24/12/2026.
 

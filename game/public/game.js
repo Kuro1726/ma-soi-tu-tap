@@ -221,7 +221,7 @@ function dauTrang() {
     ? `<b class="giodau" id="gio"></b>${laChu() ? nut('them', '+1p', 'aria-label="Thêm 1 phút"') + nut('bophieu', hoi ? 'Chắc chưa?' : 'Bỏ phiếu', 'class="chinh"') : ''}${V.pha === 'nban' ? vai() : ''}${loa()}`
     : V?.pha === 'ngay' ? `<b class="giodau" id="gio"></b><span class="soSoi">${V.hq.co.length ? `${V.hq.soSoi} Sói${V.hq.co.includes('phanboi') ? ' + Phản Bội' : ''}${V.hq.co.includes('thiensu') ? ' + Thiên Sứ' : ''}` : `Ván có ${V.hq.soSoi} Sói`}</span>${vai()}${loa()}`
     : V?.nd && V.pha[0] === 'n' ? `<b class="giodau dem2">${V.pha === 'ndem' ? 'Đêm' : 'Ngày'} ${V.nd.dem}</b>${vai()}${loa()}`
-    : V?.pha === 'cho' ? `<b class="thuongHieu">Ma Sói</b><span class="nho">${matMang ? 'Đang nối lại' : ''}</span>${loa()}`
+    : V?.pha === 'cho' ? `<b class="thuongHieu">Wolf Hour</b><span class="nho">${matMang ? 'Đang nối lại' : ''}</span>${loa()}`
     : V ? `<b class="maDau">${V.ma}</b><span class="nho">${matMang ? 'Đang nối lại' : ''}</span>${loa()}` : '';
   if ($('dau')._h !== h) { $('dau').innerHTML = h; $('dau')._h = h; nhip(); }
 }
@@ -233,7 +233,7 @@ function ve() {
 }
 function nhaVao() {
   const m = maLink();
-  return `<div class="nha"><div class="biaNha"><h1>Ma Sói</h1><p class="nho">Mỗi người một máy, app làm quản trò.</p></div><div class="tam">
+  return `<div class="nha"><div class="biaNha"><h1>Wolf Hour</h1><p class="nho">Ma Sói cho cả hội. Mỗi người một máy, app làm quản trò.</p></div><div class="tam">
     <div><label for="tenToi">Tên của bạn</label><input id="tenToi" maxlength="14" autocomplete="nickname" placeholder="Nhập tên" value="${esc(kho.lay(HO + '-ten') || '')}"></div>
     ${m ? nut('vao', `Vào phòng ${m}`, 'class="chinh"') : nut('tao', 'Tạo phòng', 'class="chinh"')}
     <div class="ma"><input id="maPhong" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="MÃ PHÒNG" aria-label="Mã phòng">${nut('vaoma', 'Vào')}</div>
@@ -367,7 +367,7 @@ async function anhKet() {
   const g = x.createRadialGradient(W / 2, 260, 60, W / 2, 500, 1100); g.addColorStop(0, '#24524a'); g.addColorStop(.5, '#10282a'); g.addColorStop(1, '#071312'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.strokeStyle = '#efc56a66'; x.lineWidth = 3; x.strokeRect(28, 28, W - 56, H - 56); x.textAlign = 'center';
   const vua = (t, w, co, kieu) => { do x.font = kieu.replace('#', co); while (x.measureText(t).width > w && (co -= 2) > 16); };
-  x.fillStyle = '#adc4b6'; x.font = '500 34px "Alegreya Sans"'; x.fillText(`Ma Sói · ${MODES.find(m => m[0] === V.mode)[1]}`, W / 2, 98);
+  x.fillStyle = '#adc4b6'; x.font = '500 34px "Alegreya Sans"'; x.fillText(`Wolf Hour · ${MODES.find(m => m[0] === V.mode)[1]}`, W / 2, 98);
   x.fillStyle = '#f3f5e6'; vua(V.kq.ketQua, W - 140, 104, '700 #px "Grenze Gotisch"'); x.fillText(V.kq.ketQua, W / 2, 204);
   const tren = 250, duoi = H - 100, oC = (duoi - tren) / hang, oR = (W - 100) / cot, cao = Math.min(oC - 104, (oR - 36) * 1.5), rong = cao / 1.5;
   ds.forEach((d, i) => {
@@ -390,7 +390,7 @@ const ghiSu = t => { suCo.push(new Date().toTimeString().slice(0, 8) + ' ' + Str
 const ghiLoi = e => ghiSu('LỖI ' + (e?.stack || e?.message || e));
 addEventListener('error', e => ghiLoi(e.error || e.message)); addEventListener('unhandledrejection', e => ghiLoi(e.reason));
 async function baoloi() {
-  const t = ['Ma Sói, báo lỗi (thêm một câu tả chuyện gì xảy ra):', '', `Bản ${BAN} · phòng ${V?.ma || '-'} · ${V?.mode || '-'} · ${V?.pha || '-'} · ${V?.nguoi.length || 0} người, ${V?.nguoi.filter(x => x.may).length || 0} máy`, `Màn ${innerWidth}x${innerHeight} · ${navigator.userAgent}`, ...suCo].join('\n');
+  const t = ['Wolf Hour, báo lỗi (thêm một câu tả chuyện gì xảy ra):', '', `Bản ${BAN} · phòng ${V?.ma || '-'} · ${V?.mode || '-'} · ${V?.pha || '-'} · ${V?.nguoi.length || 0} người, ${V?.nguoi.filter(x => x.may).length || 0} máy`, `Màn ${innerWidth}x${innerHeight} · ${navigator.userAgent}`, ...suCo].join('\n');
   try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); bao('Đã chép. Dán vào nhóm chat để báo.'); } }
   catch (e) { if (e.name === 'AbortError') return; const d = $('xemla'); d.innerHTML = `<p>Chép đoạn này rồi gửi:</p><pre class="loichep">${esc(t)}</pre><button>Đóng</button>`; if (!d.open) d.showModal(); }
 }
@@ -438,7 +438,7 @@ const LAM = {
   vaoma: () => { const m = $('maPhong').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(m)) return bao('Mã phòng gồm 4 chữ cái.'); if (luuTen()) vaoPhong(m); },
   cachchoi() { const d = $('xemla'), [t, viec, thang] = CACHCHOI[V.mode]; d.innerHTML = `<div class="cach"><h2>${t}</h2><ol>${viec.map(x => `<li>${x}</li>`).join('')}</ol><p>${thang}</p></div><button>Đã hiểu</button>`; if (!d.open) d.showModal(); d.scrollTop = 0; },
   qr() { const d = $('xemla'); d.innerHTML = `<div class="qr">${QR.svg(linkPhong())}</div><p class="nho">Quét mã để vào phòng <b>${V.ma}</b></p><button>Đóng</button>`; if (!d.open) d.showModal(); },
-  async moi() { const url = linkPhong(); try { if (navigator.share) await navigator.share({ title: 'Ma Sói', text: `Vào chơi Ma Sói, phòng ${V.ma}`, url }); else { await navigator.clipboard.writeText(url); bao('Đã chép link mời.'); } } catch (e) { if (e.name !== 'AbortError') bao(url); } },
+  async moi() { const url = linkPhong(); try { if (navigator.share) await navigator.share({ title: 'Wolf Hour', text: `Vào chơi Ma Sói (Wolf Hour), phòng ${V.ma}`, url }); else { await navigator.clipboard.writeText(url); bao('Đã chép link mời.'); } } catch (e) { if (e.name !== 'AbortError') bao(url); } },
   xa: d => { xa = d.x === '1'; kho.ghi(HO + '-xa', d.x); loaTay = null; gui({ t: 'xa', xa }); },
   loa: () => { loaTay = !laLoa(); if (!loaTay) loi.pause(); chinhNen(); dauTrang(); if (V) tieng(); },
   nhac: () => { coNhac = !coNhac; kho.ghi(HO + '-nhac', coNhac ? '1' : '0'); chinhNen(); ve(); },

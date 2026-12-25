@@ -1,4 +1,4 @@
-# Ma Sói · Werewolf for one room and many phones
+# Wolf Hour · Werewolf for one room and many phones
 
 **English** · [Tiếng Việt](README.vi.md)
 
@@ -22,6 +22,7 @@ A browser game that replaces both the deck of cards and the narrator. Everyone o
 
 - **The server keeps every secret.** Each phone receives only what its player may see, so opening dev tools does not reveal a role. The tests try to break this thousands of times per run.
 - **Timing gives nothing away.** One Night calls take a fixed time even when the role is in the middle of the table. Many Nights adds a random delay when someone finishes early.
+- **Voice for remote players.** Audio goes straight between browsers over WebRTC. The server decides who may be heard by whom, so nights are silent and the dead can only talk to the dead.
 - **One rules core, three hosts.** The rules are plain functions over JSON state with no knowledge of the network. The same files run in local Node, on Cloudflare and inside the tests.
 - **Phones drop out.** Each room is a Cloudflare Durable Object that saves its state. Players can reload and return to the same seat, and a match survives a server restart.
 - **No runtime dependencies.** Vanilla JavaScript, WebSocket, CSS animation, and a hand-written QR code generator.

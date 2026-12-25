@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Trailer Ma Sói</title>
+<title>Trailer Wolf Hour</title>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@700&display=block" rel="stylesheet">
 <style>body{margin:0;background:#000;display:grid;place-items:center;min-height:100vh}canvas{height:100vh;aspect-ratio:9/16}</style>
 </head>
@@ -31,7 +31,7 @@ async function the(v) {
   if (v !== 'lung' && !v.startsWith('hq-')) { x.font = '700 66px "Grenze Gotisch"'; x.textAlign = 'center'; x.fillStyle = '#f5f6e8'; x.fillText(VAI[v].ten, 300, 836); } LA[v] = c;
 }
 const C = Ve.canh;
-await Promise.all(['700 60px "Grenze Gotisch"', '500 40px "Alegreya Sans"', '700 40px "Alegreya Sans"'].map(f => document.fonts.load(f, 'Ma Sói Tiên Tri ở đâu ế ữ ạ Đ')));
+await Promise.all(['700 60px "Grenze Gotisch"', '500 40px "Alegreya Sans"', '700 40px "Alegreya Sans"'].map(f => document.fonts.load(f, 'Wolf Hour Ma Sói Tiên Tri ở đâu ế ữ ạ Đ')));
 await Promise.all([lop('chieu', C.chieu(), W), lop('dem', C.dem(), W), lop('sang', C.sang(), W), lop('trang', C.trang(), W * .78), lop('nui', C.nui(), W), lop('suong', C.suong(), W * 1.56), lop('soi', C.soi(), W * .88 * 1.5), lop('mat', C.mat(), W * .88 * 1.5), lop('rung', C.rung(), W), lop('lang', C.lang(), W), ...[0, 1, 2, 3, 4].map(i => lop('d' + i, C.den(i), W)), lop('trai', C.trai(), W), lop('phai', C.phai(), W),
   ...['lung', 'soi', 'tientri', 'trom', 'gayroi', 'baove', 'hq-vote', 'hq-thitruong', 'hq-nhansoi'].map(the)]);
 const HAT = document.createElement('canvas'); HAT.width = HAT.height = 512; { const x = HAT.getContext('2d'), d = x.createImageData(512, 512); for (let i = 0; i < 512 * 512; i++) { const v = ngau(i) * 255; d.data.set([v, v, v, 255], i * 4); } x.putImageData(d, 0, 0); }
@@ -162,8 +162,8 @@ them(M.no, M.lat3, (t, s) => { const [x, y] = rung(s, 0, 60, 4), k = nay(doan(s,
 them(M.lat3, M.ten, (t, s) => { quayMay(t, s, 'do', 'h-ha', luc('h-ha', 'lat', Math.min(1.4, .45 + s)), [1150, 195, 390, 540, 1080, -.3], [980, 195, 345, 540, 1080, .03], { nhanh: .3, hat: 70, rg: 30 }); quang(540, 1100, 800, '#c23418', .2); });
 // Tên game và cú chốt
 them(M.ten, DAI + 1, (t, s) => { const [x, y] = rung(t, M.ten, 30), c = em(doan(t, M.chot + .3, M.chot + .9)); g.save(); lac([x, y], 1.03); canh(t, { chieu: 0, dem: 1, trang: 0, soi: tron(.5, 0, c), soiMo: c, mat: c, cay: .2, z: .3 - .14 * ra(doan(s, 0, 3)), toi: .34, den: [1, 1, 1, 1, 1].map((d, i) => d * (1 - doan(t, M.chot + .3 + i * .06, M.chot + .36 + i * .06))) }); g.restore();
-  bui(t, 44, '#f3b765', 60, .7); const p = ra(doan(s, 0, .3)); g.save(); g.translate(W / 2, 900); g.scale(tron(1.5, 1, p), tron(1.5, 1, p)); g.translate(-W / 2, -900); chu('Ma Sói', 960 - 210 * c, 340, { mo: p, rong: 2000 }); g.restore();
-  chu('Đêm nay, bạn tin ai?', 1105, 96, { mo: doan(s, .7, 1) * (1 - c) }); chu('One Night, Nhiều Đêm, Hành Quyết', 1225, 58, { mo: doan(s, 1.1, 1.4) * (1 - c), font: 'Alegreya Sans', mau: '#efc56a' }); chu('3 đến 15 người, chơi trên trình duyệt', 1305, 54, { mo: doan(s, 1.1, 1.4) * (1 - c), font: 'Alegreya Sans' });
+  bui(t, 44, '#f3b765', 60, .7); const p = ra(doan(s, 0, .3)); g.save(); g.translate(W / 2, 900); g.scale(tron(1.5, 1, p), tron(1.5, 1, p)); g.translate(-W / 2, -900); chu('Wolf Hour', 940 - 200 * c, 246, { mo: p, rong: 2000 }); g.restore();
+  chu('Đêm nay, bạn tin ai?', 1105, 96, { mo: doan(s, .7, 1) * (1 - c) }); chu('Ma Sói: One Night, Nhiều Đêm, Hành Quyết', 1225, 54, { mo: doan(s, 1.1, 1.4) * (1 - c), font: 'Alegreya Sans', mau: '#efc56a' }); chu('3 đến 15 người, chơi trên trình duyệt', 1305, 54, { mo: doan(s, 1.1, 1.4) * (1 - c), font: 'Alegreya Sans' });
   const b = doan(t, M.chot, M.chot + .22); if (b > 0) bong('Linh', 'Ván nữa đi. Tui Dân thật mà.', 1690, b, false); loa(1 - doan(s, 0, .22), '#fff3dc'); loa(doan(t, DAI - .4, DAI - .05), '#020606'); });
 const MOC = CANH.map(c => c[0]);
 // Số vote của Hà ở ván ba, đếm bằng bảy vạch

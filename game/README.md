@@ -1,4 +1,4 @@
-# Ma Sói tụ tập: bản chơi được
+# Wolf Hour (Ma Sói tụ tập): bản chơi được
 
 - Chạy trên máy: `npm start`, mở `http://localhost:8095`. Máy khác cùng Wi-Fi mở địa chỉ mà cửa sổ in ra.
 - Thử một mình: tạo phòng, bấm "Thêm người máy". Muốn đóng nhiều người: mở thêm `?may=2`, `?may=3`.

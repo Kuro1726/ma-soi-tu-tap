@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ma Sói tụ tập</title>
+<title>Wolf Hour · Ma Sói tụ tập</title>
 <meta name="robots" content="noindex"><meta name="description" content="Chơi Ma Sói bằng điện thoại: không cần bộ bài, không ai phải làm quản trò. Ba chế độ, 3-15 người.">
 <link rel="icon" href="icon.png">
-<meta property="og:title" content="Ma Sói tụ tập"><meta property="og:description" content="Cả hội ngồi quanh bàn, mỗi người một điện thoại. Không cần bộ bài, không ai phải làm quản trò."><meta property="og:type" content="website"><meta property="og:url" content="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/gioi-thieu"><meta property="og:image" content="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/og.jpg">
-<meta name="claude:search" content="Bản mẫu trang giới thiệu (landing page) của game Ma Sói tụ tập: chơi Ma Sói bằng điện thoại, không cần bộ bài. Có lá bài giữ tay để lật, trailer 49 giây, các bước một ván, ba chế độ chơi và toàn bộ lá bài. Nền là ngôi làng vẽ phẳng, trời chuyển từ chiều sang đêm rồi sáng khi cuộn.">
+<meta property="og:title" content="Wolf Hour · Ma Sói tụ tập"><meta property="og:description" content="Cả hội ngồi quanh bàn, mỗi người một điện thoại. Không cần bộ bài, không ai phải làm quản trò."><meta property="og:type" content="website"><meta property="og:url" content="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/gioi-thieu"><meta property="og:image" content="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/og.jpg">
+<meta name="claude:search" content="Bản mẫu trang giới thiệu (landing page) của game Wolf Hour (Ma Sói tụ tập): chơi Ma Sói bằng điện thoại, không cần bộ bài. Có lá bài giữ tay để lật, trailer 49 giây, các bước một ván, ba chế độ chơi và toàn bộ lá bài. Nền là ngôi làng vẽ phẳng, trời chuyển từ chiều sang đêm rồi sáng khi cuộn.">
 <meta name="theme-color" content="#071519">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 html{background:#071312}
 body{margin:0;color:var(--chu);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
 h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:1.02;margin:0;color:#f5f6e8;text-wrap:balance;text-shadow:0 2px 18px #000a}
-h1{font-size:clamp(84px,17vw,190px);line-height:.86}h2{font-size:clamp(38px,5.4vw,64px)}h3{font-size:30px}
+h1{font-size:clamp(70px,10.6vw,140px);line-height:.9;white-space:nowrap}.ten2{font:700 clamp(25px,2.7vw,34px)/1 "Grenze Gotisch",Georgia,serif;color:var(--vang)}h2{font-size:clamp(38px,5.4vw,64px)}h3{font-size:30px}
 p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}
 a{color:inherit}
 /* Con trỏ chuột: nanh sói, dấu chân sói trên nút, con mắt trên lá bài. Vẽ ở game/tools/ve-tro.mjs */
@@ -229,10 +229,10 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
 </head>
 <body>
 <canvas id="canh" aria-hidden="true"></canvas>
-<nav><b>Ma Sói</b><a href="#doan">Đoán Sói</a><a href="#van">Một ván</a><a href="#chedo">Ba chế độ</a><a href="#labai">Lá bài</a><a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Vào chơi</a></nav>
+<nav><b>Wolf Hour</b><a href="#doan">Đoán Sói</a><a href="#van">Một ván</a><a href="#chedo">Ba chế độ</a><a href="#labai">Lá bài</a><a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Vào chơi</a></nav>
 
 <header class="khoi dau" data-c="chieu">
-  <div><h1>Ma Sói</h1><p>Cả hội ngồi quanh bàn, mỗi người một điện thoại. Không cần bộ bài, không ai phải làm quản trò.</p>
+  <div><h1>Wolf Hour</h1><p class="ten2">Ma Sói tụ tập</p><p>Cả hội ngồi quanh bàn, mỗi người một điện thoại. Không cần bộ bài, không ai phải làm quản trò.</p>
     <div class="hang"><a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Tạo phòng</a><a class="nut phu" href="#trailer">Xem trailer</a></div></div>
   <div class="quat"><img alt="" style="--g:-13deg" src="la/lung.webp"><img alt="" style="--g:12deg" src="la/lung.webp">
     <button class="lat" id="lat" aria-label="Giữ để xem vai"><span class="up"><img alt="" src="la/lung.webp"></span><span class="ngua"><img id="anhvai" alt="" src="la/soi.webp"><b id="tenvai"></b></span></button>
@@ -274,9 +274,9 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   <h2>Một ván diễn ra như vầy</h2>
   <ol class="buoc">
     <li><img class="dt" alt="Phòng chờ với mã phòng, ba chế độ và bảy người chơi" src="anh/phong.webp" width="780" height="1560"><h3>Vào phòng</h3><p>Một người tạo phòng, cả bàn quét mã QR. Thiếu người thì thêm máy.</p></li>
-    <li><img class="dt" alt="Lá vai Bán Sói đang lật" src="anh/vai.webp" width="780" height="1560" loading="lazy"><h3>Giữ để xem vai</h3><p>Buông tay là lá úp lại, người ngồi cạnh khó nhìn lén.</p></li>
+    <li><img class="dt" alt="Lá vai Tiên Tri đang lật" src="anh/vai.webp" width="780" height="1560" loading="lazy"><h3>Giữ để xem vai</h3><p>Buông tay là lá úp lại, người ngồi cạnh khó nhìn lén.</p></li>
     <li><img class="dt" alt="Ngôi làng ban đêm, chữ Cả làng nhắm mắt" src="anh/dem.webp" width="780" height="1560" loading="lazy"><h3>Nhắm mắt</h3><p>Một máy phát loa gọi từng vai. Nghe tên mình mới mở mắt.</p></li>
-    <li><img class="dt" alt="Bàn ban ngày với khung trò chuyện" src="anh/nd.webp" width="780" height="1560" loading="lazy"><h3>Tìm Sói</h3><p>Trời sáng, cả làng cãi nhau rồi bỏ phiếu. Ai ở xa thì nhắn trong phòng.</p></li>
+    <li><img class="dt" alt="Bàn ban ngày với khung trò chuyện" src="anh/nd.webp" width="780" height="1560" loading="lazy"><h3>Tìm Sói</h3><p>Trời sáng, cả làng cãi nhau rồi bỏ phiếu. Ai ở xa thì nhắn, hoặc gọi ngay trong phòng.</p></li>
   </ol>
 </section>
 
@@ -298,7 +298,7 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   <h2>Trước khi rủ cả hội</h2>
   <dl>
     <div><dt>Có phải cài gì không?</dt><dd>Không. Mở link trong trình duyệt của điện thoại hoặc laptop là chơi.</dd></div>
-    <div><dt>Có người ở xa thì sao?</dt><dd>Người đó chọn "Ở xa", nghe lời dẫn trên máy mình và nhắn tin với cả bàn ban ngày.</dd></div>
+    <div><dt>Có người ở xa thì sao?</dt><dd>Người đó chọn "Ở xa", nghe lời dẫn trên máy mình. Ban ngày nhắn tin hoặc nói chuyện bằng giọng với cả bàn, đêm xuống thì mic tự tắt.</dd></div>
     <div><dt>Chưa ai biết luật?</dt><dd>Có ván tập Hành Quyết với bốn người máy, đánh tới lá nào được chỉ lá đó.</dd></div>
     <div><dt>Rớt mạng giữa ván?</dt><dd>Mở lại link là vào đúng chỗ cũ, giữ nguyên vai và bài.</dd></div>
   </dl></div>

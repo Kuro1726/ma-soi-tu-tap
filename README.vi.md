@@ -1,4 +1,4 @@
-# Ma Sói tụ tập
+# Wolf Hour · Ma Sói tụ tập
 
 [English](README.md) · **Tiếng Việt**
 

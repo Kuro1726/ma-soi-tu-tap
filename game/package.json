@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Ma Sói tụ tập: mỗi người một máy, app làm quản trò",
+  "description": "Wolf Hour (Ma Sói tụ tập): mỗi người một máy, app làm quản trò",
   "scripts": {
     "start": "node server.mjs",
     "test": "node test/qr.mjs && node test/doan.mjs && node test/chutro.mjs && node test/daybreak.mjs && node test/hanhquyet.mjs && node test/nhieudem.mjs && node test/khoidonglai.mjs && node test/tinbay.mjs && node test/goi.mjs && node test/mang.mjs"
