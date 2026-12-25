@@ -6,6 +6,7 @@
   "description": "Wolf Hour (Ma Sói tụ tập): mỗi người một máy, app làm quản trò",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node test/chay-het.mjs"
+    "test": "node test/chay-het.mjs",
+    "gopy": "node tools/gopy.mjs"
   }
 }

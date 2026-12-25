@@ -89,12 +89,14 @@ body[data-mode=on] .cho1 {
   box-shadow: 0 8px 22px #05030ea8, inset 0 1px 0 #f0edff2a;
 }
 body[data-mode=on] .phu,
-body[data-mode=on] #xemla {
+body[data-mode=on] #xemla,
+body[data-mode=on] #gopy {
   background-color: #151026;
   background-image: linear-gradient(180deg, #1f1738fa, #0f0b1dfc);
   border-color: #cfc8f278;
 }
-body[data-mode=on] #xemla::backdrop { background: #070512d6; }
+body[data-mode=on] #xemla::backdrop,
+body[data-mode=on] #gopy::backdrop { background: #070512d6; }
 
 body[data-mode=on] .ban::before {
   background: radial-gradient(ellipse at 50% 42%, #3e2d66 0%, #241940 64%, #130d24 100%);
@@ -231,12 +233,14 @@ body[data-mode=nd] .cho1 {
   box-shadow: 0 8px 22px #070602a8, inset 0 1px 0 #f5cb8428;
 }
 body[data-mode=nd] .phu,
-body[data-mode=nd] #xemla {
+body[data-mode=nd] #xemla,
+body[data-mode=nd] #gopy {
   background-color: #1b1d12;
   background-image: linear-gradient(180deg, #262918fa, #14160cfc);
   border-color: #e6a64c7d;
 }
-body[data-mode=nd] #xemla::backdrop { background: #090a05d6; }
+body[data-mode=nd] #xemla::backdrop,
+body[data-mode=nd] #gopy::backdrop { background: #090a05d6; }
 
 body[data-mode=nd] .lng {
   background-color: #202615;
@@ -388,12 +392,14 @@ body[data-mode=hq] .tapday {
   box-shadow: 0 8px 22px #080203b0, inset 0 1px 0 #f0b37e2a;
 }
 body[data-mode=hq] .phu,
-body[data-mode=hq] #xemla {
+body[data-mode=hq] #xemla,
+body[data-mode=hq] #gopy {
   background-color: #240e12;
   background-image: linear-gradient(180deg, #301318fa, #17080bfc);
   border-color: #d98d5485;
 }
-body[data-mode=hq] #xemla::backdrop { background: #0d0305d8; }
+body[data-mode=hq] #xemla::backdrop,
+body[data-mode=hq] #gopy::backdrop { background: #0d0305d8; }
 
 /* Bàn pháp trường: đỏ rượu và gỗ sẫm, viền đồng */
 body[data-mode=hq] .vong {
@@ -666,14 +672,18 @@ body[data-gio=ngay] .tapday {
 body[data-gio=ngay] .tapday { border-color: var(--vienVang); }
 body[data-gio=ngay] .tapday b { color: #872118; }
 body[data-gio=ngay] .phu,
-body[data-gio=ngay] #xemla {
+body[data-gio=ngay] #xemla,
+body[data-gio=ngay] #gopy {
   background-color: var(--nen);
   background-image: linear-gradient(180deg, var(--giay-dac-a), var(--giay-dac-b));
   border-color: var(--vienVang);
   color: var(--chu);
   box-shadow: 0 14px 40px rgba(32, 20, 12, .32), inset 0 1px 0 rgba(255, 252, 244, .85);
 }
-body[data-gio=ngay] #xemla::backdrop { background: rgba(28, 22, 16, .52); }
+body[data-gio=ngay] #xemla::backdrop,
+body[data-gio=ngay] #gopy::backdrop { background: rgba(28, 22, 16, .52); }
+body[data-gio=ngay] #gopy textarea { background: #fffdf4c4; border-color: #30241840; box-shadow: inset 0 1px 4px #30241826; }
+body[data-gio=ngay] #gopyLoi { color: #9a2417; }
 body[data-gio=ngay] .doi div { border-top-color: rgba(48, 36, 24, .16); }
 
 /* Chat & nhãn nhận vai ban ngày */

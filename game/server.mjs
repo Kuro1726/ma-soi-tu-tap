@@ -6,7 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { Chay, MA, giu } from './chay.mjs';
+import { Chay, MA, giu, ghiLoi } from './chay.mjs';
+import { nhanGopY } from './gopy.mjs';
 import { GIO } from './phong.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
@@ -18,7 +19,8 @@ const MAX = 16384, phong = new Map(); // mã phòng -> { chay, kn: Set, giờ }
 
 const server = http.createServer((req, res) => {
   let p; try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
-  if (p.endsWith('/')) p += 'index.html'; else if (p === '/gioi-thieu') p += '.html';
+  if (p.endsWith('/')) p += 'index.html'; else if (p === '/gioi-thieu' || p === '/rieng-tu') p += '.html';
+  if (p === '/gopy') { gopY(req, res); return; }
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
   const cham = file.endsWith('.webp') ? +process.env.CHAMHINH || 0 : 0; // CHAMHINH=3000: giả mạng chậm, hình tới trễ
@@ -29,6 +31,13 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Accept-Ranges': 'bytes', 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }).end(d);
   }), cham);
 });
+// Chạy trên máy thì góp ý in ra cửa sổ này, không lưu. GOPYHONG=1: giả máy chủ hỏng.
+async function gopY(req, res) {
+  const kh = []; let n = 0; for await (const d of req) { if ((n += d.length) > MAX * 4) { res.writeHead(413).end(); req.destroy(); return; } kh.push(d); }
+  const r = await nhanGopY(new Request(`http://${req.headers.host}/gopy`, { method: req.method, headers: { Origin: req.headers.origin || '' }, ...(req.method === 'POST' ? { body: Buffer.concat(kh) } : {}) }), {
+    cat: g => { if (process.env.GOPYHONG) throw new Error('giả hỏng'); console.log(`\nGóp ý (${g.loai}): ${g.chu}${g.ky ? '\n' + g.ky : ''}`); return true; }, chan: () => true, hong: e => ghiLoi('gopy', e) });
+  res.writeHead(r.status, { 'Content-Type': 'application/json' }).end(await r.text());
+}
 function moPhong(ma) {
   let r = phong.get(ma); if (r) return r;
   r = { kn: new Set(), gio: null };

@@ -2,15 +2,19 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Chay, MA, ghiLoi, giu } from './chay.mjs';
 import { traDoan } from './doan.mjs';
+import { nhanGopY, luu, don } from './gopy.mjs';
 
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // Địa chỉ mạng chỉ dùng để đếm số lần gửi trong một phút, không lưu lại.
+    if (url.pathname === '/gopy') return nhanGopY(req, { cat: g => luu(env.GOPY, g, Date.now()), chan: async () => (await env.CHAN.limit({ key: req.headers.get('CF-Connecting-IP') || '' })).success, hong: e => ghiLoi('gopy', e) });
     if (url.pathname !== '/ws') return traDoan(req, r => env.ASSETS.fetch(r));
     const ma = (url.searchParams.get('p') || '').toUpperCase();
     if (req.headers.get('Upgrade') !== 'websocket' || req.headers.get('Origin') !== url.origin || !MA.test(ma)) return new Response('Bad request', { status: 400 });
     return env.ROOM.get(env.ROOM.idFromName(ma)).fetch(req);
-  }
+  },
+  async scheduled(_, env) { await giu('don', () => don(env.GOPY, Date.now())); } // mỗi ngày xóa góp ý quá hạn
 };
 
 const boc = ws => ({

@@ -172,7 +172,7 @@ function rot(w) { if (w !== M.ws) return; M.ws = null; w.onclose = null; try { w
 const gui = m => { if (M.ws?.readyState === 1) M.ws.send(JSON.stringify(m)); else bao('Đang nối lại mạng, chờ một chút.'); };
 addEventListener('visibilitychange', () => { chinhNen(); if (document.hidden) return; giuSang(); if (M.ma && M.ws?.readyState !== 1) { M.thu = 0; clearTimeout(M.re); if (M.ws) { M.ws.onclose = null; M.ws.close(); } noiMang(); } });
 // Trang mở từ trước lần cập nhật thì tự tải lại một lần, chỉ ở phòng chờ. Đổi giao diện hay luật thì tăng số này cùng lúc với BAN trong phong.mjs.
-const BAN = '14';
+const BAN = '15';
 function canTaiLai(m) {
   if (!m.soBan || m.soBan === BAN || m.pha !== 'cho') return false;
   try { if (sessionStorage.getItem('ban') === m.soBan) return false; sessionStorage.setItem('ban', m.soBan); } catch { return false; }
@@ -237,7 +237,8 @@ function nhaVao() {
     <div><label for="tenToi">Tên của bạn</label><input id="tenToi" maxlength="14" autocomplete="nickname" placeholder="Nhập tên" value="${esc(kho.lay(HO + '-ten') || '')}"></div>
     ${m ? nut('vao', `Vào phòng ${m}`, 'class="chinh"') : nut('tao', 'Tạo phòng', 'class="chinh"')}
     <div class="ma"><input id="maPhong" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="MÃ PHÒNG" aria-label="Mã phòng">${nut('vaoma', 'Vào')}</div>
-    ${m ? nut('tao', 'Tạo phòng mới') : nut('tap', 'Tập một mình với máy', 'class="nutPhu"')}</div></div>`;
+    ${m ? nut('tao', 'Tạo phòng mới') : nut('tap', 'Tập một mình với máy', 'class="nutPhu"')}</div>
+    <nav class="duoiNha">${nut('cachchoi', 'Cách chơi')}${nut('baoloi', 'Góp ý, báo lỗi')}<a href="/rieng-tu">Quyền riêng tư</a></nav></div>`;
 }
 // Lưới chọn vai: mỗi ô là một lá thật trong bộ gốc, chạm để bật tắt. Lưới chỉ vẽ một lần, toLuoi() đổi sáng tối.
 const LUOI = ['nhanban', 'soi', 'soi', 'theosoi', 'hoikin', 'hoikin', 'tientri', 'trom', 'gayroi', 'say', 'matngu', 'dan', 'dan', 'dan', 'thosan', 'chandoi'];
@@ -384,16 +385,31 @@ async function anhKet() {
 const guiAnh = async () => { try { await navigator.share({ files: [tepAnh.tep] }); } catch (e) { if (e.name !== 'AbortError') bao('Máy không gửi được. Giữ tay lên ảnh để lưu.'); } };
 
 // ---------- Báo lỗi ----------
-// Chỉ ghi chuyện kỹ thuật, không ghi tên, vai hay lá bài. Người bấm tự gửi đi, máy chủ không giữ gì.
+// Nhật ký nằm trên máy người chơi, chỉ ghi chuyện kỹ thuật, không ghi tên, vai hay lá bài. Chỉ gửi đi khi họ bấm Gửi.
 const suCo = (() => { try { return JSON.parse(kho.lay(HO + '-loi') || '[]'); } catch { return []; } })();
 const ghiSu = t => { suCo.push(new Date().toTimeString().slice(0, 8) + ' ' + String(t).slice(0, 220)); suCo.splice(0, suCo.length - 25); kho.ghi(HO + '-loi', JSON.stringify(suCo)); };
 const ghiLoi = e => ghiSu('LỖI ' + (e?.stack || e?.message || e));
 addEventListener('error', e => ghiLoi(e.error || e.message)); addEventListener('unhandledrejection', e => ghiLoi(e.reason));
-async function baoloi() {
-  const t = ['Wolf Hour, báo lỗi (thêm một câu tả chuyện gì xảy ra):', '', `Bản ${BAN} · phòng ${V?.ma || '-'} · ${V?.mode || '-'} · ${V?.pha || '-'} · ${V?.nguoi.length || 0} người, ${V?.nguoi.filter(x => x.may).length || 0} máy`, `Màn ${innerWidth}x${innerHeight} · ${navigator.userAgent}`, ...suCo].join('\n');
-  try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); bao('Đã chép. Dán vào nhóm chat để báo.'); } }
-  catch (e) { if (e.name === 'AbortError') return; const d = $('xemla'); d.innerHTML = `<p>Chép đoạn này rồi gửi:</p><pre class="loichep">${esc(t)}</pre><button>Đóng</button>`; if (!d.open) d.showModal(); }
+// Góp ý gửi thẳng lên máy chủ. Đóng giữa chừng thì chữ đang gõ vẫn còn.
+let loaiGop = 'loi', dangGop = false;
+const kyThuat = () => [`Bản ${BAN} · ${V ? `${V.mode} · ${V.pha} · ${V.nguoi.length} người, ${V.nguoi.filter(x => x.may).length} máy` : 'trang đầu'}`, `Màn ${innerWidth}x${innerHeight} · ${navigator.userAgent}`, ...suCo].join('\n');
+function veGop() {
+  for (const b of document.querySelectorAll('[data-l=loaigopy]')) b.setAttribute('aria-pressed', b.dataset.x === loaiGop);
+  $('gopyChu').placeholder = { loi: 'Đang làm gì thì gặp lỗi? Màn hình hiện gì?', y: 'Bạn muốn game có thêm gì?', khac: 'Bạn muốn nói gì?' }[loaiGop];
+  $('gopyKem').textContent = loaiGop === 'loi' ? 'Gửi kèm loại máy và nhật ký lỗi. Không kèm tên hay vai của bạn.' : 'Không kèm tên hay vai của bạn.';
+  $('gopyGui').disabled = dangGop || !$('gopyChu').value.trim(); $('gopyGui').textContent = dangGop ? 'Đang gửi' : 'Gửi';
 }
+function baoloi() { $('gopyLoi').hidden = true; veGop(); if (!$('gopy').open) $('gopy').showModal(); }
+async function guiGop() {
+  const chu = $('gopyChu').value.trim(); if (!chu || dangGop) return;
+  dangGop = true; $('gopyLoi').hidden = true; veGop(); let ma = 'mang';
+  try { const r = await fetch('/gopy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ loai: loaiGop, chu, ...(loaiGop === 'loi' ? { ky: kyThuat() } : {}) }), signal: AbortSignal.timeout(12000) }); ma = r.ok ? '' : (await r.json()).ma; } catch {}
+  dangGop = false;
+  if (!ma) { $('gopyChu').value = ''; $('gopy').close(); bao('Đã gửi. Cảm ơn bạn!'); }
+  else { $('gopyLoi').textContent = { mang: 'Chưa gửi được. Xem lại mạng rồi bấm Gửi lần nữa.', nhanh: 'Bạn gửi hơi nhanh. Đợi một phút rồi bấm lại.', day: 'Hôm nay nhận đủ góp ý rồi. Mai bạn gửi lại nhé.' }[ma] || 'Máy chủ đang trục trặc. Lát nữa bạn bấm lại nhé.'; $('gopyLoi').hidden = false; }
+  veGop();
+}
+$('gopyForm').onsubmit = e => { e.preventDefault(); guiGop(); }; $('gopyChu').oninput = veGop;
 // Cuộc gọi: nút mic cạnh ô chat, và một nhãn nhỏ trên mép khung chat cho biết ai đang nói.
 let goiHtml = '', micHtml = '';
 function veGoi() {
@@ -433,10 +449,14 @@ const LAM = {
   tap: () => { if (V) gui({ t: 'tap' }); else if (luuTen()) { taoPhong(); M.tap = true; } },
   mic: () => Voi.bam(), roigoi: () => Voi.roi(),
   xemgoi() { const d = $('xemla'); d.innerHTML = `<div class="dsgoi"><h2>Đang gọi</h2>${Voi.ds().map(x => `<p>${esc(x.ten)}<small>${{ toi: Voi.mo ? 'mic bật' : 'mic tắt', xong: '', dang: 'đang nối', hong: 'không nối được' }[x.tt] || ''}</small></p>`).join('')}<div class="hang"><button data-l="roigoi" class="nutPhu">Rời cuộc gọi</button><button>Đóng</button></div></div>`; if (!d.open) d.showModal(); },
-  baoloi, anhket: () => anhKet().catch(e => ghiLoi(e)), anhgui: () => guiAnh(),
+  baoloi, donggopy: () => $('gopy').close(), loaigopy: d => { loaiGop = d.x; veGop(); }, anhket: () => anhKet().catch(e => ghiLoi(e)), anhgui: () => guiAnh(),
   tao: () => luuTen() && taoPhong(), vao: () => luuTen() && vaoPhong(maLink()),
   vaoma: () => { const m = $('maPhong').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(m)) return bao('Mã phòng gồm 4 chữ cái.'); if (luuTen()) vaoPhong(m); },
-  cachchoi() { const d = $('xemla'), [t, viec, thang] = CACHCHOI[V.mode]; d.innerHTML = `<div class="cach"><h2>${t}</h2><ol>${viec.map(x => `<li>${x}</li>`).join('')}</ol><p>${thang}</p></div><button>Đã hiểu</button>`; if (!d.open) d.showModal(); d.scrollTop = 0; },
+  cachchoi(x) {
+    const d = $('xemla'), k = x.x || V?.mode || 'on', [t, viec, thang] = CACHCHOI[k]; // ngoài trang đầu chưa chọn chế độ nên cho xem cả ba
+    d.innerHTML = `${V ? '' : `<div class="hang ba">${MODES.map(([m, n]) => `<button data-l="cachchoi" data-x="${m}" aria-pressed="${m === k}">${n}</button>`).join('')}</div>`}<div class="cach"><h2>${t}</h2><ol>${viec.map(x => `<li>${x}</li>`).join('')}</ol><p>${thang}</p></div><button>Đã hiểu</button>`;
+    if (!d.open) d.showModal(); d.scrollTop = 0;
+  },
   qr() { const d = $('xemla'); d.innerHTML = `<div class="qr">${QR.svg(linkPhong())}</div><p class="nho">Quét mã để vào phòng <b>${V.ma}</b></p><button>Đóng</button>`; if (!d.open) d.showModal(); },
   async moi() { const url = linkPhong(); try { if (navigator.share) await navigator.share({ title: 'Wolf Hour', text: `Vào chơi Ma Sói (Wolf Hour), phòng ${V.ma}`, url }); else { await navigator.clipboard.writeText(url); bao('Đã chép link mời.'); } } catch (e) { if (e.name !== 'AbortError') bao(url); } },
   xa: d => { xa = d.x === '1'; kho.ghi(HO + '-xa', d.x); loaTay = null; gui({ t: 'xa', xa }); },
