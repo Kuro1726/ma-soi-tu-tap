@@ -20,5 +20,5 @@ function doc(b) {
   const t = D.flat().map(x => x.toString(2).padStart(8, '0')).join(''); assert.equal(t.slice(0, 4), '0100'); const dai = parseInt(t.slice(4, 12), 2);
   return Buffer.from(Array.from({ length: dai }, (_, i) => parseInt(t.slice(12 + i * 8, 20 + i * 8), 2))).toString();
 }
-let so = 0; for (let n = 1; n <= 106; n++) for (const g of ['https://ma-soi.example/?p=ABCD&x=', 'qZ7/']) { const s = g.repeat(30).slice(0, n); assert.equal(doc(QR.bang(s)), s); so++; }
+let so = 0; for (let n = 1; n <= 106; n++) for (const g of ['https://wolf-hour.example/?p=ABCD&x=', 'qZ7/']) { const s = g.repeat(30).slice(0, n); assert.equal(doc(QR.bang(s)), s); so++; }
 assert.equal(QR.bang('x'.repeat(107)), null); console.log(`Đạt: ${so} mã QR đọc ngược đúng, khớp ví dụ của chuẩn`);

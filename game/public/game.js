@@ -37,7 +37,7 @@ const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const kho = { lay(k) { try { return localStorage.getItem(k); } catch { return null; } }, ghi(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 // ?may=2 mở thêm một người chơi trên cùng trình duyệt, để thử một mình.
-const HO = 'masoi' + (new URLSearchParams(location.search).get('may') || '');
+const HO = 'wolfhour' + (new URLSearchParams(location.search).get('may') || '');
 const tk = (() => { let t = kho.lay(HO + '-tk'); if (!/^[a-f0-9]{32}$/.test(t || '')) { t = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''); kho.ghi(HO + '-tk', t); } return t; })();
 let V = null, lech = 0, chonTam = [], he = false, daHe = false, xa = kho.lay(HO + '-xa') === '1', loaTay = null, matMang = false;
 const nay = () => Date.now() + lech, maLink = () => (location.hash.match(/^#([A-Za-z]{4})$/)?.[1] || '').toUpperCase();
@@ -379,7 +379,7 @@ async function anhKet() {
   });
   x.fillStyle = '#adc4b6'; x.font = '500 28px "Alegreya Sans"'; x.fillText('Viền vàng là người thắng', W / 2, H - 58);
   const b = await new Promise(r => c.toBlob(r, 'image/png')); if (tepAnh) URL.revokeObjectURL(tepAnh.url); tepAnh = { tep: new File([b], 'wolf-hour.png', { type: 'image/png' }), url: URL.createObjectURL(b) };
-  const d = $('xemla'), chia = !!navigator.canShare?.({ files: [tepAnh.tep] }); d.innerHTML = `<img class="anhket" alt="Ảnh tổng kết ván" src="${tepAnh.url}">${chia ? '<button data-l="anhgui" class="chinh">Gửi ảnh</button>' : `<a class="nutTai" download="ma-soi.png" href="${tepAnh.url}">Tải ảnh</a>`}<button>Đóng</button>`; if (!d.open) d.showModal();
+  const d = $('xemla'), chia = !!navigator.canShare?.({ files: [tepAnh.tep] }); d.innerHTML = `<img class="anhket" alt="Ảnh tổng kết ván" src="${tepAnh.url}">${chia ? '<button data-l="anhgui" class="chinh">Gửi ảnh</button>' : `<a class="nutTai" download="wolf-hour.png" href="${tepAnh.url}">Tải ảnh</a>`}<button>Đóng</button>`; if (!d.open) d.showModal();
 }
 const guiAnh = async () => { try { await navigator.share({ files: [tepAnh.tep] }); } catch (e) { if (e.name !== 'AbortError') bao('Máy không gửi được. Giữ tay lên ảnh để lưu.'); } };
 
