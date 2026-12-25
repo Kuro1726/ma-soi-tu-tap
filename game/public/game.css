@@ -225,13 +225,17 @@ button.cuu{background:#2f7d5c;border-color:#2f7d5c}
 #dau .maDau{font:700 25px/1 "Alegreya Sans",system-ui,sans-serif;letter-spacing:.1em}
 .qr{width:min(100%,46svh)}.qr svg{display:block;width:100%;border-radius:10px}
 .cach{text-align:left;line-height:1.3}.cach h2{text-align:center}.cach ol{margin:10px 0 12px;padding-left:22px;display:grid;gap:9px}.cach li::marker{color:var(--vang,#f3b765);font-weight:700}#xemla{max-height:92svh;overflow-y:auto}
-.labay{position:fixed;left:0;top:0;z-index:30;pointer-events:none;will-change:transform;filter:drop-shadow(0 12px 18px #000b)}.labay .lato{width:128px}
+.labay{position:fixed;left:0;top:0;z-index:30;pointer-events:none;will-change:transform;filter:drop-shadow(0 12px 18px #000b)}.labay .lato{width:118px}.lanho{position:fixed;left:0;top:0;z-index:29;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 8px #000a)}.lanho img{display:block;border-radius:5px}
+body:has(.phu) .labay{display:none}
 .lato b{text-align:center}
 /* Hết ván: lật ngửa từng lá, chậm dần cho hồi hộp */
 @media(prefers-reduced-motion:no-preference){[data-pha=ket] :is(.vaihet>div,.ghe) img{animation:latLa .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--tre,.1s)}[data-pha=ket] :is(.vaihet>div,.ghe) small{animation:hienChu .3s both;animation-delay:calc(var(--tre,.1s) + .25s)}[data-pha=ket] .mui{animation:hienChu .5s 1.7s both}}
 @keyframes latLa{from{transform:perspective(500px) rotateY(90deg)}}@keyframes hienChu{from{opacity:0}}
 :is(.vaihet>div,.ghe):nth-child(1){--tre:0.13s}:is(.vaihet>div,.ghe):nth-child(2){--tre:0.26s}:is(.vaihet>div,.ghe):nth-child(3){--tre:0.39s}:is(.vaihet>div,.ghe):nth-child(4){--tre:0.52s}:is(.vaihet>div,.ghe):nth-child(5){--tre:0.65s}:is(.vaihet>div,.ghe):nth-child(6){--tre:0.78s}:is(.vaihet>div,.ghe):nth-child(7){--tre:0.91s}:is(.vaihet>div,.ghe):nth-child(8){--tre:1.04s}:is(.vaihet>div,.ghe):nth-child(9){--tre:1.17s}:is(.vaihet>div,.ghe):nth-child(10){--tre:1.30s}:is(.vaihet>div,.ghe):nth-child(11){--tre:1.43s}:is(.vaihet>div,.ghe):nth-child(12){--tre:1.56s}:is(.vaihet>div,.ghe):nth-child(13){--tre:1.69s}:is(.vaihet>div,.ghe):nth-child(14){--tre:1.82s}:is(.vaihet>div,.ghe):nth-child(15){--tre:1.95s}
 @media(min-height:701px) and (max-height:830px){[data-man=nd]:is([data-chat=duoi],#x) [data-hang="3"] .ng{--caola:40px;padding:3px 1px 2px}}
+/* Số lá trên tay từng người: xấp lá úp nhỏ và con số */
+.sotay{display:flex;align-items:center;justify-content:center;height:16px;margin-top:2px}.sotay u{width:9px;height:13px;margin-left:-4px;border-radius:2px;border:1px solid #9fc4b5;background:#1d4a43}.sotay u:first-child{margin-left:0}.sotay em{margin-left:4px;font:700 14px/1 "Alegreya Sans",sans-serif}
+@media(max-height:700px){.gh .vt,.gh .sotay{display:inline-flex;vertical-align:middle;margin-top:1px}.gh .vt s{width:3px}.gh .vt{gap:1px}.gh .sotay{margin-left:5px}.sotay u+u{display:none}}
 /* Bộ bài để rút (trái) và chồng đã bỏ (phải) giữa bàn Hành Quyết; lá bay đi từ đây và về đây */
 .chong{position:relative;flex:none;align-self:center;height:min(100%,84px);aspect-ratio:2/3;margin:0 4px 0 2px}.chong img,.chong>i{display:block;width:100%;height:100%;border-radius:5px;object-fit:cover}.chong>i{border:1.5px dashed #ffffff3d}
 .chong img{box-shadow:calc(var(--day)*.8px) calc(var(--day)*.8px) 0 #16342f,calc(var(--day)*1.6px) calc(var(--day)*1.6px) 0 #0b1615,0 5px 10px #0009}

@@ -1,5 +1,5 @@
 // Màn hình của mode Hành Quyết. game.js đưa sang những hàm dùng chung và gọi lại các hàm vẽ ở cuối file.
-const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu }) => {
+const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, keu }) => {
   // Mỗi lá cần chọn gì, theo thứ tự: a, b là người; l là một lá trước mặt a (hoặc trên tay); d là đặt hay gỡ.
   const BUOC = { cupid: ['a', 'b'], soitrang: ['a', 'b'], diembao: ['a', 'b'], tieuphu: ['a', 'l'], kepharoi: ['a', 'l', 'b'], phuthuy: ['a', 'd'], hiepuoc: [] };
   const BUOCHOI = { soi: ['a'], lamquyen: ['a'], quantoa: ['a'], hiepuoc: ['l', 'a'], cobe: ['a', 'b'] };
@@ -54,8 +54,8 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu }
     const H = h(), V = xemV(), x = H.ai[j], ng = v?.ke === 'a' || v?.ke === 'b', duoc = ng && v.duoc.has(j), dc = v && chon.some((c, k) => c === j && (v.buoc[k] === 'a' || v.buoc[k] === 'b'));
     const lam = H.cho ? H.cho.ai : V.pha === 'ngay' ? H.luot : -1, khac = x.truoc.filter(l => l.la !== 'vote');
     const the = [...khac.map(l => l.la), ...(H.cap?.[1] === j ? ['soitrang'] : []), ...(H.yeu.includes(j) ? ['cupid'] : []), ...(H.dich === j && H.ai.some(y => y.song && y.truoc.some(l => l.la === 'thosan')) ? ['ngam'] : []), ...Array(x.cursed).fill('nguyen'), ...(x.trang ? [x.trang === 2 ? 'tron' : 'khuyet'] : [])];
-    return `<button class="gh${j === toi() ? ' minh' : ''}${lam === j ? ' luot' : ''}${duoc ? ' duoc' : ''}${dc ? ' dachon' : ''}${x.song ? '' : ' chet'}${ng && !duoc && !dc ? ' mo' : ''}" data-l="hqai" data-x="${j}" aria-label="${T(j)}, ${x.song ? x.vote + ' vote' : 'đã chết'}"><b>${T(j)}</b>
-      <span class="vt">${x.song ? `<i>${x.vote}</i>${Array.from({ length: 7 }, (_, k) => `<s${k < x.vote ? ' class="co"' : ''}></s>`).join('')}` : 'đã chết'}</span><span class="ln${the.length > 3 ? ' nhieu' : ''}">${x.song ? the.map(k => `<i>${hinh(k)}${DAULUC(k)}</i>`).join('') : ''}</span></button>`;
+    return `<button class="gh${j === toi() ? ' minh' : ''}${lam === j ? ' luot' : ''}${duoc ? ' duoc' : ''}${dc ? ' dachon' : ''}${x.song ? '' : ' chet'}${ng && !duoc && !dc ? ' mo' : ''}" data-l="hqai" data-x="${j}" aria-label="${T(j)}, ${x.song ? x.vote + ' vote, ' + x.tay + ' lá trên tay' : 'đã chết'}"><b>${T(j)}</b>
+      <span class="vt">${x.song ? `<i>${x.vote}</i>${Array.from({ length: 7 }, (_, k) => `<s${k < x.vote ? ' class="co"' : ''}></s>`).join('')}` : 'đã chết'}</span>${x.song ? `<span class="sotay" title="Số lá trên tay">${`<u></u>`.repeat(Math.min(6, x.tay))}<em>${x.tay}</em></span>` : ''}<span class="ln${the.length > 3 ? ' nhieu' : ''}">${x.song ? the.map(k => `<i>${hinh(k)}${DAULUC(k)}</i>`).join('') : ''}</span></button>`;
   }
   // Hai hàng ghế quanh bàn, mình ở giữa hàng dưới, đi theo chiều kim đồng hồ: người kế tiếp ở bên trái mình.
   function vong(v, giua) {
@@ -142,36 +142,47 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu }
   }
 
   // ---------- Lá bài bay ra khi có người đánh ----------
-  // Bay từ chỗ người đánh, dừng giữa bàn cho cả nhóm nhìn, rồi về chỗ người nhận. Không chặn tay bấm; máy bật giảm chuyển động thì bỏ qua.
-  let doiBay = [], dangBay = false;
-  function bay(ds) { doiBay = doiBay.concat(ds).slice(-3); if (!dangBay) bayTiep(); }
-  function bayTiep() {
-    const x = doiBay.shift(); dangBay = !!x; if (!x) return;
-    if (document.hidden || matchMedia('(prefers-reduced-motion:reduce)').matches) { doiBay = []; dangBay = false; return; }
-    const tam = e => { const r = e?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; }, ghe = j => tam(document.querySelector(`.gh[data-x="${j}"]`));
-    const g = tam(document.querySelector('.vong')) || [innerWidth / 2, innerHeight * .42], a = ghe(x.tu) || g, b = x.den === undefined ? null : ghe(x.den), to = x.la === 'soihu';
-    const e = document.createElement('div'); e.className = 'labay'; e.innerHTML = `<div class="lato"><img alt="" src="${LATO(x.la)}">${DAULUC(x.la)}<b>${L(x.la)[0]}</b></div>`; document.body.append(e);
-    const o = ([X, Y], k, r = 0) => `translate(${X}px,${Y}px) translate(-50%,-50%) scale(${k}) rotate(${r}deg)`, s = to ? 1.7 : 1, dai = to ? 2300 : 1500;
-    const an = e.animate([{ transform: o(a, .25, -14), opacity: 0, easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: o(g, s, 0), opacity: 1, offset: .2, easing: 'linear' }, { transform: o(g, s * 1.03, 0), opacity: 1, offset: b ? .72 : .84, easing: 'ease-in' }, b ? { transform: o(b, .26, 6), opacity: .2 } : { transform: o(g, s * .92, 0), opacity: 0 }], { duration: dai, fill: 'both' });
-    an.onfinish = an.oncancel = () => { e.remove(); bayTiep(); };
+  const bay = taoBay({ anh: LATO, ten: k => L(k)[0], dau: DAULUC, lung: () => TRANH.lung, keu });
+  // Từ nhật ký mới và số lá trước sau, dựng lại từng lá đã đi đâu.
+  function duongBay(c, H, moi, me) {
+    const ds = [], tru = c.ai.map(x => x.tay), ngayMoi = moi.some(x => x.t === 'ngay'), nhom = la => L(la)[3];
+    const nho = (la, tu, den, k = 'bo') => ds.push({ kieu: 'nho', la, tu, den, keu: k });
+    for (const x of moi) {
+      const tuTay = x.i === me ? 'tay' : x.i;
+      if (x.t === 'danh') {
+        tru[x.i]--; const oBan = L(x.la)[4] || ['vote', 'thitruong', 'daobac', 'nhansoi'].includes(x.la), den = !oBan ? (x.la === 'tientri' ? undefined : 'bo') : x.la === 'thosan' ? x.i : x.la === 'cupid' ? 'bo' : x.a;
+        ds.push({ kieu: 'to', la: x.la, tu: tuTay, den, nhom: nhom(x.la), trung: x.a });
+        if (x.la === 'tieuphu') nho(x.la2, x.a, 'bo'); else if (x.la === 'anxa') nho('vote', x.a, 'bo'); else if (x.la === 'diembao') nho('vote', x.a, x.b, 'rut'); else if (x.la === 'kepharoi') nho(x.la2, x.a, x.b, 'rut');
+      } else if (x.t === 'huy') { tru[x.i]--; ds.push({ kieu: 'to', la: x.la, tu: tuTay, den: 'bo' }); }
+      else if (x.t === 'epvote') { tru[x.a]--; ds.push({ kieu: 'to', la: 'vote', tu: x.a === me ? 'tay' : x.a, den: x.b, nhom: 'do', trung: x.b }); }
+      else if (x.t === 'matla') { tru[x.i]--; nho('up', tuTay, 'bo'); }
+      else if (x.t === 'matluot') nho('cam', x.i, 'bo');
+      else if (x.t === 'dua') { tru[x.i]--; tru[x.a]++; nho('up', tuTay, x.a === me ? 'tay' : x.a, 'rut'); }
+      else if (x.t === 'hu') ds.push({ kieu: 'to', la: 'soihu', tu: 'rut' });
+    }
+    if (ngayMoi) { const song = H.ai.map((x, j) => x.song ? j : -1).filter(j => j >= 0), v = song.map(j => j === me ? 'tay' : j); ds.push({ kieu: 'chia', ds: [...v, ...v] }); return ds; }
+    if (H.conLa < c.conLa) { // ai có nhiều lá hơn phần còn lại sau khi đánh thì vừa rút
+      const cu = new Set(c.tay.map(x => x.l)), cuaToi = H.tay.filter(x => !cu.has(x.l));
+      H.ai.forEach((x, j) => { for (let k = 0; k < Math.min(3, x.tay - tru[j]); k++) { const q = j === me && cuaToi.length ? cuaToi.shift() : null; ds.push({ kieu: 'nho', la: q?.la, tu: 'rut', den: q ? 'tay:' + q.l : j === me ? 'tay' : j, keu: 'rut', to: j === me ? 1 : .6 }); } });
+    }
+    return ds;
   }
-  const laBay = x => x.t === 'danh' ? { la: x.la, tu: x.i, den: x.la === 'hiepuoc' ? undefined : x.b !== undefined && x.la !== 'cupid' && x.la !== 'soitrang' ? x.b : x.a } : x.t === 'epvote' ? { la: 'vote', tu: x.a, den: x.b } : x.t === 'huy' ? { la: x.la, tu: x.i } : x.t === 'hu' ? { la: 'soihu', tu: x.i } : null;
 
   // ---------- Tin mới tới ----------
   let gioTin;
   function nhan(cu, m) {
-    const H = m.hq; if (!H) { doiBay = []; laChon = null; chon = []; hang = []; xemAi = null; moSo = false; return; }
+    const H = m.hq; if (!H) { bay.dung(); laChon = null; chon = []; hang = []; xemAi = null; moSo = false; return; }
     const c = cu?.hq, lam = x => JSON.stringify([x?.cho, x?.luot, x?.ngay, x?.nkN]); if (lam(c) !== lam(H)) { chon = []; if (!H.nuoc) laChon = null; }
     if (laChon !== null && !H.tay.some(x => x.l === laChon)) laChon = null;
     if (cu?.pha !== m.pha) { xemAi = null; moSo = false; if (m.pha !== 'ngay') hang = []; }
-    if (!c) return; const moi = H.nk.slice(Math.max(0, H.nk.length - (H.nkN - c.nkN))), bayRa = moi.map(laBay).filter(Boolean); if (m.pha === 'ket') { doiBay = []; document.querySelector('.labay')?.getAnimations()[0]?.cancel(); } else if (bayRa.length) setTimeout(() => bay(bayRa));
+    if (!c) return; const moi = H.nk.slice(Math.max(0, H.nk.length - (H.nkN - c.nkN))), bayRa = duongBay(c, H, moi, m.toi); if (moi.some(x => x.t === 'chet')) keu('chet', { tre: 300 });
+    if (m.pha === 'ket') bay.dung(); else if (bayRa.length) setTimeout(() => bay.them(bayRa));
     if (m.pha !== 'ngay') return;
     const vaoNgay = moi.some(x => x.t === 'ngay' && x.ngay > 1);
     if (vaoNgay) hang.push({ tin: moi.filter(x => ['chet', 'yendem', 'tihi'].includes(x.t)).map(chu) });
     for (const x of moi) if (x.t === 'soira' && x.i === m.toi || x.t === 'tihira' || x.t === 'matlagi' || x.t === 'xemtay' && x.i === m.toi) hang.push({ rieng: true, tin: [chu(x)] });
     hang = hang.filter(x => x.tin.length);
     clearTimeout(gioTin); if (hang[0] && !hang[0].rieng) gioTin = setTimeout(() => { if (hang[0] && !hang[0].rieng) { hang.shift(); ve(); } }, 5000);
-    const goi = H.nuoc || H.hoi, truoc = c.nuoc || c.hoi; if (goi && !truoc) { try { navigator.vibrate?.(120); } catch {} }
   }
   const LAM = {
     hqai: d => { const j = +d.x, v = viec(); if (v && (v.ke === 'a' || v.ke === 'b') && v.duoc.has(j)) chon.push(j); else if (v && chon.some((c, k) => c === j && v.buoc[k] !== 'l' && v.buoc[k] !== 'd')) chon = chon.slice(0, chon.indexOf(j)); else if (v && v.buoc.length === 1 && v.ds.some(m => m.a === j)) chon = [j]; else xemAi = xemAi === j ? null : j; ve(); },

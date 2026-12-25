@@ -17,7 +17,7 @@ CAU = {
  'nbmn': 'Kẻ Nhân Bản, nếu bạn đã thành Người Mất Ngủ, hãy mở mắt ra và xem lại lá của mình.',
  **{f'{k}-dong': f'{t}, nhắm mắt lại.' for k, t in TEN.items()},
  'sang': 'Trời sáng rồi. Cả làng, thức dậy. Đêm qua, ai là Sói?',
- 'motphut': 'Còn một phút.', 'phieu': 'Hết giờ. Ba. Hai. Một. Chỉ tay!', 'dung': 'Tạm dừng. Có người mất kết nối.',
+ 'luotban': 'Tới lượt bạn.', 'motphut': 'Còn một phút.', 'phieu': 'Hết giờ. Ba. Hai. Một. Chỉ tay!', 'dung': 'Tạm dừng. Có người mất kết nối.',
  'ket-dan': 'Dân làng thắng.', 'ket-soi': 'Phe Sói thắng.', 'ket-khong': 'Không ai thắng.', 'ket-chandoi': 'Kẻ Chán Đời thắng.', 'ket-theosoi': 'Kẻ Theo Sói thắng.',
  'hq-bd': 'Trời sáng rồi. Cả làng họp lại để tìm ra Ma Sói.', 'hq-sang-chet': 'Trời sáng rồi. Đêm qua, có người đã chết.', 'hq-sang-yen': 'Trời sáng rồi. Đêm qua, không ai chết.',
  'hq-toi-chet': 'Một người đã chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.', 'hq-toi-khong': 'Không ai chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.',
