@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ma Sói tụ tập</title>
-<meta name="claude:search" content="Bản mẫu trang giới thiệu (landing page) của game Ma Sói tụ tập: chơi Ma Sói bằng điện thoại, không cần bộ bài. Có lá bài giữ tay để lật, các bước một ván, ba chế độ chơi và toàn bộ lá bài. Nền là ngôi làng vẽ phẳng, trời chuyển từ chiều sang đêm rồi sáng khi cuộn.">
+<meta name="claude:search" content="Bản mẫu trang giới thiệu (landing page) của game Ma Sói tụ tập: chơi Ma Sói bằng điện thoại, không cần bộ bài. Có lá bài giữ tay để lật, trailer 49 giây, các bước một ván, ba chế độ chơi và toàn bộ lá bài. Nền là ngôi làng vẽ phẳng, trời chuyển từ chiều sang đêm rồi sáng khi cuộn.">
 <meta name="theme-color" content="#071519">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
@@ -50,7 +50,21 @@ nav .nut{min-height:44px;padding:0 20px;font-size:16px}
 .che h3{font-size:clamp(46px,6.4vw,82px)}
 .che p{font-size:20px;margin:14px 0 22px;max-width:29em;color:var(--chu)}
 .che strong{display:block;font:700 27px/1.15 "Grenze Gotisch",Georgia,serif;color:var(--vang)}
-.la3{display:flex;gap:12px;margin-top:26px}.la3 img{width:min(30%,128px);border-radius:9px;box-shadow:0 10px 24px #000a}
+.la3{display:flex;gap:12px;margin-top:26px}.la3 .la{width:min(30%,128px)}
+/* Lá bài có tên ở dải đáy và dấu mặt trời, mặt trăng ở góc, chữ co theo bề ngang lá */
+.la{position:relative;display:block;container-type:inline-size;aspect-ratio:2/3}
+.la img{width:100%;height:100%;border-radius:5.5cqw;box-shadow:0 10px 24px #000a}
+.la b{position:absolute;inset:auto 7cqw 3.5cqw;height:15cqw;display:grid;place-items:center;text-align:center;font:700 13cqw/1 "Grenze Gotisch",Georgia,serif;color:#f5f6e8;white-space:nowrap}.la b.dai{font-size:10.4cqw}
+.la .luc{position:absolute;top:5cqw;left:5cqw;width:21cqw;height:21cqw;padding:3.4cqw;border-radius:50%;background:#071312;box-shadow:0 0 0 1px #ffffff40,0 2px 8px #000}
+.luc.ngay{fill:#ffc861;stroke:#ffc861;stroke-width:2.2;stroke-linecap:round}.luc.toi{fill:#cfe6ff}
+.dauLa{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px;color:var(--chu)}.dauLa span{display:inline-flex;align-items:center;gap:8px}.dauLa .luc{width:24px;height:24px}.dauLa[hidden]{display:none}
+
+.xem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,6vw,90px);align-items:center}
+.xem p{font-size:20px;margin:18px 0 0;max-width:25em}
+.phim{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:6px solid #081312;outline:1px solid #e6efd63a;box-shadow:0 22px 54px #000c;background:#071312}
+.phim video{display:block;width:100%;height:100%;object-fit:cover}
+.phim button{position:absolute;inset:0;width:100%;border:0;background:#0610104d;cursor:pointer;display:grid;place-items:center;font:inherit;color:inherit}
+.phim button i{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:linear-gradient(#ef6348,#c93b27);box-shadow:0 10px 34px #000c,inset 0 1px 0 #ffd5c977}.phim button svg{width:38px;margin-left:7px;fill:#190503}.phim button[hidden]{display:none}
 
 .toi2{background:linear-gradient(#06100f00,#06100fd9 9%,#06100fd9 91%,#06100f00)}
 .tab{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
@@ -58,8 +72,7 @@ nav .nut{min-height:44px;padding:0 20px;font-size:16px}
 .tab button[aria-pressed=true]{background:#e6efd6;color:#0a1615}
 .day{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px var(--le) 22px;margin-inline:calc(var(--le)*-1);scrollbar-color:#e6efd655 transparent}
 .day figure{flex:0 0 clamp(158px,17vw,206px);margin:0;scroll-snap-align:center}
-.day img{width:100%;aspect-ratio:2/3;border-radius:11px;box-shadow:0 10px 22px #000a}
-.day b{display:block;font:700 23px/1.1 "Grenze Gotisch",Georgia,serif;margin:12px 0 4px}.day figcaption{font-size:15.5px;line-height:1.35;color:var(--mo)}
+.day figcaption{font-size:16px;line-height:1.35;color:var(--mo);margin-top:12px}
 
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 60px;margin:36px 0 0}
 dt{font:700 27px/1.1 "Grenze Gotisch",Georgia,serif;margin-bottom:6px;color:#f5f6e8}dd{margin:0;color:var(--mo);max-width:32em}
@@ -73,6 +86,8 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   .quat{width:min(54vw,230px,25svh);order:-1;margin-top:18px}.quat p{font-size:16px;margin-top:14px}.lat b{font-size:25px}
   .buoc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin-inline:calc(var(--le)*-1);padding:8px var(--le) 20px}.buoc li{flex:0 0 min(66vw,270px);scroll-snap-align:center}.buoc li:nth-child(even){margin-top:0}
   .che,.che:nth-of-type(even){grid-template-columns:1fr;gap:28px}.che .dt,.che:nth-of-type(even) .dt{order:2;width:min(74vw,290px);margin:auto}
+  .xem{grid-template-columns:1fr;text-align:center}.xem p{margin-inline:auto}.phim{width:min(78vw,320px);margin:auto}
+  #chedo{background:linear-gradient(#06100f00,#06100fcc 5%,#06100fcc 95%,#06100f00)}
   dl{grid-template-columns:1fr;gap:24px}
 }
 @media(max-width:820px) and (max-height:700px){.quat{width:17svh;margin-top:10px}.quat p{margin-top:12px;min-height:0;width:240px;margin-left:calc(50% - 120px)}.lat b{font-size:17px}.dau{gap:14px}}
@@ -85,11 +100,16 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
 
 <header class="khoi dau" data-c="chieu">
   <div><h1>Ma Sói</h1><p>Cả hội ngồi quanh bàn, mỗi người một điện thoại. Không cần bộ bài, không ai phải làm quản trò.</p>
-    <div class="hang"><a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Tạo phòng</a><a class="nut phu" href="#van">Xem một ván</a></div></div>
+    <div class="hang"><a class="nut" href="https://ma-soi-tu-tap.anhtupham17-work.workers.dev/">Tạo phòng</a><a class="nut phu" href="#trailer">Xem trailer</a></div></div>
   <div class="quat"><img alt="" style="--g:-13deg" src="la/lung.webp"><img alt="" style="--g:12deg" src="la/lung.webp">
     <button class="lat" id="lat" aria-label="Giữ để xem vai"><span class="up"><img alt="" src="la/lung.webp"></span><span class="ngua"><img id="anhvai" alt="" src="la/soi.webp"><b id="tenvai"></b></span></button>
     <p id="loivai" aria-live="polite">Giữ tay lên lá để xem vai của bạn.</p></div>
 </header>
+
+<section class="khoi xem" id="trailer" data-c="chieu">
+  <div><h2>Nói dối thì thắng, nói thật thì bị treo cổ</h2><p>49 giây, ba ván của một nhóm bạn, quay từ game thật. Nên bật tiếng.</p></div>
+  <div class="phim"><video id="phim" src="trailer.mp4" poster="anh/trailer.webp" preload="none" playsinline></video><button id="phat" aria-label="Phát trailer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19l16-9.5z"/></svg></i></button></div>
+</section>
 
 <section class="khoi" id="van" data-c="dem">
   <h2>Một ván diễn ra như vầy</h2>
@@ -103,14 +123,15 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
 
 <section class="khoi" id="chedo" data-c="soi">
   <h2>Ba kiểu chơi, chung một phòng</h2>
-  <article class="che"><div><h3>One Night</h3><p>Chỉ một đêm. Có kẻ tráo lá trong lúc bạn nhắm mắt, nên sáng dậy chưa chắc bạn còn là Dân.</p><strong>3-10 người, khoảng 10 phút</strong><div class="la3"><img alt="Kẻ Trộm" src="la/trom.webp"><img alt="Kẻ Gây Rối" src="la/gayroi.webp"><img alt="Kẻ Say" src="la/say.webp"></div></div><img class="dt" alt="Màn ban ngày của One Night" src="anh/on.webp" width="780" height="1560" loading="lazy"></article>
-  <article class="che"><div><h3>Nhiều Đêm</h3><p>Kiểu Ma Sói quen thuộc. Đêm nào Sói cũng cắn một người, ngày nào làng cũng treo một người, tới khi một phe thắng.</p><strong>6-15 người, khoảng 25 phút</strong><div class="la3"><img alt="Tiên Tri" src="la/tientri.webp"><img alt="Phù Thủy" src="la/phuthuy.webp"><img alt="Thợ Săn" src="la/thosan.webp"></div></div><img class="dt" alt="Màn ban ngày của Nhiều Đêm" src="anh/nd.webp" width="780" height="1560" loading="lazy"></article>
-  <article class="che"><div><h3>Hành Quyết</h3><p>Mỗi lượt đánh một lá. Dồn đủ 7 vote thì người đó chết ngay. Rút trúng Sói Hú là hết ngày.</p><strong>5-9 người, khoảng 25 phút</strong><div class="la3"><img alt="Vote" src="la/hq-vote.webp"><img alt="Sói Hú" src="la/hq-soihu.webp"><img alt="Cướp Trăng" src="la/hq-cuoptrang.webp"></div></div><img class="dt" alt="Bàn Hành Quyết giữa ván" src="anh/hq.webp" width="780" height="1560" loading="lazy"></article>
+  <article class="che"><div><h3>One Night</h3><p>Chỉ một đêm. Có kẻ tráo lá trong lúc bạn nhắm mắt, nên sáng dậy chưa chắc bạn còn là Dân.</p><strong>3-10 người, khoảng 10 phút</strong><div class="la3" data-la="trom gayroi say"></div></div><img class="dt" alt="Màn ban ngày của One Night" src="anh/on.webp" width="780" height="1560" loading="lazy"></article>
+  <article class="che"><div><h3>Nhiều Đêm</h3><p>Kiểu Ma Sói quen thuộc. Đêm nào Sói cũng cắn một người, ngày nào làng cũng treo một người, tới khi một phe thắng.</p><strong>6-15 người, khoảng 25 phút</strong><div class="la3" data-la="tientri phuthuy thosan"></div></div><img class="dt" alt="Màn ban ngày của Nhiều Đêm" src="anh/nd.webp" width="780" height="1560" loading="lazy"></article>
+  <article class="che"><div><h3>Hành Quyết</h3><p>Mỗi lượt đánh một lá. Dồn đủ 7 vote thì người đó chết ngay. Rút trúng Sói Hú là hết ngày.</p><strong>5-9 người, khoảng 25 phút</strong><div class="la3" data-la="hq-vote hq-soihu hq-cuoptrang"></div></div><img class="dt" alt="Bàn Hành Quyết giữa ván" src="anh/hq.webp" width="780" height="1560" loading="lazy"></article>
 </section>
 
 <section class="toi2" id="labai" data-c="soi"><div class="khoi">
   <h2>Xem trước lá bài</h2>
   <div class="tab"><button aria-pressed="true" data-b="on">Vai One Night</button><button aria-pressed="false" data-b="nd">Vai Nhiều Đêm</button><button aria-pressed="false" data-b="hq">Lá Hành Quyết</button></div>
+  <p class="dauLa" id="dauLa" hidden></p>
   <div class="day" id="day" tabindex="0" aria-label="Các lá bài, cuộn ngang để xem"></div>
 </div></section>
 
@@ -144,11 +165,19 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   $('lat').addEventListener('pointerdown', mo); for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, up);
   $('lat').addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); mo(); } }); $('lat').addEventListener('keyup', up); $('lat').addEventListener('contextmenu', e => e.preventDefault());
 
-  const la = (anh, ten, chu) => `<figure><img alt="" loading="lazy" src="${anh}"><b>${ten}</b><figcaption>${chu}</figcaption></figure>`;
+  // k là tên vai, hoặc 'hq-' và tên lá Hành Quyết.
+  const la1 = k => { const h = k.startsWith('hq-') && k.slice(3), ten = h ? LAHQ[h][0] : VAI[k].ten; return `<span class="la"><img alt="" loading="lazy" src="${h ? LATO(h) : TRANH[k]}">${h ? DAULUC(h) : ''}<b${ten.length > 10 ? ' class="dai"' : ''}>${ten}</b></span>`; };
+  const la = (k, chu) => `<figure>${la1(k)}<figcaption>${chu}</figcaption></figure>`;
+  document.querySelectorAll('[data-la]').forEach(e => e.innerHTML = e.dataset.la.split(' ').map(la1).join(''));
+  $('dauLa').innerHTML = `<span>${DAULUC('vote')}Tác dụng ban ngày</span><span>${DAULUC('baove')}Tác dụng ban đêm</span><span>Không có dấu: đánh là dùng ngay</span>`;
   const ON = ['soi', 'theosoi', 'tientri', 'trom', 'gayroi', 'say', 'matngu', 'hoikin', 'dan', 'thosan', 'chandoi', 'nhanban'], ND = Object.keys(VAI).filter(v => !['trom', 'say', 'matngu', 'nhanban', 'thiensu', 'phanboi'].includes(v));
-  const veDay = b => { $('day').innerHTML = b === 'nd' ? ND.map(v => la(TRANH[v], VAI[v].ten, '')).join('') : b === 'hq' ? Object.keys(LAHQ).map(k => la(`la/hq-${k}.webp`, LAHQ[k][0], LAHQ[k][2])).join('') : ON.map(v => la(TRANH[v], VAI[v].ten, VAI[v].viec)).join(''); $('day').scrollLeft = 0; };
+  const veDay = b => { $('day').innerHTML = b === 'nd' ? ND.map(v => la(v, '')).join('') : b === 'hq' ? Object.keys(LAHQ).map(k => la('hq-' + k, LAHQ[k][2])).join('') : ON.map(v => la(v, VAI[v].viec)).join(''); $('day').scrollLeft = 0; $('dauLa').hidden = b !== 'hq'; };
   document.querySelector('.tab').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); veDay(b.dataset.b); };
   veDay('on');
+
+  // Trailer: nút to ở giữa bấm là phát có tiếng.
+  $('phat').onclick = () => { $('phat').hidden = true; $('phim').play().catch(() => { $('phat').hidden = false; }); };
+  $('phim').addEventListener('play', () => { $('phat').hidden = $('phim').controls = true; }); $('phim').addEventListener('ended', () => { $('phim').controls = false; $('phim').load(); $('phat').hidden = false; });
 }
 </script>
 </body>
