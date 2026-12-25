@@ -48,7 +48,7 @@ function datCanh() {
   if (V?.pha === 'dem') { const b = V.buoc; c = b.vai === 'soi' ? (b.doan === 'goi' ? 'soi' : 'soi2') : b.vai === 'tientri' && b.doan === 'goi' ? 'tien' : 'dem'; toi = V.viec ? .72 : .12; }
   else if (V?.pha === 'ban') { c = 'sang'; toi = .5; }
   else if (V?.pha === 'phieu') toi = .55;
-  else if (V?.pha === 'ndem') { const b = V.nd.buoc; c = b.vai === 'soi' ? (b.doan === 'goi' ? 'soi' : 'soi2') : b.vai === 'tientri' && b.doan === 'goi' ? 'tien' : 'dem'; toi = V.nd.viec || !V.nd.song[V.toi] ? .72 : .12; }
+  else if (V?.pha === 'ndem') { const b = V.nd.buoc; c = b.vai === 'soi' ? (b.doan === 'goi' ? 'soi' : 'soi2') : ['tientri', 'thamtu', 'badong', 'phapsusoi'].includes(b.vai) && b.doan === 'goi' ? 'tien' : 'dem'; toi = V.nd.viec || !V.nd.song[V.toi] ? .72 : .12; }
   else if (V?.nd && V.pha !== 'ket' && V.pha !== 'xem') { c = ['nban', 'nthosan'].includes(V.pha) ? 'sang' : 'chieu'; toi = .5; }
   else if (V?.pha === 'hnhan') { c = V.hq.buoc === 'thiensu' ? 'tien' : 'soi'; toi = V.hq.thuc ? .72 : .12; } else if (V?.pha === 'ngay') { c = 'sang'; toi = .5; } else if (V?.pha === 'toi') { c = 'dem'; toi = .5; }
   else if (V?.pha === 'ket') { c = /Sói thắng/.test(V.kq.ketQua) ? 'soi' : 'sang'; toi = .55; }
@@ -68,7 +68,7 @@ addEventListener('click', () => {
 // Máy làm loa tải sẵn câu dẫn của bộ đang chơi, để wifi chập chờn giữa đêm loa không bị im.
 const CAU = {
   on: 'dung gayroi-dong gayroi hoikin-dong hoikin ket-chandoi ket-dan-chandoi ket-dan ket-khong ket-soi ket-theosoi-chandoi ket-theosoi matngu-dong matngu mo nbmn nhanban-dong nhanban phieu sang say-dong say soi-dong soi theosoi-dong theosoi tientri-dong tientri trom-dong trom',
-  nd: 'nd-baove-dong nd-baove nd-bienho nd-capdoi-dong nd-capdoi nd-cupid-dong nd-cupid nd-dem-khong nd-dem-treo nd-phuthuy-dong nd-phuthuy nd-sang-chet nd-sang-yen nd-soi nd-thosan nd-tientri nd-xu nd-soi-dau nd-dem-hoangtu hoikin hoikin-dong theosoi theosoi-dong ket-chandoi mo soi-dong tientri-dong phieu ket-dan ket-soi ket-doi ket-khong',
+  nd: 'nd-baove-dong nd-baove nd-bienho nd-capdoi-dong nd-capdoi nd-cupid-dong nd-cupid nd-dem-khong nd-dem-treo nd-phuthuy-dong nd-phuthuy nd-sang-chet nd-sang-yen nd-soi nd-thosan nd-tientri nd-xu nd-soi-dau nd-dem-hoangtu nd-phieu2 ket-giaochu ' + ['giangho', 'thayte', 'thamtu', 'badong', 'phapsusoi', 'phapsucam', 'giaochu', 'gayroi'].flatMap(v => [`nd-${v}`, `nd-${v}-dong`]).join(' ') + ' hoikin hoikin-dong theosoi theosoi-dong ket-chandoi mo soi-dong tientri-dong phieu ket-dan ket-soi ket-doi ket-khong',
   hq: 'hq-nhan hq-nhan2 hq-phanboi hq-thiensu hq-bd2 hq-bd hq-cobe hq-hu-chet hq-hu-khong hq-quantoa hq-sang-chet hq-sang-yen hq-toi-chet hq-toi-khong ket-dan ket-soi',
 }, daNap = {}; let dangNap = false;
 async function napTieng() {
@@ -115,7 +115,7 @@ function chinhNen() {
   if (nenDang !== f) { nenDang = f; nen.muted = false; nen.loop = !/thua|thang|phieu/.test(f); nen.src = `tieng/${f}.mp3`; nen.play().catch(() => {}); }
   else if (nen.paused && !nen.ended) nen.play().catch(() => {});
 }
-const TIENG_KET = { 'Dân thắng': 'dan', 'Sói thắng': 'soi', 'Không ai thắng': 'khong', 'Cặp đôi thắng': 'doi', 'Kẻ Chán Đời thắng': 'chandoi', 'Kẻ Theo Sói thắng': 'theosoi', 'Dân và Kẻ Chán Đời cùng thắng': 'dan-chandoi', 'Kẻ Theo Sói và Kẻ Chán Đời cùng thắng': 'theosoi-chandoi' };
+const TIENG_KET = { 'Dân thắng': 'dan', 'Sói thắng': 'soi', 'Không ai thắng': 'khong', 'Cặp đôi thắng': 'doi', 'Kẻ Chán Đời thắng': 'chandoi', 'Giáo Chủ thắng': 'giaochu', 'Kẻ Theo Sói thắng': 'theosoi', 'Dân và Kẻ Chán Đời cùng thắng': 'dan-chandoi', 'Kẻ Theo Sói và Kẻ Chán Đời cùng thắng': 'theosoi-chandoi' };
 function tieng() {
   const b = V.buoc, dem = V.pha === 'dem';
   chinhNen(); napTieng();
@@ -259,7 +259,7 @@ function vCho() {
   return [
     ['ma', `<div class="khungMa"><div class="maNhom"><span class="nhanNho">Mã phòng</span><p class="maLon">${V.ma}</p></div><div class="maNut">${nut('moi', `${IC.moi}<span>Mời</span>`, 'class="nutNho"')}<button class="nutIcon" data-l="qr" aria-label="Hiện mã QR">${IC.qr}</button></div></div>`],
     ['mode', `<div class="khungMode"><div class="dauMuc"><h2>Chế độ</h2><button class="nutHoi" data-l="cachchoi" aria-label="Cách chơi">${IC.hoi}</button></div><div class="chedo">${MODES.map(([k, t, m, a]) => `<button class="theMode" data-l="mode" data-x="${k}" aria-pressed="${V.mode === k}" ${c ? '' : 'disabled'}><img alt="" src="${a}"><span class="tmTen"><b>${t}</b><small>${m}</small></span></button>`).join('')}</div></div>`],
-    ['nguoi', `<div class="tam khungNguoi"><div class="dauMuc"><h2>${n} người${laHQ() && hq.SOI(n) ? ` · ${hq.SOI(n)} Sói` : laND() ? ` · ${V.cau.nd.soi + (V.cau.nd.vai.includes('soicon') ? 1 : 0)} Sói` : ''}</h2>${V.toiDa ? `<span class="nho">tối đa ${V.toiDa}</span>` : ''}</div><div class="dsGhe">${V.nguoi.map(gheCho).join('')}${c ? `<button class="gheCho themMay" data-l="may" aria-label="Thêm người máy" ${n >= V.toiDa ? 'disabled' : ''}><span class="av">${IC.cong}</span><b>Thêm máy</b></button>` : ''}</div></div>`],
+    ['nguoi', `<div class="tam khungNguoi"><div class="dauMuc"><h2>${n} người${laHQ() && hq.SOI(n) ? ` · ${hq.SOI(n)} Sói` : laND() ? ` · ${V.cau.nd.soi + V.cau.nd.vai.filter(v => v === 'soicon' || v === 'soidon').length} Sói` : ''}</h2>${V.toiDa ? `<span class="nho">tối đa ${V.toiDa}</span>` : ''}</div><div class="dsGhe">${V.nguoi.map(gheCho).join('')}${c ? `<button class="gheCho themMay" data-l="may" aria-label="Thêm người máy" ${n >= V.toiDa ? 'disabled' : ''}><span class="av">${IC.cong}</span><b>Thêm máy</b></button>` : ''}</div></div>`],
     ['bat', `<div class="hang">${c ? nut('batdau', V.loi ? esc(V.loi) : 'Chia bài', `class="chinh" ${V.loi ? 'disabled' : ''}`) : '<p class="cho1">Chờ chủ phòng chia bài</p>'}</div>`],
     laHQ() ? ['bohq', hq.luat()] : laND() ? ['bohq', nd.luat()] : ['bo', luoiBai(c)],
     laND() && ['luot', nd.luatNha()],
@@ -342,7 +342,7 @@ function nhip() {
   if (!V) return; const con = V.han ? V.han - nay() : 0; nhacLuot(con);
   if ($('gio')) { $('gio').textContent = dongHo(con); if (['ban', 'nban'].includes(V.pha) && con < 60500 && con > 58000 && nhac1 !== V.tu) { nhac1 = V.tu; if (con < 60000 && V.han - V.tu > 61000) noi('motphut'); } }
   if ($('vach')) { const dau = V.pha === 'phieu' || V.pha === 'nphieu' ? V.tu + V.d321 : V.tu; $('vach').style.transform = `scaleX(${Math.max(0, Math.min(1, con / (V.han - dau)))})`; }
-  if ($('so3')) { const g = (nay() - V.tu) / V.d321 * 7; $('so3').textContent = g < 1.7 ? '' : g < 3.2 ? '3' : g < 4.8 ? '2' : g < 6.2 ? '1' : 'Chỉ!'; } // khớp từng từ trong phieu.mp3
+  if ($('so3')) { const tre = V.tre321 || 0, g = (nay() - V.tu - tre) / (V.d321 - tre) * 7; $('so3').textContent = g < 1.7 ? '' : g < 3.2 ? '3' : g < 4.8 ? '2' : g < 6.2 ? '1' : 'Chỉ!'; } // khớp từng từ trong phieu.mp3
   if ((V.pha === 'phieu' && dem3 || V.pha === 'nphieu' && $('so3')) && nay() >= V.tu + V.d321) ve();
 }
 setInterval(nhip, 250);

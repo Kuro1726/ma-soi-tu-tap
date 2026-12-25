@@ -473,3 +473,4 @@ body:has(.phu) .labay{display:none}
 @media(max-width:479px){.hg:has(>:nth-child(5)) .sotay u+u{display:none}.hg:has(>:nth-child(5)) .sotay{padding:1px 3px}.hg:has(>:nth-child(5)) .sovote img{width:14px;height:14px}}
 /* Cô Bé Ti Hí chọn trong đêm: bàn không có chiều cao cố định nên chồng bài phải tự có */
 [data-pha=toi] .giuaban{height:96px;flex:none}[data-pha=toi] .chong{height:86px}
+.nhomVai{margin:12px 0 6px;font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mo)}

@@ -317,9 +317,9 @@ export function xem(p, i, now) {
     nguoi: p.nguoi.map((x, j) => ({ id: x.id, ten: x.ten, xa: x.xa, may: x.may, mat: !!x.mat, diem: x.diem, san: !!p.san?.[j], the: p.the?.[j] ?? null, daBo: p.pha === 'phieu' && p.phieu[j] !== null })),
     cau: { ...p.cau, phutThat: phut(p) }, mode: p.mode, loi: p.pha === 'cho' ? (kia(p) ? kia(p).loi(p) : loiBo(p)) : null,
     // Người chết nói chuyện ở kênh riêng, hết ván mới lộ ra.
-    chat: p.g && kia(p) ? p.chat.filter(x => kia(p).doc(p, i, x)) : p.chat, moChat: moChat(p, i) || (p.pha === 'ngay' && coXa(p)), toiDa: TOI_DA[p.mode], ...(p.pha === 'cho' && p.mode === 'nd' ? { can: ND.canCan(p) } : {})
+    chat: p.g && kia(p) ? p.chat.filter(x => kia(p).doc(p, i, x)) : p.chat, moChat: moChat(p, i) || (['ngay', 'nban', 'nbien'].includes(p.pha) && coXa(p)), toiDa: TOI_DA[p.mode], ...(p.pha === 'cho' && p.mode === 'nd' ? { can: ND.canCan(p) } : {})
   };
-  if (p.g && kia(p)) { r[p.mode] = kia(p).xem(p, i); r.lucDau = r[p.mode].vai; r.tieng = p.tieng; if (r.hq?.cam) r.biCam = true; if (p.pha.startsWith('n') && p.pha !== 'ngay') r.d321 = GIO.nd321; }
+  if (p.g && kia(p)) { r[p.mode] = kia(p).xem(p, i); r.lucDau = r[p.mode].vai; r.tieng = p.tieng; if (r.hq?.cam || (r.nd && ['nban', 'nbien'].includes(p.pha) && r.nd.cam === i && r.nd.song[i])) r.biCam = true; if (p.pha.startsWith('n') && p.pha !== 'ngay') Object.assign(r, { d321: ND.dem321(p), tre321: ND.tre321(p) }); }
   if (p.ban) r.lucDau = p.ban.goc[i];
   if (p.pha === 'dem') { r.buoc = { vai: d.buoc[d.k], doan: d.doan, k: d.k, tong: d.buoc.length }; if (d.v[i]) r.viec = d.v[i]; }
   if (d && p.pha !== 'dem') r.biet = d.biet[i];

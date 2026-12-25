@@ -63,6 +63,26 @@ Theo bộ **Ultimate Werewolf (Ted Alspach, Bézier Games), bộ Mỹ**, user ch
 
 Vai, ngoài Dân và Ma Sói: Tiên Tri, Tiên Tri Tập Sự, Bảo Vệ, Phù Thủy, Thợ Săn, Cupid, Hội Kín (2 lá), Trưởng Làng (phiếu tính 2), Hoàng Tử (bị treo thì lộ mặt và sống), Gã Lì (bị cắn thì tối hôm sau mới chết), Kẻ Bệnh (Sói cắn phải thì đêm sau không cắn được), Người Máu Sói (Dân, soi ra Sói), Bán Sói, Sói Con, Kẻ Theo Sói, Kẻ Chán Đời. Già Làng và Kẻ Ngốc thuộc bộ Pháp nên không thêm.
 
+Thêm 11 vai ngày 25/12/2026, user bảo lấy từ Ultimate Werewolf (tên tiếng Việt do tôi đặt):
+
+| Vai | Tên gốc | Tác dụng |
+|---|---|---|
+| Thầy Tế | Priest | Một lần: ban phước cho người khác, đỡ được lần bị giết trong đêm kế tiếp |
+| Thám Tử | P.I. | Một lần: biết trong một người và hai người ngồi cạnh có Sói không |
+| Bà Đồng | Medium | Mỗi đêm: một người có vai đặc biệt không |
+| Pháp Sư Câm | Spellcaster | Mỗi đêm: làm một người câm cả ngày hôm sau, vẫn bỏ phiếu, không lặp lại người cũ |
+| Kẻ Gây Rối | Troublemaker | Một lần: hôm sau treo cổ hai lượt |
+| Kẻ Khờ | Village Idiot | Luôn phải đòi treo |
+| Người Nhân Từ | Pacifist | Luôn phải tha |
+| Sói Đơn Độc | Lone Wolf | Cắn cùng bầy, chỉ thắng khi là Sói cuối cùng. App không báo cho bầy biết |
+| Pháp Sư Sói | Sorceress | Phe Sói, mỗi đêm dò tìm Tiên Tri, không biết Sói, soi ra Dân |
+| Giáo Chủ | Cult Leader | Mỗi đêm dụ một người, mọi người còn sống đều đã theo thì thắng riêng |
+| Giang Hồ | Hoodlum | Đêm đầu chọn hai người, hết ván họ chết mà mình sống thì thắng thêm |
+
+Chưa thêm vì phức tạp hoặc bản luật ghi khác nhau: Doppelgänger, Drunk, Vampire, Old Hag, Ghost, Martyr, Elder, Insomniac, Chupacabra, Sorcerer. Không tìm được luật rõ ràng: Aura Seer, Mentalist, Old Man.
+
+11 vai này không nằm trong bộ gợi ý. Người máy thử bàn 10 người, mỗi lần thêm một vai, 120 ván mỗi vai: Dân thắng 73 đến 90%, so với 80% khi không thêm; Giáo Chủ thắng 18%.
+
 Mặc định theo bộ gốc: lộ vai khi chết; đêm đầu Sói chỉ nhận mặt nhau, không ai chết; Tiên Tri chỉ biết Sói hay không. Chủ phòng đổi được cả ba, và đổi được:
 
 - Kẻ Chán Đời thắng khi bị treo cổ (mặc định, theo trí nhớ của user) hay khi chết kiểu nào cũng được (hai bản luật đọc được ghi vậy).
@@ -71,7 +91,7 @@ Phòng chờ cộng điểm từng vai để báo bộ bài đang lệch về ph
 
 Tôi tự chọn, chờ user xác nhận:
 
-- Thứ tự gọi: Cupid, cặp đôi, Hội Kín, Kẻ Theo Sói (đêm đầu), Bảo Vệ, Ma Sói, Tiên Tri, Phù Thủy. Vai đã chết vẫn được gọi, thời gian chờ ngẫu nhiên, để không lộ.
+- Thứ tự gọi: Cupid, cặp đôi, Hội Kín, Kẻ Theo Sói, Giang Hồ (đêm đầu), Thầy Tế, Bảo Vệ, Ma Sói, Tiên Tri, Thám Tử, Bà Đồng, Pháp Sư Sói, Phù Thủy, Pháp Sư Câm, Giáo Chủ, Kẻ Gây Rối. Vai đã chết vẫn được gọi, thời gian chờ ngẫu nhiên, để không lộ.
 - Sói bằng số người còn lại là thắng ngay. Cả bầy chọn khác nhau thì lấy người được chọn nhiều nhất, bằng nhau thì bốc thăm. Hết giờ mà chưa chọn thì app chọn hộ.
 - Phù Thủy thấy ai bị cắn khi còn bình cứu, được tự cứu và tự đầu độc, dùng được cả hai bình trong một đêm.
 - Ban ngày: cãi nhau (tự động 3 đến 5 phút), chỉ tay, người bị chỉ nhiều nhất được 45 giây biện hộ, rồi cả làng chọn treo hay tha. Hòa phiếu thì mặc định không treo ai, chủ phòng đổi được. Tắt được bước biện hộ.
@@ -111,40 +131,39 @@ Diễn biến, theo [trang luật của Ludos](https://ludosgames.vn/luat-choi-m
 
 ### Bảng lá bài
 
-User sẽ nhờ bạn chụp thẻ thật ngày 26/12/2026. Có ảnh thì đối chiếu lại cả 24 lá, nhất là Nhẫn Sói, Tiều Phu, Ân Xá, Điềm Báo, Cô Bé Ti Hí, Pháp Sư Câm, và đếm số lá.
+User gửi ảnh thẻ thật và tự đếm số lá ngày 25/12/2026. Cộng lại đúng 57 lá, khớp bộ thật.
 
-Bộ thật có 57 lá, 24 loại. Luật PDF, trang bán hàng và hai video đều không ghi mỗi loại mấy lá. Cột "Số lá" ghép từ ba nguồn, sửa ngày 25/12/2026:
-
-- **Chắc:** Tiên Tri 3, Sói Hú 1.
-- **User nhớ:** Dao Bạc, Thị Trưởng, Nhẫn Sói, Tiều Phu, Trục Xuất, Bảo Vệ, Cô Bé Ti Hí mỗi loại 1; Phù Thủy 3. Tu Sĩ, Cấm, Lạm Quyền "nhiều", Ba Chĩa "khá nhiều" (tôi đặt 4, 4, 4, 3).
-- **Tôi đặt:** các lá còn lại. Vote 16 là phần bù cho đủ 57.
+- **Đã so ảnh (14 lá):** Nhẫn Sói, Cô Bé Ti Hí, Điềm Báo, Ân Xá, Tiều Phu, Pháp Sư Câm, Trục Xuất, Cấm, Cupid, Thợ Săn, Tu Sĩ, Quan Tòa, Sói Trắng, Bảo Vệ.
+- **Đã sửa theo ảnh:** Thợ Săn (người nhận lá mới là Thợ Săn và tự ngắm người khác), Nhẫn Sói (không hủy, không chuyển được; dấu mặt trời), Tiều Phu và Kẻ Phá Rối (không động được vào Nhẫn Sói), Cupid (không có dấu mặt trời).
+- **Chưa có trong game:** Cướp Trăng, 1 lá. Trang luật của Ludos không nhắc tới, chờ user gửi ảnh hoặc kể tác dụng. Vì vậy game đang có 56 lá.
+- **Chưa thấy ảnh rõ:** Vote, Thị Trưởng, Dao Bạc (chưa biết góc lá có dấu mặt trời không), Hiệp Ước, Tiên Tri, Phù Thủy, Lạm Quyền, Ba Chĩa, Kẻ Phá Rối, Sói Hú.
 
 | Lá | Số lá | Tác dụng | Nguồn |
 |---|---|---|---|
-| Vote | 16 | +1 vote | Chắc |
+| Vote | 13 | +1 vote | Chắc |
 | Thị Trưởng | 1 | +2 vote | Chắc |
 | Dao Bạc | 1 | +1 vote, Sói không được đánh lên đồng đội | Chắc |
-| Nhẫn Sói | 1 | +2 vote, người đó rút ngay 1 lá từ xấp bài | User kể. Ghi chú trên lá có câu "Nhẫn Sói không thể bị...", phần sau bị che |
+| Nhẫn Sói | 1 | +2 vote, người đó rút ngay 1 lá. Không thể bị hủy hay chuyển đi. Dấu mặt trời | Ảnh thẻ |
 | Trục Xuất | 1 | Đánh lên người đang 0 vote. Hôm đó người ấy không vote ai và không bị ai vote | Chắc |
-| Cấm | 4 | Lượt tới người đó bỏ lá này và mất lượt | Chắc |
+| Cấm | 5 | Lượt tới người đó bỏ lá này và mất lượt | Chắc |
 | Bảo Vệ | 1 | Đêm đó không bị Vuốt Sói | Chắc |
-| Hiệp Ước | 2 | Rút 2 lá, đưa người khác 1, giữ 1, cuối lượt không rút | Chắc |
+| Hiệp Ước | 3 | Rút 2 lá, đưa người khác 1, giữ 1, cuối lượt không rút | Chắc |
 | Tiên Tri | 3 | Người được đánh lên soi một người chưa có dấu Trăng. Dùng xong bỏ khỏi ván | Chắc, cả số lượng |
 | Cupid | 1 | Hai người được chọn không thể tăng vote cho nhau hết hôm đó | Chắc |
 | Sói Hú | 1 | Kết thúc ngày | Chắc, cả số lượng |
-| Tiều Phu | 1 | Hủy một lá trước mặt người khác, trừ lá Vote | Khá chắc |
-| Cô Bé Ti Hí | 1 | Đêm không ai chết thì được bí mật xem 2 lá Night | User kể ngày 25/12/2026, chờ ảnh thẻ |
+| Tiều Phu | 1 | Hủy một lá trước mặt người khác, trừ lá Vote và Nhẫn Sói | Ảnh thẻ |
+| Cô Bé Ti Hí | 1 | Đặt trước một người. Đêm không ai trúng Vuốt Sói thì người đó bí mật xem 2 lá Night bất kỳ. Dấu mặt trăng | Ảnh thẻ |
 | Phù Thủy | 3 | Đặt hoặc bỏ 1 dấu Cursed trước một người, đủ 3 dấu thì chết và hết ngày | Chắc |
-| Ân Xá | 2 | Hủy 1 lá Vote trước mặt một người | Khá chắc, số lá hơi mờ |
-| Điềm Báo | 2 | Chuyển 1 lá Vote từ người này sang người khác. Không được chuyển lá Vote đang ở trước mặt chính mình | User kể ngày 25/12/2026, chờ ảnh thẻ |
-| Pháp Sư Câm | 1 | Người đó không được nói hết hôm đó | Khá chắc, chữ mờ |
-| Lạm Quyền | 4 | Người có lá Vote phải đánh theo ý bạn. Không có lá Vote thì phải cho bạn xem hết bài trên tay. Người bị ép đánh Vote không được rút bù | User kể, bổ sung ngày 25/12/2026 |
-| Thợ Săn | 1 | Đặt dấu Target. Khi hết ban ngày, Target nhận thêm nửa số vote của Thợ Săn, làm tròn xuống, rồi mới xét ai nhiều vote nhất | User kể, khớp phụ lục luật |
+| Ân Xá | 3 | Hủy 1 lá Vote trước mặt một người bất kỳ, kể cả mình | Ảnh thẻ |
+| Điềm Báo | 3 | Chuyển 1 lá Vote từ người này sang người khác, không được chuyển từ chính mình | Ảnh thẻ |
+| Pháp Sư Câm | 1 | Đặt trước một người, không được nói cho tới hết sáng đó. Dấu mặt trời | Ảnh thẻ |
+| Lạm Quyền | 3 | Người có lá Vote phải đánh theo ý bạn. Không có lá Vote thì phải cho bạn xem hết bài trên tay. Người bị ép đánh Vote không được rút bù | User kể, bổ sung ngày 25/12/2026 |
+| Thợ Săn | 1 | Đặt trước một người. Người đó thành Thợ Săn và đưa dấu Target cho người khác. Khi Hành Quyết, Target thêm nửa số vote của Thợ Săn, làm tròn xuống. Dấu mặt trời | Ảnh thẻ |
 | Ba Chĩa | 3 | Một người mất 1 lá trên tay, bốc ngẫu nhiên. Lá đó không lật ra cho cả bàn thấy | User kể, bổ sung ngày 25/12/2026 |
 | Sói Trắng | 1 | Đặt giữa hai người ngồi cạnh nhau. Đêm đó ai trong hai người nhận Vuốt Sói thì chết, kể cả Sói. Bảo Vệ vẫn cứu được | User kể |
-| Tu Sĩ | 4 | Đặt trước một người. Không ai tác động được lên người đó cho tới lượt của họ | User kể |
+| Tu Sĩ | 3 | Đặt trước một người. Không ai tác động được lên người đó cho tới lượt của họ | User kể |
 | Quan Tòa | 1 | Đặt trước một người. Hết ban ngày mà có từ 2 người trở lên bằng vote cao nhất, người đó chọn ai trong số họ bị treo cổ | User kể. Người giữ Quan Tòa cũng nằm trong nhóm hòa thì vẫn được chọn, và được chọn người khác (user chốt) |
-| Kẻ Phá Rối | 1 | Chuyển một lá đang ngửa trước mặt một người sang trước mặt người khác, trừ lá Vote | User kể ngày 25/12/2026. Lá màu tím hình mũ chú hề |
+| Kẻ Phá Rối | 1 | Chuyển một lá đang ngửa trước mặt một người sang trước mặt người khác, trừ lá Vote và Nhẫn Sói | User kể ngày 25/12/2026. Lá màu tím hình mũ chú hề |
 
 ### Bản chơi được (25/12/2026)
 
@@ -167,20 +186,20 @@ Máy tự chơi: một ngày khoảng 25 lượt, một ván 1 đến 3 ngày. N
 Bật tắt từng vai ở phòng chờ, có tác dụng từ 7 người. Theo lời user:
 
 - Kẻ Phản Bội biết ai là Sói, Sói không biết Kẻ Phản Bội. Luật Ludos thì hai bên biết nhau, có công tắc.
-- Thiên Sứ chết ban ngày thì Dân thắng. Ludos không ghi luật này; để bật sẵn vì user nhớ vậy, có công tắc.
+- Thiên Sứ chết ban ngày thì Dân thua (user sửa lại ngày 25/12/2026, trước đó nhớ nhầm là Dân thắng). Ludos không ghi luật này; bật sẵn, có công tắc.
 - Công tắc đếm thắng thua: tính Thiên Sứ vào số Dân (bật), tính Kẻ Phản Bội vào số Sói (tắt).
 - Chỉ có Thiên Sứ thì Kẻ Phản Bội thay bằng một Sói; chỉ có Kẻ Phản Bội thì Thiên Sứ thay bằng một Dân (theo Ludos).
 - Đầu ván gọi lần lượt: Sói, Kẻ Phản Bội, Thiên Sứ (xem vai một người, hết giờ thì app chọn hộ).
 
-Người máy tự chơi 150 ván mỗi ô, tỉ lệ Sói thắng (%):
+Người máy tự chơi 150 ván mỗi ô (số lá theo bộ thật), tỉ lệ Sói thắng (%):
 
-| Số người | Cơ bản | Thêm Phản Bội | Thêm Thiên Sứ | Cả hai | Cả hai, tắt luật "Thiên Sứ chết thì Dân thắng" |
+| Số người | Cơ bản | Thêm Phản Bội | Thêm Thiên Sứ | Cả hai | Cả hai, tắt luật "Thiên Sứ chết thì Dân thua" |
 |---|---|---|---|---|---|
-| 7 | 34 | 80 | 63 | 20 | 74 |
-| 8 | 69 | 61 | 51 | 19 | 66 |
-| 9 | 51 | 37 | 27 | 6 | 45 |
+| 7 | 26 | 74 | 87 | 77 | 77 |
+| 8 | 62 | 43 | 69 | 68 | 63 |
+| 9 | 41 | 29 | 60 | 57 | 47 |
 
-Luật "Thiên Sứ chết ban ngày thì Dân thắng" kéo ván nghiêng hẳn về Dân: Thiên Sứ chỉ cần xin được treo.
+Bàn 7 và 8 người nghiêng về Sói, bàn 9 người cân hơn. Người máy phe Dân suy luận kém nên người thật chơi sẽ khác.
 
 ## Kỹ thuật
 
@@ -231,7 +250,7 @@ Số này để chỉnh người máy, chưa phải cân bằng khi toàn ngư�
 - Tiếng ngắn (`public/am.js`, file tạo bằng `tools/tao-tieng-nho.mjs`): bấm, rút, đánh, bỏ, chia, nhấn theo nhóm lá, Sói Hú, chết, tích tắc 5 giây cuối. Tới lượt ở Hành Quyết: chuông và rung, quá nửa giờ thì chuông lại kèm câu "Tới lượt bạn". Chuông kêu cả khi tắt tiếng nhỏ.
 - Đêm ở One Night và Nhiều Đêm: không có tiếng bấm nào, kể cả người ở xa, vì tiếng lọt qua mic là lộ vai.
 - Lá bay (`public/bay.js`): bộ bài về tay khi rút, từ tay ra giữa bàn rồi về người nhận hoặc chồng bỏ. User thấy 1,5 giây là vừa; nay 1,3 giây cộng 0,4 giây rút.
-- Ba loại lá chức năng (user kể): dùng ngay (không dấu), đặt trước mặt có tác dụng ban ngày (mặt trời), ban đêm (mặt trăng). Tôi xếp: mặt trời là Trục Xuất, Cấm, Cupid, Pháp Sư Câm, Thợ Săn, Tu Sĩ, Quan Tòa; mặt trăng là Bảo Vệ, Cô Bé Ti Hí, Sói Trắng. Chờ ảnh thẻ để đối chiếu.
+- Ba loại lá chức năng (user kể): dùng ngay (không dấu), đặt trước mặt có tác dụng ban ngày (mặt trời), ban đêm (mặt trăng). Mặt trời là Nhẫn Sói, Trục Xuất, Cấm, Pháp Sư Câm, Thợ Săn, Tu Sĩ, Quan Tòa; mặt trăng là Bảo Vệ, Cô Bé Ti Hí, Sói Trắng. Đã so với ảnh thẻ; Cupid không có dấu.
 - Số lá trên tay từng người hiện ngay trên ghế.
 
 ## Giao diện mới (25/12/2026, Antigravity dựng, Claude chỉnh và thử)
@@ -266,10 +285,10 @@ Nguồn, đều là bản chép luật trên RulesPal: [Miller's Hollow](https:/
 
 Trang bấm chọn: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã nguồn `duyet-sang/`, câu hỏi ở `du-lieu.js`). Đọc câu trả lời: db_list, slug 4264bbaf-878b-4549-bee1-c2ababc95d42, collection `tl`, mỗi mục có `kq` và `ghi`. Mã không còn trong `du-lieu.js` là câu cũ, đã xong.
 
-Đã trả lời ngày 25/12/2026: tranh và nhạc được duyệt; Ba Chĩa không rút bù; Tu Sĩ chặn soi; hết giờ app đánh hộ; 20 giây một lượt là vừa; Tiên Tri thấy gì và lật lá người chết để chủ phòng chọn; thêm Thiên Sứ, Kẻ Phản Bội.
+Đã trả lời ngày 25/12/2026: tranh và nhạc được duyệt; Ba Chĩa không rút bù; Tu Sĩ chặn soi; hết giờ app đánh hộ; 20 giây một lượt là vừa; Tiên Tri thấy gì và lật lá người chết để chủ phòng chọn; thêm Thiên Sứ, Kẻ Phản Bội; Thiên Sứ chết ban ngày thì Dân thua; vai Nhiều Đêm còn thiếu thì lấy từ Ultimate Werewolf.
 
 Còn chờ:
 
-- Dấu mặt trời, mặt trăng: chờ ảnh chụp bài thật (26/12/2026) để so 24 lá.
+- Hành Quyết: lá Cướp Trăng làm gì; góc lá Vote, Thị Trưởng, Dao Bạc có dấu mặt trời không.
 - Thử trên điện thoại: giao diện, chuông tới lượt, mã QR.
-- Mười lá vẽ thêm; Thiên Sứ chết ban ngày thì Dân thắng có để bật sẵn không; vai Nhiều Đêm còn thiếu.
+- Tranh 19 lá vẽ thêm (10 lá đợt trước, 9 lá của vai mới).

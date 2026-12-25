@@ -22,6 +22,9 @@ const VAI = {
   lycan: { ten: 'Người Máu Sói', anh: 'Lycan', phe: 'dan', viec: 'Bị soi ra Sói dù là Dân.' },
   bansoi: { ten: 'Bán Sói', anh: 'Cursed', phe: 'dan', viec: 'Bị Sói cắn thì thành Sói.' },
   soicon: { ten: 'Sói Con', anh: 'Wolf Cub', phe: 'soi', viec: 'Chết thì đêm sau bầy Sói cắn hai người.' },
+  thayte: { ten: 'Thầy Tế', anh: 'Priest', phe: 'dan', viec: '' }, thamtu: { ten: 'Thám Tử', anh: 'P.I.', phe: 'dan', viec: '' }, badong: { ten: 'Bà Đồng', anh: 'Medium', phe: 'dan', viec: '' },
+  phapsucam: { ten: 'Pháp Sư Câm', anh: 'Spellcaster', phe: 'dan', viec: '' }, gakho: { ten: 'Kẻ Khờ', anh: 'Village Idiot', phe: 'dan', viec: '' }, chuhoa: { ten: 'Người Nhân Từ', anh: 'Pacifist', phe: 'dan', viec: '' },
+  soidon: { ten: 'Sói Đơn Độc', anh: 'Lone Wolf', phe: 'soi', viec: '' }, phapsusoi: { ten: 'Pháp Sư Sói', anh: 'Sorceress', phe: 'soi', viec: '' }, giaochu: { ten: 'Giáo Chủ', anh: 'Cult Leader', phe: 'rieng', viec: '' }, giangho: { ten: 'Giang Hồ', anh: 'Hoodlum', phe: 'rieng', viec: '' },
   thiensu: { ten: 'Thiên Sứ', phe: 'dan', viec: '' }, phanboi: { ten: 'Kẻ Phản Bội', phe: 'soi', viec: '' },
   nhanban: { ten: 'Kẻ Nhân Bản', anh: 'Doppelganger', phe: 'dan', viec: 'Xem lá một người và trở thành vai đó.' }
 };

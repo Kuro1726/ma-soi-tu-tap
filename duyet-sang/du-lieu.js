@@ -1,9 +1,8 @@
 // Mỗi nhóm: tên, lời dẫn, các câu [mã, câu hỏi, giải thích, đáp án]. Mã cũ đã dùng thì không dùng lại cho câu khác.
 const NHOM = [
-  ['Luật mới thêm', 'Đáp án đầu tiên là cách game đang chạy.', [
-    ['tsmacdinh', 'Hành Quyết: Thiên Sứ chết ban ngày thì Dân thắng, có để bật sẵn không?', 'Luật của Ludos không ghi điều này. Người máy chơi thử bàn 9 người có cả hai vai: bật thì Sói thắng 6%, tắt thì 45%.', ['Bật sẵn', 'Tắt sẵn']],
-    ['ndthieu', 'Nhiều Đêm: còn vai nào trong hộp bạn hay chơi mà chưa có?', 'Đang có 16 vai ngoài Dân và Ma Sói. Ghi tên trên lá bài, kèm tác dụng nếu nhớ.', []],
-    ['hqdau', 'Hành Quyết: dấu trên lá xếp vậy đúng chưa?', 'Mặt trời: Trục Xuất, Cấm, Cupid, Pháp Sư Câm, Thợ Săn, Tu Sĩ, Quan Tòa. Mặt trăng: Bảo Vệ, Cô Bé Ti Hí, Sói Trắng. Các lá khác không có dấu.', ['Đúng rồi', 'Có lá sai', 'Chờ ảnh thẻ thật']]
+  ['Lá Hành Quyết còn thiếu', 'Bạn đếm đủ 57 lá rồi, còn một lá chưa có trong game.', [
+    ['cuoptrang', 'Lá Cướp Trăng ghi gì?', 'Gõ lại chữ trên lá, hoặc gửi ảnh cho Claude. Nhớ xem góc lá có mặt trời hay mặt trăng không.', []],
+    ['dauvote', 'Góc lá Vote, Thị Trưởng, Dao Bạc có dấu mặt trời không?', 'Nhẫn Sói thì có. Ba lá này trong ảnh bị che mất góc.', ['Có cả ba', 'Không lá nào', 'Có lá có, lá không']]
   ]],
   ['Thử trên điện thoại', 'Claude chỉ thử được bằng trình duyệt trên máy tính, nên mấy câu này cần bạn cầm máy thử.', [
     ['giaodien', 'Giao diện mới đã đỡ rối chưa?', 'Màn nào còn rối thì ghi tên màn đó.', ['Ổn rồi', 'Vẫn rối']],
@@ -13,6 +12,20 @@ const NHOM = [
 ];
 const CAU = NHOM.flatMap(x => x[2]);
 const TRANH = [
+ [
+  "Vai mới của Nhiều Đêm",
+  [
+   ["thayte", "Thầy Tế"],
+   ["thamtu", "Thám Tử"],
+   ["badong", "Bà Đồng"],
+   ["gakho", "Kẻ Khờ"],
+   ["chuhoa", "Người Nhân Từ"],
+   ["soidon", "Sói Đơn Độc"],
+   ["phapsusoi", "Pháp Sư Sói"],
+   ["giaochu", "Giáo Chủ"],
+   ["giangho", "Giang Hồ"]
+  ]
+ ],
  [
   "Nhiều Đêm",
   [

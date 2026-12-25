@@ -1,6 +1,6 @@
 // Người máy Nhiều Đêm nghi ai. Tính lại từ nhật ký mỗi khi có chuyện mới, chỉ dùng những dòng mà người ngồi ở chỗ đó được thấy.
 // Xét mọi cách chọn bầy Sói; điểm của một bầy = tổng điểm từng người U + điểm từng đôi W. Nhờ vậy bàn 15 người vẫn nhẹ.
-const KHO = {}, NHO = new WeakMap(), LA_SOI = v => v === 'soi' || v === 'soicon';
+const KHO = {}, NHO = new WeakMap(), LA_SOI = v => v === 'soi' || v === 'soicon' || v === 'soidon';
 const bay = (n, s) => KHO[n + '-' + s] ||= (() => { const ra = [], a = []; (function di(tu) { if (a.length === s) { ra.push([...a]); return; } for (let i = tu; i < n; i++) { a.push(i); di(i + 1); a.pop(); } })(0); return ra; })();
 // Ai làm gì với ai: cùng là Sói thì cộng x, chỉ người làm là Sói thì cộng y.
 const lam = (U, W, i, a, x, y) => { if (i === a || a < 0 || a === null) return; U[i] += y; W[i][a] += x - y; W[a][i] += x - y; };
@@ -24,7 +24,7 @@ export function kha(g, k) {
   const Ur = [...U], co = v => g.vai.includes(v); // vai nào có trong ván là chuyện ai cũng biết
   if (!LA_SOI(g.vai[k]) && g.thanh?.[k] === undefined) { // Sói thì nhìn bằng mắt của làng, để biết hùa theo ai
     chac[k] = false; for (const x of g.nk) if (x.i === k) {
-      if (x.t === 'hoi') for (const j of x.ds) chac[j] = false; if (x.t !== 'soi') continue;
+      if (x.t === 'hoi') for (const j of x.ds) chac[j] = false; if (x.t === 'tham') { for (const j of x.ds) if (x.ra === 'dan') { if (!co('bansoi')) chac[j] = false; else Ur[j] -= 3.5; } else if (j !== k) Ur[j] += 1.5; } if (x.t === 'dong') Ur[x.a] += x.ra === 'co' ? -1.5 : .5; if (x.t !== 'soi') continue;
       const chua = !x.vai && x.ra === 'soi' ? co('lycan') : co('bansoi') && x.ra === 'dan'; // soi ra Sói có thể là Người Mang Máu Sói; soi ra Dân có thể là Bán Sói chưa bị cắn
       if (chua && chac[x.a] === undefined) Ur[x.a] += x.ra === 'soi' ? 3.5 : -3.5; else if (!chua) chac[x.a] = x.ra === 'soi';
     }
