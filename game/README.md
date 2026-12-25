@@ -6,7 +6,7 @@
 - `public/qr.js` tự vẽ mã QR vào phòng ngay trên máy, thử bằng `node test/qr.mjs`.
 - Sửa tranh lá bài: `tools/ve-vai.js`, rồi `node tools/xuat-la.mjs` để xuất lại `public/la/*.webp`.
 - Tạo giọng còn thiếu: `tools/tao-giong.py`. Dịch vụ giọng không chính thức, phải đổi nguồn trước khi phát hành.
-- Bản trên mạng: https://ma-soi-tu-tap.anhtupham17-work.workers.dev (đưa lên 25/12/2026). Cập nhật: `node ../../ben-nhau/node_modules/wrangler/bin/wrangler.js deploy`. Thử trên link thật: `node test/mang.mjs <link>` và `GOC=<link> node test/manhinh.mjs <thư mục ảnh>`.
+- Bản trên mạng: https://wolf-hour.anhtupham17-work.workers.dev (đưa lên 25/12/2026). Cập nhật: `node ../../ben-nhau/node_modules/wrangler/bin/wrangler.js deploy`. Thử trên link thật: `node test/mang.mjs <link>` và `GOC=<link> node test/manhinh.mjs <thư mục ảnh>`.
 
 Mỗi lần cập nhật: tăng `BAN` ở cả `phong.mjs` và `public/game.js`, máy nào còn mở bản cũ sẽ tự tải lại ở phòng chờ.
 

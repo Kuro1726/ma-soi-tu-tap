@@ -4,7 +4,7 @@
 
 A browser game that replaces both the deck of cards and the narrator. Everyone opens a link on their own phone, the app deals the roles, calls the night, runs the vote and counts the result.
 
-**[Play it live](https://ma-soi-tu-tap.anhtupham17-work.workers.dev)** (Vietnamese UI, no install, no account). Alone? Create a room and tap "Thêm người máy" to add bots.
+**[Play it live](https://wolf-hour.anhtupham17-work.workers.dev)** · **[Landing page and trailer](https://wolf-hour.anhtupham17-work.workers.dev/gioi-thieu)** (Vietnamese UI, no install, no account). Alone? Create a room and tap "Thêm người máy" to add bots.
 
 <p align="center"><img src="docs/gameplay.webp" width="300" alt="Gameplay: a player lies in chat, tells the truth and is not believed, then takes revenge by stacking seven votes"></p>
 

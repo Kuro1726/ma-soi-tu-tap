@@ -378,7 +378,7 @@ async function anhKet() {
     x.fillStyle = { soi: '#ff7a62', dan: '#9fe0bd' }[d.phe] || '#efc56a'; const t = d.vai + (d.chet ? ' · chết' : ''); vua(t, oR - 24, 29, '500 #px "Alegreya Sans"'); x.fillText(t, X, Y + cao + 78);
   });
   x.fillStyle = '#adc4b6'; x.font = '500 28px "Alegreya Sans"'; x.fillText('Viền vàng là người thắng', W / 2, H - 58);
-  const b = await new Promise(r => c.toBlob(r, 'image/png')); if (tepAnh) URL.revokeObjectURL(tepAnh.url); tepAnh = { tep: new File([b], 'ma-soi.png', { type: 'image/png' }), url: URL.createObjectURL(b) };
+  const b = await new Promise(r => c.toBlob(r, 'image/png')); if (tepAnh) URL.revokeObjectURL(tepAnh.url); tepAnh = { tep: new File([b], 'wolf-hour.png', { type: 'image/png' }), url: URL.createObjectURL(b) };
   const d = $('xemla'), chia = !!navigator.canShare?.({ files: [tepAnh.tep] }); d.innerHTML = `<img class="anhket" alt="Ảnh tổng kết ván" src="${tepAnh.url}">${chia ? '<button data-l="anhgui" class="chinh">Gửi ảnh</button>' : `<a class="nutTai" download="ma-soi.png" href="${tepAnh.url}">Tải ảnh</a>`}<button>Đóng</button>`; if (!d.open) d.showModal();
 }
 const guiAnh = async () => { try { await navigator.share({ files: [tepAnh.tep] }); } catch (e) { if (e.name !== 'AbortError') bao('Máy không gửi được. Giữ tay lên ảnh để lưu.'); } };

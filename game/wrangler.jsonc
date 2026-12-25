@@ -1,5 +1,5 @@
 {
-  "name": "ma-soi-tu-tap",
+  "name": "wolf-hour",
   "main": "worker.js",
   "build": { "command": "node tools/dua-landing.mjs" },
   "compatibility_date": "2026-12-01",

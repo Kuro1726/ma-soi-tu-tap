@@ -4,7 +4,7 @@
 
 Chơi Ma Sói mà không cần bộ bài, cũng không ai phải làm quản trò. Mỗi người mở link trên điện thoại, app chia vai, gọi đêm, bỏ phiếu và tính thắng thua.
 
-**[Chơi ngay](https://ma-soi-tu-tap.anhtupham17-work.workers.dev)**, không cần cài hay đăng ký. Có một mình thì tạo phòng rồi bấm "Thêm người máy".
+**[Chơi ngay](https://wolf-hour.anhtupham17-work.workers.dev)** · **[Trang giới thiệu và trailer](https://wolf-hour.anhtupham17-work.workers.dev/gioi-thieu)**. Không cần cài hay đăng ký. Có một mình thì tạo phòng rồi bấm "Thêm người máy".
 
 <p align="center"><img src="docs/gameplay.webp" width="300" alt="Cảnh chơi: nói dối trong chat, nói thật thì không ai tin, rồi trả đũa bằng bảy vote"></p>
 
