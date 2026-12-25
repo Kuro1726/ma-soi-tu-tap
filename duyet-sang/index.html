@@ -29,11 +29,11 @@ dialog{border:0;border-radius:18px;background:var(--tam);color:var(--chu);paddin
 footer{padding:26px 16px 50px}
 @media(max-width:640px){header .trong{grid-template-columns:minmax(0,1fr)}.quat{order:-1;max-width:270px;margin:auto}.luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><div class="trong"><div><h1>Duyệt game Ma Sói</h1><p>Bấm đáp án, chạm vào lá chưa ưng, nghe thử nhạc. Câu nào chưa muốn trả lời thì bỏ qua. Xong thì nhắn Claude "đọc câu trả lời đi".</p></div><div class="quat"><img src="la/soi.webp" alt=""><img src="la/cupid.webp" alt=""><img src="la/hq-daobac.webp" alt=""></div></div></header>
+<header><div class="trong"><div><h1>Duyệt game Ma Sói</h1><p>Bấm đáp án, chạm vào lá chưa ưng. Câu nào chưa muốn trả lời thì bỏ qua. Xong thì nhắn Claude "đọc câu trả lời đi".</p></div><div class="quat"><img src="la/soi.webp" alt=""><img src="la/thiensu.webp" alt=""><img src="la/soicon.webp" alt=""></div></div></header>
 <div id="thanh"><div class="trong"><span id="tinh" role="status">Đang mở phần lưu…</span><button id="chep" type="button">Chép</button></div></div>
 <div id="cau"></div>
-<section><div class="trong"><h2>Tranh lá bài</h2><p>Chạm vào lá chưa ưng để đánh dấu và ghi muốn sửa gì. Lá không đánh dấu là giữ nguyên.</p><div id="tranh"></div></div></section>
-<section><div class="trong"><h2>Nhạc nền</h2><p>Nhạc do Claude tự tạo bằng máy nên không vướng bản quyền. Trong game nhạc nhỏ đi khi có giọng dẫn.</p><div id="nhac"></div></div></section>
+<section><div class="trong"><h2>Mười lá vẽ thêm</h2><p>Các lá trước bạn đã duyệt. Chạm vào lá chưa ưng để đánh dấu và ghi muốn sửa gì. Lá không đánh dấu là giữ nguyên.</p><div id="tranh"></div></div></section>
+<section hidden><div class="trong"><h2>Nhạc nền</h2><p>Nhạc do Claude tự tạo bằng máy nên không vướng bản quyền. Trong game nhạc nhỏ đi khi có giọng dẫn.</p><div id="nhac"></div></div></section>
 <footer><div class="trong">Ngày 26/12 nhớ gửi ảnh chụp bộ Hành Quyết thật để so tên, chữ và số lượng của 24 loại lá.</div></footer>
 <dialog id="to"><img id="toAnh" alt=""><p id="toLoi"></p><textarea id="toGhi" maxlength="600" aria-label="Muốn sửa gì" placeholder="Muốn sửa gì? Ví dụ: mặt sáng hơn"></textarea><div class="nut"><button id="toChe" type="button">Vẽ lại lá này</button><button id="toDong" type="button">Đóng</button></div></dialog>
 <script src="du-lieu.js"></script>

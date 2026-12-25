@@ -1,5 +1,5 @@
 // Ba điện thoại giả chơi trọn một ván Hành Quyết bằng cách bấm thật, thêm người máy cho đủ bàn.
-// node test/manhinh-hq.mjs <thư mục ảnh> [số người máy] [cao]
+// node test/manhinh-hq.mjs <thư mục ảnh> [số người máy] [cao]; NC=1: thêm Thiên Sứ và Kẻ Phản Bội (từ 7 người)
 import { ra, soMay, CAO, RONG, W, sv, loi, t0, trang, doi, dong } from './dienthoai.mjs';
 let hong = null; const NGOI = !!process.env.NGOI, daChup = new Set();
 const pha = c => c.js('document.body.dataset.pha');
@@ -8,6 +8,7 @@ async function kiemMan(c) { // mọi thứ cần bấm phải nằm trong màn h
   const h = await c.js(`(()=>{if(document.querySelector('.phu')||document.body.dataset.pha==='ket')return null;const e=[...document.querySelectorAll('.gh,.q,[data-k=hqnut] button,#dau button,#chu,#gui button,.nhacluot')].filter(x=>x.offsetParent),r=e.map(x=>x.getBoundingClientRect());const ngoai=e.filter((x,i)=>r[i].top<-1||r[i].bottom>innerHeight+1||r[i].left<-1||r[i].right>innerWidth+1).map(x=>x.className||x.id||x.textContent);const de=[];for(let i=0;i<e.length;i++)for(let j=i+1;j<e.length;j++){const a=r[i],b=r[j];if(!e[i].contains(e[j])&&!e[j].contains(e[i])&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)de.push(e[i].textContent.trim().slice(0,12)+' | '+e[j].textContent.trim().slice(0,12))}const chat=document.getElementById('chat').hidden?null:document.getElementById('tin').clientHeight;return{ngoai,de:de.slice(0,4),chat}})()`);
   const nt = await c.js("document.querySelectorAll('.tay .q').length"); if (nt > 2) { c.tayNhieu ??= {}; if (!c.tayNhieu[nt]) { c.tayNhieu[nt] = 1; await c.chup('tay' + nt); } }
   if (h && (h.ngoai.length || h.de.length || (h.chat !== null && h.chat < 60))) { await c.chup('loi-bo-cuc'); throw new Error('bố cục máy ' + c.k + ': ' + JSON.stringify(h)); }
+  const che = await c.js("[...document.querySelectorAll('.gh')].some(g=>{const a=g.querySelector('.sovote i'),b=g.querySelector('.sotay');return a&&b&&a.getBoundingClientRect().right>b.getBoundingClientRect().left})"); if (che) { await c.chup('loi-che-vote'); throw new Error('số lá trên tay che số vote, máy ' + c.k); }
   return h?.chat;
 }
 try {
@@ -17,9 +18,11 @@ try {
   if (!NGOI) await ds[2].bam('[data-l=xa][data-x="1"]');
   await a.bam('[data-l=mode][data-x=hq]'); await doi(() => ds[1].co('.luoihq'), 'đổi mode'); await W(150); if (!(await a.js("document.querySelector('[data-l=batdau]').disabled"))) throw new Error('3 người vẫn chia được bài');
   for (let i = 0; i < soMay; i++) { await a.bam('[data-l=may]'); await W(90); } await a.bam('[data-l=luot][data-x="30"]');
+  if (process.env.NC) { await a.bam('[data-l=hqnc][data-x=thiensu]'); await W(120); await a.bam('[data-l=hqnc][data-x=phanboi]'); await W(200); await a.js("document.querySelector('.docvai').scrollIntoView({block:'start'})"); await W(200); await a.chup('02-nangcao'); await a.bam('[data-l=hqvai][data-x=phanboi]'); await W(200); await a.chup('02-xemvai'); await a.bam('#xemla button'); }
   await W(200); await a.js('scrollTo(0,0)'); await a.chup('01-phong'); await a.bam('[data-l=cachchoi]'); await W(150); await a.chup('01-cach'); await a.bam('#xemla button'); await a.js("document.querySelector('.luoihq').scrollIntoView()"); await W(300); await a.chup('02-bai'); await a.bam('[data-l=hqdoc][data-x=soihu]'); await W(200); await a.chup('02-xemla'); await a.bam('#xemla button'); if (await a.js("document.getElementById('xemla').open")) throw new Error('không đóng được lá mở to'); await a.bam('[data-l=batdau]');
   await doi(() => ds[2].co('.la'), 'chia bài'); for (const c of ds) { await c.giu('.la', () => c === a ? c.chup('03-vai') : null); await W(80); await c.bam('[data-l=san]'); }
   await doi(async () => await pha(a) === 'hnhan', 'Sói nhận mặt nhau'); for (const c of ds) await c.chup('03b-nhan');
+  if (process.env.NC) await doi(async () => { for (const c of ds) { const l = await c.js("document.body.dataset.pha==='hnhan'&&!document.querySelector('#man .dem')?document.querySelector('#man .lon')?.textContent:''"); if (l) { await chup1(c, '03c-' + l.replace(/[^\p{L} ]/gu, '').slice(0, 14)); if (await c.co('[data-l=hqts]')) { await c.bam('[data-l=hqts]'); await W(150); await chup1(c, '03d-xemroi'); daChup.add('thiensu'); } } } return await pha(a) !== 'hnhan'; }, 'gọi vai nâng cao', 60000);
   let danh = 0, chon = 0, toi = 0, chatThap = 1e9; const laDung = {};
   await doi(async () => {
     for (const c of ds) {
@@ -47,7 +50,7 @@ try {
   if (await pha(a) !== 'ket') { console.log(`Đạt: link thật chạy ${Math.round((Date.now() - t0) / 1000)} giây, ${danh} lần đánh, ${chon} lần chọn, không lỗi${loi.length ? ' (trừ lỗi trang)' : ''}`); if (loi.length) console.log(loi.slice(0, 3).join('\n')); dong(); process.exit(loi.length || danh < 2 ? 1 : 0); }
   await W(900); if (await a.co('.labay')) throw new Error('lá bay che màn kết quả'); await a.js('scrollTo(0,0)'); await a.chup('10-ket'); const chu = await a.chu(); if (/undefined|null|NaN/.test(chu)) throw new Error('chữ hỏng ở kết quả: ' + chu.match(/.{30}(undefined|null|NaN).{20}/s)?.[0]);
   for (const c of ds) if (await c.rong() > RONG) throw new Error('tràn ngang máy ' + c.k);
-  const t = await a.js('__t'), t2 = await ds[1].js('__t'); if (t2.length) throw new Error('máy không làm loa mà phát tiếng: ' + t2); const l = t.filter(x => x.startsWith('LỖI')); if (l.length) throw new Error('tiếng hỏng: ' + l); if (!t.includes('hq-bd.mp3') || !t.includes('nen-ngay.mp3')) throw new Error('thiếu tiếng: ' + t);
+  const t = await a.js('__t'), t2 = await ds[1].js('__t'); if (t2.length) throw new Error('máy không làm loa mà phát tiếng: ' + t2); const l = t.filter(x => x.startsWith('LỖI')); if (l.length) throw new Error('tiếng hỏng: ' + l); if (!t.includes(process.env.NC ? 'hq-bd2.mp3' : 'hq-bd.mp3') || !t.includes('nen-ngay.mp3')) throw new Error('thiếu tiếng: ' + t);
   await a.bam('[data-l=vanmoi]'); await doi(() => ds[1].co('.luoihq'), 'ván mới', 6000);
   console.log(`Đạt: Hành Quyết ${3 + soMay} người, ${CAO}px, ${danh} lần đánh, ${chon} lần chọn, ${toi} lần xem lá đêm, khung chat thấp nhất ${chatThap === 1e9 ? 'không có' : chatThap + 'px'}, ${Math.round((Date.now() - t0) / 1000)} giây\n  Nút đã bấm: ${Object.keys(laDung).join(', ')}\n  Tiếng: ${[...new Set(t)].join(' ')}`);
 } catch (e) { hong = e; console.log('HỎNG:', e.message); }

@@ -22,6 +22,7 @@ const VAI = {
   lycan: { ten: 'Người Máu Sói', anh: 'Lycan', phe: 'dan', viec: 'Bị soi ra Sói dù là Dân.' },
   bansoi: { ten: 'Bán Sói', anh: 'Cursed', phe: 'dan', viec: 'Bị Sói cắn thì thành Sói.' },
   soicon: { ten: 'Sói Con', anh: 'Wolf Cub', phe: 'soi', viec: 'Chết thì đêm sau bầy Sói cắn hai người.' },
+  thiensu: { ten: 'Thiên Sứ', phe: 'dan', viec: '' }, phanboi: { ten: 'Kẻ Phản Bội', phe: 'soi', viec: '' },
   nhanban: { ten: 'Kẻ Nhân Bản', anh: 'Doppelganger', phe: 'dan', viec: 'Xem lá một người và trở thành vai đó.' }
 };
 const PHE = { soi: ['Phe Sói', '#ff7a62'], dan: ['Phe Dân', '#9fe0bd'], rieng: ['Phe riêng', '#efc56a'] };

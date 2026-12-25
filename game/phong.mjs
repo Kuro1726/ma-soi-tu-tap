@@ -17,7 +17,7 @@ const THU_TU = ['nhanban', 'soi', 'theosoi', 'hoikin', 'tientri', 'trom', 'gayro
 export { GIO };
 const TEN_MAY = ['Mèo Mun', 'Cú Già', 'Bà Ngoại', 'Chú Cuội', 'Tấm', 'Cám', 'Thỏ Nâu', 'Quạ Đen', 'Cáo Nhỏ', 'Ông Kẹ', 'Bờm', 'Cuội', 'Chằn Tinh', 'Thị Nở'];
 
-export const tao = (ma, now) => ({ ma, mode: 'on', pha: 'cho', nguoi: [], chu: null, so: 0, cau: { tuDong: true, nb: false, bo: [], phut: 0, luot: 20, nd: ND.caiDat() }, chat: [], han: null, cham: now });
+export const tao = (ma, now) => ({ ma, mode: 'on', pha: 'cho', nguoi: [], chu: null, so: 0, cau: { tuDong: true, nb: false, bo: [], phut: 0, luot: 20, nd: ND.caiDat(), hq: HQ.caiDat() }, chat: [], han: null, cham: now });
 const o = i => 'n' + i, og = k => 'g' + k;
 const chon = (a, rng) => a[Math.floor(rng() * a.length)];
 const T = (p, i) => p.nguoi[i].ten;
@@ -266,6 +266,7 @@ export function nhan(p, i, m, now, rng) {
     case 'cau':
       if (!chu || !cho) return null;
       if (HQ.LUOT.includes(m.luot)) { p.cau.luot = m.luot; return 'all'; }
+      if (typeof m.hq === 'string') return HQ.dat(p, m.hq) ? 'all' : null;
       if (m.goiY) p.cau.tuDong = true;
       if (typeof m.nb === 'boolean') { p.cau.nb = m.nb; p.cau.tuDong = true; }
       if ([0, 1, 3, 5, 7, 10].includes(m.phut)) p.cau.phut = m.phut;

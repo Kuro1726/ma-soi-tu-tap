@@ -273,7 +273,7 @@ main{display:flex;flex-direction:column}
 
 [data-pha=ngay] #man>[data-k=hqban]{flex:1;min-height:0}
 [data-pha=ngay]:is([data-chat=duoi],#x) #man>[data-k=hqban]{flex:none}
-[data-pha=ngay]:is([data-chat=duoi],#x) .giuaban{height:clamp(56px,100dvh - 635px,110px);flex:none}
+[data-pha=ngay]:is([data-chat=duoi],#x) .giuaban{height:clamp(56px,100dvh - 655px,110px);flex:none}
 
 /* Lá bài trên tay: trông như lá bài thật với tranh lớn, tên, dấu ngày/đêm */
 .tay{display:flex;justify-content:center;gap:12px;padding:1px 2px}
@@ -465,3 +465,11 @@ body:has(.phu) .labay{display:none}
 @media(max-width:379px){.hg:has(>:nth-child(5)) .sovote{gap:1px}.hg:has(>:nth-child(5)) .sovote img{width:12px;height:12px}.hg:has(>:nth-child(5)) .sotay{padding:1px 2px}.hg:has(>:nth-child(5)) .sotay em{margin-left:1px}}
 .soSoi{flex:none;font-size:15px;font-weight:700;color:#ffb9a6;text-shadow:0 1px 6px #000;white-space:nowrap}
 .vaihet.bay{grid-template-columns:repeat(auto-fit,minmax(110px,150px));justify-content:center}.vaihet.bay img{width:min(100%,130px)}.vaihet.bay b{font-size:20px}
+
+/* Vai nâng cao của Hành Quyết */
+.docvai button{display:flex;align-items:center;gap:9px;padding:6px 10px;text-align:left}.docvai img{height:52px;border-radius:6px}.docvai{margin:8px 0}
+.chonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.chonts button{min-height:56px;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Hàng 5 ghế trên điện thoại: bớt hình lá bài để không đè lên số vote */
+@media(max-width:479px){.hg:has(>:nth-child(5)) .sotay u+u{display:none}.hg:has(>:nth-child(5)) .sotay{padding:1px 3px}.hg:has(>:nth-child(5)) .sovote img{width:14px;height:14px}}
+/* Cô Bé Ti Hí chọn trong đêm: bàn không có chiều cao cố định nên chồng bài phải tự có */
+[data-pha=toi] .giuaban{height:96px;flex:none}[data-pha=toi] .chong{height:86px}

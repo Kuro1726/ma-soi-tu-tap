@@ -26,7 +26,8 @@ const LAHQ = {
   kepharoi: ['Kẻ Phá Rối', 'Chuyển 1 lá, trừ Vote', 'Chuyển một lá đang ngửa trước mặt một người, trừ lá Vote, sang người khác.', 'tim']
 };
 const LATO = k => `la/${{ baove: 'baove', tientri: 'tientri', cupid: 'cupid', phuthuy: 'phuthuy', thosan: 'thosan', kepharoi: 'gayroi' }[k] || 'hq-' + k}.webp`;
-const VAIHQ = { soi: ['Ma Sói', 'soi', 'Biết đồng bọn. Thắng khi số Sói bằng số Dân. Nhận Vuốt Sói không chết.'], dan: ['Dân Làng', 'dan', 'Tìm và treo cổ hết Sói. Đêm nhận Vuốt Sói là chết.'] };
+const VAIHQ = { soi: ['Ma Sói', 'soi', 'Biết đồng bọn. Thắng khi số Sói bằng số Dân. Nhận Vuốt Sói không chết.'], dan: ['Dân Làng', 'dan', 'Tìm và treo cổ hết Sói. Đêm nhận Vuốt Sói là chết.'],
+  thiensu: ['Thiên Sứ', 'dan', 'Phe Dân, đầu ván được xem vai của một người. Bị soi thì ra Sói.'], phanboi: ['Kẻ Phản Bội', 'soi', 'Phe Sói, biết ai là Sói. Bị soi thì ra Dân. Nhận Vuốt Sói không chết. Hết Sói là thua.'] };
 const TRANHHQ = (() => {
   const S = '#e6efd6', D = '#0b1c1a', R = '#e8513a', V = '#f3b765', G = '#9fe0bd', X = '#6fa49a';
   const NEN = { do: ['#7d2a22', '#3a1714'], xanh: ['#2f7a62', '#123a34'], tim: ['#5d4a78', '#251d38'], dem: ['#2a5f7c', '#10283a'], vang: ['#8a6a2c', '#3a2b14'] };

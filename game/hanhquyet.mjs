@@ -15,14 +15,21 @@ export const TEN = {
 const DIEM = { vote: 1, daobac: 1, thitruong: 2, nhansoi: 2 };
 export const IT = 5, NHIEU = 9, DU = 7, NGUYEN = 3; // đủ 7 vote thì chết, đủ 3 dấu Cursed thì chết
 const SOI = { 5: 2, 6: 2, 7: 2, 8: 3, 9: 3 };
-export const soSoi = n => SOI[n];
-export const boVai = n => [...Array(SOI[n]).fill('soi'), ...Array(n - SOI[n]).fill('dan')];
+// Vai nâng cao, chỉ từ 7 người. Bộ gốc: có Kẻ Phản Bội thì 2 Sói; chỉ có Thiên Sứ thì thêm một Sói thay chỗ Kẻ Phản Bội.
+export const NANG_CAO = 7;
+const them = (n, c) => ({ ts: n >= NANG_CAO && !!c?.thiensu, pb: n >= NANG_CAO && !!c?.phanboi });
+export const soSoi = (n, c) => { const { ts, pb } = them(n, c); return pb ? 2 : ts ? 3 : SOI[n]; };
+export const boVai = (n, c) => { const { ts, pb } = them(n, c), v = [...Array(soSoi(n, c)).fill('soi'), ...(ts ? ['thiensu'] : []), ...(pb ? ['phanboi'] : [])]; return [...v, ...Array(n - v.length).fill('dan')]; };
+// haiPhia: Sói cũng biết Kẻ Phản Bội (luật gốc). tsThang: Thiên Sứ chết ban ngày thì Dân thắng (luật nhà). tinhTS, tinhPB: có đếm vào số Dân, số Sói khi xét thắng không.
+export const LUAT = { haiPhia: false, tsThang: true, tinhTS: true, tinhPB: false };
 
 const xao = (a, rng) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
 const day = n => Array.from({ length: n }, (_, i) => i);
 
 // ---------- Hỏi trạng thái ----------
 export const laSoi = (g, i) => g.vai[i] === 'soi' || g.vai[i] === 'phanboi';
+// i có biết chắc j cùng phe Sói với mình không. Kẻ Phản Bội biết Sói, Sói chỉ biết ngược lại nếu bàn chọn vậy.
+export const biet = (g, i, j) => i !== j && laSoi(g, i) && laSoi(g, j) && (g.vai[j] === 'soi' || !!g.luat?.haiPhia);
 export const conSong = g => day(g.n).filter(i => g.song[i]);
 export const ben = (g, i) => { do i = (i + 1) % g.n; while (!g.song[i]); return i; };
 export const soVote = (g, i) => g.truoc[i].reduce((s, l) => s + (DIEM[LA[l]] || 0), 0);
@@ -30,9 +37,9 @@ const co = (g, i, la) => g.truoc[i].some(l => LA[l] === la);
 const aiCo = (g, la) => conSong(g).find(i => co(g, i, la)) ?? null;
 
 // ---------- Mở ván, mở ngày ----------
-export function taoVan(n, rng, vai = null) {
+export function taoVan(n, rng, vai = null, luat = {}) {
   if (n < IT || n > NHIEU) throw new Error('Hành Quyết chơi từ 5 đến 9 người');
-  const g = { n, vai: vai || xao(boVai(n), rng), song: Array(n).fill(true), cursed: Array(n).fill(0), trang: Array(n).fill(0), loai: [], ngay: 0, chet: [], nk: [], thang: null };
+  const g = { n, vai: vai || xao(boVai(n), rng), luat: { ...LUAT, ...luat }, song: Array(n).fill(true), cursed: Array(n).fill(0), trang: Array(n).fill(0), loai: [], ngay: 0, chet: [], nk: [], thang: null };
   moNgay(g, Math.floor(rng() * n), rng); return g;
 }
 function moNgay(g, dau, rng) {
@@ -64,7 +71,7 @@ export function nuoc(g, i, la) {
   const a = ds => ds.map(j => ({ a: j }));
   switch (la) {
     case 'vote': case 'thitruong': case 'nhansoi': return a(mo.filter(j => choVote(i, j)));
-    case 'daobac': return a(mo.filter(j => choVote(i, j) && !(j !== i && laSoi(g, i) && laSoi(g, j))));
+    case 'daobac': return a(mo.filter(j => choVote(i, j) && !biet(g, i, j)));
     case 'trucxuat': return a(mo.filter(j => !soVote(g, j) && !co(g, j, 'trucxuat')));
     case 'cam': case 'baove': case 'cobe': case 'quantoa': case 'phapsucam': case 'thosan': case 'tusi': return a(mo);
     case 'tientri': return a(mo.filter(j => g.trang[j] !== 2 && mo.some(k => k !== j && !g.trang[k])));
@@ -166,10 +173,11 @@ function soiHu(g, rng) {
   const q = aiCo(g, 'quantoa'); if (q === null) return hetNgay(g, null, 'hoa', rng);
   g.cho = { loai: 'quantoa', ai: q, chon: top }; return true;
 }
+const DEM = new Set(['vuotsoi', 'soitrang']);
 function giet(g, i, vi) {
   g.song[i] = false; g.chet.push({ i, vi, ngay: g.ngay }); ghi(g, { t: 'chet', i, vi });
-  const s = conSong(g).filter(j => g.vai[j] === 'soi').length, d = conSong(g).filter(j => !laSoi(g, j)).length;
-  if (!s) g.thang = 'dan'; else if (s >= d) g.thang = 'soi';
+  const c = g.luat || LUAT, dem = v => conSong(g).filter(j => g.vai[j] === v).length, s = dem('soi'), d = dem('dan') + (c.tinhTS ? dem('thiensu') : 0);
+  if (!s || (c.tsThang && g.vai[i] === 'thiensu' && !DEM.has(vi))) { g.thang = 'dan'; if (s) ghi(g, { t: 'thiensu', i }); } else if (s + (c.tinhPB ? dem('phanboi') : 0) >= d) g.thang = 'soi';
   if (g.thang) { g.pha = 'ket'; g.cho = null; ghi(g, { t: 'ket', phe: g.thang }); }
   return !!g.thang;
 }
