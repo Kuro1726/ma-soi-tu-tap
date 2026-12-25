@@ -40,6 +40,18 @@ const VAI = {
   gackho: { ten: 'Người Gác Kho', anh: 'Curator', phe: 'dan', viec: 'Có thể đặt một bùa úp lên lá một người. Sáng ra người đó xem trộm bùa, bùa có thể đổi vai họ.' },
   vesi: { ten: 'Vệ Sĩ', anh: 'Bodyguard', phe: 'dan', viec: 'Người bạn chỉ sẽ không chết. Người nhiều phiếu kế tiếp chết thay.' }
 };
+// Lời nhắc của từng vai trong Nhiều Đêm, dùng cho cả game và trang giới thiệu.
+const VIECND = {
+  soi: 'Mỗi đêm cả bầy chọn cắn một người. Số Sói bằng số người còn lại là thắng.', dan: 'Ban đêm bạn ngủ. Ban ngày tìm và treo cổ hết Sói.', tientri: 'Mỗi đêm soi một người, biết họ có phải Sói không.', baove: 'Mỗi đêm che chở một người khỏi Sói. Không giữ một người hai đêm liền.',
+  phuthuy: 'Có một bình cứu người bị cắn và một bình độc. Mỗi bình dùng một lần trong cả ván.', thosan: 'Khi chết, bạn bắn chết thêm một người.', cupid: 'Đêm đầu ghép hai người thành cặp đôi. Một người chết thì người kia chết theo. Khác phe thì họ chỉ thắng khi còn đúng hai người.',
+  tapsu: 'Khi Tiên Tri chết, bạn thay: từ đêm sau thức khi gọi Tiên Tri.', hoikin: 'Hai người Hội Kín. Đêm đầu nhận mặt nhau nên biết chắc người kia là Dân.', truonglang: 'Phiếu của bạn tính hai. App âm thầm cộng, không báo là ai.', hoangtu: 'Bị treo cổ thì bạn lộ mặt và được tha. Chết kiểu khác thì vẫn chết.',
+  gali: 'Bị Sói cắn thì bạn sống thêm một ngày rồi mới chết. App không báo cho bạn biết.', kebenh: 'Sói ăn bạn thì cả bầy ốm, đêm sau không giết được ai.', lycan: 'Bạn là Dân, nhưng Tiên Tri soi ra Sói.', bansoi: 'Lúc đầu là Dân. Bị Sói cắn thì không chết mà thành Sói.',
+  soicon: 'Bạn là Sói. Bạn chết thì đêm sau cả bầy được cắn hai người.', theosoi: 'Theo phe Sói. Đêm đầu bạn thấy ai là Sói, Sói không biết bạn. Tiên Tri soi bạn ra Dân. Hết Sói là bạn thua.', chandoi: 'Bạn muốn bị cả làng treo cổ: được vậy là bạn thắng, ván vẫn chơi tiếp.',
+  thayte: 'Một lần trong cả ván, ban phước cho một người khác. Lần bị giết trong đêm kế tiếp, người đó sống.', thamtu: 'Một lần trong cả ván, chọn một người: biết trong người đó và hai người ngồi cạnh có Sói không.', badong: 'Mỗi đêm chọn một người, biết họ có vai đặc biệt không. Dân thường và Ma Sói thường là không.',
+  phapsucam: 'Mỗi đêm có thể làm một người câm hết ngày hôm sau. Họ vẫn bỏ phiếu. Không làm câm một người hai lần.', gayroi: 'Một lần trong cả ván, bắt cả làng treo cổ hai lượt trong ngày hôm sau.', gakho: 'Khi xử ai, bạn luôn phải đòi treo.', chuhoa: 'Khi xử ai, bạn luôn phải tha.',
+  soidon: 'Thức và cắn cùng bầy, nhưng chỉ thắng nếu bạn là con Sói cuối cùng còn sống. Bầy không biết bạn.', phapsusoi: 'Theo phe Sói. Mỗi đêm hỏi một người có phải Tiên Tri không. Bạn và Sói không biết nhau. Tiên Tri soi bạn ra Dân.',
+  giaochu: 'Mỗi đêm dụ một người theo mình, họ không biết. Mọi người còn sống đều đã theo thì bạn thắng.', giangho: 'Đêm đầu chọn hai người. Hết ván mà hai người đó đã chết còn bạn sống thì bạn thắng.'
+};
 const TENBUA = { soi: 'Bùa Sói', dan: 'Bùa Dân', chandoi: 'Bùa Chán Đời', khong: 'Bùa Rỗng', cam: 'Bùa Câm', quay: 'Bùa Quay Mặt' };
 const PHE = { soi: ['Phe Sói', '#ff7a62'], dan: ['Phe Dân', '#9fe0bd'], rieng: ['Phe riêng', '#efc56a'] };
 // Ảnh lá đã xuất sẵn (public/la/*.webp) để điện thoại không phải tự vẽ. Sửa hình ở tools/ve-vai.js rồi chạy: node tools/xuat-la.mjs

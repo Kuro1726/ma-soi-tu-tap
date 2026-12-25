@@ -16,6 +16,7 @@ try {
     const [n, hong, ten] = await c.js("(()=>{const i=[...document.querySelectorAll('#day img')];return [i.length,i.filter(x=>!x.naturalWidth).length,[...document.querySelectorAll('#day b')].map(x=>x.textContent)]})()");
     if (hong || (so && n !== so)) throw new Error(`mục ${b}: ${n} lá, ${hong} lá hỏng hình`);
     if (b === 'nd' && ten.some(t => ['Sói Đầu Đàn', 'Lính Gác', 'Người Gác Kho'].includes(t))) throw new Error('lá Daybreak lẫn vào Nhiều Đêm');
+    if (await c.js("[...document.querySelectorAll('#day figcaption')].some(x=>x.textContent.trim().length<8)")) throw new Error(`mục ${b}: có lá thiếu chức năng`);
     console.log(b, n, 'lá'); await W(200); await c.chup('2-' + b);
   }
   await c.js("document.querySelector('.che').scrollIntoView({block:'center'})"); await W(1200); await c.chup('3-onenight');

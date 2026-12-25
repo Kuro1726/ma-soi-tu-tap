@@ -1,17 +1,6 @@
 // Màn hình của mode Nhiều Đêm. Cả ván dùng chung một lưới người chơi trên mặt bàn, gói trong một màn hình.
 const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => {
   const NHOM = [['Phe Dân', ['tientri', 'tapsu', 'baove', 'phuthuy', 'thosan', 'cupid', 'hoikin', 'truonglang', 'hoangtu', 'thayte', 'thamtu', 'badong', 'phapsucam', 'gayroi', 'gali', 'kebenh', 'lycan', 'bansoi', 'gakho', 'chuhoa']], ['Phe Sói', ['soicon', 'soidon', 'theosoi', 'phapsusoi']], ['Chơi riêng', ['chandoi', 'giaochu', 'giangho']]], DB = NHOM.flatMap(x => x[1]); // cùng danh sách với DAC_BIET trong phong-nd.mjs
-  const VIEC = {
-    soi: 'Mỗi đêm cả bầy chọn cắn một người. Số Sói bằng số người còn lại là thắng.', dan: 'Ban đêm bạn ngủ. Ban ngày tìm và treo cổ hết Sói.', tientri: 'Mỗi đêm soi một người, biết họ có phải Sói không.', baove: 'Mỗi đêm che chở một người khỏi Sói. Không giữ một người hai đêm liền.',
-    phuthuy: 'Có một bình cứu người bị cắn và một bình độc. Mỗi bình dùng một lần trong cả ván.', thosan: 'Khi chết, bạn bắn chết thêm một người.', cupid: 'Đêm đầu ghép hai người thành cặp đôi. Một người chết thì người kia chết theo. Khác phe thì họ chỉ thắng khi còn đúng hai người.',
-    tapsu: 'Khi Tiên Tri chết, bạn thay: từ đêm sau thức khi gọi Tiên Tri.', hoikin: 'Hai người Hội Kín. Đêm đầu nhận mặt nhau nên biết chắc người kia là Dân.', truonglang: 'Phiếu của bạn tính hai. App âm thầm cộng, không báo là ai.', hoangtu: 'Bị treo cổ thì bạn lộ mặt và được tha. Chết kiểu khác thì vẫn chết.',
-    gali: 'Bị Sói cắn thì bạn sống thêm một ngày rồi mới chết. App không báo cho bạn biết.', kebenh: 'Sói ăn bạn thì cả bầy ốm, đêm sau không giết được ai.', lycan: 'Bạn là Dân, nhưng Tiên Tri soi ra Sói.', bansoi: 'Lúc đầu là Dân. Bị Sói cắn thì không chết mà thành Sói.',
-    soicon: 'Bạn là Sói. Bạn chết thì đêm sau cả bầy được cắn hai người.', theosoi: 'Theo phe Sói. Đêm đầu bạn thấy ai là Sói, Sói không biết bạn. Tiên Tri soi bạn ra Dân. Hết Sói là bạn thua.', chandoi: 'Bạn muốn bị cả làng treo cổ: được vậy là bạn thắng, ván vẫn chơi tiếp.',
-    thayte: 'Một lần trong cả ván, ban phước cho một người khác. Lần bị giết trong đêm kế tiếp, người đó sống.', thamtu: 'Một lần trong cả ván, chọn một người: biết trong người đó và hai người ngồi cạnh có Sói không.', badong: 'Mỗi đêm chọn một người, biết họ có vai đặc biệt không. Dân thường và Ma Sói thường là không.',
-    phapsucam: 'Mỗi đêm có thể làm một người câm hết ngày hôm sau. Họ vẫn bỏ phiếu. Không làm câm một người hai lần.', gayroi: 'Một lần trong cả ván, bắt cả làng treo cổ hai lượt trong ngày hôm sau.', gakho: 'Khi xử ai, bạn luôn phải đòi treo.', chuhoa: 'Khi xử ai, bạn luôn phải tha.',
-    soidon: 'Thức và cắn cùng bầy, nhưng chỉ thắng nếu bạn là con Sói cuối cùng còn sống. Bầy không biết bạn.', phapsusoi: 'Theo phe Sói. Mỗi đêm hỏi một người có phải Tiên Tri không. Bạn và Sói không biết nhau. Tiên Tri soi bạn ra Dân.',
-    giaochu: 'Mỗi đêm dụ một người theo mình, họ không biết. Mọi người còn sống đều đã theo thì bạn thắng.', giangho: 'Đêm đầu chọn hai người. Hết ván mà hai người đó đã chết còn bạn sống thì bạn thắng.'
-  };
   let chon = [], moSo = false, moBo = false, moNha = false, hang = [], gioTin, docVai = null;
   const g = () => xemV().nd, toi = () => xemV().toi, T = j => j === toi() ? 'Bạn' : esc(xemV().nguoi[j].ten), t2 = j => j === toi() ? 'bạn' : esc(xemV().nguoi[j].ten), chet = () => !g().song[toi()], ds = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' và ' + a.at(-1);
 
@@ -62,7 +51,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
     if (moThe()) return ['ndphu', `<div class="phu duoi"><h2>Bạn nhận là ai?</h2><div class="the">${Object.entries(G.bo).map(([v, k]) => nut('the', `<i class="${mau(v)}"></i>${ten(v)}${k > 1 ? ` ×${k}` : ''}`, `data-x="${v}" aria-pressed="${V.nguoi[toi()].the === v}"`)).join('')}</div>${nut('mothe', 'Đóng')}</div>`];
     return null;
   }
-  const viecCua = G => G.thanhSoi ? VIEC.soi : G.vai === 'chandoi' && G.luat.chan === 'chet' ? 'Bạn muốn chết, chết kiểu nào cũng được: được vậy là bạn thắng, ván vẫn chơi tiếp.' : VIEC[G.vai];
+  const viecCua = G => G.thanhSoi ? VIECND.soi : G.vai === 'chandoi' && G.luat.chan === 'chet' ? 'Bạn muốn chết, chết kiểu nào cũng được: được vậy là bạn thắng, ván vẫn chơi tiếp.' : VIECND[G.vai];
   const boVai = b => ds(Object.entries(b).map(([v, k]) => `${k} ${ten(v)}`));
 
   // ---------- Đêm ----------
@@ -128,7 +117,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
     const V = xemV(), c = V.cau.nd, chu = laChu(), n = V.nguoi.length, dan = n - c.soi - c.vai.length - (c.vai.includes('hoikin') ? 1 : 0), kh = chu ? '' : 'disabled', het = chu && moBo;
     const o = v => `<button class="o ${mau(v)}" data-l="ndvai" data-x="${v}" aria-pressed="${c.vai.includes(v)}"><img alt="" src="${TRANH[v]}"><span>${v === 'hoikin' ? '2 ' : ''}${ten(v)}</span></button>`, oDan = `<button class="o dan soluong" data-l="ndvai" data-x="dan" aria-pressed="${dan > 0}"><img alt="" src="${TRANH.dan}"><span>${Math.max(0, dan)} Dân Làng</span></button>`;
     return `<div class="tam bobai"><div class="dauBo"><h2>Bộ vai</h2><b class="${V.loi ? 'soi' : 'dan'}">${dan < 0 ? `thừa ${-dan}` : `${n} người`}</b></div>
-      <p class="nho">${docVai ? `<b>${ten(docVai)}</b>: ${VIEC[docVai]}` : `${het ? 'Chạm lá để bật tắt vai.' : 'Chạm lá để xem vai.'}${V.loi ? '' : ` ${Math.abs(V.can) <= 3 ? 'Bộ này cân bằng.' : V.can > 0 ? 'Bộ này lợi cho Dân.' : 'Bộ này lợi cho Sói.'}`}`}</p>
+      <p class="nho">${docVai ? `<b>${ten(docVai)}</b>: ${VIECND[docVai]}` : `${het ? 'Chạm lá để bật tắt vai.' : 'Chạm lá để xem vai.'}${V.loi ? '' : ` ${Math.abs(V.can) <= 3 ? 'Bộ này cân bằng.' : V.can > 0 ? 'Bộ này lợi cho Dân.' : 'Bộ này lợi cho Sói.'}`}`}</p>
       <div class="demsoi"><img alt="" src="${TRANH.soi}"><b>Ma Sói</b>${nut('ndsoi', '−', `data-x="-1" aria-label="Bớt Sói" ${kh || (c.soi <= 1 ? 'disabled' : '')}`)}<b class="so">${c.soi}</b>${nut('ndsoi', '+', `data-x="1" aria-label="Thêm Sói" ${kh || (c.soi >= 5 ? 'disabled' : '')}`)}</div>
       ${het ? NHOM.map(([t, a], k) => `<h3 class="nhomVai">${t}</h3><div class="luoi nd">${a.map(o).join('')}${k ? '' : oDan}</div>`).join('') : `<div class="luoi nd">${DB.filter(v => c.vai.includes(v)).map(o).join('')}${oDan}</div>`}
       ${chu ? `<div class="hang">${nut('ndmobo', moBo ? 'Xong' : 'Đổi vai', `aria-expanded="${moBo}"`)}${nut('ndgoiy', 'Bộ gợi ý', `aria-pressed="${c.tuDong}"`)}</div>` : ''}</div>`;

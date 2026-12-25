@@ -208,8 +208,8 @@ footer{padding:26px var(--le) 34px;background:#06100fe6;color:var(--mo);font-siz
   const la = (k, chu) => `<figure>${la1(k)}<figcaption>${chu}</figcaption></figure>`;
   document.querySelectorAll('[data-la]').forEach(e => e.innerHTML = e.dataset.la.split(' ').map(la1).join(''));
   $('dauLa').innerHTML = `<span>${DAULUC('vote')}Tác dụng ban ngày</span><span>${DAULUC('baove')}Tác dụng ban đêm</span><span>Không có dấu: đánh là dùng ngay</span>`;
-  const ON = ['soi', 'theosoi', 'tientri', 'trom', 'gayroi', 'say', 'matngu', 'hoikin', 'dan', 'thosan', 'chandoi', 'nhanban'], DB = ['linhgac', 'soidau', 'soitri', 'soingu', 'trituc', 'dieutra', 'phepdoi', 'khokhao', 'vachmat', 'gackho', 'vesi'], ND = Object.keys(VAI).filter(v => !['trom', 'say', 'matngu', 'nhanban', 'thiensu', 'phanboi', ...DB].includes(v));
-  const veDay = b => { $('day').innerHTML = b === 'nd' ? ND.map(v => la(v, '')).join('') : b === 'hq' ? Object.keys(LAHQ).map(k => la('hq-' + k, LAHQ[k][2])).join('') : (b === 'db' ? DB : ON).map(v => la(v, VAI[v].viec)).join(''); $('day').scrollLeft = 0; $('dauLa').hidden = b !== 'hq'; };
+  const ON = ['soi', 'theosoi', 'tientri', 'trom', 'gayroi', 'say', 'matngu', 'hoikin', 'dan', 'thosan', 'chandoi', 'nhanban'], DB = ['linhgac', 'soidau', 'soitri', 'soingu', 'trituc', 'dieutra', 'phepdoi', 'khokhao', 'vachmat', 'gackho', 'vesi'], ND = Object.keys(VIECND);
+  const veDay = b => { $('day').innerHTML = b === 'nd' ? ND.map(v => la(v, VIECND[v])).join('') : b === 'hq' ? Object.keys(LAHQ).map(k => la('hq-' + k, LAHQ[k][2])).join('') : (b === 'db' ? DB : ON).map(v => la(v, VAI[v].viec)).join(''); $('day').scrollLeft = 0; $('dauLa').hidden = b !== 'hq'; };
   document.querySelector('.tab').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); veDay(b.dataset.b); };
   veDay('on');
 

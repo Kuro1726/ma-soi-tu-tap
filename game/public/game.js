@@ -56,6 +56,7 @@ function datCanh() {
   else if (V?.nd && V.pha !== 'ket' && V.pha !== 'xem') { c = ['nban', 'nthosan'].includes(V.pha) ? 'sang' : 'chieu'; toi = .5; }
   else if (V?.pha === 'hnhan') { c = V.hq.buoc === 'thiensu' ? 'tien' : 'soi'; toi = V.hq.thuc ? .72 : .12; } else if (V?.pha === 'ngay') { c = 'sang'; toi = .5; } else if (V?.pha === 'toi') { c = 'dem'; toi = .5; }
   else if (V?.pha === 'ket') { c = /Sói thắng/.test(V.kq.ketQua) ? 'soi' : 'sang'; toi = .55; }
+  document.body.dataset.gio = c === 'sang' ? 'ngay' : c === 'chieu' ? 'chieu' : 'dem'; document.body.dataset.mode = V?.mode || ''; // che.css đổi màu theo chế độ và ngày đêm
   $('canh').dataset.canh = c; $('canh').style.setProperty('--toi', toi);
 }
 
