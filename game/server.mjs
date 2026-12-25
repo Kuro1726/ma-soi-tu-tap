@@ -21,12 +21,13 @@ const server = http.createServer((req, res) => {
   if (p.endsWith('/')) p += 'index.html'; else if (p === '/gioi-thieu') p += '.html';
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
-  fs.readFile(file, (e, d) => {
+  const cham = file.endsWith('.webp') ? +process.env.CHAMHINH || 0 : 0; // CHAMHINH=3000: giả mạng chậm, hình tới trễ
+  setTimeout(() => fs.readFile(file, (e, d) => {
     if (e) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Không tìm thấy'); return; }
     const k = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || ''), tu = k && +k[1], den = k && Math.min(k[2] ? +k[2] : Infinity, d.length - 1); // video: trả từng đoạn để tua được
     if (k && tu <= den) { res.writeHead(206, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Content-Range': `bytes ${tu}-${den}/${d.length}`, 'Cache-Control': 'no-cache' }).end(d.subarray(tu, den + 1)); return; }
     res.writeHead(200, { 'Accept-Ranges': 'bytes', 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }).end(d);
-  });
+  }), cham);
 });
 function moPhong(ma) {
   let r = phong.get(ma); if (r) return r;

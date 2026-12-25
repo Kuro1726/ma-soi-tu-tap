@@ -165,7 +165,7 @@ function rot(w) { if (w !== M.ws) return; M.ws = null; w.onclose = null; try { w
 const gui = m => { if (M.ws?.readyState === 1) M.ws.send(JSON.stringify(m)); else bao('Đang nối lại mạng, chờ một chút.'); };
 addEventListener('visibilitychange', () => { chinhNen(); if (document.hidden) return; giuSang(); if (M.ma && M.ws?.readyState !== 1) { M.thu = 0; clearTimeout(M.re); if (M.ws) { M.ws.onclose = null; M.ws.close(); } noiMang(); } });
 // Trang mở từ trước lần cập nhật thì tự tải lại một lần, chỉ ở phòng chờ. Đổi giao diện hay luật thì tăng số này cùng lúc với BAN trong phong.mjs.
-const BAN = '13';
+const BAN = '14';
 function canTaiLai(m) {
   if (!m.soBan || m.soBan === BAN || m.pha !== 'cho') return false;
   try { if (sessionStorage.getItem('ban') === m.soBan) return false; sessionStorage.setItem('ban', m.soBan); } catch { return false; }

@@ -494,3 +494,5 @@ body:has(.phu) .labay{display:none}
 .morong{display:grid;gap:10px}.morong .congtac span{display:grid;gap:1px}.morong .congtac b{font-size:17px}.morong .congtac small{font-size:14px;color:var(--mo)}.deu3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.deu3 button{padding:0 4px;justify-content:center;gap:4px;white-space:nowrap}
 .nutDich{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 .tinden p{text-shadow:0 1px 3px #000,0 0 10px #000c}.tinden .nho{color:var(--chu)}
+/* Hình lá chưa tải kịp thì ô lá vẫn đúng khổ để bấm được */
+:is(.ghe,.cho,.ng,.vaihet,.demsoi,.dsla,.chonla,.tapday,.lato) img:not(.anhket){aspect-ratio:auto 2/3;background:#14403a}

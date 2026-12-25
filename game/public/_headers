@@ -1,0 +1,6 @@
+/la/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/tieng/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/anh/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
