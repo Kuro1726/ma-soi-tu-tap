@@ -299,7 +299,7 @@ Trang bấm chọn: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã ngu�
 Còn chờ:
 
 - Thử trên điện thoại: giao diện, chuông tới lượt, mã QR.
-- Trailer bản 2: 70 giây, khổ dọc, `trailer/trailer-mau-2.mp4` (không đưa vào git), chờ user duyệt. Bản 1 (`trailer-mau.mp4`, 41 giây) bị chê: ít cảnh trong app, đều đều. Bản 2 kể ba ván bằng cảnh quay thật, xoay quanh Linh: One Night nói dối, Nhiều Đêm nói thật mà bị treo, Hành Quyết trả đũa; ba ván dừng trước lúc xử rồi dồn chung một cao trào.
+- Trailer bản 3: 49 giây, khổ dọc, `trailer/trailer-mau-3.mp4` (không đưa vào git), chờ user duyệt. Bản 1 (41 giây) bị chê ít cảnh trong app, đều đều. Bản 2 (70 giây) bị chê dài, ba ván nhiều chi tiết, phải xem hai lần mới hiểu. Bản 3 kể một chuyện thẳng, gần như chỉ qua máy của Linh: One Night nói dối mà thắng; Nhiều Đêm nói thật thì không ai tin, bị treo; Hành Quyết trả đũa, dồn 7 vote lên Hà.
   - Quay ván thật: `node trailer/quay-on.mjs|quay-nd.mjs|quay-hq.mjs <thư mục tạm> <thư mục cảnh quay>` (`dien.mjs`: diễn viên; `chia-san.mjs`: chia bài định sẵn, chỉ nạp khi quay). Rồi `node trailer/tieng.mjs <wav>` và `CANH=<thư mục cảnh quay> node trailer/quay.mjs <thư mục tạm> <wav> <mp4>`. Mốc ở `trailer/moc.mjs`.
 - Lá vai úp từng hiện luôn mặt trước (lật ngược) ở bản 11, từ lúc đổi giao diện 25/12: `filter` đặt trên `.trong` làm mất 3D. Đã sửa ở máy, mọi bài thử có bấm giữ `.la` giờ tự kiểm tra. Chưa đưa lên mạng.
 - Landing page: bản mẫu ở `landing/`, chờ user duyệt, chưa đưa lên link chơi. Trang dùng lại `ve.js`, `canh.css`, `bai.js`, `bai-hq.js`, `la/` của `game/public`. Ảnh màn hình chụp bằng `CHE=hq|nd|on node tools/chup-landing.mjs`.
