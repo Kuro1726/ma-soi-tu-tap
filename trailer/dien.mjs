@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const GAME = fileURLToPath(new URL('../game/', import.meta.url)), exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f));
 export const W = ms => new Promise(r => setTimeout(r, ms));
 export const doi = async (f, ten, ms = 40000) => { const t = Date.now(); while (!(await f())) { if (Date.now() - t > ms) throw new Error('chờ quá lâu: ' + ten); await W(60); } };
-const dang = []; export const dong = () => { for (const x of dang) x.kill(); };
+const dang = [], MAY = []; export const chupHet = async tam => { for (const c of MAY) await c.chup(path.join(tam, 'hong-' + c.ten + '.png')).catch(() => {}); }; export const dong = () => { for (const x of dang) x.kill(); };
 export async function maychu(port, env) { const s = spawn(process.execPath, ['--import', new URL('./chia-san.mjs', import.meta.url).href, path.join(GAME, 'server.mjs')], { env: { ...process.env, PORT: port, ...env }, stdio: ['ignore', 'pipe', 'inherit'] }); dang.push(s); await new Promise(r => s.stdout.once('data', r)); return `http://localhost:${port}`; }
 // ten: tên file quay. may: 'dt' (điện thoại) hay 'lt' (laptop).
 export async function dienVien(tam, ra, cong, goc, ten, may = 'dt', ma = '') {
@@ -22,9 +22,14 @@ export async function dienVien(tam, ra, cong, goc, ten, may = 'dt', ma = '') {
   const c = { ten, so, js, g, moc: k => { so.moc[k] ??= Date.now(); }, co: s => js(`!!document.querySelector(${JSON.stringify(s)})`), pha: () => js('document.body.dataset.pha'), chu: s => js(`document.querySelector(${JSON.stringify(s)})?.textContent||''`),
     async bam(s, giu = 70) { const p = await diem(s); if (!p) return false; so.cham.push([Date.now(), Math.round(p[0]), Math.round(p[1]), giu]); await chuot('mousePressed', p); await W(giu); await chuot('mouseReleased', p); return true; },
     async go(s, x, cham = 0) { await js(`document.querySelector('${s}').value=''`); await js(`document.querySelector('${s}').focus()`); if (cham) for (const k of x) { await g('Input.insertText', { text: k }); await W(cham); } else await g('Input.insertText', { text: x }); },
-    nguoi: (t, lop = '.ng') => `([...document.querySelectorAll('${lop}.duoc')].find(e=>e.textContent.includes(${JSON.stringify(t)})))`,
+    nguoi: (t, lop = '.mng') => `([...document.querySelectorAll('${lop}.duoc')].find(e=>e.textContent.includes(${JSON.stringify(t)})))`,
+    // Phòng chờ có ba bước: 1 Phòng, 2 Bộ vai, 3 Chia bài.
+    async buoc(n) { await doi(async () => { await c.bam(`.mbuoc [data-x="${n}"]`); await W(90); return c.co(`.mbuoc [data-x="${n}"][aria-current]`); }, 'sang bước ' + n, 6000); },
+    // Nhận vai trước cả bàn: nhãn hiện cạnh tên trong khung chat.
+    async nhan(v) { await c.bam('[data-l=mothe]'); await W(150); await c.bam(`.phu [data-l=the][data-x="${v}"]`); await W(150); },
     async noi(x, cham = 0) { await c.go('#chu', x, cham); await c.bam('#gui button:not(#mic)'); await js("document.activeElement?.blur()"); },
+    async chup(f) { fs.writeFileSync(f, Buffer.from((await g('Page.captureScreenshot')).data, 'base64')); },
     async bat() { fs.rmSync(thu, { recursive: true, force: true }); fs.mkdirSync(thu, { recursive: true }); quay = true; await g('Page.startScreencast', { format: 'jpeg', quality: 86, maxWidth: Math.round(w * dpr), maxHeight: Math.round(h * dpr), everyNthFrame: 1 }); },
     async tat() { quay = false; await g('Page.stopScreencast'); fs.writeFileSync(path.join(thu, 'so.json'), JSON.stringify(so)); } };
-  return c;
+  MAY.push(c); return c;
 }

@@ -12,7 +12,7 @@ Chơi Ma Sói mà không cần bộ bài, cũng không ai phải làm quản tr�
 
 | One Night | Nhiều Đêm | Hành Quyết |
 |:---:|:---:|:---:|
-| <img src="landing/anh/on.webp" width="220" alt="One Night: cả bàn cãi nhau trong chat"> | <img src="landing/anh/nd.webp" width="220" alt="Nhiều Đêm: ban ngày"> | <img src="landing/anh/hq.webp" width="220" alt="Hành Quyết: bàn đánh bài có số vote"> |
+| <img src="landing/anh/on.webp" width="220" alt="One Night: Kẻ Trộm đổi lá trong đêm và thấy mình thành Ma Sói"> | <img src="landing/anh/nd.webp" width="220" alt="Nhiều Đêm: ban ngày"> | <img src="landing/anh/hq.webp" width="220" alt="Hành Quyết: bàn đánh bài có số vote"> |
 | 3-10 người, 10 phút | 6-15 người, 25 phút | 5-9 người, 25 phút |
 | Lá bị tráo trong lúc bạn ngủ | Ma Sói quen thuộc | Đánh bài, đủ 7 vote là chết |
 

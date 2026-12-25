@@ -36,7 +36,7 @@ function nhac(hat) {
   lap(M.trom, M.lam, [Hd], .6, .5, .3); trong(b, M.lam, 1.1); gam(b, M.lam, 1.4, N('D2 G#2'), .65); lap(M.noi1, M.thang, [Hd, Ha], .7, .25, .4); khuc(b, M.noi1 + .5, .5, .7, 'D6 C#6 Bb5 A5 G#5');
   trong(b, M.thang, 1.2); chum(b, M.thang, 1.6, .5); gam(b, M.thang, 1.8, N('D2 A2 D3'), .5); day(b, M.thang, 2.7, N('D3 A3 D4 F4'), 1, .05, .3); khuc(b, M.thang + .25, .5, 1.3, 'D6 C6 A5 F5'); chum(b, M.v2 - .9, .9, .5, true);
   // Ván hai: nhịp tim, soi ra Sói, nói thật, rồi bị dồn
-  for (let t = M.soi; t < M.ra; t += 1) tim(b, t, .7); day(b, M.soi, 2.5, N('D3 F3 A3'), .9, .4, .1); trong(b, M.ra, 1.1); gam(b, M.ra, 1.4, N('D2 G#2'), .65); lap(M.noi2, M.cai, [Hb, Hf], .7, .5, .35); khuc(b, M.noi2 + .4, .5, 1, 'D6 C6 A5 F5 A5');
+  for (let t = M.soi; t < M.ra; t += 1) tim(b, t, .7); day(b, M.soi, 2.5, N('D3 F3 A3'), .9, .4, .1); trong(b, M.ra, 1.1); gam(b, M.ra, 1.4, N('D2 G#2'), .65); trong(b, M.sang, 1.3); trong(b, M.sang + .3, .8); gam(b, M.sang, 1.9, N('D2 A2 G#3'), .7); chum(b, M.sang, 1.4, .4); khuc(b, M.sang + .5, .5, .8, 'A5 G#5 D5'); lap(M.noi2, M.cai, [Hb, Hf], .7, .5, .35); khuc(b, M.noi2 + .4, .5, 1, 'D6 C6 A5 F5 A5');
   lap(M.cai, M.xu, [Hg, Ha], .95, .25, .6); day(b, M.cai, 4.4, N('G4 Bb4'), .8, 1.5, .06, 8); day(b, M.cai + 2, 2.4, N('A4 C#5 G5'), .9, 1.2, .06, 11); dang(b, M.cai + .5, M.lang - M.cai - .5, .75); for (let t = M.xu; t < M.lang - .02; t += .125) { trong(b, t, .7); lach(b, t, .5); } chum(b, M.lang - 1.5, 1.5, 1, true);
   // Lặng: một nhịp tim, câu của Linh chậm và lẻ loi
   tim(im, M.lang + .45, .55); [['D6', 0], ['C6', .55], ['A5', 1.1], ['F5', 1.75]].forEach(([x, d], i) => hop(im, M.chet + .1 + d, n(x), .6 - i * .05)); chum(im, M.v3 - .5, .5, .5, true);
@@ -57,7 +57,7 @@ fs.writeFileSync(ra + '.nhac.f32', Buffer.from(xen.buffer));
 
 const K = 'game/public/tieng/nho/', d = (f, t, to) => [K + f + '.mp3', t, to];
 const DONG = [d('chon', .85, .8), d('tin', 1.15, .6), ...[2.6, 2.75, 2.9].map(t => d('tin', t, .55)), d('chia', M.linh, 1), d('lat', M.lat, 1.2), d('chon', 9.65, .9), d('chinh', M.lam - .1, .9), d('lat', M.lam, 1.3),
-  ...[13.5, 14.3, 15].map(t => d('tin', t, .8)), ...[.3, .6, .9, 1.2].map(x => d('lat', M.thang + x, .9)), d('lat', M.soi + .1, 1.1), d('chon', M.chon + .35, .9), d('do', M.ra, 1), ...[M.noi2 + 1.8, M.cai + .3, M.cai + .95, M.cai + 1.7, M.cai + 2.3, M.cai + 2.8, M.cai + 3.15].map(t => d('tin', t, .85)), d('chinh', M.xu + .92, 1.3), d('chet', M.chet, .6),
+  ...[13.5, 14.3, 15].map(t => d('tin', t, .8)), ...[.3, .6, .9, 1.2].map(x => d('lat', M.thang + x, .9)), d('lat', M.soi + .1, 1.1), d('chon', M.chon + .35, .9), d('do', M.ra, 1), d('chet', M.sang, .9), ...[M.noi2 + 1.8, M.cai + .3, M.cai + .95, M.cai + 1.7, M.cai + 2.3, M.cai + 2.8, M.cai + 3.15].map(t => d('tin', t, .85)), d('chinh', M.xu + .92, 1.3), d('chet', M.chet, .6),
   ...DANH.map(([t]) => d('danh', t, 1.4)), ...DANH.map(([t]) => d('do', t + .2, .9)), d('chon', M.kho + .1, 1), d('chon', M.kho + .8, 1), d('danh', M.no - .02, 1.8), d('hu', M.no, 2.2), d('lat', M.lat3, 1.6), d('tin', M.chot, 1.1)];
 const vao = ['-f', 'f32le', '-ar', SR, '-ac', 2, '-i', ra + '.nhac.f32'], f = [], ten = { d: [], l: [] }; let k = 1;
 const them = (loai, file, t, to, a, z) => { vao.push('-i', file); const x = `${loai}${k}`; f.push(`[${k}]${a !== undefined ? `atrim=${a}:${z},asetpts=PTS-STARTPTS,afade=t=out:st=${(z - a - .12).toFixed(2)}:d=0.12,` : ''}aresample=${SR},aformat=channel_layouts=stereo,volume=${to},adelay=${Math.round(t * 1000)}:all=1[${x}]`); ten[loai].push(`[${x}]`); k++; };

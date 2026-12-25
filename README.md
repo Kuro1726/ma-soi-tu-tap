@@ -12,7 +12,7 @@ A browser game that replaces both the deck of cards and the narrator. Everyone o
 
 | One Night | Many Nights | Execution |
 |:---:|:---:|:---:|
-| <img src="landing/anh/on.webp" width="220" alt="One Night: discussion with chat"> | <img src="landing/anh/nd.webp" width="220" alt="Many Nights: day discussion"> | <img src="landing/anh/hq.webp" width="220" alt="Execution: a card table with vote counters"> |
+| <img src="landing/anh/on.webp" width="220" alt="One Night: the Robber swaps cards at night and finds out they are now a Werewolf"> | <img src="landing/anh/nd.webp" width="220" alt="Many Nights: day discussion"> | <img src="landing/anh/hq.webp" width="220" alt="Execution: a card table with vote counters"> |
 | 3-10 players, 10 min | 6-15 players, 25 min | 5-9 players, 25 min |
 | Roles get swapped while you sleep | Classic nights and hangings | A card game: seven votes kill |
 
