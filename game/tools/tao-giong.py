@@ -19,7 +19,7 @@ CAU = {
  'sang': 'Trời sáng rồi. Cả làng, thức dậy. Đêm qua, ai là Sói?',
  'luotban': 'Tới lượt bạn.', 'motphut': 'Còn một phút.', 'phieu': 'Hết giờ. Ba. Hai. Một. Chỉ tay!', 'dung': 'Tạm dừng. Có người mất kết nối.',
  'ket-dan': 'Dân làng thắng.', 'ket-soi': 'Phe Sói thắng.', 'ket-khong': 'Không ai thắng.', 'ket-chandoi': 'Kẻ Chán Đời thắng.', 'ket-theosoi': 'Kẻ Theo Sói thắng.',
- 'hq-bd': 'Trời sáng rồi. Cả làng họp lại để tìm ra Ma Sói.', 'hq-sang-chet': 'Trời sáng rồi. Đêm qua, có người đã chết.', 'hq-sang-yen': 'Trời sáng rồi. Đêm qua, không ai chết.',
+ 'hq-nhan': 'Cả làng, nhắm mắt lại. Ma Sói, mở mắt ra và nhìn nhau.', 'hq-bd': 'Ma Sói, nhắm mắt lại. Trời sáng rồi. Cả làng, mở mắt ra và tìm Ma Sói.', 'hq-sang-chet': 'Trời sáng rồi. Đêm qua, có người đã chết.', 'hq-sang-yen': 'Trời sáng rồi. Đêm qua, không ai chết.',
  'hq-toi-chet': 'Một người đã chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.', 'hq-toi-khong': 'Không ai chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.',
  'hq-hu-chet': 'Sói hú. Người nhiều vote nhất đã chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.', 'hq-hu-khong': 'Sói hú. Hôm nay không ai bị treo cổ. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.',
  'hq-quantoa': 'Sói hú. Số vote bằng nhau. Quan Tòa, hãy chọn ai phải chết.', 'hq-cobe': 'Đêm nay không ai chết. Cô Bé Ti Hí được xem lén hai lá bài đêm.',

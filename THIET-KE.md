@@ -95,6 +95,8 @@ Nguồn: lời kể của user, [luật PDF của Ludos](https://drive.google.co
 
 Diễn biến, theo [trang luật của Ludos](https://ludosgames.vn/luat-choi-ma-soi-hanh-quyet) (đọc ngày 25/12/2026):
 
+- Đầu ván, trước ngày 1: cả bàn nhắm mắt, Sói mở mắt nhìn nhau khoảng 5 giây rồi nhắm lại (pha `hnhan`, 13 giây kể cả lời dẫn). Chỉ một lần. Khi xem lá vai, Sói chưa biết đồng bọn. Kẻ Phản Bội (chưa làm) cũng dậy ở đoạn này.
+- Số Sói ghi công khai: ở phòng chờ và trên đầu màn hình khi đang chơi.
 - Đi theo chiều kim đồng hồ. Sau một đêm, bắt đầu từ người bên trái người vừa chết.
 - Hết đêm thì gom hết bài Day trước mặt, trên tay và bài đã bỏ, xào lại, rồi trộn 9 lá với Sói Hú để dưới đáy. Người còn sống được chia bài mới, không giữ bài qua đêm.
 - Dấu Trăng và Cursed giữ qua ngày. Các dấu khác trả về.
@@ -144,7 +146,6 @@ Bộ vai cơ bản (Dân, Sói), 5 đến 9 người, có người máy, tranh l
 
 Tôi tự chọn, chờ user xác nhận:
 
-- Sói biết đồng bọn ngay khi xem lá vai, không có đoạn nhắm mắt mở mắt.
 - Mỗi lượt có giờ (10 đến 60 giây, mặc định 20). Hết giờ app đánh hộ một lá ngẫu nhiên. Rớt mạng thì chờ 10 giây rồi đánh hộ.
 - Ba Chĩa: người bị mất lá không rút bù, và chỉ họ biết đó là lá gì.
 - Hết sạch bài trên tay (vì Lạm Quyền, Ba Chĩa) thì tới lượt chỉ rút 1 lá.

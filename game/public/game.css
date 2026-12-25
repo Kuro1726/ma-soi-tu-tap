@@ -463,3 +463,5 @@ body:has(.phu) .labay{display:none}
 @media(prefers-reduced-motion:reduce){#xoay i{animation:none}}
 /* 9 người trên máy 360: ghế hẹp, số vote và số lá phải đủ chỗ */
 @media(max-width:379px){.hg:has(>:nth-child(5)) .sovote{gap:1px}.hg:has(>:nth-child(5)) .sovote img{width:12px;height:12px}.hg:has(>:nth-child(5)) .sotay{padding:1px 2px}.hg:has(>:nth-child(5)) .sotay em{margin-left:1px}}
+.soSoi{flex:none;font-size:15px;font-weight:700;color:#ffb9a6;text-shadow:0 1px 6px #000;white-space:nowrap}
+.vaihet.bay{grid-template-columns:repeat(auto-fit,minmax(110px,150px));justify-content:center}.vaihet.bay img{width:min(100%,130px)}.vaihet.bay b{font-size:20px}

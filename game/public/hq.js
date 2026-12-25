@@ -114,6 +114,11 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
     const H = h(), v = viec(), song = H.ai[toi()].song, a = song && hanh(v), cua = !!(H.nuoc || H.hoi);
     return [['hqnhac', `<p class="nhacluot${cua ? ' cua' : ''}">${loiNhac(v)}</p><div class="han"><i id="vach"></i></div>`], ['hqban', vong(v, giua(H, 2))], song && ['hqtay', tay(v)], a && ['hqnut', a], phuLop()];
   }
+  // Đầu ván: cả bàn nhắm mắt, chỉ Sói thấy đồng bọn. Người khác lỡ mở máy cũng chỉ thấy màn hình tối.
+  function vNhan() {
+    const H = h(); if (H.vai !== 'soi') return [['dem', '<div class="dem"><p class="lon">Cả làng nhắm mắt</p><p class="nho">Ma Sói đang nhận mặt nhau.</p></div>']];
+    return [['td', '<p class="lon">Đồng bọn của bạn</p>'], ['hqdong', `<div class="vaihet bay">${H.dong.map(j => `<div><img alt="" src="${TRANH.soi}"><b>${T(j)}</b></div>`).join('')}</div>`], ['viec', '<p class="giua nho">Nhớ mặt rồi nhắm mắt.</p>']];
+  }
   function vToi() {
     const H = h(), V = xemV(), song = H.ai[toi()].song, san = V.nguoi[toi()].san;
     const tinNgay = H.nk.slice(H.nk.findLastIndex(x => x.t === 'dem') - 3).filter(x => ['chet', 'khongchet', 'yendem'].includes(x.t)).slice(-1).map(chu).join(' ');
@@ -192,5 +197,5 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
     hqso: () => { moSo = !moSo; xemAi = null; ve(); }, hqtin: () => { hang.shift(); ve(); }, hqdoc: d => moLa(d.x),
     mode: d => gui({ t: 'mode', mode: d.x }), luot: d => gui({ t: 'cau', luot: +d.x })
   };
-  return { vNgay, vToi, vKet, luat, loiVai, nhan, LAM };
+  return { SOI, vNgay, vNhan, vToi, vKet, luat, loiVai, nhan, LAM };
 };

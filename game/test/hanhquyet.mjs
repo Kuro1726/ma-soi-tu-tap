@@ -114,5 +114,12 @@ for (let v = 0; v < SO / 3; v++) {
   const k = P.xem(p, 0, now); assert(/thắng/.test(k.kq.ketQua)); assert.equal(k.hq.vaiHet.length, n); van++;
   for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i) }, now); P.nhan(p, p.nguoi.findIndex(x => x.id === p.chu), { t: 'vanmoi' }, now, q); assert.equal(p.pha, 'cho'); assert(!p.g);
 }
+{ // Đầu ván: xem lá thì Sói chưa biết đồng bọn, tới đoạn nhận mặt mới biết; Dân không thấy gì.
+  const q = may(77), p = P.tao('TEST', 0); p.mode = 'hq'; for (let i = 0; i < 8; i++) P.vao(p, { tk: tk(i), ten: 'N' + i, xa: true }, 0); assert.equal(P.nhan(p, 0, { t: 'batdau' }, 0, q), 'all');
+  const soi = p.g.vai.map((x, i) => x === 'soi' ? i : -1).filter(i => i >= 0), xem = i => P.xem(p, i, 1); assert.equal(soi.length, 3); assert.equal(xem(0).hq.soSoi, 3);
+  for (let i = 0; i < 8; i++) assert.deepEqual(xem(i).hq.dong, []); for (let i = 0; i < 8; i++) P.nhan(p, i, { t: 'san' }, 10, q);
+  assert.equal(p.pha, 'hnhan'); assert.equal(xem(0).tieng.f, 'hq-nhan'); for (let i = 0; i < 8; i++) { assert.deepEqual(xem(i).hq.dong, soi.includes(i) ? soi.filter(j => j !== i) : []); assert.equal(P.nhan(p, i, { t: 'danh', l: p.g.tay[i][0], m: {} }, 20, q), null); }
+  P.tick(p, P.hen(p), q); assert.equal(p.pha, 'ngay'); assert.equal(xem(0).tieng.f, 'hq-bd'); assert.equal(xem(0).tieng.k, 2);
+}
 console.log(`Cả phòng: ${van} ván, ${lanThu} lần thử lộ bài`);
 if (hong) process.exit(1); console.log(`Đạt: ${SO * 5} ván máy tự chơi, không mất lá, không kẹt`);

@@ -1,5 +1,5 @@
 // Mode Hành Quyết của một phòng: nối luật (hanhquyet.mjs) với lượt, giờ, người máy và những gì mỗi người được thấy.
-// Các pha: xem (nhìn lá vai) → ngay (đánh bài) → toi (lá Night) → ngay ... → ket.
+// Các pha: xem (nhìn lá vai) → hnhan (cả bàn nhắm mắt, Sói nhận mặt nhau, chỉ một lần đầu ván) → ngay (đánh bài) → toi (lá Night) → ngay ... → ket.
 import * as H from './hanhquyet.mjs';
 import * as May from './nguoimay.mjs';
 import { GIO } from './gio.mjs';
@@ -28,23 +28,24 @@ function dongBo(p, now, rng) {
   }
   p.pha = g.pha === 'dem' ? 'toi' : 'ngay'; const doi = cu !== p.pha || co('ngay');
   if (p.pha === 'toi' && !g.cho) { p.san = p.nguoi.map((x, i) => x.may || !g.song[i]); p.han = now + GIO.toi; f = `hq-${co('hu') ? 'hu' : 'toi'}-${co('chet') ? 'chet' : 'khong'}`; }
-  else p.han = now + luot(p) + (doi ? GIO.sang : 0);
+  else p.han = now + luot(p) + (doi ? cu === 'hnhan' ? GIO.hqDau : GIO.sang : 0);
   if (g.cho?.loai === 'quantoa') f = 'hq-quantoa'; if (g.cho?.loai === 'cobe') f = 'hq-cobe';
   if (p.pha === 'ngay' && doi) f = g.ngay === 1 ? 'hq-bd' : co('chet') ? 'hq-sang-chet' : 'hq-sang-yen';
   if (f) p.tieng = { k: (p.tieng?.k || 0) + 1, f, luc: now };
-  const a = dangLam(p); p.mayLuc = a !== null && p.nguoi[a].may ? now + GIO.may * (.8 + rng() * .7) + (doi ? GIO.sang : 0) : null;
+  const a = dangLam(p); p.mayLuc = a !== null && p.nguoi[a].may ? now + GIO.may * (.8 + rng() * .7) + (doi ? cu === 'hnhan' ? GIO.hqDau : GIO.sang : 0) : null;
 }
-export function vaoNgay(p, now, rng) { p.tieng = null; dongBo(p, now, rng); }
+// Cả bàn nhắm mắt, Sói nhìn nhau. Giờ cố định, nên không ai đoán được gì từ độ dài.
+export function vaoNgay(p, now) { Object.assign(p, { pha: 'hnhan', tu: now, han: now + GIO.hqNhan, mayLuc: null, tieng: { k: 1, f: 'hq-nhan', luc: now } }); }
 
 // Mốc giờ kế tiếp của ván.
 export function moc(p) {
-  if (p.pha === 'xem') return p.han;
+  if (p.pha === 'xem' || p.pha === 'hnhan') return p.han;
   if (p.pha !== 'ngay' && p.pha !== 'toi') return Infinity;
   const a = dangLam(p); if (a === null) return duSan(p) ? Math.min(p.han, p.tu + GIO.toiIt) : p.han;
   return Math.min(p.han, p.mayLuc ?? Infinity, p.nguoi[a].mat ? Math.max(p.tu, p.nguoi[a].mat) + GIO.hqRot : Infinity);
 }
 export function toiGio(p, now, rng) {
-  const g = p.g; if (p.pha === 'xem') return vaoNgay(p, now, rng);
+  const g = p.g; if (p.pha === 'xem') return vaoNgay(p, now); if (p.pha === 'hnhan') return dongBo(p, now, rng);
   const a = dangLam(p);
   if (a === null) H.hetDem(g, rng);
   else if (p.nguoi[a].may) { if (g.cho) H.chon(g, a, May.chon(g, p.nghi, rng), rng); else { const x = May.danh(g, a, p.nghi, rng); H.danh(g, a, x.l, x.m, rng); } }
@@ -74,7 +75,7 @@ const la = l => ({ l, la: LA[l] });
 export function xem(p, i) {
   const g = p.g, ket = p.pha === 'ket', nk = g.nk.filter(x => !x.rieng || x.rieng.includes(i));
   const r = {
-    ngay: g.ngay, vai: g.vai[i], dong: H.laSoi(g, i) ? g.vai.map((_, j) => j).filter(j => j !== i && H.laSoi(g, j)) : [], tay: g.tay[i].map(la), luot: g.luot, conLa: g.bai.length, bo: g.bo.length, giay: luot(p) / 1000,
+    ngay: g.ngay, vai: g.vai[i], soSoi: H.soSoi(g.n), dong: p.pha !== 'xem' && H.laSoi(g, i) ? g.vai.map((_, j) => j).filter(j => j !== i && H.laSoi(g, j)) : [], tay: g.tay[i].map(la), luot: g.luot, conLa: g.bai.length, bo: g.bo.length, giay: luot(p) / 1000,
     ai: g.song.map((s, j) => ({ song: s, vote: H.soVote(g, j), tay: g.tay[j].length, truoc: g.truoc[j].map(la), cursed: g.cursed[j], trang: g.trang[j] })),
     dich: g.dich, cap: H.aiCap(g).length ? g.cap : null, yeu: g.yeu, cam: bichat(p, i), cho: g.cho ? { loai: g.cho.loai, ai: g.cho.ai, a: g.cho.a } : null, nkN: nk.length, nk: ket ? nk : nk.slice(-40)
   };
