@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-const ra = process.argv[2], soMay = +(process.argv[3] ?? 1), CAO = +(process.argv[4] ?? 780), RONG = +(process.env.RONG || 390), LECH = soMay + (process.env.NGOI ? 50 : 0) + (+process.env.LECH || 0), PORT = 8300 + LECH, CDP = 9400 + LECH, W = ms => new Promise(r => setTimeout(r, ms));
+const ra = process.argv[2], soMay = +(process.argv[3] ?? 1), CAO = +(process.argv[4] ?? 780), RONG = +(process.env.RONG || 390), LECH = soMay + (process.env.NGOI ? 50 : 0) + (+process.env.LECH || 0), PORT = 8300 + LECH, CDP = 9400 + LECH, W = ms => new Promise(r => setTimeout(r, process.env.GOC && ms >= 150 ? ms + 700 : ms)); // qua mạng thật thì chờ thêm cho câu trả lời kịp về
 fs.mkdirSync(ra, { recursive: true });
 const GOC = process.env.GOC || `http://localhost:${PORT}`; // GOC=https://... để thử bản đã đưa lên mạng, chạy đúng tốc độ thật
 const sv = process.env.GOC ? null : spawn(process.execPath, [fileURLToPath(new URL('../server.mjs', import.meta.url))], { env: { ...process.env, PORT, NHANH: process.env.NHANH || '4' }, stdio: ['ignore', 'pipe', 'inherit'] });

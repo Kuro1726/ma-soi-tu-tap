@@ -15,12 +15,12 @@ try {
     await a.js("document.querySelector('.bobai').scrollIntoView();window.__o=document.querySelector('.luoi .o')"); await a.chup('03-bo');
     const tran = await a.js("[...document.querySelectorAll('.luoi span')].filter(s=>{const r=document.createRange();r.selectNodeContents(s);const c=r.getBoundingClientRect(),o=s.parentNode.getBoundingClientRect();return c.width>o.width+.5||c.top<o.top}).map(s=>s.textContent)"); if (tran.length) throw new Error('tên vai tràn ô: ' + tran);
     if (await dem() !== `${day}/${day} lá` || await bat()) throw new Error('bộ gợi ý không đủ lá: ' + await dem());
-    await a.bam(o('trom')); await W(200); if (await sang('trom', 0) || !(await bat()) || await dem() !== `${day - 1}/${day} lá`) throw new Error('bỏ lá không ăn');
+    await a.bam(o('trom')); await W(process.env.GOC ? 1500 : 200); if (await sang('trom', 0) || !(await bat()) || await dem() !== `${day - 1}/${day} lá`) throw new Error('bỏ lá không ăn');
     if (await sang('trom', 0, ds[1])) throw new Error('máy khác không thấy đổi bài');
-    const kin = await sang('hoikin', 0); await a.bam(o('hoikin', 1)); await W(200); if (await sang('hoikin', 0) === kin || await sang('hoikin', 1) === kin) throw new Error('Hội Kín phải bật tắt cả đôi'); await a.chup('03b-bo');
+    const kin = await sang('hoikin', 0); const tk0 = Date.now(); await a.bam(o('hoikin', 1)); await doi(async () => await sang('hoikin', 0) !== kin && await sang('hoikin', 1) !== kin, 'Hội Kín phải bật tắt cả đôi', 4000); if (process.env.GOC) console.log(`Bấm lá tới lúc đổi: ${Date.now() - tk0} ms`); await a.chup('03b-bo');
     await ds[1].bam(o('say')); await W(200); if (!(await ds[1].js("document.getElementById('boNoi').textContent")).startsWith('Kẻ Say')) throw new Error('khách không đọc được vai'); await ds[1].chup('03c-khach');
     if (!(await a.js("window.__o===document.querySelector('.luoi .o')"))) throw new Error('lưới bị vẽ lại');
-    await a.bam('#boGoiY'); await W(200); if (await bat()) throw new Error('bộ gợi ý không trả lại đủ lá');
+    await a.bam('#boGoiY'); await W(process.env.GOC ? 1500 : 200); if (await bat()) throw new Error('bộ gợi ý không trả lại đủ lá');
     if (process.env.DB) { // DB=1: bật Daybreak; DB=<bộ>: chọn thêm một bộ dựng sẵn; DB=a,b,c: bộ bài tự chọn, vai còn thiếu là Dân
       await a.bam('[data-l=db]'); await doi(() => ds[1].co('.luoi [data-x=soidau]'), 'máy khác thấy Daybreak'); if (await bat()) throw new Error('bộ gợi ý Daybreak thiếu lá: ' + await dem());
       if (process.env.DB !== '1' && !process.env.DB.includes(',')) { await a.bam(`[data-l=kb][data-x=${process.env.DB}]`); await W(200); if (await bat()) throw new Error('bộ dựng sẵn thiếu lá'); }
