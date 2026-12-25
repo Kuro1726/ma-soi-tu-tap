@@ -1,5 +1,5 @@
 // Cuộc gọi thật giữa ba trình duyệt (mic giả kêu bíp): nối được, nghe được, tắt mic thì im, đêm im hẳn, đứt đường thì tự nối lại.
-process.env.MIC = '1'; const { W, trang, doi, dong, loi } = await import('./dienthoai.mjs'); let ma = 0;
+process.env.MIC = '1'; const { buoc, W, trang, doi, dong, loi } = await import('./dienthoai.mjs'); let ma = 0;
 try {
   const c = []; for (let k = 1; k <= 3; k++) { if (k === 1) { const a = await trang(1); await a.go('#tenToi', 'Linh'); await a.bam('[data-l=tao]'); await doi(() => a.js('document.body.dataset.pha==="cho"'), 'phòng'); c.push(a); } else { const a = await trang(k, '#' + (await c[0].js('location.hash')).slice(1)); await a.go('#tenToi', ['', '', 'Nam', 'Hà'][k]); await a.bam('[data-l=vao]'); await doi(() => a.js('document.body.dataset.pha==="cho"'), 'vào phòng'); c.push(a); } }
   for (const a of c) await a.bam('[data-l=xa][data-x="0"]'); await W(400); // hồ sơ trình duyệt cũ có thể còn nhớ "Ở xa"
@@ -17,7 +17,7 @@ try {
   // Rớt máy chủ một lát thì cuộc gọi không đứt.
   await c[1].js('{const o=WebSocket.prototype.send;WebSocket.prototype.send=function(x){window.__ws=this;return o.call(this,x)}}'); await doi(() => c[1].js('!!window.__ws'), 'nhịp ping', 6000); await c[1].js('__cu=__ws,__ws.close()'); await W(400); if (!(await c[1].js('VOI.trong'))) throw new Error('rớt mạng một chút mà mất cuộc gọi'); await doi(() => c[1].js('__ws!==__cu&&__ws.readyState===1&&VOI.ds().some(x=>x.tt==="toi")'), 'vào lại phòng', 9000); la(await nghe(c[1]), 'Hà,Linh', 'Nam rớt mạng rồi vào lại');
   // Vào ván: đêm không tiếng nào đi ra, sáng nói lại được.
-  await c[0].bam('[data-l=may]'); await W(200); await c[0].bam('[data-l=batdau]'); for (const a of c) { await doi(() => a.js('document.body.dataset.pha==="xem"'), 'chia bài'); await a.giu('.la'); await doi(() => a.bam('[data-l=san]'), 'nút sẵn sàng', 6000); }
+  await c[0].bam('[data-l=may]'); await W(200); await buoc(c[0], 3); await c[0].bam('[data-l=batdau]'); for (const a of c) { await doi(() => a.js('document.body.dataset.pha==="xem"'), 'chia bài'); await a.giu('.la'); await doi(() => a.bam('[data-l=san]'), 'nút sẵn sàng', 6000); }
   await doi(() => c[0].js('document.body.dataset.pha==="dem"'), 'đêm'); await W(300); for (const a of c) if (await a.js("[...VOI.may.values()].some(x=>x.tx.sender.track)")) throw new Error('đêm mà tiếng vẫn đi ra'); la(await nghe(c[0]), '', 'ban đêm');
   await doi(() => c[0].js('document.body.dataset.pha==="ban"'), 'trời sáng', 70000); await W(600); la(await nghe(c[0]), 'Hà,Nam', 'trời sáng'); await c[0].chup('goi-5-sang');
   await c[2].js('VOI.roi()'); await doi(() => c[0].js('VOI.may.size===1'), 'Hà rời cuộc gọi', 5000); await c[2].bam('#mic'); await noi(c[2], 2); la(await nghe(c[2]), 'Linh,Nam', 'Hà vào lại');

@@ -32,7 +32,7 @@ const IC = (() => {
     roi: s('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>')
   };
 })();
-const linkPhong = () => location.origin + location.pathname + (MAU ? '?mau=1' : '') + '#' + V.ma;
+const linkPhong = () => location.origin + location.pathname + '#' + V.ma;
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const kho = { lay(k) { try { return localStorage.getItem(k); } catch { return null; } }, ghi(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -46,7 +46,7 @@ let gioBao; const bao = (t, gan) => { const r = gan?.getBoundingClientRect(); $(
 
 // ---------- Cảnh nền ----------
 {
-  const C = Ve.canh, lop = [['chieu', C.chieu()], ['dem', C.dem()], ['sang', C.sang()], ['trang', C.trang()], ['nui', C.nui()], ['s1', C.suong()], ['soi', C.soi()], ['mat', C.mat()], ['rung', C.rung()], ['s2', C.suong()], ['lang', C.lang()], ...[3, 1, 4, 0, 2].map((n, i) => ['d', C.den(n), i]), ['am'], ['che cheOn', C.cheOn()], ['che cheNd', C.cheNd()], ['che cheHq', C.cheHq()], 'nv', 'nv', ['trai', C.trai()], ['phai', C.phai()]];
+  const C = Ve.canh, lop = [['chieu', C.chieu()], ['dem', C.dem()], ['sang', C.sang()], ['trang', C.trang()], ['nui', C.nui()], ['s1', C.suong()], ['soi', C.soi()], ['mat', C.mat()], ['rung', C.rung()], ['s2', C.suong()], ['lang', C.lang()], ...[3, 1, 4, 0, 2].map((n, i) => ['d', C.den(n), i]), ['am'], 'nv', 'nv', ['trai', C.trai()], ['phai', C.phai()]];
   $('san').innerHTML = lop.map(x => x === 'nv' ? '<img class="nv" alt="" draggable="false">' : x).map(x => typeof x === 'string' ? x : (([c, s, i]) => s ? `<img class="${c}" alt="" draggable="false" ${i === undefined ? '' : `style="--i:${i}"`} src="${anhSvg(s)}">` : `<div class="${c}"></div>`)(x)).join('');
 }
 // Vai được gọi thì nhân vật của vai đó hiện lên sau rừng (public/nv, vẽ bằng tools/xuat-nhanvat.mjs). Hai lớp ảnh thay nhau, để người cũ lặn xuống trong lúc người mới lên.
@@ -57,17 +57,16 @@ const vaiGoi = () => V?.pha === 'dem' ? [tenBuoc(V.buoc.vai), V.buoc.doan === 'g
 function datCanh() {
   let c = 'chieu', toi = .3; const [vai, goi] = vaiGoi(), soi = SOIDEM.includes(vai);
   // Chính mình được gọi thì trên màn là bàn lá để chọn, nhân vật ló ra giữa các lá chỉ làm rối.
-  const minhLam = V && (V.pha === 'dem' ? V.viec : V.nd ? V.nd.viec : V.hq?.thuc); nhanVat(goi && !soi && vai !== 'mo' && !V.dung && !(MAU && minhLam) ? vai : '');
+  const minhLam = V && (V.pha === 'dem' ? V.viec : V.nd ? V.nd.viec : V.hq?.thuc); nhanVat(goi && !soi && vai !== 'mo' && !V.dung && !minhLam ? vai : '');
   if (vai) { c = soi ? goi ? 'soi' : 'soi2' : 'dem'; toi = (V.pha === 'dem' ? V.viec : V.nd ? V.nd.viec || !V.nd.song[V.toi] : V.hq.thuc) ? .72 : .12; }
   else if (V?.pha === 'ban') { c = 'sang'; toi = .5; }
   else if (V?.pha === 'phieu') toi = .55;
   else if (V?.nd && V.pha !== 'ket' && V.pha !== 'xem') { c = ['nban', 'nthosan'].includes(V.pha) ? 'sang' : 'chieu'; toi = .5; }
   else if (V?.pha === 'ngay') { c = 'sang'; toi = .5; } else if (V?.pha === 'toi') { c = 'dem'; toi = .5; }
   else if (V?.pha === 'ket') { c = /Sói thắng/.test(V.kq.ketQua) ? 'soi' : 'sang'; toi = .55; }
-  if (MAU) { // kiểu mới chỉ có hai trời: ngày và đêm, màu nằm hết trong mau.css
-    if (!V || V.pha === 'cho' || V.pha === 'xem') { c = 'dem'; toi = V ? .62 : .3; } else if (c === 'chieu') c = 'sang';
-    document.body.dataset.troi = c === 'sang' ? 'ngay' : 'dem'; document.body.dataset.gio = document.body.dataset.mode = '';
-  } else { document.body.dataset.gio = c === 'sang' ? 'ngay' : c === 'chieu' ? 'chieu' : 'dem'; document.body.dataset.mode = V?.mode || ''; } // che.css đổi màu theo chế độ và ngày đêm
+  // Chỉ có hai trời: ngày và đêm, màu nằm hết trong mau.css.
+  if (!V || V.pha === 'cho' || V.pha === 'xem') { c = 'dem'; toi = V ? .62 : .3; } else if (c === 'chieu') c = 'sang';
+  document.body.dataset.troi = c === 'sang' ? 'ngay' : 'dem';
   $('canh').dataset.canh = c; $('canh').style.setProperty('--toi', toi);
 }
 
@@ -213,20 +212,14 @@ function dat(ds) {
 }
 const nut = (l, t, them = '') => `<button data-l="${l}" ${them}>${t}</button>`;
 const laLon = (v, tenLa = ten(v), mauLa = mau(v), phe = PHE[mauLa][0]) => `<button class="la" data-giu aria-label="Giữ để xem bài"><span class="trong"><span class="mat1"><img alt="" src="${TRANH[v]}"><span class="ten${tenLa.length > 9 ? ' dai' : ''}">${tenLa}<span class="phe ${mauLa}">${phe}</span></span></span><span class="mat2"><img alt="" src="${TRANH.lung}"></span></span></button>`;
-// Bàn tròn: mình luôn ngồi phía dưới, mọi người theo cùng một thứ tự.
-const cho = j => { const n = V.nguoi.length, a = Math.PI / 2 + (j - V.toi + n) % n * 2 * Math.PI / n; return [50 + 40 * Math.cos(a), 50 + 38.5 * Math.sin(a)]; };
-function ban({ mat = {}, duoc = () => false, phu = () => '', chet = [], mui = '', giua = true } = {}) {
-  const bon = V.soGiua > 3, o = (k, x, y, t, p) => { const d = duoc(k), j = +k.slice(1), v = mat[k] || (k[0] === 'n' ? V.lat?.[j] : null); return `<button class="ghe${k[0] === 'g' ? ' g' : ''}${k[0] === 'g' && bon ? ' bon' : ''}${k === 'g3' ? ' laSoi' : ''}${d ? ' duoc' : ''}${chonTam.includes(k) ? ' dachon' : ''}${chet.includes(k) ? ' chet' : ''}" style="left:${x}%;top:${y}%" ${d ? `data-l="chon" data-x="${k}" aria-pressed="${chonTam.includes(k)}"` : 'disabled'}><img alt="${v ? ten(v) : 'Lá úp'}" src="${TRANH[v || 'lung']}">${k[0] === 'n' ? dauLa(j) : ''}${t ? `<b>${t}</b>` : ''}${v ? `<small class="vai ${mau(v)}">${ten(v)}</small>` : ''}${p}</button>`; };
-  return `<div class="ban${V.nguoi.length > 7 ? ' dong' : ''}">${mui}${giua ? Array.from({ length: V.soGiua || 3 }, (_, k) => k === 3 ? o('g3', 50, 63, '', '') : o('g' + k, 34 + 16 * k, bon ? 40 : 50, '', '')).join('') : ''}${V.nguoi.map((x, j) => o('n' + j, ...cho(j), j === V.toi ? 'Bạn' : esc(x.ten), phu(j))).join('')}</div>`;
-}
 // Khiên và bùa úp nằm ngay trên lá, ai mở mắt cũng thấy.
 const dauLa = j => `${V.khien?.includes(j) ? `<i class="dauLa" title="Có khiên">${IC.khien}</i>` : ''}${V.coBua?.includes(j) ? `<i class="dauLa bua" title="Có bùa">${IC.bua}</i>` : ''}`;
 const boVan = () => Object.keys(VAI).map(v => [v, V.cau.bo.filter(x => x === v).length]).filter(x => x[1]);
 const dongHo = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
-let moGio = false; // màn mẫu: chủ phòng chạm đồng hồ mới hiện hai nút của chủ phòng
-// Đầu trang kiểu mới: ba chỗ cố định. Trái là con mắt xem vai (phòng chờ là nút rời), giữa là đêm hay ngày kèm đồng hồ, phải là loa.
-function dauMau(vai, loa, hoi) {
+let moGio = false; // chủ phòng chạm đồng hồ mới hiện hai nút của chủ phòng
+// Đầu trang: ba chỗ cố định. Trái là con mắt xem vai (phòng chờ là nút rời), giữa là đêm hay ngày kèm đồng hồ, phải là loa.
+function dauVan(vai, loa, hoi) {
   const p = V.pha, H = V.hq, vaoPhong = ['cho', 'xem', 'ket'].includes(p), chu = laChu() && ['nban', 'ban'].includes(p);
   const gio = { dem: () => !!V.viec && !V.dung, ndem: () => !!V.nd.viec, hnhan: () => H.thuc, phieu: () => nay() >= V.tu + V.d321, nphieu: () => nay() >= V.tu + V.d321 }[p]?.() ?? !!V.han;
   const ten1 = vaoPhong ? 'Phòng' : p === 'dem' ? V.viec ? `Đêm · ${ten(V.viec.vai)}` : 'Đêm' : p === 'hnhan' ? 'Đêm' : p === 'ban' || p === 'phieu' ? 'Ban ngày' : p === 'ngay' ? `Ngày ${H.ngay} · ${H.soSoi} Sói${H.co.includes('phanboi') ? ' + Phản Bội' : ''}${H.co.includes('thiensu') ? ' + Thiên Sứ' : ''}` : p === 'toi' ? `Đêm ${H.ngay}` : `${p === 'ndem' ? 'Đêm' : 'Ngày'} ${V.nd.dem}`;
@@ -237,20 +230,14 @@ function dauTrang() {
   const loa = () => `<button class="nutIcon" data-l="loa" aria-pressed="${laLoa()}" aria-label="Loa ${laLoa() ? 'đang bật' : 'đang tắt'}">${IC.loa(laLoa())}</button>`;
   const vai = () => `<button class="nutIcon" data-giu aria-label="Vai của tôi">${IC.vai}</button>`;
   const hoi = Date.now() < hoiPhieu;
-  const h = MAU ? V ? dauMau(vai, loa, hoi) : ''
-    : V?.pha === 'ban' || V?.pha === 'nban'
-    ? `<b class="giodau" id="gio"></b>${laChu() ? nut('them', '+1p', 'aria-label="Thêm 1 phút"') + nut('bophieu', hoi ? 'Chắc chưa?' : 'Bỏ phiếu', 'class="chinh"') : ''}${V.pha === 'nban' ? vai() : ''}${loa()}`
-    : V?.pha === 'ngay' ? `<b class="giodau" id="gio"></b><span class="soSoi">${V.hq.co.length ? `${V.hq.soSoi} Sói${V.hq.co.includes('phanboi') ? ' + Phản Bội' : ''}${V.hq.co.includes('thiensu') ? ' + Thiên Sứ' : ''}` : `Ván có ${V.hq.soSoi} Sói`}</span>${vai()}${loa()}`
-    : V?.nd && V.pha[0] === 'n' ? `<b class="giodau dem2">${V.pha === 'ndem' ? 'Đêm' : 'Ngày'} ${V.nd.dem}</b>${vai()}${loa()}`
-    : V?.pha === 'cho' ? `<b class="thuongHieu">Wolf Hour</b><span class="nho">${matMang ? 'Đang nối lại' : ''}</span>${loa()}`
-    : V ? `<b class="maDau">${V.ma}</b><span class="nho">${matMang ? 'Đang nối lại' : ''}</span>${loa()}` : '';
+  const h = V ? dauVan(vai, loa, hoi) : '';
   if ($('dau')._h !== h) { $('dau').innerHTML = h; $('dau')._h = h; nhip(); }
 }
 function ve() {
   if (!V) chinhNen();
-  document.body.dataset.pha = V?.pha || ''; document.body.classList.toggle('m', MAU); document.body.dataset.man = V && (MAU || V.nd && V.pha[0] === 'n') ? 'nd' : ''; datCanh(); dauTrang(); veChat();
+  document.body.dataset.pha = V?.pha || ''; document.body.dataset.man = V ? 'nd' : ''; datCanh(); dauTrang(); veChat();
   if (!V) return dat([['nha', nhaVao()]]);
-  dat({ cho: MAU ? vChoMau : vCho, xem: MAU ? vXemMau : vXem, dem: MAU ? vDemMau : vDem, ban: MAU ? vBanNgay : vBan, phieu: MAU ? vPhieuMau : vPhieu, ngay: hq.vNgay, toi: hq.vToi, hnhan: hq.vNhan, ndem: nd.ndem, nban: nd.nban, nphieu: nd.nphieu, nbien: nd.nbien, nxu: nd.nxu, nthosan: nd.nthosan, ket: MAU ? laHQ() ? hq.vKet : laND() ? nd.vKet : vKetMau : () => themKet((laHQ() ? hq.vKet : laND() ? nd.vKet : vKet)()) }[V.pha]()); if (V.pha === 'cho' && V.mode === 'on' && $('boDem')) toLuoi(); nhip();
+  dat({ cho: vCho, xem: vXem, dem: vDem, ban: vBan, phieu: vPhieu, ngay: hq.vNgay, toi: hq.vToi, hnhan: hq.vNhan, ndem: nd.ndem, nban: nd.nban, nphieu: nd.nphieu, nbien: nd.nbien, nxu: nd.nxu, nthosan: nd.nthosan, ket: laHQ() ? hq.vKet : laND() ? nd.vKet : vKet }[V.pha]()); if (V.pha === 'cho' && V.mode === 'on' && $('boDem')) toLuoi(); nhip();
 }
 function nhaVao() {
   const m = maLink();
@@ -286,7 +273,8 @@ const MODES = [
   ['nd', 'Nhiều Đêm', '6-15 người\n25 phút', 'la/soi.webp'],
   ['hq', 'Hành Quyết', '5-9 người\n25 phút', 'la/hq-vote.webp']
 ];
-function vCho() {
+// Các khối của phòng chờ; vCho xếp chúng vào ba bước.
+function khoiCho() {
   const c = laChu(), toi = V.nguoi[V.toi], n = V.nguoi.length;
   const gheCho = (x, j) => {
     const dau = [
@@ -298,10 +286,8 @@ function vCho() {
     return `<div class="gheCho${j === V.toi ? ' toi' : ''}${x.mat ? ' mat' : ''}${x.may ? ' may' : ''}"><span class="av">${x.may ? IC.may : chuDau}</span><b>${esc(x.ten)}</b>${dau ? `<span class="dauGhe">${dau}</span>` : ''}${c && j !== V.toi ? `<button class="duoiX" data-l="duoi" data-x="${x.id}" aria-label="Mời ${esc(x.ten)} ra">${IC.x}</button>` : ''}</div>`;
   };
   return [
-    ['ma', `<div class="khungMa"><div class="maNhom"><span class="nhanNho">Mã phòng</span><p class="maLon">${V.ma}</p></div><div class="maNut">${nut('moi', `${IC.moi}<span>Mời</span>`, 'class="nutNho"')}<button class="nutIcon" data-l="qr" aria-label="Hiện mã QR">${IC.qr}</button></div></div>`],
     ['mode', `<div class="khungMode"><div class="dauMuc"><h2>Chế độ</h2><button class="nutHoi" data-l="cachchoi" aria-label="Cách chơi">${IC.hoi}</button></div><div class="chedo">${MODES.map(([k, t, m, a]) => `<button class="theMode" data-l="mode" data-x="${k}" aria-pressed="${V.mode === k}" ${c ? '' : 'disabled'}><img alt="" src="${a}"><span class="tmTen"><b>${t}</b><small>${m}</small></span></button>`).join('')}</div></div>`],
     ['nguoi', `<div class="tam khungNguoi"><div class="dauMuc"><h2>${n} người${laHQ() && hq.SOI(n) ? ` · ${hq.SOI(n)} Sói` : laND() ? ` · ${V.cau.nd.soi + V.cau.nd.vai.filter(v => v === 'soicon' || v === 'soidon').length} Sói` : ''}</h2>${V.toiDa ? `<span class="nho">tối đa ${V.toiDa}</span>` : ''}</div><div class="dsGhe">${V.nguoi.map(gheCho).join('')}${c ? `<button class="gheCho themMay" data-l="may" aria-label="Thêm người máy" ${n >= V.toiDa ? 'disabled' : ''}><span class="av">${IC.cong}</span><b>Thêm máy</b></button>` : ''}</div></div>`],
-    ['bat', `<div class="hang">${c ? nut('batdau', V.loi ? esc(V.loi) : 'Chia bài', `class="chinh" ${V.loi ? 'disabled' : ''}`) : '<p class="cho1">Chờ chủ phòng chia bài</p>'}</div>`],
     V.mode === 'on' && (c || V.cau.db) && ['morong', khungMoRong(c)],
     laHQ() ? ['bohq', hq.luat()] : laND() ? ['bohq', nd.luat()] : ['bo', luoiBai(c)],
     laND() && ['luot', nd.luatNha()],
@@ -311,13 +297,12 @@ function vCho() {
     c && laHQ() && ['luot', `<div class="tam"><div class="dauMuc"><h2>${IC.gio}Mỗi lượt</h2></div><div class="the">${[10, 15, 20, 30, 60].map(f => nut('luot', f + 's', `data-x="${f}" aria-pressed="${V.cau.luot === f}"`)).join('')}</div></div>`],
     c && V.mode === 'on' && ['phut', `<div class="tam"><div class="dauMuc"><h2>${IC.gio}Thời gian bàn</h2></div><div class="the">${[0, 1, 3, 5, 7, 10].map(f => nut('phut', f ? f + 'p' : 'Tự động', `data-x="${f}" aria-pressed="${V.cau.phut === f}"`)).join('')}</div></div>`],
     ['cho', `<div class="tam caidat"><div class="hang">${nut('xa', `${IC.ban}<span>Ở bàn</span>`, `data-x="0" aria-pressed="${!toi.xa}"`)}${nut('xa', `${IC.xa}<span>Ở xa</span>`, `data-x="1" aria-pressed="${toi.xa}"`)}</div><p class="nho">${toi.xa ? 'Tự đọc lời dẫn · chat và gọi được.' : V.loa === V.toi ? 'Máy bạn phát loa cả bàn.' : `Loa: máy ${esc(V.nguoi[V.loa]?.ten || 'chủ phòng')}.`}</p><div class="hang">${laLoa() ? nut('nhac', `${IC.nhac}<span>Nhạc nền</span>`, `aria-pressed="${coNhac}"`) : ''}${nut('amnho', `${IC.am}<span>Tiếng bấm</span>`, `aria-pressed="${coAm}"`)}</div></div>`],
-    ['roi', `<div class="hang">${nut('baoloi', 'Báo lỗi', 'class="nutPhu"')}${nut('roi', `${IC.roi}<span>Rời phòng</span>`, 'class="nutPhu"')}</div>`]
   ];
 }
-// Phòng chờ kiểu mới: ba bước, mỗi bước một việc, nút chính luôn ở đáy. Người không phải chủ phòng xem được cả ba, chỉ không bấm được.
+// Phòng chờ: ba bước, mỗi bước một việc, nút chính luôn ở đáy. Người không phải chủ phòng xem được cả ba, chỉ không bấm được.
 const BUOC = ['Phòng', 'Bộ vai', 'Chia bài']; let buocCho = 1;
-function vChoMau() {
-  const o = Object.fromEntries(vCho().filter(Boolean)), c = laChu(), n = V.nguoi.length, thieu = c && V.loi, chuPhong = esc(V.nguoi[V.chu]?.ten || 'chủ phòng');
+function vCho() {
+  const o = Object.fromEntries(khoiCho().filter(Boolean)), c = laChu(), n = V.nguoi.length, thieu = c && V.loi, chuPhong = esc(V.nguoi[V.chu]?.ten || 'chủ phòng');
   const tom = laND() ? nd.tomBo() : laHQ() ? hq.tomBo() : boVan(), ten2 = MODES.find(m => m[0] === V.mode)[1];
   const nd1 = { 1: () => `<div class="mmoi">${nut('moi', `${IC.moi}<span>Mời bạn vào phòng</span>`)}<button class="nutIcon" data-l="qr" aria-label="Hiện mã QR">${IC.qr}</button></div>${o.nguoi}${o.cho}<div class="mcuoi">${nut('baoloi', 'Góp ý, báo lỗi')}</div>`,
     2: () => [o.mode, o.morong, o.bohq || o.bo, o.nangcao].filter(Boolean).join(''),
@@ -326,70 +311,17 @@ function vChoMau() {
     ['mnd' + buocCho, nd1],
     ['ndnut', `<div class="hang">${!c ? `<p class="mcho">Chờ ${chuPhong} chia bài</p>` : buocCho < 3 ? nut('mbuoc', buocCho === 1 ? 'Tiếp: chọn bộ vai' : 'Tiếp: xem lại rồi chia', `class="chinh" data-x="${buocCho + 1}"`) : nut('batdau', thieu ? esc(V.loi) : 'Chia bài', `class="chinh" ${thieu ? 'disabled' : ''}`)}</div>`]];
 }
-function vXemMau() {
+function vXem() {
   const t = V.nguoi[V.toi].san, xong = V.nguoi.filter(x => x.san).length, n = V.nguoi.length;
   return [['ndnhac', `<div class="mnhac"><span class="lon">Vai của bạn</span><span class="nho">${xong}/${n} người đã nhớ vai</span></div>`], ['la', laLon(V.lucDau)], ['viec', `<p class="giua">${!he ? 'Che máy lại, giữ tay lên lá để xem.' : laND() ? nd.loiVai() : laHQ() ? hq.loiVai() : VAI[V.lucDau].viec}</p>`],
     ['ndnut', `<div class="hang">${laChu() && t && xong < n ? nut('epdem', laHQ() ? 'Bắt đầu ngay' : 'Vào đêm ngay') : ''}${nut('san', t ? 'Chờ mọi người' : daHe ? 'Tôi đã nhớ' : 'Xem lá trước đã', `class="chinh" ${t || !daHe ? 'disabled' : ''}`)}</div>`], V.tap && hq.day()];
 }
-function vXem() {
-  const t = V.nguoi[V.toi].san, v = V.lucDau, xong = V.nguoi.filter(x => x.san).length;
-  return [['td', '<p class="lon">Vai của bạn</p>'], ['la', laLon(v)],
-    ['viec', `<p class="giua">${laHQ() ? hq.loiVai() : laND() ? nd.loiVai() : daHe ? VAI[v].viec : 'Giữ tay lên lá để xem.'}</p>`],
-    ['nut', `<div class="hang">${nut('san', t ? 'Chờ mọi người' : 'Tôi đã nhớ', `class="chinh" ${t || !daHe ? 'disabled' : ''}`)}</div>`],
-    V.tap ? hq.day() : ['dem', `<p class="giua nho">${xong}/${V.nguoi.length} sẵn sàng</p>`],
-    laChu() && !V.tap && t && xong < V.nguoi.length && ['ep', `<div class="hang">${nut('epdem', laHQ() ? 'Bắt đầu ngay' : 'Vào đêm ngay')}</div>`]];
-}
-const HOI = {
-  mot: 'Chọn 1 người để sao chép', soi1: 'Sói đơn độc · Xem 1 lá giữa', tientri: 'Xem 1 người hoặc hai lá giữa',
-  trom: 'Chọn 1 người để đổi lá', gayroi: 'Tráo lá hai người', say: 'Đổi 1 lá giữa bàn',
-  linhgac: 'Đặt khiên lên lá một người', soidau: 'Đưa lá Sói cho một người', soitri: 'Xem lá một người', trituc: 'Xem 1 lá giữa bàn', dieutra: 'Xem lá một người', phepdoi: 'Xem 1 lá giữa bàn', phepdoi2: 'Đổi lá đó cho ai?', khokhao: 'Dịch lá của mọi người khác', vachmat: 'Lật ngửa lá một người', gackho: 'Đặt bùa lên lá một người'
-};
 const EP = ['mot', 'say', 'soidau', 'phepdoi2']; // việc không được bỏ qua
 const du = c => { const n = chonTam.filter(x => x[0] === 'n').length, g = chonTam.length - n; return c === 'gayroi' ? n === 2 : c === 'tientri' ? n === 1 || g === 2 : chonTam.length === 1; };
-function vDem() {
-  const b = V.buoc, v = tenBuoc(b.vai), x = V.viec;
-  if (V.dung) return [['dung', `<div class="dem"><p class="lon">Tạm dừng</p><p class="nho">Có người mất mạng.</p>${laChu() ? nut('tiep', 'Chơi tiếp') : ''}</div>`]];
-  if (!x) return [['dem', `<div class="dem"><p class="lon">${b.vai === 'mo' ? 'Cả làng nhắm mắt' : `${ten(v)} ${b.doan === 'goi' ? 'mở mắt' : 'nhắm mắt'}`}</p><p class="nho">${b.vai === 'mo' ? 'Nghe gọi vai mới mở mắt.' : 'Không phải bạn.'}</p></div>`]];
-  const c = x.can;
-  return [['han', '<div class="han"><i id="vach"></i></div>'],
-    ['hoi', `<div class="tinden"><p class="lon">${c ? HOI[c] : ten(x.vai)}</p>${x.tin.map(t => `<p>${esc(t)}</p>`).join('')}${c ? '' : '<p class="nho">Nhớ kỹ rồi nhắm mắt.</p>'}</div>`],
-    ['ban', ban({ mat: x.la, duoc: k => !!c && c !== 'khokhao' && x.duoc.includes(k) })],
-    c === 'khokhao' ? ['nut', `<div class="hang">${nut('dich', `${IC.trai}<span>Sang trái</span>`, 'data-x="1" class="nutDich"')}${nut('boqua', 'Bỏ qua')}${nut('dich', `<span>Sang phải</span>${IC.phai}`, 'data-x="-1" class="nutDich"')}</div>`] : c && ['nut', `<div class="hang">${EP.includes(c) ? '' : nut('boqua', x.xem ? 'Dừng' : 'Bỏ qua')}${nut('lam', 'Xác nhận', `class="chinh" ${du(c) ? '' : 'disabled'}`)}</div>`]];
-}
-// Ban ngày gói trong đúng một màn hình: đồng hồ, bàn, nút, chat. Có chat thì bàn thu thành hàng để nhìn được cả hai.
 let moThe = false, hoiPhieu = 0, hoiRoi = 0;
 const nhoLai = () => `<div class="phu tren"><p class="lon">${ten(V.lucDau)}</p>${V.biet.map(t => `<p>${esc(t)}</p>`).join('') || '<p>Đêm qua không thấy gì.</p>'}<p class="nho">Lá lúc đầu · có thể đã bị đổi.</p></div>`;
-const theCua = j => V.nguoi[j].the ? `<small class="nhanla ${mau(V.nguoi[j].the)}">${ten(V.nguoi[j].the)}</small>` : '';
-function hangNguoi() {
-  const n = V.nguoi.length;
-  return `<div class="matban" style="--cot:${n <= 5 ? n : Math.ceil(n / 2)}">${V.nguoi.map((x, j) => `<div class="cho${j === V.toi ? ' minh' : ''}"><span class="laCho"><img alt="${V.lat?.[j] ? ten(V.lat[j]) : ''}" src="${TRANH[V.lat?.[j] || 'lung']}">${dauLa(j)}</span><b>${j === V.toi ? 'Bạn' : esc(x.ten)}</b>${theCua(j) || '<small class="chuanhan">&nbsp;</small>'}${x.san && !x.may ? '<i title="Sẵn sàng"></i>' : ''}</div>`).join('')}</div>`;
-}
-function vBan() {
-  const s = V.nguoi.filter(x => x.san && !x.may).length, ng = V.nguoi.filter(x => !x.may).length, t = V.nguoi[V.toi];
-  return [matMang && ['mm', '<p class="giua nho">Đang nối lại</p>'],
-    V.moChat ? ['hangnguoi', hangNguoi()] : ['ban', ban({ phu: theCua })],
-    ['nutban', `<div class="hang ba">${nut('mothe', t.the ? ten(t.the) : 'Nhận vai')}<button class="nho2" data-giu>Nhớ vai</button>${nut('san', `Sẵn sàng ${s}/${ng}`, `aria-pressed="${t.san}"`)}</div>`],
-    he && ['nho', nhoLai()],
-    moThe && ['bangthe', `<div class="phu duoi"><h2>Bạn nhận là ai?</h2><div class="the">${boVan().map(([v, k]) => nut('the', `<i class="${mau(v)}"></i>${ten(v)}${k > 1 ? ` ×${k}` : ''}`, `data-x="${v}" aria-pressed="${t.the === v}"`)).join('')}</div>${nut('mothe', 'Đóng')}</div>`]];
-}
 let dem3 = true;
-function vPhieu() {
-  if (nay() < V.tu + V.d321) { dem3 = true; return [['321', `<div class="dem321"><p class="lon">Cùng chỉ tay</p><p class="so" id="so3"></p></div>`]]; }
-  dem3 = false; chonTam = V.phieuToi === null ? [] : ['n' + V.phieuToi]; const b = V.nguoi.filter(x => x.daBo).length;
-  return [['han', '<div class="han"><i id="vach"></i></div>'], ['td', '<p class="lon">Bạn chỉ ai?</p>'],
-    ['ban', ban({ duoc: k => k[0] === 'n' && k !== 'n' + V.toi, phu: j => V.nguoi[j].daBo ? '<small class="dan">đã chọn</small>' : '' })], ['dem', `<p class="giua nho">${b}/${V.nguoi.length} đã chọn</p>`]];
-}
-function vKet() {
-  const k = V.kq, thang = k.thang.includes(V.toi), n = V.nguoi.length, cao = n > 7 ? 136 : 120;
-  const mui = `<svg class="mui" viewBox="0 0 100 ${cao}" aria-hidden="true"><defs><marker id="mt" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ff9a80"/></marker></defs>${k.phieu.map((p, i) => { if (p === null) return ''; const [a, b] = cho(i), [c, d] = cho(p), y1 = b * cao / 100, y2 = d * cao / 100, dx = c - a, dy = y2 - y1, L = Math.hypot(dx, dy), r = Math.min(12, L * .3), ox = -dy / L * 1.6, oy = dx / L * 1.6; return `<path d="M${a + dx / L * r + ox} ${y1 + dy / L * r + oy}L${c - dx / L * r + ox} ${y2 - dy / L * r + oy}" stroke="#ff9a80" stroke-width="1.1" stroke-linecap="round" marker-end="url(#mt)"/>`; }).join('')}</svg>`;
-  const la = l => (l.chep ? `${ten(l.vai)} (${ten(l.chep)})` : ten(l.vai)) + (l.bua ? ` + ${TENBUA[l.bua]}` : '');
-  return [['td', `<p class="lon">${k.ketQua}</p><p class="giua">${thang ? 'Bạn thắng.' : 'Bạn thua.'} ${k.chet.length ? `${k.chet.map(i => i === V.toi ? 'Bạn' : esc(V.nguoi[i].ten)).join(', ')} chết.` : ''} ${k.lyDo.join(' ')}</p>`],
-    ['ban', ban({ mat: Object.fromEntries([...k.bai.map((l, i) => ['n' + i, l.vai]), ...k.giua.map((l, i) => ['g' + i, l.vai])]), chet: k.chet.map(i => 'n' + i), mui, phu: j => { const s = k.phieu.filter(p => p === j).length, b = k.bai[j].bua; return (b && VAI[b] ? `<small class="${mau(b)}">${TENBUA[b]}</small>` : '') + (s ? `<small class="phieu">${s} phiếu</small>` : ''); } })],
-    ['nut', `<div class="hang">${laChu() ? nut('vanmoi', 'Ván mới', 'class="chinh"') : '<p class="giua nho">Chờ chủ phòng mở ván mới</p>'}</div>`],
-    ['doi', `<div class="tam"><h2>Vai cuối ván</h2><div class="doi">${V.nguoi.map((x, i) => `<div><b>${esc(x.ten)}${k.thang.includes(i) ? ' <span class="dan">thắng</span>' : ''}</b><span>${k.goc[i] === k.bai[i].vai ? la(k.bai[i]) : `${ten(k.goc[i])} thành ${la(k.bai[i])}`}${k.phieu[i] === null ? '' : `<br>chỉ ${esc(V.nguoi[k.phieu[i]].ten)}`}</span></div>`).join('')}</div></div>`],
-    ['ke', `<div class="tam"><h2>Nhật ký đêm</h2><ol class="ke">${k.nk.map(x => `<li>${esc(x.chu)}</li>`).join('')}</ol></div>`]];
-}
-// ---------- One Night, kiểu mới ----------
+// ---------- One Night ----------
 const TN = j => j === V.toi ? 'Bạn' : esc(V.nguoi[j].ten), tn = j => j === V.toi ? 'bạn' : esc(V.nguoi[j].ten);
 // Bàn thật nhìn từ trên xuống: mình ngồi giữa hàng dưới, ba lá thừa nằm giữa bàn, mọi người theo chiều kim đồng hồ. Đêm, ngày, bỏ phiếu, kết quả đều cùng chỗ ngồi này.
 function banOn({ mat = {}, duoc = null, nho = () => '', dau = () => '', chet = [], ngay = false } = {}) {
@@ -411,28 +343,29 @@ const VIECDEM = {
   dieutra: ['Dò lá của ai?', 'Thấy Sói hay Kẻ Chán Đời thì phải dừng.', a => `Dò ${a}`], phepdoi: ['Xem lá giữa nào?', 'Xem rồi thì phải đổi cho một người.', () => 'Xem lá này'], phepdoi2: ['Đổi lá đó cho ai?', 'Chọn mình cũng được.', a => `Đổi cho ${a}`],
   khokhao: ['Dịch lá cả bàn?', 'Lá của mọi người khác đi một chỗ.'], vachmat: ['Lật lá của ai?', 'Là Sói hay Kẻ Chán Đời thì úp lại.', a => `Lật lá ${a}`], gackho: ['Đặt bùa cho ai?', 'Sáng ra họ mới biết bùa gì.', a => `Đặt bùa cho ${a}`]
 };
-function vDemMau() {
+function vDem() {
   const b = V.buoc, v = tenBuoc(b.vai), x = V.viec, c = x?.can;
-  if (V.dung || !x) return vDem();
+  if (V.dung) return [['dung', `<div class="dem"><p class="lon">Tạm dừng</p><p class="nho">Có người mất mạng.</p>${laChu() ? nut('tiep', 'Chơi tiếp') : ''}</div>`]];
+  if (!x) return [['dem', `<div class="dem"><p class="lon">${b.vai === 'mo' ? 'Cả làng nhắm mắt' : `${ten(v)} ${b.doan === 'goi' ? 'mở mắt' : 'nhắm mắt'}`}</p><p class="nho">${b.vai === 'mo' ? 'Nghe gọi vai mới mở mắt.' : 'Không phải bạn.'}</p></div>`]];
   const [hoi, luu, chuNut] = VIECDEM[c] || [], tin = x.tin.map(esc), nguoi = chonTam.filter(k => k[0] === 'n').map(k => tn(+k.slice(1))), xong = c && c !== 'khokhao' && du(c), boQua = !c || EP.includes(c) ? '' : nut('boqua', x.xem ? 'Dừng' : 'Bỏ qua');
   return [nhacMau(c ? hoi : ten(x.vai), c ? tin.join(' ') || luu : tin.join(' ')), ['ndluoi', banOn({ mat: x.la, duoc: c && c !== 'khokhao' ? k => x.duoc.includes(k) : null })],
     baoMau(false, !c ? '' : c === 'khokhao' ? 'Theo chiều kim đồng hồ là sang trái.' : xong ? '' : c === 'gayroi' ? `Đã chọn ${nguoi.length}/2.` : c === 'tientri' && chonTam.length ? 'Chọn thêm một lá giữa.' : ''),
     nutMau(!c ? '<p class="mcho">Nhớ kỹ rồi nhắm mắt</p>' : c === 'khokhao' ? nut('dich', `${IC.trai}<span>Trái</span>`, 'data-x="1" class="nutDich"') + boQua + nut('dich', `<span>Phải</span>${IC.phai}`, 'data-x="-1" class="nutDich"') : boQua + nut('lam', xong ? chuNut(...nguoi) : 'Chọn trên bàn', `class="chinh" ${xong ? '' : 'disabled'}`))];
 }
-function vBanNgay() {
+function vBan() {
   const s = V.nguoi.filter(x => x.san && !x.may).length, ng = V.nguoi.filter(x => !x.may).length, t = V.nguoi[V.toi];
   return [nhacMau('Ai là Sói?', 'Vai của bạn có thể đã bị đổi trong đêm.'), ['ndluoi', banOn({ ngay: true })], baoMau(false),
     nutMau(nut('mothe', t.the ? 'Đổi vai nhận' : 'Nhận vai') + nut('san', `<span>${t.san ? 'Chờ cả bàn' : 'Sẵn sàng bỏ phiếu'}</span><em>${s}/${ng}</em>`, `class="chinh mdem" style="--phan:${s / Math.max(1, ng)}" aria-pressed="${t.san}"`)),
     he ? ['ndphu', nhoLai()] : moThe && ['ndphu', `<div class="phu duoi"><h2>Bạn nhận là ai?</h2><div class="the">${boVan().map(([v, k]) => nut('the', `<i class="${mau(v)}"></i>${ten(v)}${k > 1 ? ` ×${k}` : ''}`, `data-x="${v}" aria-pressed="${t.the === v}"`)).join('')}</div>${nut('mothe', 'Đóng')}</div>`]];
 }
-function vPhieuMau() {
-  if (nay() < V.tu + V.d321) return vPhieu();
+function vPhieu() {
+  if (nay() < V.tu + V.d321) { dem3 = true; return [['321', `<div class="dem321"><p class="lon">Cùng chỉ tay</p><p class="so" id="so3"></p></div>`]]; }
   dem3 = false; const p = V.phieuToi; chonTam = p === null ? [] : ['n' + p];
   return [nhacMau('Bạn chỉ ai?', `${V.nguoi.filter(x => x.daBo).length}/${V.nguoi.length} đã chọn`), ['ndluoi', banOn({ duoc: k => k[0] === 'n' && k !== 'n' + V.toi, dau: k => k[0] === 'n' && V.nguoi[+k.slice(1)].daBo ? TICH : '' })],
     baoMau(p !== null, p === null ? 'Chạm một người để chọn.' : `Đã ghi nhận ${tn(p)}. Chạm người khác để đổi.`), nutMau('')];
 }
 let moKe = false;
-function vKetMau() {
+function vKet() {
   const k = V.kq, phieu = j => k.phieu.filter(p => p === j).length, la = l => (l.chep ? `${ten(l.vai)} (${ten(l.chep)})` : ten(l.vai)) + (l.bua ? ` + ${TENBUA[l.bua]}` : ''), doi = i => k.goc[i] !== k.bai[i].vai;
   // Dấu tròn trên lá là vai lúc đầu của người bị đổi lá; số là bao nhiêu người chỉ vào họ.
   const dau = q => { if (q[0] === 'g') return ''; const i = +q.slice(1), p = phieu(i); return (doi(i) ? `<i class="mnhan"><img alt="lúc đầu là ${ten(k.goc[i])}" src="${TRANH[k.goc[i]]}"></i>` : '') + (p ? `<i class="mphieu" title="${p} phiếu">${p}</i>` : '') + (k.thang.includes(i) ? SAO : ''); };
@@ -442,7 +375,6 @@ function vKetMau() {
     moKe && ['ndphu', `<div class="phu duoi so"><h2>Diễn biến</h2><div class="dsnk"><div class="doi">${V.nguoi.map((x, i) => `<div><b>${esc(x.ten)}</b><span>${doi(i) ? `${ten(k.goc[i])} thành ${la(k.bai[i])}` : la(k.bai[i])}${k.phieu[i] === null ? '' : `, chỉ ${tn(k.phieu[i])}`}</span></div>`).join('')}</div><ol class="ke">${k.nk.map(x => `<li>${esc(x.chu)}</li>`).join('')}</ol></div>${dongSo(nut('ketke', 'Đóng'))}</div>`]];
 }
 // ---------- Ảnh tổng kết ----------
-const themKet = ds => { const k = ds.findIndex(x => x && x[0] === 'nut'); return [...ds.slice(0, k + 1), ['nutket', `<div class="hang">${nut('anhket', 'Ảnh tổng kết')}${nut('baoloi', 'Báo lỗi', 'class="nutPhu"')}</div>`], ...ds.slice(k + 1)]; };
 // Vai lúc hết ván của từng người, giống nhau cho cả ba chế độ.
 function dsKet() {
   const k = V.kq; return V.nguoi.map((x, i) => {
@@ -523,13 +455,12 @@ function veChat() {
   // Đang đọc tin cũ thì không giật xuống cuối, chỉ báo có tin mới.
   if (t._h !== h) { const cuoi = dinh, soMoi = V.chat.length > (t._n || 0), cuaToi = soMoi && V.chat.at(-1).i === V.toi; t.innerHTML = h; t._h = h; t._n = V.chat.length; if (cuoi || cuaToi) xuongCuoi(); else if (soMoi) $('tinmoi').hidden = false; }
 }
-// Chat kiểu mới gập còn một dòng. Gõ hoặc chạm vào thì mở, chạm ra ngoài thì gập; đang gõ mà chạm vào tin thì chỉ cất bàn phím.
-if (MAU) { const mo = document.body.classList; let dangGo = false; $('chu').addEventListener('focus', () => { mo.add('mochat'); xuongCuoi(); }); $('tin').addEventListener('pointerdown', () => { dangGo = document.activeElement === $('chu'); });
+// Chat gập còn một dòng. Gõ hoặc chạm vào thì mở, chạm ra ngoài thì gập; đang gõ mà chạm vào tin thì chỉ cất bàn phím.
+{ const mo = document.body.classList; let dangGo = false; $('chu').addEventListener('focus', () => { mo.add('mochat'); xuongCuoi(); }); $('tin').addEventListener('pointerdown', () => { dangGo = document.activeElement === $('chu'); });
   $('tin').addEventListener('click', () => { if (!dangGo) { mo.toggle('mochat'); xuongCuoi(); } dangGo = false; }); document.addEventListener('click', e => { if (!e.target.closest('#chat')) mo.remove('mochat'); }); }
 function nhip() {
   if (!V) return; const con = V.han ? V.han - nay() : 0; nhacLuot(con);
   if ($('gio')) { $('gio').textContent = dongHo(con); if (['ban', 'nban'].includes(V.pha) && con < 60500 && con > 58000 && nhac1 !== V.tu) { nhac1 = V.tu; if (con < 60000 && V.han - V.tu > 61000) noi('motphut'); } }
-  if ($('vach')) { const dau = V.pha === 'phieu' || V.pha === 'nphieu' ? V.tu + V.d321 : V.tu; $('vach').style.transform = `scaleX(${Math.max(0, Math.min(1, con / (V.han - dau)))})`; }
   if ($('so3')) { const tre = V.tre321 || 0, g = (nay() - V.tu - tre) / (V.d321 - tre) * 7; $('so3').textContent = g < 1.7 ? '' : g < 3.2 ? '3' : g < 4.8 ? '2' : g < 6.2 ? '1' : 'Chỉ!'; } // khớp từng từ trong phieu.mp3
   if ((V.pha === 'phieu' && dem3 || V.pha === 'nphieu' && $('so3')) && nay() >= V.tu + V.d321) ve();
 }
@@ -558,7 +489,7 @@ const LAM = {
   loa: () => { loaTay = !laLoa(); if (!loaTay) loi.pause(); chinhNen(); dauTrang(); if (V) tieng(); },
   nhac: () => { coNhac = !coNhac; kho.ghi(HO + '-nhac', coNhac ? '1' : '0'); chinhNen(); ve(); },
   amnho: () => { coAm = !coAm; kho.ghi(HO + '-am', coAm ? '1' : '0'); keu('chon'); ve(); },
-  duoi: d => gui({ t: 'moi', id: d.x }), may: () => gui({ t: 'may' }), batdau: () => gui({ t: 'batdau' }), roi: () => gui({ t: 'roi' }),
+  duoi: d => gui({ t: 'moi', id: d.x }), may: () => gui({ t: 'may' }), batdau: () => gui({ t: 'batdau' }),
   vai: (d, b) => { vaiXem = d.x; if (laChu()) gui({ t: 'cau', vai: d.x, d: b.getAttribute('aria-pressed') === 'true' ? -1 : 1 }); toLuoi(); }, goiy: () => gui({ t: 'cau', goiY: true }), db: () => gui({ t: 'cau', db: !V.cau.db }), kb: d => gui({ t: 'cau', kb: d.x || null }), dich: d => gui({ t: 'lam', h: +d.x }), phut: d => gui({ t: 'cau', phut: +d.x }),
   san: () => gui({ t: 'san' }), epdem: () => gui({ t: 'epdem' }), tiep: () => gui({ t: 'tiep' }), them: () => gui({ t: 'them' }), 
   mothe: () => { moThe = !moThe; ve(); }, ketke: () => { moKe = !moKe; ve(); },

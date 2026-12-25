@@ -1,5 +1,5 @@
-// Chụp từng cảnh của kiểu mới (?mau=1), CHE=on|hq|nd, bằng trạng thái thật từ luật, và soi bố cục từng cảnh.
-// node test/manhinh-mau.mjs <thư mục ảnh> 0 <cao> ; RONG=390 N=số người XA=1 có người ở xa, SANG=1 lấy bàn 1280.
+// Chụp từng cảnh của cả ba chế độ, CHE=on|hq|nd, bằng trạng thái thật từ luật, và soi bố cục từng cảnh.
+// node test/manhinh-canh.mjs <thư mục ảnh> 0 <cao> ; RONG=390 N=số người XA=1 có người ở xa, SANG=1 lấy bàn 1280.
 import { ra, W, GOC, RONG, CAO, loi, trang, dong } from './dienthoai.mjs';
 import * as P from '../phong.mjs'; import { moCanh } from './canh.mjs';
 const CHE = process.env.CHE || 'nd', [IT_N, MAX_N] = { on: [3, 10], hq: [5, 9], nd: [8, 15] }[CHE] /* Nhiều Đêm: cảnh cần đủ 8 người */, N = Math.min(MAX_N, Math.max(IT_N, +(process.env.N || (CHE === 'on' ? 6 : CHE === 'hq' ? 7 : 8))));
@@ -92,7 +92,7 @@ const lam = async (c, [ten, x]) => {
   for (const [i, q] of (THEM[ten] || []).entries()) { await c.js(q); await W(350); await ghi(`${ten}-${i + 2}`); }
 };
 try {
-  const doi = [...ds]; await Promise.all([1, 2, 3, 4].map(async k => { const c = await trang(k); c.them = '&mau=1'; while (doi.length) { const x = doi.shift(); try { await lam(c, x); } catch (e) { hong++; console.log(`HỎNG ${x[0]}: ${e.message.slice(0, 200)}`); } } }));
+  const doi = [...ds]; await Promise.all([1, 2, 3, 4].map(async k => { const c = await trang(k); while (doi.length) { const x = doi.shift(); try { await lam(c, x); } catch (e) { hong++; console.log(`HỎNG ${x[0]}: ${e.message.slice(0, 200)}`); } } }));
 } finally { dong(); }
 if (loi.length) { hong++; console.log('Lỗi trang:', [...new Set(loi)].slice(0, 3).join('\n')); }
 console.log(`${hong ? 'HỎNG ' + hong + ' chỗ' : 'Đạt'}: ${ds.length} cảnh, ${N} người, ${RONG}×${CAO}`); process.exit(hong ? 1 : 0);

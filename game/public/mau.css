@@ -1,12 +1,17 @@
-/* Kiểu màn mới (?mau=1), đang chờ duyệt. body.m bật cho mọi màn, cả ba chế độ.
+/* Màu và cách xếp của mọi màn, cả ba chế độ. Nạp sau game.css (hình khối gốc). Chỉ có hai trời: body[data-troi=ngay|dem].
    Một bộ màu cho cả ván: mực rêu, giấy, vàng chỉ dành cho nút chính và thứ bạn đang chọn, đỏ chỉ dành cho Sói và cái chết, lục là xong.
    Một khung cho mọi màn, từ trên xuống: đầu trang, câu cần biết, người chơi, dòng ghi nhận, nút, chat. */
+/* Đổi trời êm: chỉ bằng độ mờ và màu nền */
+body,.canh{transition:background-color .8s ease,color .8s ease}
+.canh :is(.am,.toi),.san :is(.sang,.dem,.chieu){transition:opacity .8s ease}
+.canh::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s ease}
+.tam,#chat,.vong,.gh,.phu,.tapday{transition:background-color .8s ease,border-color .8s ease,color .8s ease}
+@media(prefers-reduced-motion:reduce){body,.canh,.canh::after,.canh :is(.am,.toi),.san :is(.sang,.dem,.chieu),.tam,#chat,.vong,.gh,.phu,.tapday{transition-duration:.01s}}
 body.m{--muc:#132622;--muc2:#1f3d37;--giay:#f6eedb;--vang:#f2c14e;--luc:#2f8a63;--nen:#0a1614;--vien:#f6eedb1f;--vienVang:#f6eedb1f;color:var(--chu)}
 body.m[data-troi=dem]{--chu:#f6eedb;--mo:#bccabb;--bong:#0a1614;--soi:#ff8f76;--dan:#9fe0bd;--rieng:#f2c14e;--nutphu:#24443d;--nhat:#f6eedb17;--ghe:#1c3832f0}
 body.m[data-troi=ngay]{--chu:#132622;--mo:#2d4943;--bong:#dfe6d3;--soi:#a82318;--dan:#1c6245;--rieng:#6f3d0a;--nutphu:#132622;--nhat:#13262214;--ghe:#f8f2e2e0}
 /* Tấm và hộp luôn là mực rêu chữ giấy, ngày hay đêm cũng vậy. */
 body.m :is(.phu,.tam,#chat,#xemla,#gopy,.mchu,.mcanh){--chu:#f6eedb;--mo:#bccabb;--soi:#ff8f76;--dan:#9fe0bd;--rieng:#f2c14e;color:var(--chu)}
-
 /* Cảnh nền */
 body.m .canh{background-color:#0a1614}
 body.m[data-troi=dem] .san .cheNd{opacity:.3}
@@ -15,7 +20,6 @@ body.m[data-troi=ngay] .san .cheNd{opacity:.34}
 body.m[data-troi=ngay] .canh .toi{opacity:.06}
 body.m[data-troi=ngay] .canh .am{opacity:0}
 body.m[data-troi=ngay] .canh::after{opacity:1;background:linear-gradient(180deg,#f6efdaa3,#faf3de57 38%,#f2e9ce80 66%,#e8ddc2bd)}
-
 /* Đầu trang */
 body.m main{gap:0;position:fixed}
 body.m #dau{position:relative;display:grid;grid-template-columns:48px 1fr 48px;align-items:start;gap:8px;min-height:64px}
@@ -29,7 +33,6 @@ body.m #dau button.mgio::after,body.m #man button.mnhac .lon::after{content:"";d
 body.m #dau .mgio{position:relative}body.m #dau button.mgio::after{position:absolute;right:-6px;top:50%}
 body.m #dau .mchu{position:absolute;z-index:6;top:74px;left:50%;translate:-50% 0;display:flex;gap:6px;padding:6px;border-radius:16px;background:var(--muc);box-shadow:0 10px 26px #0c1a1766}
 body.m #dau .mchu button{min-height:46px;padding:0 16px;border:0;border-radius:11px;background:var(--muc2);box-shadow:none;color:var(--giay);font-size:16px;white-space:nowrap}
-
 /* Câu cần biết */
 body.m #man{display:flex;flex-direction:column;min-height:0;flex:1;gap:10px}
 body.m #man>div{margin:0;flex:none}
@@ -38,7 +41,6 @@ body.m #man .mnhac .lon{font-size:clamp(25px,7.6vw,34px);line-height:1.05;color:
 body.m #man button.mnhac .lon::after{margin-left:9px;translate:0 -5px}
 body.m #man .mnhac.chet .lon{color:var(--soi)}
 body.m #man .mnhac .nho{font-size:16px;line-height:1.25;color:var(--mo);font-weight:500;text-shadow:0 0 6px var(--bong);text-wrap:balance}
-
 /* Người chơi */
 body.m #man>[data-k=ndluoi]{flex:1 1 0!important;min-height:0;container-type:size}
 .mban{height:100%;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;--ho:clamp(6px,2.4cqh,18px);gap:var(--ho) 0;--cao:min(calc((100cqh - (var(--hang) - 1)*var(--ho))/var(--hang) - 42px),calc(100cqw/var(--cot)*1.27),150px)}
@@ -66,7 +68,6 @@ body.m[data-pha=ket] .mng.chet .mla{rotate:none}body.m[data-pha=ket] .mng.chet .
 .msan,.mthang{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--luc);border:2.5px solid var(--giay)}
 .msan::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--giay);border-width:0 2.5px 2.5px 0;rotate:42deg}
 .mthang{background:var(--vang) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23132622' d='M12 4l2.4 5 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 19l.9-5.4L4.200 9.800l5.400-.8z'/%3E%3C/svg%3E") center/18px no-repeat}
-
 /* Bàn One Night: hàng trên, mâm ba lá giữa, hàng dưới có mình ngồi giữa */
 body.m .mtron{flex-direction:column;flex-wrap:nowrap;align-items:center;--cao:min(calc((100cqh - 2*var(--ho) - 104px)/3),calc(100cqw/var(--cot)*1.27),140px)}
 .mhg{display:flex;justify-content:center;width:100%}
@@ -76,7 +77,6 @@ body.m .mng.laSoi .mla>img{box-shadow:0 0 0 2.5px var(--soi)}
 @container (max-height:345px){body.m .mtron.ngay{--cao:min(calc((100cqh - var(--ho) - 84px)/2),calc(100cqw/var(--cot)*1.27),140px)}body.m .mtron.ngay .mgiua{display:none}}
 .mphieu{position:absolute;left:-9px;top:-8px;min-width:26px;height:26px;padding:0 5px;border-radius:13px;background:var(--muc);border:2.5px solid var(--giay);color:var(--giay);font:700 15px/21px "Alegreya Sans",system-ui,sans-serif;text-align:center}
 body.m .mla .dauLa{left:-8px;top:-8px;right:auto;bottom:auto;translate:none;width:26px;height:26px}
-
 /* Bàn Hành Quyết. Người đang tới lượt thì ghế đảo màu; vàng vẫn chỉ là thứ bạn đang chọn. */
 body.m #man .mnhac.mot{min-height:40px;align-content:center;justify-items:center}
 body.m #man .mnhac.mot .lon{font-size:clamp(20px,5.9vw,26px);color:var(--mo)}
@@ -100,7 +100,6 @@ body.m #man [data-k=ndnut] .chonla{overflow-x:auto;padding:3px;margin:-3px;scrol
 body.m #man [data-k=ndnut] .nutDich{display:flex;align-items:center;justify-content:center;gap:8px}
 body.m .tapday{border:0;background:var(--muc);box-shadow:none;color:var(--giay)}body.m .tapday b{color:var(--vang)}body.m .tapday p{color:var(--giay)}body.m .tapday .rieng{color:var(--vang)}body.m .tapday button{border:0;background:var(--muc2);box-shadow:none;color:var(--giay)}
 body.m #man>[data-k=ndluoi]:has(>.mthes){display:grid;place-items:center}
-
 /* Dòng ghi nhận và hàng nút: nút chính luôn ở đáy, bên phải */
 .mbao{min-height:22px;margin:0;font-size:16px;line-height:1.3;text-align:center;color:var(--mo);text-shadow:0 0 6px var(--bong)}
 .mbao.co{color:var(--chu);font-weight:700}.mbao.co::before{content:"";display:inline-block;width:6px;height:11px;margin-right:9px;border:solid var(--dan);border-width:0 3px 3px 0;rotate:42deg;translate:0 -1px}
@@ -118,11 +117,9 @@ body.m #man [data-k=ndnut] button.chinh:disabled{opacity:1;background:var(--nutp
 .mdem em{font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;padding:5px 9px;border-radius:9px;background:#1d150326}
 .mcho{flex:1;display:grid;place-items:center;min-height:58px;margin:0;padding:6px 14px;border-radius:16px;background:var(--nutphu);color:#f6eedbd9;font-size:17px;font-weight:700;text-align:center;line-height:1.2}
 .mtrong{min-height:58px}
-
 /* Đêm, lúc mắt nhắm */
 body.m .dem{gap:8px}body.m .dem .lon{color:var(--chu)}body.m .dem .nho{font-size:17px;color:var(--mo)}
 body.m .dem321 .lon{color:var(--chu);text-shadow:0 0 10px var(--bong)}body.m .dem321 .so{color:#a82318;text-shadow:0 0 16px var(--bong)}body.m .dem321 .nho{text-align:center;font-size:17px;color:var(--mo)}
-
 /* Màn chuyển cảnh: trời sáng, có người chết, bạn chết */
 .mcanh{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px max(20px,calc(50% - 230px)) calc(24px + env(safe-area-inset-bottom));text-align:center;background:radial-gradient(ellipse at 50% 40%,#24443df7,#0a1614 78%)}
 .mcanh.do{background:radial-gradient(ellipse at 50% 40%,#5c1a10fa,#1c0a08 74%)}
@@ -137,7 +134,6 @@ body.m .mcanh button.chinh{flex:none;position:absolute;left:max(14px,calc(50% - 
 .mthes:not([data-so="1"]) b{font-size:23px}.mthes:not([data-so="1"]) small{font-size:15px}.mthes:not([data-so="1"]) figcaption{max-width:100%}
 .dem .mthes{margin-bottom:14px}
 @media(prefers-reduced-motion:no-preference){.mcanh{animation:mhien .45s ease both}@keyframes mhien{from{opacity:0}}.mthe img{animation:mroi .6s cubic-bezier(.2,.8,.3,1) both}@keyframes mroi{from{opacity:0;transform:translateY(-26px) rotate(5deg)}}}
-
 /* Tấm trượt: xem vai, nhật ký, nhận vai */
 body.m .phu{background:var(--muc);border:0;box-shadow:0 16px 50px #000a;border-radius:20px}
 body.m .phu.tren{top:74px}body.m .phu .lon{color:var(--chu);text-shadow:none}
@@ -146,18 +142,15 @@ body.m .phu button{min-height:48px;border:0;background:var(--muc2);box-shadow:no
 body.m :is(#xemla,#gopy) button:not(.nutIcon){min-height:48px;border:0;background:var(--muc2);box-shadow:none;color:var(--giay)}
 body.m .phu button[aria-pressed=true]{background:var(--vang);color:#1d1503}
 body.m .phu .dsnk{color:var(--mo);font-size:16px;padding-right:12px}
-
 /* Trang đầu */
 body.m .nha .tam{background:#10221ee6}body.m .nha :is(h1,.nho,label){text-shadow:0 0 10px var(--bong)}
 body.m .nha .tam button{min-height:52px;border:0;border-radius:16px;background:var(--muc2);box-shadow:none;color:var(--giay)}
 body.m .nha .tam button.chinh{min-height:58px;color:#1d1503;font-size:19px;background:var(--vang);box-shadow:0 4px 0 #a87615}
 body.m .nha .tam button.nutPhu{background:none;color:var(--mo)}
-
 /* Nhận vai */
 body.m:is([data-pha=xem],[data-pha=toi]) #man>[data-k=la]{flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center}
 body.m:is([data-pha=xem],[data-pha=toi]) .la{width:min(76cqw,310px,calc(100cqh/1.5))}
 body.m:is([data-pha=xem],[data-pha=toi]) #man>[data-k=viec]{min-height:66px;display:grid;align-content:center;font-size:17px;text-shadow:0 0 6px var(--bong)}
-
 /* Phòng chờ */
 .mbuoc{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:#f6eedb14}
 body.m #man .mbuoc button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--mo);font-size:16px}
@@ -177,10 +170,9 @@ body.m button.themMay{border:1.5px dashed #f6eedb52;background:none}
 body.m .theMode{height:112px;min-height:112px;border:0;box-shadow:none}body.m .theMode[aria-pressed=true]{box-shadow:0 0 0 3px var(--vang)}body.m .theMode[aria-pressed=true]::after{display:none}
 .mcuoi{text-align:center}body.m .mcuoi button{border:0;background:none;box-shadow:none;color:var(--mo);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 .mtom{display:grid;gap:10px}.mtomla{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 4px}.mtomla span{flex:0 0 68px;display:grid;justify-items:center;align-content:start;gap:4px}.mtomla img{width:48px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#14403a}.mtomla b{font-size:14px;line-height:1.1;text-align:center}
-
 /* Chat gập lại thành tin mới nhất và ô nhập. Chạm vào tin, hoặc gõ chữ, thì mở ra. */
 body.m #chat{margin:0;border:0;border-radius:18px;background:var(--muc);box-shadow:none}
-body.m #tin{color:var(--giay);cursor:pointer}body.m #tin :is(p,.nho){color:var(--giay)}body.m #tin b{color:var(--vang)}body.m #tin .bay b{color:var(--soi)}
+body.m #tin{color:var(--giay);cursor:pointer}body.m #tin :is(p,.nho){color:var(--giay)}body.m #tin b{color:var(--vang)}
 body.m #gui :is(input,button){border:0;box-shadow:none;background:var(--muc2);color:var(--giay)}body.m #gui input::placeholder{color:#c6d2c4}
 body.m[data-chat=duoi] #chat{flex:none;min-height:0;height:auto;margin-top:14px;padding:8px;display:flex;flex-direction:column;gap:6px}body.m #chat[hidden]{display:none!important}
 body.m[data-chat=duoi] #chat h2{display:none}
@@ -189,7 +181,6 @@ body.m[data-chat=duoi]:not(.mochat) #chat:not(:focus-within) #tin{flex:none;heig
 body.m[data-chat=duoi]:not(.mochat) #chat:not(:focus-within) #tin p{display:none;margin:0;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.m[data-chat=duoi]:not(.mochat) #chat:not(:focus-within) #tin p:last-child{display:block}
 body.m[data-chat=duoi]:is(.mochat,:has(#chat:focus-within)) #tin{flex:none;max-height:min(34svh,230px);min-height:96px}
-
 /* Còn mỗi tên thì ô vẫn phải đủ to để chạm. */
 /* Hết chỗ (mở chat, bật bàn phím, màn thấp) thì bỏ hình, giữ tên. */
 @container (max-height:290px){.mban:not(.mtron)[data-hang="3"] .mxong b::after{content:" ✓";color:var(--dan)}}@container (max-height:180px){.mban .mxong b::after{content:" ✓";color:var(--dan)}}
@@ -201,9 +192,7 @@ body.m.dango .mng small{display:none}
 @media(max-height:480px){body.m #man>[data-k=ndnhac]{display:none}body.m .mng small,body.m #dau .mgio small{display:none}}
 @media(max-height:700px){body.m #dau{min-height:54px}body.m #dau .mgio{min-height:52px}body.m #dau .mgio b{font-size:36px}body.m #dau .mgio .maLon{font-size:30px}body.m #man{gap:7px}body.m #man .mnhac{min-height:54px}body.m #man .mnhac .lon{font-size:clamp(23px,7vw,28px)}body.m[data-pha=ket] #man .mnhac .lon{font-size:30px}body.m #man [data-k=ndnut] button,.mcho,.mtrong{min-height:52px}}
 @media(min-width:900px){body.m:not([data-chat=duoi]) .mban:not(.mtron){--cao:min(calc((100cqh - (var(--hang) - 1)*var(--ho))/var(--hang) - 42px),calc(100cqw/var(--cot)*1.27),190px)}body.m[data-chat=ben] .mcanh{padding-inline:max(20px,calc(50% - 260px))}}
-
 /* Bài đang bay không đè lên màn lớn */
 body.m:has(.mcanh) :is(.labay,.lanho){visibility:hidden}
-
 /* Màn thấp mà chat đang mở: bàn Hành Quyết rút còn tên và số vote, để lá trên tay và nút đánh vẫn bấm được */
 @media(max-height:760px){body.m[data-pha=ngay][data-chat=duoi]:is(.mochat,:has(#chat:focus-within)) :is(.giuaban,.gh .ln){display:none}}
