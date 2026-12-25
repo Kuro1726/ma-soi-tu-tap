@@ -8,7 +8,7 @@ import * as May from './nguoimay-on.mjs';
 const { VAI, ten, boVai, chia, vaiLa, xetThang } = ON;
 
 // Số bản. Máy đang mở bản khác số này sẽ tự tải lại ở phòng chờ. Phải giống BAN trong public/game.js.
-export const BAN = '10';
+export const BAN = '11';
 export const IT = 3, NHIEU = 10;
 // Số lá mỗi vai có trong bộ gốc.
 export const CO = { soi: 2, theosoi: 1, hoikin: 2, tientri: 1, trom: 1, gayroi: 1, say: 1, matngu: 1, dan: 3, thosan: 1, chandoi: 1, nhanban: 1 };
@@ -191,7 +191,18 @@ function vaoKet(p, now) {
   r.thang.forEach(i => p.nguoi[i].diem++);
   Object.assign(p, { pha: 'ket', tu: now, han: null, lich: [] });
 }
+function themMay(p) {
+  const t = p.nguoi.length < TOI_DA[p.mode] && TEN_MAY.find(t => !p.nguoi.some(y => y.ten === t)); if (!t) return false;
+  p.nguoi.push({ id: 'p' + ++p.so, tk: null, ten: t, xa: true, may: true, mat: null, vang: false, diem: 0 }); canBo(p); return true;
+}
+// Ván tập Hành Quyết: một người học với bốn người máy, không tính điểm. Đang tập thì bấm lại là chia ván khác.
+function vaoTap(p, i, now, rng) {
+  if (p.nguoi.some((x, j) => j !== i && !x.may)) return false; if (p.tap) vanMoi(p); if (p.pha !== 'cho') return false;
+  p.mode = 'hq'; p.nguoi = p.nguoi.filter(x => !x.may); while (p.nguoi.length < HQ.TAP) themMay(p);
+  p.tap = true; return batDau(p, now, rng);
+}
 function vanMoi(p) {
+  if (p.tap) { p.tap = false; p.nguoi = p.nguoi.filter(x => !x.may); p.nguoi.forEach(x => { x.diem = 0; }); }
   Object.assign(p, { pha: 'cho', han: null, ban: null, dem: null, kq: null, phieu: null, g: null, nghi: null, tieng: null, dung: false, lich: [] });
   for (let i = p.nguoi.length - 1; i >= 0; i--) if (p.nguoi[i].mat) bo(p, i);
   canBo(p);
@@ -260,11 +271,8 @@ export function nhan(p, i, m, now, rng) {
   switch (m.t) {
     case 'xa': if (!cho) return null; x.xa = !!m.xa; return 'all';
     case 'roi': if (!cho) return null; bo(p, i); return 'all';
-    case 'may': {
-      if (!chu || !cho || p.nguoi.length >= TOI_DA[p.mode]) return null;
-      const t = TEN_MAY.find(t => !p.nguoi.some(y => y.ten === t)); if (!t) return null;
-      p.nguoi.push({ id: 'p' + ++p.so, tk: null, ten: t, xa: true, may: true, mat: null, vang: false, diem: 0 }); canBo(p); return 'all';
-    }
+    case 'may': return chu && cho && themMay(p) ? 'all' : null;
+    case 'tap': return chu && vaoTap(p, i, now, rng) ? 'all' : null;
     case 'moi': { const j = p.nguoi.findIndex(y => y.id === m.id); if (!chu || !cho || j < 0 || j === i) return null; bo(p, j); return 'all'; }
     case 'mode': if (!chu || !cho || !Object.hasOwn(TOI_DA, m.mode)) return null; p.mode = m.mode; return 'all';
     case 'nd': if (!chu || !cho) return null; ND.dat(p, m); return 'all';
@@ -300,7 +308,7 @@ export function nhan(p, i, m, now, rng) {
       if (p.pha !== 'phieu' || !cd(m.j) || m.j < 0 || m.j >= p.nguoi.length || m.j === i) return null;
       p.phieu[i] = m.j; if (now >= p.tu + GIO.dem321 && p.nguoi.every((y, k) => p.phieu[k] !== null || y.mat)) vaoKet(p, now);
       return 'all';
-    case 'vanmoi': if (!chu || p.pha !== 'ket') return null; vanMoi(p); return 'all';
+    case 'vanmoi': if (!chu || p.pha !== 'ket' && !p.tap) return null; vanMoi(p); return 'all';
     case 'chat': {
       const t = typeof m.chu === 'string' ? m.chu.replace(/\s+/g, ' ').trim().slice(0, 160) : '';
       if (!t || !moChat(p, i)) return null;
@@ -312,7 +320,7 @@ export function nhan(p, i, m, now, rng) {
 // Chat chỉ có khi trong phòng có người ở xa (hoặc người máy), và khóa vào ban đêm, lúc bỏ phiếu.
 // Mode khác tự quyết ai được nói lúc nào; người bị cấm vẫn thấy khung chat.
 const coXa = p => p.nguoi.some(x => x.xa && !x.may);
-const moChat = (p, i) => coXa(p) && (kia(p) && p.g ? !!kia(p).kenh(p, i) : ['cho', 'ban', 'ket'].includes(p.pha));
+const moChat = (p, i) => !p.tap && coXa(p) && (kia(p) && p.g ? !!kia(p).kenh(p, i) : ['cho', 'ban', 'ket'].includes(p.pha));
 
 // ---------- Những gì một người được thấy ----------
 export function xem(p, i, now) {
@@ -322,7 +330,7 @@ export function xem(p, i, now) {
     nguoi: p.nguoi.map((x, j) => ({ id: x.id, ten: x.ten, xa: x.xa, may: x.may, mat: !!x.mat, diem: x.diem, san: !!p.san?.[j], the: p.the?.[j] ?? null, daBo: p.pha === 'phieu' && p.phieu[j] !== null })),
     cau: { ...p.cau, phutThat: phut(p) }, mode: p.mode, loi: p.pha === 'cho' ? (kia(p) ? kia(p).loi(p) : loiBo(p)) : null,
     // Người chết nói chuyện ở kênh riêng, hết ván mới lộ ra.
-    chat: p.g && kia(p) ? p.chat.filter(x => kia(p).doc(p, i, x)) : p.chat, moChat: moChat(p, i) || (['ngay', 'nban', 'nbien'].includes(p.pha) && coXa(p)), toiDa: TOI_DA[p.mode], ...(p.pha === 'cho' && p.mode === 'nd' ? { can: ND.canCan(p) } : {})
+    chat: p.g && kia(p) ? p.chat.filter(x => kia(p).doc(p, i, x)) : p.chat, moChat: moChat(p, i) || (['ngay', 'nban', 'nbien'].includes(p.pha) && coXa(p) && !p.tap), tap: !!p.tap, toiDa: TOI_DA[p.mode], ...(p.pha === 'cho' && p.mode === 'nd' ? { can: ND.canCan(p) } : {})
   };
   if (p.g && kia(p)) { r[p.mode] = kia(p).xem(p, i); r.lucDau = r[p.mode].vai; r.tieng = p.tieng; if (r.hq?.cam || (r.nd && ['nban', 'nbien'].includes(p.pha) && r.nd.cam === i && r.nd.song[i])) r.biCam = true; if (p.pha.startsWith('n') && p.pha !== 'ngay') Object.assign(r, { d321: ND.dem321(p), tre321: ND.tre321(p) }); }
   if (p.ban) r.lucDau = p.ban.goc[i];

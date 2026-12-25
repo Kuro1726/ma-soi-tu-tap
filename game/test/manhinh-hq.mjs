@@ -51,7 +51,7 @@ try {
   await W(900); if (await a.co('.labay')) throw new Error('lá bay che màn kết quả'); await a.js('scrollTo(0,0)'); await a.chup('10-ket'); const chu = await a.chu(); if (/undefined|null|NaN/.test(chu)) throw new Error('chữ hỏng ở kết quả: ' + chu.match(/.{30}(undefined|null|NaN).{20}/s)?.[0]);
   for (const c of ds) if (await c.rong() > RONG) throw new Error('tràn ngang máy ' + c.k);
   const t = await a.js('__t'), t2 = await ds[1].js('__t'); if (t2.length) throw new Error('máy không làm loa mà phát tiếng: ' + t2); const l = t.filter(x => x.startsWith('LỖI')); if (l.length) throw new Error('tiếng hỏng: ' + l); if (!t.includes(process.env.NC ? 'hq-bd2.mp3' : 'hq-bd.mp3') || !t.includes('nen-ngay.mp3')) throw new Error('thiếu tiếng: ' + t);
-  await a.bam('[data-l=vanmoi]'); await doi(() => ds[1].co('.luoihq'), 'ván mới', 6000);
+  await a.anhKet(); await a.bam('[data-l=vanmoi]'); await doi(() => ds[1].co('.luoihq'), 'ván mới', 6000);
   console.log(`Đạt: Hành Quyết ${3 + soMay} người, ${CAO}px, ${danh} lần đánh, ${chon} lần chọn, ${toi} lần xem lá đêm, khung chat thấp nhất ${chatThap === 1e9 ? 'không có' : chatThap + 'px'}, ${Math.round((Date.now() - t0) / 1000)} giây\n  Nút đã bấm: ${Object.keys(laDung).join(', ')}\n  Tiếng: ${[...new Set(t)].join(' ')}`);
 } catch (e) { hong = e; console.log('HỎNG:', e.message); }
 if (loi.length) { console.log('Lỗi trang:', [...new Set(loi)].slice(0, 4).join('\n')); hong ||= 1; }

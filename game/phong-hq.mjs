@@ -4,6 +4,7 @@ import * as H from './hanhquyet.mjs';
 import * as May from './nguoimay.mjs';
 import { GIO } from './gio.mjs';
 const { LA } = H;
+export const TAP = 5; // số người của ván tập
 export const LUOT = [10, 15, 20, 30, 60]; // giây cho một lượt
 
 // Vai nâng cao và cách tính thắng, chủ phòng bật tắt.
@@ -12,10 +13,12 @@ export const dat = (p, k) => { const c = p.cau.hq ||= caiDat(); if (!Object.hasO
 export const loi = p => p.nguoi.length < H.IT ? `Hành Quyết cần ít nhất ${H.IT} người` : p.nguoi.length > H.NHIEU ? `Hành Quyết tối đa ${H.NHIEU} người` : null;
 export function batDau(p, now, rng) {
   if (loi(p)) return false; const n = p.nguoi.length, c = { ...caiDat(), ...p.cau.hq }, { thiensu, phanboi, ...luat } = c, vai = H.boVai(n, c); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [vai[i], vai[j]] = [vai[j], vai[i]]; }
+  const hoc = p.tap ? p.nguoi.findIndex(x => !x.may) : -1; if (hoc >= 0) { const k = vai.indexOf('dan'); [vai[k], vai[hoc]] = [vai[hoc], vai[k]]; } // người học luôn là Dân
   Object.assign(p, { g: H.taoVan(n, rng, vai, luat), nghi: May.taoNghi(n, rng, H.soSoi(n, c)), buoc: null, doc: 0, mayLuc: null, tieng: null, pha: 'xem', tu: now, han: now + GIO.xem, san: p.nguoi.map(x => x.may), the: p.nguoi.map(() => null), chat: [], lich: [], kq: null, ban: null, dem: null, phieu: null, dung: false });
+  if (hoc >= 0) { const g = p.g, k = g.bai.findIndex(l => LA[l] === 'vote'); g.luot = hoc; if (k >= 0 && !g.tay[hoc].some(l => LA[l] === 'vote')) [g.bai[k], g.tay[hoc][0]] = [g.tay[hoc][0], g.bai[k]]; } // đi trước và có sẵn một lá Vote
   return true;
 }
-const luot = p => (p.cau.luot || 20) * 1000;
+const luot = p => p.tap && dangLam(p) !== null && !p.nguoi[dangLam(p)].may ? GIO.tapLuot : (p.cau.luot || 20) * 1000;
 export const dangLam = p => p.g?.cho ? p.g.cho.ai : p.pha === 'ngay' ? p.g.luot : null;
 const duSan = p => p.nguoi.every((x, i) => p.san[i] || !p.g.song[i] || x.may || x.mat);
 
@@ -30,13 +33,13 @@ function dongBo(p, now, rng) {
     Object.assign(p, { pha: 'ket', han: null, mayLuc: null }); return;
   }
   p.pha = g.pha === 'dem' ? 'toi' : 'ngay'; const doi = cu !== p.pha || co('ngay');
-  if (p.pha === 'toi' && !g.cho) { p.san = p.nguoi.map((x, i) => x.may || !g.song[i]); p.han = now + GIO.toi; f = `hq-${co('hu') ? 'hu' : 'toi'}-${co('chet') ? 'chet' : 'khong'}`; }
+  if (p.pha === 'toi' && !g.cho) { p.san = p.nguoi.map((x, i) => x.may || !g.song[i]); p.han = now + (p.tap ? GIO.tapToi : GIO.toi); f = `hq-${co('hu') ? 'hu' : 'toi'}-${co('chet') ? 'chet' : 'khong'}`; }
   else p.han = now + luot(p) + (doi ? cu === 'hnhan' ? GIO.hqDau : GIO.sang : 0);
   if (g.cho?.loai === 'quantoa') f = 'hq-quantoa'; if (g.cho?.loai === 'cobe') f = 'hq-cobe';
   const them = g.them && co('cuoptrang') ? GIO.hqThem : 0; if (them) { f = 'hq-cuoptrang'; p.han += them; } // chờ lời dẫn đọc xong
   if (p.pha === 'ngay' && doi) f = g.ngay === 1 ? p.buoc && p.buoc !== 'soi' ? 'hq-bd2' : 'hq-bd' : co('chet') ? 'hq-sang-chet' : 'hq-sang-yen';
   if (f) p.tieng = { k: (p.tieng?.k || 0) + 1, f, luc: now };
-  const a = dangLam(p); p.mayLuc = a !== null && p.nguoi[a].may ? now + GIO.may * (.8 + rng() * .7) + (doi ? cu === 'hnhan' ? GIO.hqDau : GIO.sang : them) : null;
+  const a = dangLam(p); p.mayLuc = a !== null && p.nguoi[a].may ? now + (p.tap && g.song[p.nguoi.findIndex(x => !x.may)] ? GIO.tapMay : GIO.may) * (.8 + rng() * .7) + (doi ? cu === 'hnhan' ? GIO.hqDau : GIO.sang : them) : null;
 }
 // Cả bàn nhắm mắt, Sói nhìn nhau. Giờ cố định, nên không ai đoán được gì từ độ dài.
 // Có vai nâng cao thì gọi tiếp Kẻ Phản Bội rồi Thiên Sứ.

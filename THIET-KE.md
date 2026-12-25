@@ -261,6 +261,13 @@ Số này để chỉnh người máy, chưa phải cân bằng khi toàn ngư�
 - Hành Quyết: lá trên tay có tranh; mỗi ghế ghi số vote (đếm tới 7) và số lá; giữa bàn là bộ bài và chồng bỏ.
 - Đã thử bằng Chrome ở 360x640, 390x700, 1280x560, 1366x700. Chưa thử trên điện thoại thật.
 
+## Ván tập, ảnh tổng kết, báo lỗi (bản 11, 25/12/2026)
+
+- **Ván tập** (nút "Tập một mình với máy" ở màn đầu): Hành Quyết 5 người, một người học và bốn máy. Người học luôn là Dân, đi trước, có sẵn một lá Vote. Mỗi lượt có 3 phút, máy đánh chậm (khoảng 4,5 giây). Ô chỉ dẫn nằm đúng chỗ khung chat, mỗi lúc một câu: lá vừa chọn hoặc lá máy vừa đánh làm gì (`bai()` trong `hq.js`). Không tính điểm, thoát thì người máy ra khỏi phòng. Máy chủ: tin `tap`, cờ `p.tap`.
+- **Ảnh tổng kết** (màn kết quả, cả ba chế độ): vẽ 1080x1350 ngay trên máy người bấm (`anhKet` trong `game.js`), viền vàng là người thắng, người chết màu xám.
+- **Báo lỗi** (phòng chờ và màn kết quả): chép bản, chế độ, pha, loại máy và 25 sự kiện kỹ thuật gần nhất. Không có tên, vai, lá bài. Người bấm tự gửi, máy chủ không giữ.
+- Thử: `node test/manhinh-tap.mjs <thư mục ảnh> 0 [cao]`.
+
 ## Luật Nhiều Đêm đối chiếu luật gốc (user chốt 25/12/2026: theo luật gốc, luật gốc không có thì cho chọn)
 
 Nguồn đọc được: [Ultra Board Games](https://ultraboardgames.com/the-werewolves-of-millers-hollow/game-rules.php), không phải trang của nhà xuất bản (PDF của Asmodee quá nặng, không mở được).

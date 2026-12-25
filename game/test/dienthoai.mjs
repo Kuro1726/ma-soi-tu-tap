@@ -31,6 +31,8 @@ async function trang(k, hash = '') {
       for (let i = 0; i < 80; i++) { await W(100); try { r = await js('window.__cu?null:document.body.dataset.pha||null'); if (r && r !== 'vao') break; } catch {} }
       if (!cho.includes(r)) throw new Error('tải lại trang giữa ván thì về màn: ' + r); await W(200); if (await c.co('#tenToi')) throw new Error('tải lại trang giữa ván bị hỏi tên lại'); },
     async chup(n) { fs.writeFileSync(path.join(ra, `${LECH}-${n.replace(/[<>:"/\\|?*]/g, '')}.png`), Buffer.from((await g('Page.captureScreenshot', { captureBeyondViewport: false })).data, 'base64')); },
+    // Màn kết quả: mở ảnh tổng kết, lưu lại để xem, rồi đóng.
+    async anhKet() { await c.bam('[data-l=anhket]'); await doi(() => c.co('.anhket'), 'ảnh tổng kết', 9000); const b = await js("fetch(document.querySelector('.anhket').src).then(r=>r.blob()).then(b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)}))"); if (b.length < 1e5) throw new Error('ảnh tổng kết trống'); fs.writeFileSync(path.join(ra, 'tong-ket.png'), Buffer.from(b, 'base64')); await c.bam('#xemla>button:last-child'); },
     canh: () => js(`document.getElementById('canh').dataset.canh`), co: s => js(`!!document.querySelector(${JSON.stringify(s)})`), chu: () => js(`document.getElementById('man').innerText`), rong: () => js('document.documentElement.scrollWidth') };
   return c;
 }
