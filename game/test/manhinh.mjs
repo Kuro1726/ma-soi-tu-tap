@@ -43,7 +43,7 @@ try {
       const duoi = await c.js(`document.querySelector('[data-l=lam]').getBoundingClientRect().bottom`); if (duoi > CAO) throw new Error('nút xác nhận nằm ngoài màn hình');
       if (!daChup.has(hoi)) { daChup.add(hoi); await c.chup('07-viec-' + daChup.size); }
       await c.bam(/hai lá giữa/.test(hoi) ? '.ghe.duoc[data-x^=n]' : '.ghe.duoc'); if (hai) await c.bam('.ghe.duoc:not(.dachon)');
-      await W(60); if (!(await c.bam('[data-l=lam]')) && await c.co('[data-l=lam]')) throw new Error('chọn rồi mà không xác nhận được: ' + hoi); { viec++; await W(150); if (await c.co('[data-l=lam]:not(:disabled)')) throw new Error('làm xong mà lá cũ vẫn đang chọn: ' + hoi); if (daChup.size < 4 || process.env.DB) await c.chup('08-xong-' + viec); }
+      await W(60); if (!(await c.bam('[data-l=lam]')) && await c.co('[data-l=lam]')) throw new Error('chọn rồi mà không xác nhận được: ' + hoi); { viec++; await W(150); await doi(async () => !(await c.co('[data-l=lam]:not(:disabled)')), 'làm xong mà lá cũ vẫn đang chọn: ' + hoi, 6000); if (daChup.size < 4 || process.env.DB) await c.chup('08-xong-' + viec); }
     }
     bang.add(await a.canh()); return ds[2].co('#gio');
   }, 'hết đêm', sv ? 90000 : 300000);
@@ -58,7 +58,7 @@ try {
   { const r = await ds[2].js(`[document.getElementById('chu').getBoundingClientRect().bottom<=innerHeight,document.getElementById('tin').clientHeight,document.body.classList.contains('dango')]`); if (!r[0] || r[1] < 90 || !r[2]) throw new Error('bàn phím che chat: ' + r); }
   await ds[2].g('Emulation.setDeviceMetricsOverride', { width: RONG, height: CAO, deviceScaleFactor: 1, mobile: true });
   if (!(await a.js(`document.getElementById('tin').innerText`)).includes('Tôi <i>không</i> phải Sói')) throw new Error('chat không tới');
-    await a.go('#chu', 'Tôi nhận là Sói đấy'); await a.bam('#gui button'); await W(300); if (!(await ds[2].co('#tin p:last-child .nhanla'))) throw new Error('chat thiếu thẻ nhận vai');
+    await a.go('#chu', 'Tôi nhận là Sói đấy'); await a.bam('#gui button'); try { await doi(() => ds[2].co('#tin p:last-child .nhanla'), 'thẻ nhận vai trong chat', 5000); } catch (e) { await ds[2].chup('loi-chat'); console.log('chat máy 3:', (await ds[2].js("[...document.querySelectorAll('#tin p')].slice(-3).map(p=>p.innerText).join(' | ')")), '· máy 1:', await a.js("[...document.querySelectorAll('#tin p')].slice(-2).map(p=>p.innerText).join(' | ')+' · ô chữ: '+document.getElementById('chu').value")); throw e; }
     for (const c of ds) if (await c.js(`(()=>{const t=document.getElementById('tin');return t.scrollHeight-t.scrollTop-t.clientHeight})()`) > 3) throw new Error('chat không đứng ở tin cuối, máy ' + c.k);
     await ds[2].js(`document.getElementById('tin').scrollTop=0`); await W(150); await a.go('#chu', 'Tin mới'); await a.bam('#gui button'); await W(300); await ds[2].chup('09d-tinmoi'); if (!(await ds[2].js(`!document.getElementById('tinmoi').hidden&&document.getElementById('tin').scrollTop<30`))) throw new Error('đang đọc tin cũ bị giật xuống');
   }

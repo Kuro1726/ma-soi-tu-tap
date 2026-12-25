@@ -2,3 +2,6 @@ node_modules/
 .wrangler/
 *.log
 landing/trailer.mp4
+game/public/gioi-thieu.html
+game/public/anh/
+game/public/trailer.mp4

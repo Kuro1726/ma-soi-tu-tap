@@ -11,19 +11,21 @@ import { GIO } from './phong.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 const PORT = Number(process.env.PORT || 8095);
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.webmanifest': 'application/manifest+json' };
 // Chỉ dùng khi kiểm tra: NHANH=4 cho đêm chạy nhanh gấp bốn.
 if (Number(process.env.NHANH) > 1) for (const k of Object.keys(GIO)) if (!['matMang', 'doiChu', 'roiPhong', 'xoa', 'xem', 'hqRot', 'toi'].includes(k)) GIO[k] /= Number(process.env.NHANH);
 const MAX = 4096, phong = new Map(); // mã phòng -> { chay, kn: Set, giờ }
 
 const server = http.createServer((req, res) => {
   let p; try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
-  if (p.endsWith('/')) p += 'index.html';
+  if (p.endsWith('/')) p += 'index.html'; else if (p === '/gioi-thieu') p += '.html';
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
   fs.readFile(file, (e, d) => {
     if (e) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Không tìm thấy'); return; }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }).end(d);
+    const k = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || ''), tu = k && +k[1], den = k && Math.min(k[2] ? +k[2] : Infinity, d.length - 1); // video: trả từng đoạn để tua được
+    if (k && tu <= den) { res.writeHead(206, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Content-Range': `bytes ${tu}-${den}/${d.length}`, 'Cache-Control': 'no-cache' }).end(d.subarray(tu, den + 1)); return; }
+    res.writeHead(200, { 'Accept-Ranges': 'bytes', 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }).end(d);
   });
 });
 function moPhong(ma) {

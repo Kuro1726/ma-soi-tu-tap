@@ -14,7 +14,7 @@ const cr = spawn(exe, ['--headless=new', '--mute-audio', '--remote-debugging-por
 const loi = [], t0 = Date.now();
 async function trang(k, hash = '') {
   const t = await (await fetch(`http://127.0.0.1:${CDP}/json/new?about:blank`, { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-  let id = 0; const cho = {}; ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) cho[d.id](d.result || d); else if (d.method === 'Runtime.exceptionThrown') loi.push(`máy ${k}: ` + (d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text)); };
+  let id = 0, lopMoi = []; const cho = {}; ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) cho[d.id](d.result || d); else if (d.method === 'LayerTree.layerTreeDidChange') { if (d.params.layers?.length) lopMoi = d.params.layers; } else if (d.method === 'Runtime.exceptionThrown') loi.push(`máy ${k}: ` + (d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text)); };
   const g = (method, params = {}) => new Promise(r => { cho[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
   const js = async e => { const r = await g('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(e + ': ' + r.exceptionDetails.exception?.description); return r.result?.value; };
   await g('Runtime.enable'); await g('Page.enable'); await g('Emulation.setFocusEmulationEnabled', { enabled: true });
@@ -23,7 +23,9 @@ async function trang(k, hash = '') {
   await g('Page.navigate', { url: `${GOC}/?may=${k}${hash}` }); for (let i = 0; i < 80 && !(await js(`document.readyState==="complete"&&!!document.getElementById("tenToi")`)); i++) await W(100);
   const diem = s => js(`(()=>{const e=${s};if(!e||e.disabled)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);
   const chuot = (type, [x, y]) => g('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
-  const c = { k, js, g, async bam(s) { const e = s.startsWith('(') ? s : `document.querySelector(${JSON.stringify(s)})`, p = await diem(e); if (!p) return false; await chuot('mousePressed', p); await chuot('mouseReleased', p); return true; },
+  const c = { k, js, g, // Số lớp trình duyệt phải ghép mỗi khung hình và bộ nhớ hình ước chừng
+    async lop() { await g('DOM.enable'); await g('LayerTree.enable'); await js("scrollBy(0,1)"); for (let i = 0; i < 20 && !lopMoi.length; i++) await W(150); const v = lopMoi.filter(l => l.drawsContent), mb = v.reduce((s, l) => s + l.width * l.height, 0) * (await js('devicePixelRatio')) ** 2 * 4 / 1048576; await g('LayerTree.disable'); const to = v.map(l => `${Math.round(l.width)}x${Math.round(l.height)}`).join(' '); return `${v.length} lớp, khoảng ${mb.toFixed(0)} MB hình (${to})`; },
+    async bam(s) { const e = s.startsWith('(') ? s : `document.querySelector(${JSON.stringify(s)})`, p = await diem(e); if (!p) return false; await chuot('mousePressed', p); await chuot('mouseReleased', p); return true; },
     async giu(s, lam) {
       const p = await diem(`document.querySelector(${JSON.stringify(s)})`); if (!p) return;
       const mat = async (can, luc) => { if (s !== '.la') return; let m; for (let i = 0; i < 40 && m !== can; i++) { if (i) await W(100); m = await js(`document.elementFromPoint(${p[0]},${p[1]})?.closest('.mat1,.mat2')?.className`); } /* thẻ nền lật chậm nên chờ */ if (m !== can) throw new Error(`lá vai ${luc} hiện ${m === 'mat1' ? 'mặt trước, lộ vai' : m === 'mat2' ? 'lưng bài' : m}`); };

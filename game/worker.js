@@ -1,11 +1,12 @@
 // Bản chạy trên Cloudflare: Worker phục vụ file tĩnh, mỗi phòng là một Durable Object giữ toàn bộ bí mật.
 import { DurableObject } from 'cloudflare:workers';
 import { Chay, MA } from './chay.mjs';
+import { traDoan } from './doan.mjs';
 
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname !== '/ws') return env.ASSETS.fetch(req);
+    if (url.pathname !== '/ws') return traDoan(req, r => env.ASSETS.fetch(r));
     const ma = (url.searchParams.get('p') || '').toUpperCase();
     if (req.headers.get('Upgrade') !== 'websocket' || req.headers.get('Origin') !== url.origin || !MA.test(ma)) return new Response('Bad request', { status: 400 });
     return env.ROOM.get(env.ROOM.idFromName(ma)).fetch(req);
