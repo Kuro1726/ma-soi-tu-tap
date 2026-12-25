@@ -8,7 +8,7 @@ import * as May from './nguoimay-on.mjs';
 const { VAI, ten, boVai, chia, vaiLa, xetThang } = ON;
 
 // Số bản. Máy đang mở bản khác số này sẽ tự tải lại ở phòng chờ. Phải giống BAN trong public/game.js.
-export const BAN = '9';
+export const BAN = '10';
 export const IT = 3, NHIEU = 10;
 // Số lá mỗi vai có trong bộ gốc.
 export const CO = { soi: 2, theosoi: 1, hoikin: 2, tientri: 1, trom: 1, gayroi: 1, say: 1, matngu: 1, dan: 3, thosan: 1, chandoi: 1, nhanban: 1 };
@@ -316,7 +316,7 @@ export function xem(p, i, now) {
     nguoi: p.nguoi.map((x, j) => ({ id: x.id, ten: x.ten, xa: x.xa, may: x.may, mat: !!x.mat, diem: x.diem, san: !!p.san?.[j], the: p.the?.[j] ?? null, daBo: p.pha === 'phieu' && p.phieu[j] !== null })),
     cau: { ...p.cau, phutThat: phut(p) }, mode: p.mode, loi: p.pha === 'cho' ? (kia(p) ? kia(p).loi(p) : loiBo(p)) : null,
     // Người chết nói chuyện ở kênh riêng, hết ván mới lộ ra.
-    chat: p.g && kia(p) ? p.chat.filter(x => kia(p).doc(p, i, x)) : p.chat, moChat: moChat(p, i) || (p.pha === 'ngay' && coXa(p)), toiDa: TOI_DA[p.mode]
+    chat: p.g && kia(p) ? p.chat.filter(x => kia(p).doc(p, i, x)) : p.chat, moChat: moChat(p, i) || (p.pha === 'ngay' && coXa(p)), toiDa: TOI_DA[p.mode], ...(p.pha === 'cho' && p.mode === 'nd' ? { can: ND.canCan(p) } : {})
   };
   if (p.g && kia(p)) { r[p.mode] = kia(p).xem(p, i); r.lucDau = r[p.mode].vai; r.tieng = p.tieng; if (r.hq?.cam) r.biCam = true; if (p.pha.startsWith('n') && p.pha !== 'ngay') r.d321 = GIO.nd321; }
   if (p.ban) r.lucDau = p.ban.goc[i];

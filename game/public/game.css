@@ -377,7 +377,7 @@ button.cuu{background:linear-gradient(180deg,#37916b,#24664a);border-color:#7ce0
 #tin .bay b{color:var(--soi)}
 
 .demsoi{display:grid;grid-template-columns:auto 1fr 48px 36px 48px;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:#07141388;border:1px solid #e6efd618}.demsoi img{height:48px;border-radius:6px}.demsoi b{font-size:18px}.demsoi .so{font:700 30px/1 "Grenze Gotisch",Georgia,serif;text-align:center;color:var(--soi)}.demsoi button{padding:0;font-size:24px}
-.luoi.nd{grid-template-columns:repeat(3,minmax(0,1fr))}.luoi.nd .o{aspect-ratio:1/1.05}.luoi.nd span{font-size:15px}.luoi .soluong::after,.luoi .soluong::before{display:none}
+.luoi.nd .o{aspect-ratio:1/1.18}.luoi.nd span{font-size:14px}.luoi .soluong::after,.luoi .soluong::before{display:none}
 .congtac{display:grid}.congtac button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border:0;border-radius:0;border-top:1px solid #ffffff16;background:none;box-shadow:none;text-align:left;font-weight:500}.congtac button:first-child{border:0}.congtac button:disabled{opacity:1}
 .congtac i{position:relative;flex:none;width:48px;height:28px;border-radius:14px;background:#ffffff24;transition:background .15s}.congtac i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--chu);transition:translate .15s}.congtac [aria-checked=true] i{background:#2f7d5c}.congtac [aria-checked=true] i::after{translate:20px 0}
 .dango .ng img,.dango .ng i,.dango [data-k=ndso],.dango [data-k=ndnut]{display:none!important}

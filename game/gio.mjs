@@ -5,5 +5,5 @@ export const GIO = {
   // Hành Quyết. may: người máy nghĩ; toi: hạn xem lá Night; toiIt: đêm ngắn nhất, đủ để đọc hết lời dẫn; sang: thêm cho lượt đầu ngày; hqNhan: Sói nhận mặt nhau; hqDau: thêm cho lượt đầu ván, đủ đọc hết câu dẫn; hqRot: chờ người rớt mạng tới lượt.
   may: 1800, toi: 25000, toiIt: 9000, sang: 4000, hqNhan: 13000, hqDau: 9000, hqRot: 10000,
   // Nhiều Đêm. nd_*: hạn của từng lượt gọi; ndIt: lượt ngắn nhất, đủ đọc hết câu gọi.
-  nd_mo: 9000, nd_cupid: 32000, nd_capdoi: 11000, nd_baove: 24000, nd_soi: 45000, nd_tientri: 26000, nd_phuthuy: 34000, ndIt: 8000, nd321: 7000, ndPhieu: 18000, ndBien: 45000, ndXu: 20000, ndBan: 30000, ndXuIt: 5000, ndMay: 20000
+  nd_mo: 9000, nd_cupid: 32000, nd_capdoi: 11000, nd_hoikin: 12000, nd_theosoi: 12000, nd_baove: 24000, nd_soi: 45000, nd_tientri: 26000, nd_phuthuy: 34000, ndIt: 8000, nd321: 7000, ndPhieu: 18000, ndBien: 45000, ndXu: 20000, ndBan: 30000, ndXuIt: 5000, ndMay: 20000
 };

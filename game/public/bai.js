@@ -14,6 +14,14 @@ const VAI = {
   baove: { ten: 'Bảo Vệ', anh: 'Bodyguard', phe: 'dan', viec: 'Mỗi đêm che chở một người khỏi Sói.' },
   phuthuy: { ten: 'Phù Thủy', anh: 'Witch', phe: 'dan', viec: 'Có một bình cứu và một bình độc.' },
   cupid: { ten: 'Cupid', anh: 'Cupid', phe: 'dan', viec: 'Đêm đầu ghép hai người thành cặp đôi.' },
+  tapsu: { ten: 'Tiên Tri Tập Sự', anh: 'Apprentice Seer', phe: 'dan', viec: 'Tiên Tri chết thì bạn thay.' },
+  truonglang: { ten: 'Trưởng Làng', anh: 'Mayor', phe: 'dan', viec: 'Phiếu của bạn tính hai.' },
+  hoangtu: { ten: 'Hoàng Tử', anh: 'Prince', phe: 'dan', viec: 'Bị treo cổ thì lộ mặt và sống.' },
+  gali: { ten: 'Gã Lì', anh: 'Tough Guy', phe: 'dan', viec: 'Bị cắn thì sống thêm một ngày.' },
+  kebenh: { ten: 'Kẻ Bệnh', anh: 'Diseased', phe: 'dan', viec: 'Sói ăn bạn thì đêm sau phải nhịn.' },
+  lycan: { ten: 'Người Máu Sói', anh: 'Lycan', phe: 'dan', viec: 'Bị soi ra Sói dù là Dân.' },
+  bansoi: { ten: 'Bán Sói', anh: 'Cursed', phe: 'dan', viec: 'Bị Sói cắn thì thành Sói.' },
+  soicon: { ten: 'Sói Con', anh: 'Wolf Cub', phe: 'soi', viec: 'Chết thì đêm sau bầy Sói cắn hai người.' },
   nhanban: { ten: 'Kẻ Nhân Bản', anh: 'Doppelganger', phe: 'dan', viec: 'Xem lá một người và trở thành vai đó.' }
 };
 const PHE = { soi: ['Phe Sói', '#ff7a62'], dan: ['Phe Dân', '#9fe0bd'], rieng: ['Phe riêng', '#efc56a'] };

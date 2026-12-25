@@ -1,7 +1,7 @@
 {
 const CACHCHOI = {
   on: ['One Night', ['Giữ tay lên lá để xem vai. Ba lá thừa úp giữa bàn.', 'Đêm xuống, cả làng nhắm mắt. Nghe gọi vai nào thì vai đó mở mắt làm việc trên máy.', 'Có vai đổi lá người khác, nên sáng ra vai của bạn có thể đã khác.', 'Cả bàn tranh luận tìm Sói, được nói dối.', 'Hết giờ, mọi người cùng chỉ 1 người. Ai nhiều phiếu nhất thì chết, bằng phiếu thì cùng chết.'], '<b>Dân thắng</b> khi ít nhất 1 Sói chết. <b>Sói thắng</b> khi không Sói nào chết. Phe tính theo lá cuối cùng.'],
-  nd: ['Nhiều Đêm', ['Giữ tay lên lá để xem vai. Sói biết mặt nhau.', 'Đêm xuống, Sói chọn cắn 1 người, các vai khác dùng năng lực.', 'Sáng ra app báo ai chết. Người chết không lộ vai và không nói.', 'Cả làng tranh luận rồi chỉ 1 người. Người bị chỉ nhiều nhất biện hộ, sau đó cả làng chọn treo hay tha.', 'Hết ngày lại sang đêm tới khi một phe thắng.'], '<b>Dân thắng</b> khi hết Sói. <b>Sói thắng</b> khi số Sói bằng số người còn lại.'],
+  nd: ['Nhiều Đêm', ['Giữ tay lên lá để xem vai. Sói biết mặt nhau.', 'Đêm xuống, Sói chọn cắn 1 người, các vai khác dùng năng lực.', 'Sáng ra app báo ai chết. Người chết không nói nữa.', 'Cả làng tranh luận rồi chỉ 1 người. Người bị chỉ nhiều nhất biện hộ, sau đó cả làng chọn treo hay tha.', 'Hết ngày lại sang đêm tới khi một phe thắng.'], '<b>Dân thắng</b> khi hết Sói. <b>Sói thắng</b> khi số Sói bằng số người còn lại.'],
   hq: ['Hành Quyết', ['Mỗi người giữ 1 vai kín và 2 lá trên tay.', 'Tới lượt thì đánh 1 lá rồi rút 1 lá. Phần lớn lá đánh lên người chơi, nhiều nhất là Vote.', 'Đủ 7 vote là chết ngay.', 'Rút trúng Sói Hú thì hết ngày: người nhiều vote nhất chết.', 'Ban đêm mỗi người nhận 1 lá kín, trong đó có 1 lá Vuốt Sói. Dân nhận thì chết, Sói không sao.', 'Sáng ra chia bài mới chơi tiếp.'], '<b>Dân thắng</b> khi hết Sói. <b>Sói thắng</b> khi số Sói bằng số Dân.'],
 };
 const IC = (() => {
@@ -68,7 +68,7 @@ addEventListener('click', () => {
 // Máy làm loa tải sẵn câu dẫn của bộ đang chơi, để wifi chập chờn giữa đêm loa không bị im.
 const CAU = {
   on: 'dung gayroi-dong gayroi hoikin-dong hoikin ket-chandoi ket-dan-chandoi ket-dan ket-khong ket-soi ket-theosoi-chandoi ket-theosoi matngu-dong matngu mo nbmn nhanban-dong nhanban phieu sang say-dong say soi-dong soi theosoi-dong theosoi tientri-dong tientri trom-dong trom',
-  nd: 'nd-baove-dong nd-baove nd-bienho nd-capdoi-dong nd-capdoi nd-cupid-dong nd-cupid nd-dem-khong nd-dem-treo nd-phuthuy-dong nd-phuthuy nd-sang-chet nd-sang-yen nd-soi nd-thosan nd-tientri nd-xu mo soi-dong tientri-dong phieu ket-dan ket-soi ket-doi ket-khong',
+  nd: 'nd-baove-dong nd-baove nd-bienho nd-capdoi-dong nd-capdoi nd-cupid-dong nd-cupid nd-dem-khong nd-dem-treo nd-phuthuy-dong nd-phuthuy nd-sang-chet nd-sang-yen nd-soi nd-thosan nd-tientri nd-xu nd-soi-dau nd-dem-hoangtu hoikin hoikin-dong theosoi theosoi-dong ket-chandoi mo soi-dong tientri-dong phieu ket-dan ket-soi ket-doi ket-khong',
   hq: 'hq-nhan hq-bd hq-cobe hq-hu-chet hq-hu-khong hq-quantoa hq-sang-chet hq-sang-yen hq-toi-chet hq-toi-khong ket-dan ket-soi',
 }, daNap = {}; let dangNap = false;
 async function napTieng() {
@@ -159,7 +159,7 @@ function rot(w) { if (w !== M.ws) return; M.ws = null; w.onclose = null; try { w
 const gui = m => { if (M.ws?.readyState === 1) M.ws.send(JSON.stringify(m)); else bao('Đang nối lại mạng, chờ một chút.'); };
 addEventListener('visibilitychange', () => { chinhNen(); if (document.hidden) return; giuSang(); if (M.ma && M.ws?.readyState !== 1) { M.thu = 0; clearTimeout(M.re); if (M.ws) { M.ws.onclose = null; M.ws.close(); } noiMang(); } });
 // Trang mở từ trước lần cập nhật thì tự tải lại một lần, chỉ ở phòng chờ. Đổi giao diện hay luật thì tăng số này cùng lúc với BAN trong phong.mjs.
-const BAN = '9';
+const BAN = '10';
 function canTaiLai(m) {
   if (!m.soBan || m.soBan === BAN || m.pha !== 'cho') return false;
   try { if (sessionStorage.getItem('ban') === m.soBan) return false; sessionStorage.setItem('ban', m.soBan); } catch { return false; }
@@ -259,7 +259,7 @@ function vCho() {
   return [
     ['ma', `<div class="khungMa"><div class="maNhom"><span class="nhanNho">Mã phòng</span><p class="maLon">${V.ma}</p></div><div class="maNut">${nut('moi', `${IC.moi}<span>Mời</span>`, 'class="nutNho"')}<button class="nutIcon" data-l="qr" aria-label="Hiện mã QR">${IC.qr}</button></div></div>`],
     ['mode', `<div class="khungMode"><div class="dauMuc"><h2>Chế độ</h2><button class="nutHoi" data-l="cachchoi" aria-label="Cách chơi">${IC.hoi}</button></div><div class="chedo">${MODES.map(([k, t, m, a]) => `<button class="theMode" data-l="mode" data-x="${k}" aria-pressed="${V.mode === k}" ${c ? '' : 'disabled'}><img alt="" src="${a}"><span class="tmTen"><b>${t}</b><small>${m}</small></span></button>`).join('')}</div></div>`],
-    ['nguoi', `<div class="tam khungNguoi"><div class="dauMuc"><h2>${n} người${laHQ() && hq.SOI[n] ? ` · ${hq.SOI[n]} Sói` : laND() ? ` · ${V.cau.nd.soi} Sói` : ''}</h2>${V.toiDa ? `<span class="nho">tối đa ${V.toiDa}</span>` : ''}</div><div class="dsGhe">${V.nguoi.map(gheCho).join('')}${c ? `<button class="gheCho themMay" data-l="may" aria-label="Thêm người máy" ${n >= V.toiDa ? 'disabled' : ''}><span class="av">${IC.cong}</span><b>Thêm máy</b></button>` : ''}</div></div>`],
+    ['nguoi', `<div class="tam khungNguoi"><div class="dauMuc"><h2>${n} người${laHQ() && hq.SOI[n] ? ` · ${hq.SOI[n]} Sói` : laND() ? ` · ${V.cau.nd.soi + (V.cau.nd.vai.includes('soicon') ? 1 : 0)} Sói` : ''}</h2>${V.toiDa ? `<span class="nho">tối đa ${V.toiDa}</span>` : ''}</div><div class="dsGhe">${V.nguoi.map(gheCho).join('')}${c ? `<button class="gheCho themMay" data-l="may" aria-label="Thêm người máy" ${n >= V.toiDa ? 'disabled' : ''}><span class="av">${IC.cong}</span><b>Thêm máy</b></button>` : ''}</div></div>`],
     ['bat', `<div class="hang">${c ? nut('batdau', V.loi ? esc(V.loi) : 'Chia bài', `class="chinh" ${V.loi ? 'disabled' : ''}`) : '<p class="cho1">Chờ chủ phòng chia bài</p>'}</div>`],
     laHQ() ? ['bohq', hq.luat()] : laND() ? ['bohq', nd.luat()] : ['bo', luoiBai(c)],
     laND() && ['luot', nd.luatNha()],
