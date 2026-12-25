@@ -206,7 +206,69 @@ const Ve = (() => {
     den: i => svg(CW, CH, `<g fill="${M.den_nha}" filter="url(#nhoe)" opacity=".85">${NHA[i].den}</g><g fill="#ffe2a6">${NHA[i].den}</g>`),
     cau: () => svg(500, 500, `<circle cx="250" cy="250" r="240" fill="url(#a)"/><circle cx="250" cy="250" r="50" fill="url(#b)"/><path d="M214 230Q224 208 246 206" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="translate(250 254)"><path d="M-30 0Q0 -27 30 0Q0 27 -30 0Z" fill="#0d3a31"/><circle r="11" fill="${M.trang}"/><circle r="5" fill="#0d3a31"/></g>`, tron('a', [[0, '#c9ffe2', .7], [.3, '#8ff0c4', .3], [1, '#8ff0c4', 0]]) + tron('b', [[0, '#f2fff6'], [.6, '#a6ecc9'], [1, '#2d8468']], .42, .36)),
     trai: () => svg(CW, CH, `<g filter="url(#bong)"><path d="${cayKho(40, 1480, 1240, 120, -.03, 7, { mep: 330, thua: .85 })}" fill="${M.den}"/><path d="M0 1420Q160 1400 300 1490T560 1600H0Z" fill="${M.den}"/></g>`),
-    phai: () => svg(CW, CH, `<g filter="url(#bong)"><path d="${cayKho(872, 1500, 1120, 104, .03, 29, { huong: -1, mep: -590, thua: .85 })}" fill="${M.den}"/><path d="M900 1430Q740 1410 600 1500T340 1600H900Z" fill="${M.den}"/></g>`)
+    phai: () => svg(CW, CH, `<g filter="url(#bong)"><path d="${cayKho(872, 1500, 1120, 104, .03, 29, { huong: -1, mep: -590, thua: .85 })}" fill="${M.den}"/><path d="M900 1430Q740 1410 600 1500T340 1600H900Z" fill="${M.den}"/></g>`),
+    // Lớp riêng cho từng chế độ: One Night (vòng trăng bạc), Nhiều Đêm (đống lửa giữa làng), Hành Quyết (giá treo cổ pháp trường).
+    cheOn: () => {
+      const saoBac = [[185, 225, 11], [715, 225, 11], [155, 555, 8], [745, 555, 8], [450, 95, 13]].map(([x, y, r]) =>
+        `<path d="M${x} ${y - r}Q${x + r * .22} ${y - r * .22} ${x + r} ${y}Q${x + r * .22} ${y + r * .22} ${x} ${y + r}Q${x - r * .22} ${y + r * .22} ${x - r} ${y}Q${x - r * .22} ${y - r * .22} ${x} ${y - r}Z"/>`
+      ).join('');
+      const luoiLiem = (x, y, r, dir) => `<path d="M${x} ${y - r}A${r} ${r} 0 0 ${dir ? 1 : 0} ${x} ${y + r}A${f1(r * 1.35)} ${f1(r * 1.35)} 0 0 ${dir ? 0 : 1} ${x} ${y - r}Z"/>`;
+      return svg(CW, CH, `
+        <ellipse cx="450" cy="400" rx="460" ry="380" fill="url(#onHao)"/>
+        <g fill="none" stroke="#dedaf7">
+          <circle cx="450" cy="390" r="245" stroke-opacity=".28" stroke-width="2"/>
+          <circle cx="450" cy="390" r="295" stroke-opacity=".34" stroke-width="2" stroke-dasharray="4 14"/>
+          <circle cx="450" cy="390" r="355" stroke-opacity=".18" stroke-width="1.5"/>
+          <path d="M95 390H175M725 390H805" stroke-opacity=".24" stroke-width="1.5"/>
+        </g>
+        <g fill="#e6e2ff" opacity=".62">${saoBac}${luoiLiem(155, 390, 17, 1)}${luoiLiem(745, 390, 17, 0)}</g>
+        <g fill="#e6e2ff" opacity=".55">${sao(900, 740, 48, 73)}</g>`,
+        tron('onHao', [[0, '#b8aee6', .24], [.55, '#59468a', .14], [1, '#59468a', 0]]));
+    },
+    cheNd: () => {
+      const r = ngau(61); let tan = '';
+      for (let i = 0; i < 16; i++) tan += `<circle cx="${f1(382 + r() * 136)}" cy="${f1(1055 + r() * 175)}" r="${f1(1.6 + r() * 3)}" opacity="${f1(.35 + r() * .55)}"/>`;
+      return svg(CW, CH, `
+        <circle cx="450" cy="1315" r="380" fill="url(#ndLua)"/>
+        <ellipse cx="450" cy="1370" rx="96" ry="26" fill="#17110a" stroke="#664b2d" stroke-width="3" stroke-opacity=".6"/>
+        <g filter="url(#bong)">
+          <path d="M372 1366L516 1334L526 1354L380 1384Z" fill="#2c1a0d"/>
+          <path d="M382 1334L528 1366L520 1384L374 1352Z" fill="#3e2613"/>
+          <path d="M402 1358L498 1350L502 1368L404 1376Z" fill="#24150a"/>
+          <path d="M386 1336L522 1366" stroke="#c97d38" stroke-opacity=".55" stroke-width="2.5" fill="none"/>
+        </g>
+        <g filter="url(#bong)">
+          <path d="M396 1356Q386 1312 418 1288Q412 1314 428 1308Q432 1258 454 1232Q474 1264 474 1302Q492 1294 496 1276Q514 1310 502 1356Q450 1374 396 1356Z" fill="url(#ngon1)"/>
+          <path d="M414 1356Q412 1322 434 1306Q438 1280 453 1262Q468 1286 468 1310Q484 1304 486 1356Q450 1368 414 1356Z" fill="url(#ngon2)"/>
+          <path d="M432 1356Q434 1326 452 1302Q468 1324 468 1356Q450 1364 432 1356Z" fill="#ffe49c"/>
+        </g>
+        <g fill="#ffbe5c">${tan}</g>`,
+        tron('ndLua', [[0, '#ffba52', .52], [.34, '#d97224', .24], [.7, '#7d3410', .08], [1, '#7d3410', 0]]) +
+        doc('ngon1', '#e05822', '#9c2c12') + doc('ngon2', '#ffbc47', '#de6a1e'));
+    },
+    cheHq: () => svg(CW, CH, `
+      <rect width="900" height="440" fill="url(#hqTroi)"/>
+      <g filter="url(#bong)">
+        <path d="M74 232H116V1380H74Z" fill="url(#hqGo)"/>
+        <path d="M48 238H348L336 274H48Z" fill="url(#hqGo)"/>
+        <path d="M112 388L218 272H252L112 424Z" fill="#240c0f"/>
+        <path d="M114 238V1370M52 242H344" stroke="#c9804a" stroke-opacity=".38" stroke-width="2.5" fill="none"/>
+        <rect x="252" y="232" width="16" height="48" rx="3" fill="#6b3b24"/>
+        <path d="M260 278V398" stroke="#b88962" stroke-width="6" stroke-linecap="round"/>
+        <path d="M253 398H267M253 406H267M253 414H267" stroke="#8a5d3d" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M260 416C240 418 234 446 244 468C252 484 268 484 276 468C286 446 280 418 260 416Z" fill="none" stroke="#b88962" stroke-width="5.5"/>
+      </g>
+      <circle cx="696" cy="434" r="96" fill="url(#hqDen)"/>
+      <g filter="url(#bong)">
+        <path d="M780 342H814V1380H780Z" fill="url(#hqGo)"/>
+        <path d="M784 366Q736 356 696 382" stroke="#5c2d1f" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M784 366Q736 356 696 382" stroke="#c9804a" stroke-opacity=".42" stroke-width="2" fill="none"/>
+        <path d="M696 382V402M682 406H710L704 456H688Z" fill="#291012" stroke="#c9804a" stroke-width="2.5"/>
+        <path d="M687 412H705L701 449H691Z" fill="url(#hqKinh)"/>
+        <path d="M676 406L696 392L716 406Z" fill="#3a1618" stroke="#c9804a" stroke-opacity=".55" stroke-width="2"/>
+      </g>`,
+      '<linearGradient id="hqTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52101a" stop-opacity=".4"/><stop offset="1" stop-color="#52101a" stop-opacity="0"/></linearGradient>' + doc('hqGo', '#381517', '#160709') +
+      doc('hqKinh', '#f5b878', '#b83224') + tron('hqDen', [[0, '#e8683a', .34], [.55, '#8c221b', .12], [1, '#8c221b', 0]]))
   };
   return { M, NHA, CW, CH, baiSoi, baiTien, lung, canh: canhDem, dung: { khung, doc, tron, guong, defTrang, trang, sao, thong, rungThong, nha, SOI, nuaSoi, dauSoi, matSoi, defSoi } };
 })();

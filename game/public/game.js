@@ -46,7 +46,7 @@ let gioBao; const bao = t => { $('bao').textContent = t; $('bao').classList.add(
 
 // ---------- Cảnh nền ----------
 {
-  const C = Ve.canh, lop = [['chieu', C.chieu()], ['dem', C.dem()], ['sang', C.sang()], ['trang', C.trang()], ['nui', C.nui()], ['s1', C.suong()], ['soi', C.soi()], ['mat', C.mat()], ['rung', C.rung()], ['s2', C.suong()], ['lang', C.lang()], ...[3, 1, 4, 0, 2].map((n, i) => ['d', C.den(n), i]), ['am'], ['cau', C.cau()], ['trai', C.trai()], ['phai', C.phai()]];
+  const C = Ve.canh, lop = [['chieu', C.chieu()], ['dem', C.dem()], ['sang', C.sang()], ['trang', C.trang()], ['nui', C.nui()], ['s1', C.suong()], ['soi', C.soi()], ['mat', C.mat()], ['rung', C.rung()], ['s2', C.suong()], ['lang', C.lang()], ...[3, 1, 4, 0, 2].map((n, i) => ['d', C.den(n), i]), ['am'], ['che cheOn', C.cheOn()], ['che cheNd', C.cheNd()], ['che cheHq', C.cheHq()], ['cau', C.cau()], ['trai', C.trai()], ['phai', C.phai()]];
   $('san').innerHTML = lop.map(([c, s, i]) => s ? `<img class="${c}" alt="" draggable="false" ${i === undefined ? '' : `style="--i:${i}"`} src="${anhSvg(s)}">` : `<div class="${c}"></div>`).join('');
 }
 function datCanh() {

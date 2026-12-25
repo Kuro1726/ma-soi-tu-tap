@@ -23,7 +23,7 @@ export async function dienVien(tam, ra, cong, goc, ten, may = 'dt', ma = '') {
     async bam(s, giu = 70) { const p = await diem(s); if (!p) return false; so.cham.push([Date.now(), Math.round(p[0]), Math.round(p[1]), giu]); await chuot('mousePressed', p); await W(giu); await chuot('mouseReleased', p); return true; },
     async go(s, x, cham = 0) { await js(`document.querySelector('${s}').value=''`); await js(`document.querySelector('${s}').focus()`); if (cham) for (const k of x) { await g('Input.insertText', { text: k }); await W(cham); } else await g('Input.insertText', { text: x }); },
     nguoi: (t, lop = '.ng') => `([...document.querySelectorAll('${lop}.duoc')].find(e=>e.textContent.includes(${JSON.stringify(t)})))`,
-    async noi(x, cham = 0) { await c.go('#chu', x, cham); await c.bam('#gui button'); await js("document.activeElement?.blur()"); },
+    async noi(x, cham = 0) { await c.go('#chu', x, cham); await c.bam('#gui button:not(#mic)'); await js("document.activeElement?.blur()"); },
     async bat() { fs.rmSync(thu, { recursive: true, force: true }); fs.mkdirSync(thu, { recursive: true }); quay = true; await g('Page.startScreencast', { format: 'jpeg', quality: 86, maxWidth: Math.round(w * dpr), maxHeight: Math.round(h * dpr), everyNthFrame: 1 }); },
     async tat() { quay = false; await g('Page.stopScreencast'); fs.writeFileSync(path.join(thu, 'so.json'), JSON.stringify(so)); } };
   return c;
