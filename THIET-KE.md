@@ -299,4 +299,5 @@ Trang bấm chọn: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã ngu�
 Còn chờ:
 
 - Thử trên điện thoại: giao diện, chuông tới lượt, mã QR.
+- Trailer: bản mẫu 41 giây, khổ dọc, `trailer/trailer-mau.mp4` (không đưa vào git), chờ user duyệt. Mốc thời gian ở `trailer/moc.mjs`; hình vẽ bằng `trailer/index.html`; tiếng: `node trailer/tieng.mjs <wav>`; xuất phim: `node trailer/quay.mjs <thư mục tạm> <wav> <mp4>`. Mẫu đã xem: Wolvesville (kể một vụ buộc tội), Cult of the Lamb (cận mắt, cắt theo nhịp, cú chốt sau tên game), Jackbox (cho thấy điện thoại). Nhạc cụ tách ra `game/tools/nhac-cu.mjs`, dùng chung với nhạc game.
 - Landing page: bản mẫu ở `landing/`, chờ user duyệt, chưa đưa lên link chơi. Trang dùng lại `ve.js`, `canh.css`, `bai.js`, `bai-hq.js`, `la/` của `game/public`. Ảnh màn hình chụp bằng `CHE=hq|nd|on node tools/chup-landing.mjs`.
