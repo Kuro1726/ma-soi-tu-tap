@@ -299,5 +299,7 @@ Trang bấm chọn: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã ngu�
 Còn chờ:
 
 - Thử trên điện thoại: giao diện, chuông tới lượt, mã QR.
-- Trailer: bản mẫu 41 giây, khổ dọc, `trailer/trailer-mau.mp4` (không đưa vào git), chờ user duyệt. Mốc thời gian ở `trailer/moc.mjs`; hình vẽ bằng `trailer/index.html`; tiếng: `node trailer/tieng.mjs <wav>`; xuất phim: `node trailer/quay.mjs <thư mục tạm> <wav> <mp4>`. Mẫu đã xem: Wolvesville (kể một vụ buộc tội), Cult of the Lamb (cận mắt, cắt theo nhịp, cú chốt sau tên game), Jackbox (cho thấy điện thoại). Nhạc cụ tách ra `game/tools/nhac-cu.mjs`, dùng chung với nhạc game.
+- Trailer bản 2: 70 giây, khổ dọc, `trailer/trailer-mau-2.mp4` (không đưa vào git), chờ user duyệt. Bản 1 (`trailer-mau.mp4`, 41 giây) bị chê: ít cảnh trong app, đều đều. Bản 2 kể ba ván bằng cảnh quay thật, xoay quanh Linh: One Night nói dối, Nhiều Đêm nói thật mà bị treo, Hành Quyết trả đũa; ba ván dừng trước lúc xử rồi dồn chung một cao trào.
+  - Quay ván thật: `node trailer/quay-on.mjs|quay-nd.mjs|quay-hq.mjs <thư mục tạm> <thư mục cảnh quay>` (`dien.mjs`: diễn viên; `chia-san.mjs`: chia bài định sẵn, chỉ nạp khi quay). Rồi `node trailer/tieng.mjs <wav>` và `CANH=<thư mục cảnh quay> node trailer/quay.mjs <thư mục tạm> <wav> <mp4>`. Mốc ở `trailer/moc.mjs`.
+- Lá vai úp từng hiện luôn mặt trước (lật ngược) ở bản 11, từ lúc đổi giao diện 25/12: `filter` đặt trên `.trong` làm mất 3D. Đã sửa ở máy, mọi bài thử có bấm giữ `.la` giờ tự kiểm tra. Chưa đưa lên mạng.
 - Landing page: bản mẫu ở `landing/`, chờ user duyệt, chưa đưa lên link chơi. Trang dùng lại `ve.js`, `canh.css`, `bai.js`, `bai-hq.js`, `la/` của `game/public`. Ảnh màn hình chụp bằng `CHE=hq|nd|on node tools/chup-landing.mjs`.

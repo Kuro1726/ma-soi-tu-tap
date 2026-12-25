@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { DAI, FPS } from './moc.mjs';
 const [, , tam, tieng, them] = process.argv, GOC = fileURLToPath(new URL('..', import.meta.url)), KH = path.join(tam, 'khung');
 fs.mkdirSync(KH, { recursive: true });
-const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.webp': 'image/webp' };
-const sv = http.createServer((q, r) => { const f = path.join(GOC, path.normalize('/' + decodeURIComponent(q.url.split('?')[0]))); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': KIEU[path.extname(f)] || 'application/octet-stream' }); r.end(d || ''); }); }).listen(0, '127.0.0.1');
+const CANH = process.env.CANH || path.join(tam, '..', 'q'); // thư mục cảnh quay do quay-on, quay-nd, quay-hq làm ra
+const KIEU = { '.jpg': 'image/jpeg', '.json': 'application/json', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.webp': 'image/webp' };
+const sv = http.createServer((q, r) => { const u = path.normalize(decodeURIComponent(q.url.split('?')[0])), f = /^[\\/]canh[\\/]/.test(u) ? path.join(CANH, u.slice(6)) : path.join(GOC, u); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': KIEU[path.extname(f)] || 'application/octet-stream' }); r.end(d || ''); }); }).listen(0, '127.0.0.1');
 await new Promise(r => sv.once('listening', r));
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f)), W = ms => new Promise(r => setTimeout(r, ms));
 const chiAnh = tieng === 'anh', ds = chiAnh ? them.split(',').map(x => Math.round(+x * FPS)) : Array.from({ length: Math.round(DAI * FPS) }, (_, i) => i), SO = Math.min(chiAnh ? 5 : 9, ds.length);
@@ -29,6 +30,6 @@ async function tho(k) {
 }
 try {
   await Promise.all(Array.from({ length: SO }, (_, k) => tho(k))); console.log(`Vẽ xong ${ds.length} khung trong ${((Date.now() - t0) / 1000).toFixed(0)} giây`);
-  if (!chiAnh) { const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', FPS, '-i', path.join(KH, 'k%05d.jpg'), '-i', tieng, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', them]); if (r.status) throw new Error(String(r.stderr)); console.log('Xong', them, (fs.statSync(them).size / 1e6).toFixed(1) + ' MB'); }
+  if (!chiAnh) { const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', FPS, '-i', path.join(KH, 'k%05d.jpg'), '-i', tieng, '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', them]); if (r.status) throw new Error(String(r.stderr)); console.log('Xong', them, (fs.statSync(them).size / 1e6).toFixed(1) + ' MB'); }
 } catch (e) { console.log('HỎNG', e.message); process.exitCode = 1; }
 sv.close(); setTimeout(() => process.exit(), 300);
