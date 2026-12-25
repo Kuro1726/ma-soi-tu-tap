@@ -303,3 +303,11 @@ Còn chờ:
   - Quay ván thật: `node trailer/quay-on.mjs|quay-nd.mjs|quay-hq.mjs <thư mục tạm> <thư mục cảnh quay>` (`dien.mjs`: diễn viên; `chia-san.mjs`: chia bài định sẵn, chỉ nạp khi quay). Rồi `node trailer/tieng.mjs <wav>` và `CANH=<thư mục cảnh quay> node trailer/quay.mjs <thư mục tạm> <wav> <mp4>`. Mốc ở `trailer/moc.mjs`.
 - Lá vai úp từng hiện luôn mặt trước (lật ngược) ở bản 11, từ lúc đổi giao diện 25/12: `filter` đặt trên `.trong` làm mất 3D. Đã sửa ở máy, mọi bài thử có bấm giữ `.la` giờ tự kiểm tra. Đã đưa lên link chơi tối 25/12/2026 (chỉ `game.css`, vẫn là bản 11), thử lại trên link thật ở cả ba mode.
 - Landing page: bản mẫu ở `landing/`, chờ user duyệt, chưa đưa lên link chơi. Trang dùng lại `ve.js`, `canh.css`, `bai.js`, `bai-hq.js`, `la/` của `game/public`. Ảnh màn hình chụp bằng `CHE=hq|nd|on node tools/chup-landing.mjs`. Cập nhật 25/12/2026 (tối): gắn trailer bản 3 (`landing/trailer.mp4`, 720x1280, không đưa vào git, tạo lại từ `trailer/trailer-mau-3.mp4`), tên và dấu mặt trời, mặt trăng trên lá, ảnh game có chat.
+
+## Luật luật gốc không có: đề xuất cho chủ phòng chọn (25/12/2026, chờ user duyệt)
+
+User muốn chỗ nào luật gốc không nói thì để người chơi chọn. Đã gửi danh sách; mặc định giữ như đang chạy, gom vào một mục "Luật nhà" đóng sẵn để phòng chờ không rối.
+
+- Nên làm trước, Hành Quyết: Quan Tòa nằm trong nhóm hòa; hòa mà không ai giữ Quan Tòa; Ba Chĩa có rút bù không; Lạm Quyền có rút bù không; Tiều Phu dùng lên mình; hết giờ thì đánh hộ hay mất lượt.
+- Nên làm trước, Nhiều Đêm: Sói chọn khác nhau; Phù Thủy tự cứu; người chết có thấy hết vai không.
+- Ít gặp, để cố định trừ khi user muốn: người đánh Ba Chĩa có rút cuối lượt không, Cấm chặn lượt thêm của Cướp Trăng, hết sạch bài, Tu Sĩ chặn soi, Tu Sĩ chặn Hiệp Ước, người đi đầu sau ngày không ai chết, lá không có ai để dùng; Nhiều Đêm: Sói hết giờ; One Night: phiếu trống, Thợ Săn kéo theo Thợ Săn.
