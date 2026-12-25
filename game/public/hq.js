@@ -66,7 +66,7 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
   function chu(x) {
     const la = x.la && L(x.la)?.[0], a = x.a === undefined ? '' : t2(x.a), i = x.i === undefined ? '' : T(x.i), b = x.b === undefined ? '' : t2(x.b);
     switch (x.t) {
-      case 'ngay': return `Ngày ${x.ngay}.`; case 'tsxem': return `${i} đã xem vai ${a}: ${VAIHQ[x.vai][0]}.`; case 'thiensu': return `${i} là Thiên Sứ, chết ban ngày nên Dân thắng.`;
+      case 'ngay': return `Ngày ${x.ngay}.`; case 'tsxem': return `${i} đã xem vai ${a}: ${VAIHQ[x.vai][0]}.`; case 'thiensu': return `${i} là Thiên Sứ, chết ban ngày nên Dân thua.`;
       case 'danh': return { tieuphu: `${i} bỏ ${L(x.la2 || 'vote')[0]} của ${a}.`, kepharoi: `${i} chuyển ${L(x.la2 || 'vote')[0]} từ ${a} sang ${b}.`, diembao: `${i} chuyển 1 Vote từ ${a} sang ${b}.`, cupid: `${i} ghép Cupid: ${a} và ${b}.`, soitrang: `${i} đặt Sói Trắng giữa ${a} và ${b}.`, anxa: `${i} bỏ 1 Vote của ${a}.`, phuthuy: `${i} ${x.d > 0 ? 'nguyền' : 'gỡ nguyền'} ${a}.`, hiepuoc: `${i} đánh Hiệp Ước.`, bachia: `${i} đánh Ba Chĩa vào ${a}.`, lamquyen: `${i} ép ${a} bằng Lạm Quyền.` }[x.la] || `${i} đánh ${la} lên ${x.a === x.i ? 'mình' : a}.`;
       case 'huy': return `${i} bỏ ${la}.`; case 'hetbai': return `${i} hết bài, rút 1 lá.`; case 'hetgio': return `${i} hết giờ, máy đánh hộ.`; case 'matluot': return `${i} mất lượt (Cấm).`;
       case 'matla': return `${i} mất 1 lá.`; case 'matlagi': return `Bạn mất lá ${la}.`; case 'soi': return `${i} đã soi ${a}.`; case 'soira': return `Bạn soi ${a}: ${VAIHQ[x.ra][0]}.`; case 'epvote': return `${T(x.a)} bị ép Vote ${x.a === x.b ? 'mình' : b}.`;
@@ -93,7 +93,7 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
     return v?.xong ? `<div class="hang">${nut('hqdanh', chuNut(v), 'class="chinh"')}</div>` : null;
   }
   const nhanDong = H => `${H.vai === 'phanboi' ? 'Ma Sói' : 'Đồng bọn'}: ${H.dong.map(j => T(j) + (j === H.dongPB ? ' (Kẻ Phản Bội)' : '')).join(', ')}.`;
-  const moTa = H => VAIHQ[H.vai][2] + (H.vai === 'thiensu' && H.luat.tsThang ? ' Bạn chết ban ngày thì Dân thắng luôn.' : H.vai === 'phanboi' && !H.luat.haiPhia ? ' Sói không biết bạn.' : '');
+  const moTa = H => VAIHQ[H.vai][2] + (H.vai === 'thiensu' && H.luat.tsThua ? ' Bạn chết ban ngày thì Dân thua luôn.' : H.vai === 'phanboi' && !H.luat.haiPhia ? ' Sói không biết bạn.' : '');
   function phuLop() {
     const H = h();
     if (dangGiu()) return ['hqphu', `<div class="phu tren"><p class="lon">${VAIHQ[H.vai][0]}</p>${H.dong.length ? `<p>${nhanDong(H)}</p>` : ''}<p>${moTa(H)}</p>${H.nk.filter(x => x.t === 'tsxem' || x.t === 'soira' && x.i === toi() || x.t === 'tihira').map(x => `<p class="rieng">${chu(x)}</p>`).join('')}</div>`];
@@ -146,7 +146,7 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
   function moVai(v) { const d = $('xemla'); d.innerHTML = `<div class="lato ${VAIHQ[v][1]}"><img alt="" src="${TRANH[v]}"><b>${VAIHQ[v][0]}</b></div><p>${VAIHQ[v][2]}</p><button>Đóng</button>`; if (!d.open) d.showModal(); }
   // Khớp với soSoi() trong hanhquyet.mjs.
   const SOI = n => { const c = xemV().cau.hq || {}, nc = n >= 7; return nc && c.phanboi ? 2 : nc && c.thiensu ? 3 : { 5: 2, 6: 2, 7: 2, 8: 3, 9: 3 }[n]; };
-  const NC = [['thiensu', 'Thêm Thiên Sứ'], ['phanboi', 'Thêm Kẻ Phản Bội']], LUATNC = [['haiPhia', 'Sói cũng biết Kẻ Phản Bội', 'phanboi'], ['tinhPB', 'Đếm Kẻ Phản Bội vào số Sói', 'phanboi'], ['tsThang', 'Thiên Sứ chết ban ngày thì Dân thắng', 'thiensu'], ['tinhTS', 'Đếm Thiên Sứ vào số Dân', 'thiensu']];
+  const NC = [['thiensu', 'Thêm Thiên Sứ'], ['phanboi', 'Thêm Kẻ Phản Bội']], LUATNC = [['haiPhia', 'Sói cũng biết Kẻ Phản Bội', 'phanboi'], ['tinhPB', 'Đếm Kẻ Phản Bội vào số Sói', 'phanboi'], ['tsThua', 'Thiên Sứ chết ban ngày thì Dân thua', 'thiensu'], ['tinhTS', 'Đếm Thiên Sứ vào số Dân', 'thiensu']];
   function nangCao() {
     const V = xemV(), c = V.cau.hq || {}, du = V.nguoi.length >= 7, k = laChu() ? '' : 'disabled', o = ([l, t]) => `<button role="switch" aria-checked="${!!c[l]}" data-l="hqnc" data-x="${l}" ${k}><span>${t}</span><i></i></button>`, them = LUATNC.filter(x => c[x[2]]);
     return `<div class="tam"><h2>Vai nâng cao</h2>${du ? '' : '<p class="nho">Có tác dụng khi bàn từ 7 người.</p>'}<div class="hang docvai">${['thiensu', 'phanboi'].map(v => `<button data-l="hqvai" data-x="${v}"><img alt="" src="${TRANH[v]}"><span>${VAIHQ[v][0]}</span></button>`).join('')}</div><div class="congtac">${NC.map(o).join('')}${them.map(o).join('')}</div>${them.length ? '<p class="nho">Sói thắng khi số Sói bằng số Dân.</p>' : ''}</div>`;

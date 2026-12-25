@@ -20,8 +20,8 @@ export const NANG_CAO = 7;
 const them = (n, c) => ({ ts: n >= NANG_CAO && !!c?.thiensu, pb: n >= NANG_CAO && !!c?.phanboi });
 export const soSoi = (n, c) => { const { ts, pb } = them(n, c); return pb ? 2 : ts ? 3 : SOI[n]; };
 export const boVai = (n, c) => { const { ts, pb } = them(n, c), v = [...Array(soSoi(n, c)).fill('soi'), ...(ts ? ['thiensu'] : []), ...(pb ? ['phanboi'] : [])]; return [...v, ...Array(n - v.length).fill('dan')]; };
-// haiPhia: Sói cũng biết Kẻ Phản Bội (luật gốc). tsThang: Thiên Sứ chết ban ngày thì Dân thắng (luật nhà). tinhTS, tinhPB: có đếm vào số Dân, số Sói khi xét thắng không.
-export const LUAT = { haiPhia: false, tsThang: true, tinhTS: true, tinhPB: false };
+// haiPhia: Sói cũng biết Kẻ Phản Bội (luật gốc). tsThua: Thiên Sứ chết ban ngày thì Dân thua (luật nhà). tinhTS, tinhPB: có đếm vào số Dân, số Sói khi xét thắng không.
+export const LUAT = { haiPhia: false, tsThua: true, tinhTS: true, tinhPB: false };
 
 const xao = (a, rng) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
 const day = n => Array.from({ length: n }, (_, i) => i);
@@ -177,7 +177,7 @@ const DEM = new Set(['vuotsoi', 'soitrang']);
 function giet(g, i, vi) {
   g.song[i] = false; g.chet.push({ i, vi, ngay: g.ngay }); ghi(g, { t: 'chet', i, vi });
   const c = g.luat || LUAT, dem = v => conSong(g).filter(j => g.vai[j] === v).length, s = dem('soi'), d = dem('dan') + (c.tinhTS ? dem('thiensu') : 0);
-  if (!s || (c.tsThang && g.vai[i] === 'thiensu' && !DEM.has(vi))) { g.thang = 'dan'; if (s) ghi(g, { t: 'thiensu', i }); } else if (s + (c.tinhPB ? dem('phanboi') : 0) >= d) g.thang = 'soi';
+  if (!s) g.thang = 'dan'; else if (c.tsThua && g.vai[i] === 'thiensu' && !DEM.has(vi)) { g.thang = 'soi'; ghi(g, { t: 'thiensu', i }); } else if (s + (c.tinhPB ? dem('phanboi') : 0) >= d) g.thang = 'soi';
   if (g.thang) { g.pha = 'ket'; g.cho = null; ghi(g, { t: 'ket', phe: g.thang }); }
   return !!g.thang;
 }

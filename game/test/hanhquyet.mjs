@@ -55,7 +55,7 @@ Object.assign(thu, {
   'soi Thiên Sứ ra Sói, soi Kẻ Phản Bội ra Dân'() { for (const [a, ra] of [[3, 'soi'], [2, 'dan']]) { const g = nc('tientri'); H.danh(g, 0, g.l, { a: 4 }, r); H.chon(g, 4, a, r); assert.equal(g.nk.find(x => x.t === 'soira').ra, ra); } },
   'Dao Bạc không làm lộ Kẻ Phản Bội cho Sói'() { const g = nc('daobac'); assert(H.nuoc(g, 0, 'daobac').some(m => m.a === 2)); assert(!H.nuoc(g, 0, 'daobac').some(m => m.a === 1)); assert(!H.nuoc(g, 2, 'daobac').some(m => m.a === 0)); g.luat.haiPhia = true; assert(!H.nuoc(g, 0, 'daobac').some(m => m.a === 2)); },
   'Kẻ Phản Bội không chết vì Vuốt Sói'() { const g = nc('vote'); g.pha = 'dem'; g.dem = { vuot: 2 }; g.sau = 5; H.hetDem(g, r); assert(g.song[2]); },
-  'Thiên Sứ chết ban ngày'() { for (const tsThang of [true, false]) { const g = nc('vote', { tsThang }); g.dat(3, ...Array(6).fill('vote')); H.danh(g, 0, g.l, { a: 3 }, r); assert.equal(g.thang, tsThang ? 'dan' : null); } const g = nc('vote'); g.pha = 'dem'; g.dem = { vuot: 3 }; g.sau = 5; H.hetDem(g, r); assert(!g.song[3]); assert.equal(g.thang, null); },
+  'Thiên Sứ chết ban ngày'() { for (const tsThua of [true, false]) { const g = nc('vote', { tsThua }); g.dat(3, ...Array(6).fill('vote')); H.danh(g, 0, g.l, { a: 3 }, r); assert.equal(g.thang, tsThua ? 'soi' : null); } const g = nc('vote'); g.pha = 'dem'; g.dem = { vuot: 3 }; g.sau = 5; H.hetDem(g, r); assert(!g.song[3]); assert.equal(g.thang, null); },
   'cách đếm để xét thắng'() { // còn 2 Sói, Phản Bội, Thiên Sứ và 2 Dân; đêm xuống một Dân chết
     for (const [luat, k] of [[{}, 'soi'], [{ tinhTS: false }, 'soi']]) { const g = nc('vote', luat); g.song = [true, true, true, true, true, true, false, false]; g.pha = 'dem'; g.dem = { vuot: 4 }; g.sau = 5; H.hetDem(g, r); assert.equal(g.thang, k); }
     for (const [luat, k] of [[{}, null], [{ tinhTS: false }, 'soi'], [{ tinhPB: true }, 'soi']]) { const g = nc('vote', luat); g.song = [true, true, true, true, true, true, true, false]; g.pha = 'dem'; g.dem = { vuot: 4 }; g.sau = 5; H.hetDem(g, r); assert.equal(g.thang, k, JSON.stringify(luat)); } },
@@ -72,11 +72,11 @@ function kiem(g) {
   if (g.pha === 'ngay' && !g.cho) { assert(g.song[g.luot], 'tới lượt người chết'); assert(H.conSong(g).every(i => H.soVote(g, i) < H.DU), 'đủ 7 vote mà còn sống'); }
 }
 const cot = [], huyTong = {}, danhTong = {};
-const KIEU = [['', null], ['Phản Bội', { phanboi: true }], ['Thiên Sứ', { thiensu: true }], ['cả hai', { thiensu: true, phanboi: true }], ['cả hai, không luật TS chết', { thiensu: true, phanboi: true, tsThang: false }]];
+const KIEU = [['', null], ['Phản Bội', { phanboi: true }], ['Thiên Sứ', { thiensu: true }], ['cả hai', { thiensu: true, phanboi: true }], ['cả hai, không luật TS chết', { thiensu: true, phanboi: true, tsThua: false }]];
 for (let n = H.IT; n <= H.NHIEU; n++) for (const [ten, them] of KIEU) {
   if (them && n < H.NANG_CAO) continue; const k = { soi: 0, dan: 0 }, vi = {}; let ngay = 0, luot = 0, dai = 0, maxNgay = 0;
   for (let v = 0; v < SO; v++) {
-    const q = may(n * 1e6 + v); const vai = them && H.boVai(n, them).map(x => [q(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]); let g = H.taoVan(n, q, vai, them?.tsThang === false ? { tsThang: false } : {}), b = 0; const nghi = May.taoNghi(n, q, H.soSoi(n, them)); let doc = 0;
+    const q = may(n * 1e6 + v); const vai = them && H.boVai(n, them).map(x => [q(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]); let g = H.taoVan(n, q, vai, them?.tsThua === false ? { tsThua: false } : {}), b = 0; const nghi = May.taoNghi(n, q, H.soSoi(n, them)); let doc = 0;
     while (!g.thang) {
       if (++b > 5000) throw new Error('ván không kết thúc');
       if (v % 50 === 0) g = JSON.parse(JSON.stringify(g)); // ván phải sống sót khi lưu và nạp lại
@@ -114,7 +114,7 @@ function doiBiMat(p, i, q) {
 for (let v = 0; v < SO / 3; v++) {
   const q = may(5e7 + v), n = 5 + v % 5, that = 1 + v % 4; let now = 1000; const p = P.tao('TEST', now);
   for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i), ten: 'N' + i, xa: true }, now); P.nhan(p, 0, { t: 'mode', mode: 'hq' }, now, q); assert(P.xem(p, 0, now).loi);
-  while (p.nguoi.length < n) P.nhan(p, 0, { t: 'may' }, now, q); for (const k of ['thiensu', 'phanboi', 'haiPhia', 'tsThang', 'tinhTS', 'tinhPB']) if (q() < .5) assert.equal(P.nhan(p, 0, { t: 'cau', hq: k }, now, q), 'all'); assert.equal(P.nhan(p, 0, { t: 'cau', hq: 'constructor' }, now, q), null); assert.equal(P.nhan(p, 0, { t: 'batdau' }, now, q), 'all');
+  while (p.nguoi.length < n) P.nhan(p, 0, { t: 'may' }, now, q); for (const k of ['thiensu', 'phanboi', 'haiPhia', 'tsThua', 'tinhTS', 'tinhPB']) if (q() < .5) assert.equal(P.nhan(p, 0, { t: 'cau', hq: k }, now, q), 'all'); assert.equal(P.nhan(p, 0, { t: 'cau', hq: 'constructor' }, now, q), null); assert.equal(P.nhan(p, 0, { t: 'batdau' }, now, q), 'all');
   for (let b = 0; p.pha !== 'ket'; b++) {
     if (b > 6000) throw new Error('phòng kẹt ở ' + p.pha);
     const i = Math.floor(q() * that), h = P.xem(p, i, now).hq; if (q() < .2) doiBiMat(p, i, q);

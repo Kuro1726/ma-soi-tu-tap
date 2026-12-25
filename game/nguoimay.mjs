@@ -16,7 +16,7 @@ function kha(g, nghi, k) {
   const p = Array(g.n).fill(0); let tong = 0; hop.forEach((d, h) => { if (d === null) return; const w = Math.exp(d - max); tong += w; for (let j = 0; j < g.n; j++) if (ds[h] >> j & 1) p[j] += w; });
   return tong ? p.map(x => x / tong) : p.map(() => .3);
 }
-const ghet = (g, i, p, nghi, j) => j === i ? (g.vai[i] === 'thiensu' && g.luat?.tsThang ? 1.2 : -3) : H.laSoi(g, i) ? (H.biet(g, i, j) ? -2 : 1 + H.soVote(g, j) / 3) : (p[j] - .3) * 6 + nghi[i].r[j] + H.soVote(g, j) / 8;
+const ghet = (g, i, p, nghi, j) => j === i ? (g.vai[i] === 'thiensu' && g.luat?.tsThua ? -4 : -3) : H.laSoi(g, i) ? (H.biet(g, i, j) ? -2 : 1 + H.soVote(g, j) / 3) : (p[j] - .3) * 6 + nghi[i].r[j] + H.soVote(g, j) / 8;
 function diem(g, i, la, m, k) {
   if (la === 'diembao') return k(m.b) - k(m.a); if (la === 'phuthuy') return m.d * k(m.a); if (la === 'tientri') return m.a === i ? .8 : -.2;
   if (TOT.has(la)) return -k(m.a); if (XAU.has(la)) return k(m.a); return 0;
