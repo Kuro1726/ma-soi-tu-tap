@@ -224,14 +224,11 @@ Nguồn đọc được: [Ultra Board Games](https://ultraboardgames.com/the-wer
 - Hòa phiếu, không có Trưởng Làng: không ai chết. Tùy chọn thêm: bỏ phiếu lại một lần, cùng chết. Tùy chọn khác: người yêu biết vai của nhau.
 - Luật gốc lật lá người chết; bàn này mặc định không lộ, có công tắc "Lộ vai khi chết".
 
-## Chờ user trả lời (ghi đêm 25/12/2026)
+## Chờ user trả lời (cập nhật 25/12/2026)
 
-Trang bấm chọn cho user: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã nguồn `duyet-sang/`, tranh và nhạc chép từ `game/public`). Đọc câu trả lời: db_list, slug 4264bbaf-878b-4549-bee1-c2ababc95d42, collection `tl`, mỗi mục có `kq` và `ghi`.
+Trang bấm chọn: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã nguồn `duyet-sang/`, câu hỏi ở `du-lieu.js`). Đọc câu trả lời: db_list, slug 4264bbaf-878b-4549-bee1-c2ababc95d42, collection `tl`, mỗi mục có `kq` và `ghi`. Các mã `ndcap`, `ndbiet`, `ndhoa`, `hqbay`, `repocu`, `email` là câu cũ, đã xong.
 
-1. (Đã trả lời) Cặp đôi, người yêu biết vai, hòa phiếu: theo luật gốc, xem mục trên.
-4. Tranh 15 lá vai và 18 lá Hành Quyết: lá nào chưa ưng?
-5. Nhạc nền tự tạo: nghe ổn không? (Claude không nghe được tiếng.)
-6. Mã QR: quét thử bằng điện thoại thật có vào phòng không?
-7. Hai repo private `ma-oi-ga-cu`, `via-he-tycoon-cu`: xóa hay giữ? 12 repo public khác còn email thật trong commit: có sửa không?
-8. Ảnh chụp bài Hành Quyết thật (26/12/2026) để so 24 lá.
-9. (Đã trả lời) Lá bay 1,5 giây: vừa.
+- Vai mới cho Nhiều Đêm: Trưởng Làng, Già Làng, Bán Sói, Sói Con, Kẻ Chán Đời, Kẻ Ngốc, vai khác.
+- Luật chưa chắc: dấu mặt trời và mặt trăng, Ba Chĩa có rút bù, Tu Sĩ có chặn soi, hết giờ, Thiên Sứ và Kẻ Phản Bội, hai bình của Phù Thủy.
+- Thử trên điện thoại: giao diện, 20 giây một lượt, chuông tới lượt, mã QR. Thêm tranh và nhạc.
+- Ảnh chụp bài Hành Quyết thật (26/12/2026) để so 24 lá.

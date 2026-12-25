@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Duyệt game Ma Sói</title>
-<meta name="claude:search" content="Trang duyệt game Ma Sói: chọn đáp án cho các câu hỏi về luật, chạm vào lá bài chưa ưng để ghi góp ý, nghe thử nhạc nền. Nền rừng đêm, chữ kiểu truyện cổ tích.">
+<meta name="claude:search" content="Trang duyệt game Ma Sói: chọn vai mới muốn thêm, trả lời câu hỏi về luật, chạm vào lá bài chưa ưng để ghi góp ý, nghe thử nhạc nền. Nền rừng đêm, chữ kiểu truyện cổ tích.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -13,11 +13,12 @@ header{background:linear-gradient(#7a2f26,#33403a 78%,var(--nen));padding:34px 1
 header .trong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center}
 .quat{display:flex;justify-content:center;padding:10px 0}.quat img{width:46%;border-radius:12px;box-shadow:0 12px 30px #000a;flex:none}.quat img:nth-child(1){transform:rotate(-9deg) translate(28%,6%)}.quat img:nth-child(2){z-index:1}.quat img:nth-child(3){transform:rotate(9deg) translate(-28%,6%)}
 header p{max-width:34em;margin:12px 0 0}
-#thanh{position:sticky;top:0;z-index:5;background:#0b1f20f5;border-bottom:1px solid #ffffff22}#thanh .trong{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px}
+#thanh{position:sticky;top:0;z-index:5;background:#0b1f20f5;border-bottom:1px solid #ffffff22}#thanh .trong{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px}#chep{flex:none}
 section{padding:34px 16px 10px}section>.trong>p{margin:8px 0 18px;color:var(--mo);max-width:38em}
 button{font:inherit;font-weight:700;color:var(--chu);background:#0b1f20;border:2px solid #ffffff33;border-radius:12px;min-height:46px;padding:6px 14px;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
 button[aria-pressed=true]{background:var(--lua);border-color:var(--lua);color:#160806}
 .cau{background:var(--tam);border-radius:16px;padding:16px;margin-bottom:12px}.cau b{display:block;font-size:19px;line-height:1.3}.cau p{margin:4px 0 0;color:var(--mo)}
+.haicot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}.haicot .cau{margin:0;display:flex;flex-direction:column}.haicot textarea{margin-top:auto}.haicot .nut{margin-bottom:10px}
 .nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 textarea{width:100%;margin-top:10px;font:inherit;color:var(--chu);background:#071519;border:1px solid #ffffff33;border-radius:10px;padding:9px 12px;min-height:48px;resize:vertical}
 .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
@@ -30,7 +31,7 @@ footer{padding:26px 16px 50px}
 </style></head><body>
 <header><div class="trong"><div><h1>Duyệt game Ma Sói</h1><p>Bấm đáp án, chạm vào lá chưa ưng, nghe thử nhạc. Câu nào chưa muốn trả lời thì bỏ qua. Xong thì nhắn Claude "đọc câu trả lời đi".</p></div><div class="quat"><img src="la/soi.webp" alt=""><img src="la/cupid.webp" alt=""><img src="la/hq-daobac.webp" alt=""></div></div></header>
 <div id="thanh"><div class="trong"><span id="tinh" role="status">Đang mở phần lưu…</span><button id="chep" type="button">Chép</button></div></div>
-<section><div class="trong"><h2>Câu hỏi</h2><p>Đáp án đầu tiên là cách game đang chạy.</p><div id="cau"></div></div></section>
+<div id="cau"></div>
 <section><div class="trong"><h2>Tranh lá bài</h2><p>Chạm vào lá chưa ưng để đánh dấu và ghi muốn sửa gì. Lá không đánh dấu là giữ nguyên.</p><div id="tranh"></div></div></section>
 <section><div class="trong"><h2>Nhạc nền</h2><p>Nhạc do Claude tự tạo bằng máy nên không vướng bản quyền. Trong game nhạc nhỏ đi khi có giọng dẫn.</p><div id="nhac"></div></div></section>
 <footer><div class="trong">Ngày 26/12 nhớ gửi ảnh chụp bộ Hành Quyết thật để so tên, chữ và số lượng của 24 loại lá.</div></footer>
@@ -39,17 +40,17 @@ footer{padding:26px 16px 50px}
 <script>{
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KQ={},cho={};let db=null,xong=0,hong=0,mo=null;
 const oNut=(id,ds)=>`<div class="nut">${ds.map(x=>`<button type="button" data-id="${id}" data-kq="${e(x)}" aria-pressed="false">${e(x)}</button>`).join('')}</div>`,oGhi=id=>`<textarea id="g-${id}" data-ghi="${id}" maxlength="600" aria-label="Ghi thêm" placeholder="Ghi thêm nếu muốn"></textarea>`;
-$('cau').innerHTML=CAU.map(([id,h,g,ds])=>`<div class="cau"><b>${e(h)}</b><p>${e(g)}</p>${oNut(id,ds)}${oGhi(id)}</div>`).join('');
+$('cau').innerHTML=NHOM.map(([ten,dan,cau])=>`<section><div class="trong"><h2>${e(ten)}</h2><p>${e(dan)}</p><div class="haicot">${cau.map(([id,h,g,ds])=>`<div class="cau"><b>${e(h)}</b>${g?`<p>${e(g)}</p>`:''}${ds.length?oNut(id,ds):''}${oGhi(id)}</div>`).join('')}</div></div></section>`).join('');
 $('nhac').innerHTML=NHAC.map(([id,t,g])=>`<div class="cau"><b>${e(t)}</b><p>${e(g)}</p><audio controls preload="none" src="tieng/${id}.mp3"></audio>${oNut(id,['Ổn',id.startsWith('nen-')?'Đổi bài khác':'Đổi giọng khác'])}${oGhi(id)}</div>`).join('');
 $('tranh').innerHTML=TRANH.map(([ten,ds])=>`<h3>${e(ten)}</h3><div class="luoi">${ds.map(([k,t])=>`<button type="button" data-la="${k}" aria-label="${e(t)}"><img src="la/${k}.webp" alt="${e(t)}" loading="lazy" width="440" height="660"><span>${e(t)}</span></button>`).join('')}</div>`).join('');
 const LA=Object.fromEntries(TRANH.flatMap(x=>x[1]));
 function ve(id){const k=KQ[id]||{};document.querySelectorAll(`[data-id="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.kq===k.kq));const g=$('g-'+id);if(g&&g!==document.activeElement)g.value=k.ghi||'';
  document.querySelector(`[data-la="${id}"]`)?.classList.toggle('che',k.kq==='Vẽ lại');if(mo===id){$('toChe').setAttribute('aria-pressed',k.kq==='Vẽ lại');if($('toGhi')!==document.activeElement)$('toGhi').value=k.ghi||''}}
-const co=()=>Object.entries(KQ).filter(([,k])=>k.kq||k.ghi);
-function tinh(){const c=co(),q=[...CAU,...NHAC].filter(x=>KQ[x[0]]?.kq).length,v=c.filter(([i])=>LA[i]).length;$('tinh').textContent=`${q}/${CAU.length+NHAC.length} câu, ${v} lá cần sửa. `+(db&&!hong?'Đã lưu.':xong?'Không lưu được, bấm Chép rồi dán cho Claude.':'Đang mở phần lưu…')}
+const HOI=new Set([...CAU,...NHAC].map(x=>x[0])),co=()=>Object.entries(KQ).filter(([i,k])=>(LA[i]||HOI.has(i))&&(k.kq||k.ghi));
+function tinh(){const c=co(),q=[...CAU,...NHAC].filter(x=>KQ[x[0]]?.kq||KQ[x[0]]?.ghi).length,v=c.filter(([i])=>LA[i]).length;$('tinh').textContent=`${q}/${CAU.length+NHAC.length} câu, ${v} lá cần sửa. `+(db&&!hong?'Đã lưu.':xong?'Không lưu được, bấm Chép rồi dán cho Claude.':'Đang mở phần lưu…')}
 const dang={};async function luu(id){if(!db){return tinh()}if(dang[id]){dang[id]=2;return}dang[id]=1;try{await db.doc('tl/'+id).set({kq:KQ[id].kq||'',ghi:KQ[id].ghi||''});hong=0}catch{hong=1}const lai=dang[id]===2;dang[id]=0;tinh();if(lai)luu(id)}
 function dat(id,x){KQ[id]={...KQ[id],...x};ve(id);tinh();luu(id)}
-function ghi(id,v){KQ[id]={...KQ[id],ghi:v};if(LA[id]&&v.trim())KQ[id].kq='Vẽ lại';ve(id);clearTimeout(cho[id]);cho[id]=setTimeout(()=>luu(id),600)}
+function ghi(id,v){KQ[id]={...KQ[id],ghi:v};if(LA[id]&&v.trim())KQ[id].kq='Vẽ lại';ve(id);tinh();clearTimeout(cho[id]);cho[id]=setTimeout(()=>luu(id),600)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-id]'),l=ev.target.closest('[data-la]');if(b)dat(b.dataset.id,{kq:KQ[b.dataset.id]?.kq===b.dataset.kq?'':b.dataset.kq});
  if(l){mo=l.dataset.la;$('toAnh').src=`la/${mo}.webp`;$('toAnh').alt=LA[mo];$('toLoi').textContent=LA[mo];$('toGhi').value=KQ[mo]?.ghi||'';ve(mo);$('to').showModal();$('toDong').focus()}});
 document.addEventListener('input',ev=>{const g=ev.target.dataset?.ghi;if(g)ghi(g,ev.target.value)});$('toGhi').addEventListener('input',()=>ghi(mo,$('toGhi').value));
