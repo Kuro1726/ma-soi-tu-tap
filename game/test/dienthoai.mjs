@@ -12,11 +12,15 @@ if (sv) await new Promise(r => sv.stdout.once('data', r));
 const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f));
 const cr = spawn(exe, ['--headless=new', '--mute-audio', ...(process.env.MIC ? ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] : []), '--remote-debugging-port=' + CDP, '--user-data-dir=' + path.join(ra, 'ho-so-' + LECH), '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const loi = [], t0 = Date.now();
+// MAU=1: thử kiểu màn mới, tên lớp khác và phòng chờ có ba bước.
+const MAU = !!process.env.MAU, DOI = [[/\.ng\b/g, '.mng'], [/\.ghe\b/g, '.mng'], [/\.phu \[data-l=(ndtin|hqtin)\]/g, ':is(.phu,.mcanh) [data-l=$1]'], [/'\.phu'/g, "'.phu,.mcanh'"], [/\.soghi/g, '.mnhac'], [/\[data-k=(hqnut|nutban)\]/g, '[data-k=ndnut]'],
+  [/\.nhacluot/g, '.mnhac'], [/\.mui\b/g, '[data-l=ketke]'], [/\.tinden \.lon/g, '.mnhac'], [/\.nho2/g, '#dau [data-giu]'], [/\.cho\b/g, '.mng>b']];
+const buoc = async (c, n) => { if (MAU) await doi(async () => { await c.bam(`.mbuoc [data-x="${n}"]`); await W(80); return c.co(`.mbuoc [data-x="${n}"][aria-current]`); }, 'sang bước ' + n, 5000); };
 async function trang(k, hash = '') {
   const t = await (await fetch(`http://127.0.0.1:${CDP}/json/new?about:blank`, { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let id = 0, lopMoi = []; const cho = {}; ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) cho[d.id](d.result || d); else if (d.method === 'LayerTree.layerTreeDidChange') { if (d.params.layers?.length) lopMoi = d.params.layers; } else if (d.method === 'Runtime.exceptionThrown') loi.push(`máy ${k}: ` + (d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text)); };
   const g = (method, params = {}) => new Promise(r => { cho[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
-  const dich = e => process.env.MAU ? e.replace(/\.ng\b/g, '.mng').replace(/\.phu \[data-l=ndtin\]/g, '.mcanh [data-l=ndtin]').replace(/\.soghi/g, '.mnhac') : e; // MAU=1: thử kiểu màn mới, tên lớp khác
+  const dich = e => MAU ? DOI.reduce((s, [a, b]) => s.replace(a, b), e) : e;
   const js = async e => { const r = await g('Runtime.evaluate', { expression: dich(e), awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(e + ': ' + r.exceptionDetails.exception?.description); return r.result?.value; };
   await g('Runtime.enable'); await g('Page.enable'); await g('Emulation.setFocusEmulationEnabled', { enabled: true });
   await g('Emulation.setDeviceMetricsOverride', { width: RONG, height: CAO, deviceScaleFactor: 1, mobile: true });
@@ -46,4 +50,4 @@ async function trang(k, hash = '') {
 const doi = async (f, ten, ms = 45000) => { const t = Date.now(); while (!(await f())) { if (Date.now() - t > ms) throw new Error('chờ quá lâu: ' + ten); await W(120); } };
 for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${CDP}/json`); break; } catch { await W(150); } }
 const dong = () => { cr.kill(); sv?.kill(); };
-export { ra, soMay, CAO, RONG, LECH, W, GOC, sv, loi, t0, trang, doi, dong };
+export { MAU, buoc, ra, soMay, CAO, RONG, LECH, W, GOC, sv, loi, t0, trang, doi, dong };

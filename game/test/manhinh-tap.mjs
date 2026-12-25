@@ -1,6 +1,6 @@
 // Một điện thoại giả chơi ván tập Hành Quyết từ màn đầu, rồi mở ảnh tổng kết, báo lỗi, tập lại và thoát.
 // node test/manhinh-tap.mjs <thư mục ảnh> 0 [cao]
-import { ra, CAO, RONG, W, loi, t0, trang, doi, dong } from './dienthoai.mjs';
+import { MAU, ra, CAO, RONG, W, loi, t0, trang, doi, dong } from './dienthoai.mjs';
 let hong = null; const co = new Set(), chup = async (c, n) => { if (!co.has(n)) { co.add(n); await W(300); await c.chup(n); } };
 const pha = c => c.js('document.body.dataset.pha');
 async function kiem(c) { // ô chỉ dẫn và mọi nút phải nằm trọn trong màn hình, không đè nhau
@@ -28,9 +28,11 @@ try {
   await doi(() => a.co('.la'), 'chia bài tập', 6000); await a.chup('01-vai'); await a.giu('.la'); if (!/Dân/.test(await a.js("document.querySelector('.la').textContent"))) throw new Error('người học không phải Dân'); await a.bam('[data-l=san]');
   await doi(async () => await pha(a) === 'ngay', 'vào ngày', 20000); if (!(await a.co('.nhacluot.cua'))) throw new Error('người học không đi trước'); if (await a.js("getComputedStyle(document.querySelector('#chat')).display!=='none'")) throw new Error('ván tập vẫn hiện chat');
   const { bai, danh } = await choi(a, process.env.GOC ? 3 : 0); if (process.env.GOC) { await a.bam('.tapday [data-l=vanmoi]'); await doi(() => a.co('.maLon'), 'thoát tập', 8000); console.log(`Đạt: ván tập trên link thật, ${danh} lần đánh, ${bai.size} lời chỉ, ${Math.round((Date.now() - t0) / 1000)} giây`); dong(); process.exit(loi.length ? 1 : 0); } await W(900); await a.js('scrollTo(0,0)'); await a.chup('08-ket');
+  if (!MAU) { // kiểu mới: ván tập với máy thì không có ảnh khoe
   await a.bam('[data-l=anhket]'); await doi(() => a.co('.anhket'), 'ảnh tổng kết', 9000); await W(300); await a.chup('09-anh');
   const anh = await a.js("fetch(document.querySelector('.anhket').src).then(r=>r.blob()).then(b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)}))"); (await import('node:fs')).writeFileSync(ra + '/tong-ket.png', Buffer.from(anh, 'base64')); await a.bam('#xemla>button:last-child');
-  await a.bam('#man [data-l=baoloi]'); if (!(await a.co('#gopy[open]'))) throw new Error('nút báo lỗi ở màn kết quả không mở form'); await a.go('#gopyChu', 'thử'); await W(200); await a.chup('10-gopy'); await a.js("window.__f=fetch;window.fetch=(u,o)=>{window.__g=JSON.parse(o.body);return Promise.reject(new Error('x'))}"); await a.bam('#gopyGui'); await W(200); const bl = await a.js('window.fetch=window.__f,window.__g.ky'); if (!/^Bản \d+ · hq · ket · \d+ người/.test(bl) || /\bAn\b/.test(bl)) throw new Error('báo lỗi sai: ' + bl); await a.bam('[data-l=donggopy]');
+  }
+  if (MAU) { await a.bam('[data-l=hqso]'); await W(200); } await a.bam('#man [data-l=baoloi]'); if (!(await a.co('#gopy[open]'))) throw new Error('nút báo lỗi ở màn kết quả không mở form'); await a.go('#gopyChu', 'thử'); await W(200); await a.chup('10-gopy'); await a.js("window.__f=fetch;window.fetch=(u,o)=>{window.__g=JSON.parse(o.body);return Promise.reject(new Error('x'))}"); await a.bam('#gopyGui'); await W(200); const bl = await a.js('window.fetch=window.__f,window.__g.ky'); if (!/^Bản \d+ · hq · ket · \d+ người/.test(bl) || /\bAn\b/.test(bl)) throw new Error('báo lỗi sai: ' + bl); await a.bam('[data-l=donggopy]'); if (MAU) { await a.bam('.phu [data-l=hqso]'); await W(150); }
   await a.bam('[data-l=tap]'); await doi(async () => await pha(a) === 'xem', 'tập lại', 5000); await a.giu('.la'); await a.bam('[data-l=san]'); await doi(async () => await pha(a) === 'ngay', 'ngày ván 2', 9000);
   await a.bam('.tapday [data-l=vanmoi]'); await doi(() => a.co('.maLon'), 'thoát tập', 5000); if (await a.js("document.querySelectorAll('.gheCho:not(.themMay)').length") !== 1) throw new Error('thoát tập mà máy vẫn còn trong phòng');
   if (await a.rong() > RONG) throw new Error('tràn ngang'); console.log(`Đạt: ván tập ${RONG}×${CAO}, ${danh} lần đánh, ${bai.size} lời chỉ khác nhau, ${Math.round((Date.now() - t0) / 1000)} giây\n${bl.split('\n').slice(0, 5).join('\n')}`);

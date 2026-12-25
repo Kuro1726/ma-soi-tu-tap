@@ -3,10 +3,10 @@
 - Chạy trên máy: `npm start`, mở `http://localhost:8095`. Máy khác cùng Wi-Fi mở địa chỉ mà cửa sổ in ra.
 - Thử một mình: tạo phòng, bấm "Thêm người máy". Muốn đóng nhiều người: mở thêm `?may=2`, `?may=3`.
 - Kiểm tra: `npm test` (luật và mạng), `node test/manhinh.mjs <thư mục ảnh> <số người máy> <chiều cao>` (bấm thật trên màn hình; `DB=1` bật Daybreak, `DB=dailoan` chọn bộ dựng sẵn), `node test/manhinh-luatnha.mjs`, `node test/manhinh-hq.mjs` và `node test/manhinh-nd.mjs` cùng tham số cho Hành Quyết và Nhiều Đêm.
-- Kiểu màn mới đang chờ duyệt (phòng chờ và cả ván Nhiều Đêm): mở với `?mau=1`. Kiểm tra: `node test/manhinh-mau.mjs <thư mục ảnh> 0 <chiều cao>` dựng 31 cảnh rồi soi chữ tràn, đè nhau; `MAU=1 node test/manhinh-nd.mjs …` bấm chơi trọn ván.
+- Kiểu màn mới đang chờ duyệt (cả ba chế độ): mở với `?mau=1`. Kiểm tra: `CHE=on|hq|nd N=<số người> [XA=1] [RONG=360] node test/manhinh-mau.mjs <thư mục ảnh> 0 <chiều cao>` dựng từng cảnh rồi soi chữ tràn, đè nhau; `MAU=1` trước `test/manhinh.mjs`, `manhinh-hq.mjs`, `manhinh-tap.mjs`, `manhinh-nd.mjs` thì bấm chơi trọn ván.
 - Đọc góp ý, báo lỗi người chơi gửi: `npm run gopy` (cần máy đã đăng nhập Cloudflare). Chạy trên máy thì góp ý in ra cửa sổ `npm start`. Thử form: `node test/manhinh-gopy.mjs <thư mục ảnh> 0 <chiều cao>`.
 - `public/qr.js` tự vẽ mã QR vào phòng ngay trên máy, thử bằng `node test/qr.mjs`.
-- Sửa tranh lá bài: `tools/ve-vai.js`, rồi `node tools/xuat-la.mjs` để xuất lại `public/la/*.webp`.
+- Sửa tranh lá bài: `tools/ve-vai.js`, rồi `node tools/xuat-la.mjs` để xuất lại `public/la/*.webp`. Nhân vật hiện lên ban đêm cắt từ cùng bản vẽ: `node tools/xuat-nhanvat.mjs` xuất `public/nv/*.webp`.
 - Tạo giọng còn thiếu: `tools/tao-giong.py`. Dịch vụ giọng không chính thức, phải đổi nguồn trước khi phát hành.
 - Bản trên mạng: https://wolf-hour.anhtupham17-work.workers.dev (đưa lên 25/12/2026). Cập nhật: `node ../../ben-nhau/node_modules/wrangler/bin/wrangler.js deploy`. Thử trên link thật: `node test/mang.mjs <link>` và `GOC=<link> node test/manhinh.mjs <thư mục ảnh>`.
 

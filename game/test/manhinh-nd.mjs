@@ -1,6 +1,6 @@
 // Ba điện thoại giả chơi trọn một ván Nhiều Đêm bằng cách bấm thật, thêm người máy cho đủ bàn.
 // node test/manhinh-nd.mjs <thư mục ảnh> [số người máy] [cao]; NGOI=1: ngồi chung bàn; BO=thayte,badong: chơi đúng các vai này.
-import { ra, soMay, CAO, RONG, W, loi, t0, trang, doi, dong } from './dienthoai.mjs';
+import { buoc, ra, soMay, CAO, RONG, W, loi, t0, trang, doi, dong } from './dienthoai.mjs';
 let hong = null; const NGOI = !!process.env.NGOI, daChup = new Set(), dem = {}; let chatThap = 1e9;
 const pha = c => c.js('document.body.dataset.pha'), chup1 = async (c, n) => { if (!daChup.has(n)) { daChup.add(n); await W(280); await c.chup(n); } };
 async function kiemMan(c, n) { // mọi thứ phải nằm trong màn hình, không đè nhau, tên không bị che
@@ -8,7 +8,6 @@ async function kiemMan(c, n) { // mọi thứ phải nằm trong màn hình, kh�
   if (h && (h.ngoai.length || h.de.length || h.nho || h.hong || (!process.env.MAU && h.chat !== null && h.chat < 60))) { await c.chup('loi-bo-cuc'); throw new Error(`bố cục máy ${c.k} ở ${n}: ` + JSON.stringify(h)); }
   if (h?.chat) chatThap = Math.min(chatThap, h.chat);
 }
-const buoc = async (c, n) => { if (process.env.MAU) { await doi(async () => { await c.bam(`.mbuoc [data-x="${n}"]`); await W(80); return c.co(`.mbuoc [data-x="${n}"][aria-current]`); }, 'sang bước ' + n, 5000); } }; // phòng chờ kiểu mới có ba bước
 const mot = (c, sel) => c.bam(`(()=>{const g=[...document.querySelectorAll('${sel}')];return g[Math.random()*g.length|0]})()`);
 try {
   const a = await trang(1); await a.go('#tenToi', 'An'); await a.bam('[data-l=tao]'); await doi(() => a.co('.maLon'), 'tạo phòng');

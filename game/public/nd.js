@@ -1,6 +1,15 @@
 // Màn hình của mode Nhiều Đêm. Cả ván dùng chung một lưới người chơi trên mặt bàn, gói trong một màn hình.
 // MAU (?mau=1): kiểu màn mới đang chờ user duyệt. Cùng luật, cùng nút; chỉ khác cách vẽ (mau.css). Duyệt xong thì bỏ nhánh cũ.
 const MAU = new URLSearchParams(location.search).has('mau');
+// Khối dùng chung của kiểu mới cho cả ba chế độ. oMau: một ô là lá bài, dấu trên lá, tên, một dòng nhỏ. lenh: data-l... thì bấm được.
+const TICH = '<i class="msan" title="Xong"></i>', SAO = '<i class="mthang" title="Thắng"></i>';
+const oMau = ({ anh, ten = '', nho = '', lop = '', lenh = '', dau = '' }) => `<${lenh ? 'button' : 'div'} class="mng ${lop}" ${lenh}><span class="mla"><img alt="" src="${anh}">${dau}</span>${ten ? `<b>${ten}</b>` : ''}${nho}</${lenh ? 'button' : 'div'}>`;
+const cotMau = n => n <= 4 ? 2 : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : n <= 12 ? 4 : 5;
+const luoiO = o => { const cot = cotMau(o.length), hang = Math.ceil(o.length / cot); return `<div class="mban" data-hang="${hang}" style="--cot:${cot};--hang:${hang}">${o.join('')}</div>`; };
+const nhacMau = (t, p = '', lop = '') => ['ndnhac', `<div class="mnhac ${lop}"><span class="lon">${t}</span>${p ? `<span class="nho">${p}</span>` : ''}</div>`];
+const dongSo = dong => MAU ? `<div class="hang"><button data-l="baoloi">Báo lỗi</button>${dong}</div>` : dong;
+const canhMau = ({ kieu = '', nho = '', the = '', lon = [], them = '', nut }) => `<div class="mcanh ${kieu}">${nho ? `<p class="mnho">${nho}</p>` : ''}${the}${lon.map(t => `<p class="lon">${t}</p>`).join('')}${them ? `<p class="mnho">${them}</p>` : ''}${nut}</div>`;
+const theMau = (anh, chu1, chu2 = '') => `<figure class="mthe"><img alt="" src="${anh}"><figcaption><b>${chu1}</b>${chu2 ? `<small>${chu2}</small>` : ''}</figcaption></figure>`, thesMau = ds => ds.length ? `<div class="mthes" data-so="${Math.min(ds.length, 4)}">${ds.join('')}</div>` : '';
 const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => {
   const NHOM = [['Phe Dân', ['tientri', 'tapsu', 'baove', 'phuthuy', 'thosan', 'cupid', 'hoikin', 'truonglang', 'hoangtu', 'thayte', 'thamtu', 'badong', 'phapsucam', 'gayroi', 'gali', 'kebenh', 'lycan', 'bansoi', 'gakho', 'chuhoa']], ['Phe Sói', ['soicon', 'soidon', 'theosoi', 'phapsusoi']], ['Chơi riêng', ['chandoi', 'giaochu', 'giangho']]], DB = NHOM.flatMap(x => x[1]); // cùng danh sách với DAC_BIET trong phong-nd.mjs
   let chon = [], moSo = false, moBo = false, moNha = false, hang = [], gioTin, docVai = null;
@@ -8,19 +17,18 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
 
   // ---------- Lưới người ----------
   // Kiểu mới: không khung, lá to theo chỗ trống, dấu nằm trên lá. dau: dấu trên lá; ban: hiện vai đang nhận và ai sẵn sàng; ket: màn kết quả.
-  const TICH = '<i class="msan" title="Xong"></i>';
   function luoiMau({ duoc = null, lo = {}, phu = () => '', bi = [], dau = () => '', ban = false, ket = false } = {}) {
-    const V = xemV(), G = g(), n = V.nguoi.length, cot = n <= 4 ? 2 : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : n <= 12 ? 4 : 5, hang = Math.ceil(n / cot);
-    return `<div class="mban" data-hang="${hang}" style="--cot:${cot};--hang:${hang}">${V.nguoi.map((x, j) => {
-      const v = lo[j] || (j === toi() && !chet() ? null : G.lo[j]), song = G.song[j], d = duoc?.includes(j), c = chon.includes(j), nhan = ban && song && x.the, xong = ban && song && x.san && !x.may, the = d ? 'button' : 'div';
+    const V = xemV(), G = g();
+    return luoiO(V.nguoi.map((x, j) => {
+      const v = lo[j] || (j === toi() && !chet() ? null : G.lo[j]), song = G.song[j], d = duoc?.includes(j), c = chon.includes(j), nhan = ban && song && x.the, xong = ban && song && x.san && !x.may;
       const duoi = v ? `<small class="${mau(v)}">${ten(v)}</small>` : nhan ? `<small>nhận ${ten(x.the)}</small>` : '', them = song ? phu(j) : '';
-      return `<${the} class="mng${j === toi() ? ' minh' : ''}${song ? '' : ' chet'}${d ? ' duoc' : ''}${c ? ' dachon' : ''}${duoc && !d && !c ? ' mo' : ''}${[].concat(bi).includes(j) ? ' bi' : ''}${xong || dau(j) ? ' mxong' : ''}" ${d ? `data-l="ndchon" data-x="${j}" aria-pressed="${c}"` : ''}><span class="mla"><img alt="" src="${TRANH[v || 'lung']}">${nhan ? `<i class="mnhan"><img alt="" src="${TRANH[x.the]}"></i>` : ''}${xong ? TICH : dau(j)}</span><b>${T(j)}</b>${them || duoi || (x.mat && !ket ? '<small class="soi">mất mạng</small>' : G.cam === j && song ? '<small>bị câm</small>' : '')}</${the}>`;
-    }).join('')}</div>`;
+      return oMau({ anh: TRANH[v || 'lung'], ten: T(j), nho: them || duoi || (x.mat && !ket ? '<small class="soi">mất mạng</small>' : G.cam === j && song ? '<small>bị câm</small>' : ''), lenh: d ? `data-l="ndchon" data-x="${j}" aria-pressed="${c}"` : '',
+        dau: (nhan ? `<i class="mnhan"><img alt="" src="${TRANH[x.the]}"></i>` : '') + (xong ? TICH : dau(j)), lop: `${j === toi() ? ' minh' : ''}${song ? '' : ' chet'}${d ? ' duoc' : ''}${c ? ' dachon' : ''}${duoc && !d && !c ? ' mo' : ''}${[].concat(bi).includes(j) ? ' bi' : ''}${xong || dau(j) ? ' mxong' : ''}` });
+    }));
   }
   // Dòng nhỏ ngay trên nút: máy đã nhận lựa chọn chưa, và còn đổi được không.
   const ghiNhan = (co, t) => MAU && ['mbao', `<p class="mbao${co ? ' co' : ''}">${t}</p>`];
-  const theBai = (v, chu1, chu2 = '') => `<figure class="mthe"><img alt="" src="${TRANH[v || 'lung']}"><figcaption><b>${chu1}</b>${chu2 ? `<small>${chu2}</small>` : ''}</figcaption></figure>`;
-  const theChet = ds => ds.length ? `<div class="mthes" data-so="${Math.min(ds.length, 4)}">${ds.map(x => theBai(x.vai, T(x.i), { dem: 'chết trong đêm', yeu: 'chết theo người yêu', ban: 'bị Thợ Săn bắn', treo: 'bị treo cổ' }[x.vi] + (x.vai ? ` · ${ten(x.vai)}` : ''))).join('')}</div>` : '';
+  const theChet = ds => thesMau(ds.map(x => theMau(TRANH[x.vai || 'lung'], T(x.i), { dem: 'chết trong đêm', yeu: 'chết theo người yêu', ban: 'bị Thợ Săn bắn', treo: 'bị treo cổ' }[x.vi] + (x.vai ? ` · ${ten(x.vai)}` : ''))));
   function luoi(o = {}) {
     if (MAU) return luoiMau(o);
     const { duoc = null, lo = {}, phu = () => '', bi = [] } = o, V = xemV(), G = g(), n = V.nguoi.length, cot = n <= 6 ? 3 : n <= 8 || n === 11 || n === 12 ? 4 : 5;
@@ -63,9 +71,9 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
   function phuLop() {
     const G = g(), V = xemV();
     if (dangGiu()) return ['ndphu', `<div class="phu tren"><p class="lon">${ten(G.vai)}${G.thanhSoi ? ', giờ là Ma Sói' : ''}</p><p>${viecCua(G)}</p>${G.dong.length ? `<p>Đồng bọn: ${ds(G.dong.map(T))}.</p>` : ''}${G.yeu !== null ? `<p class="rieng">Người yêu: ${t2(G.yeu)}${G.yeuVai ? ` (${ten(G.yeuVai)})` : ''}.</p>` : ''}${G.thuoc ? `<p class="rieng">Cứu: ${G.thuoc.cuu ? 'còn' : 'hết'} · Độc: ${G.thuoc.doc ? 'còn' : 'hết'}</p>` : ''}${G.nk.filter(x => x.rieng?.includes(toi()) && !['yeu', 'nghi'].includes(x.t)).slice(-7).map(x => `<p class="rieng">${chu(x)}</p>`).join('')}</div>`];
-    if (hang.length && MAU) { const h = hang[0], c = h.chet || [], tin = h.tin.filter(t => !c.length || !h.rieng && !c.some(x => chu(x) === t)); return ['ndphu', `<div class="mcanh${c.length ? ' do' : h.rieng ? '' : ' sang'}"><p class="mnho">${h.rieng ? '' : `Ngày ${G.dem}`}</p>${theChet(c)}${tin.map(t => `<p class="lon">${t}</p>`).join('')}${h.them ? `<p class="mnho">${h.them}</p>` : ''}${nut('ndtin', h.rieng ? 'Đã hiểu' : 'Tiếp', 'class="chinh"')}</div>`]; }
+    if (hang.length && MAU) { const h = hang[0], c = h.chet || [], tin = h.tin.filter(t => !c.length || !h.rieng && !c.some(x => chu(x) === t)); return ['ndphu', canhMau({ kieu: c.length ? 'do' : h.rieng ? '' : 'sang', nho: h.rieng ? '' : `Ngày ${G.dem}`, the: theChet(c), lon: tin, them: h.them, nut: nut('ndtin', h.rieng ? 'Đã hiểu' : 'Tiếp', 'class="chinh"') })]; }
     if (hang.length) return ['ndphu', `<div class="phu tren tinhq">${hang[0].tin.map(x => `<p class="${hang[0].tin.length < 4 ? 'lon' : ''}">${x}</p>`).join('')}${hang[0].them ? `<p class="nho">${hang[0].them}</p>` : ''}${nut('ndtin', hang[0].rieng ? 'Đã hiểu' : 'Tiếp', 'class="chinh"')}</div>`];
-    if (moSo) return ['ndphu', `<div class="phu duoi so"><h2>Nhật ký</h2><p class="nho">${boVai(G.bo)}.</p><div class="dsnk">${kin().map(dong).reverse().join('')}</div>${nut('ndso', 'Đóng')}</div>`];
+    if (moSo) return ['ndphu', `<div class="phu duoi so"><h2>Nhật ký</h2><p class="nho">${boVai(G.bo)}.</p><div class="dsnk">${kin().map(dong).reverse().join('')}</div>${dongSo(nut('ndso', 'Đóng'))}</div>`];
     if (moThe()) return ['ndphu', `<div class="phu duoi"><h2>Bạn nhận là ai?</h2><div class="the">${Object.entries(G.bo).map(([v, k]) => nut('the', `<i class="${mau(v)}"></i>${ten(v)}${k > 1 ? ` ×${k}` : ''}`, `data-x="${v}" aria-pressed="${V.nguoi[toi()].the === v}"`)).join('')}</div>${nut('mothe', 'Đóng')}</div>`];
     return null;
   }
@@ -132,7 +140,7 @@ const taoND = ({ esc, nut, gui, ve, xemV, dangGiu, laChu, ten, mau, moThe }) => 
   }
   function vKet() {
     const V = xemV(), G = g(), k = V.kq, soi = G.bay.map(t2), rieng = [G.cap ? `Cặp đôi: ${ds(G.cap.map(t2))}.` : '', k.chan !== null ? `${k.chan === toi() ? 'Bạn' : `Kẻ Chán Đời ${t2(k.chan)}`} thắng riêng.` : '', k.thu != null ? `${k.thu === toi() ? 'Bạn' : `Giang Hồ ${t2(k.thu)}`} thắng riêng.` : ''].filter(Boolean).join(' ');
-    if (MAU) return [nhac(k.ketQua, `${k.thang.includes(toi()) ? 'Bạn thắng' : 'Bạn thua'}. Sói: ${ds(soi)}. ${rieng}`), ['ndluoi', luoi({ ket: true, lo: Object.fromEntries(G.lo.map((v, i) => [i, v])), dau: j => k.thang.includes(j) ? '<i class="mthang" title="Thắng"></i>' : '' })], ['ndnut', `<div class="hang">${nut('ndso', 'Nhật ký')}${nut('anhket', 'Ảnh')}${laChu() ? nut('vanmoi', 'Ván mới', 'class="chinh"') : `<p class="mcho">Chờ ${esc(V.nguoi[V.chu]?.ten || 'chủ phòng')} mở ván mới</p>`}</div>`], phuLop()];
+    if (MAU) return [nhac(k.ketQua, `${k.thang.includes(toi()) ? 'Bạn thắng' : 'Bạn thua'}. Sói: ${ds(soi)}. ${rieng}`), ['ndluoi', luoi({ ket: true, lo: Object.fromEntries(G.lo.map((v, i) => [i, v])), dau: j => k.thang.includes(j) ? SAO : '' })], ['ndnut', `<div class="hang">${nut('ndso', 'Nhật ký')}${nut('anhket', 'Ảnh')}${laChu() ? nut('vanmoi', 'Ván mới', 'class="chinh"') : `<p class="mcho">Chờ ${esc(V.nguoi[V.chu]?.ten || 'chủ phòng')} mở ván mới</p>`}</div>`], phuLop()];
     return [['td', `<p class="lon">${k.ketQua}</p><p class="giua">${k.thang.includes(toi()) ? 'Bạn thắng.' : 'Bạn thua.'} Sói: ${ds(soi)}.${G.cap ? ` Cặp đôi: ${ds(G.cap.map(t2))}.` : ''}${k.chan !== null ? ` ${k.chan === toi() ? 'Bạn' : `Kẻ Chán Đời ${t2(k.chan)}`} thắng riêng.` : ''}${k.thu != null ? ` ${k.thu === toi() ? 'Bạn' : `Giang Hồ ${t2(k.thu)}`} thắng riêng.` : ''}</p>`],
       ['nut', `<div class="hang">${laChu() ? nut('vanmoi', 'Ván mới', 'class="chinh"') : '<p class="giua nho">Chờ chủ phòng mở ván mới</p>'}</div>`],
       ['hqvai', `<div class="vaihet">${G.lo.map((v, i) => `<div class="${G.song[i] ? '' : 'chet'}"><img alt="" src="${TRANH[v]}"><b>${T(i)}</b><small class="${mau(v)}">${ten(v)}</small></div>`).join('')}</div>`],
