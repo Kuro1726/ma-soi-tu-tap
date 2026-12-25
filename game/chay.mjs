@@ -4,6 +4,18 @@ import * as P from './phong.mjs';
 export const rng = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 export const MA = /^[A-Z]{4}$/;
 
+// ---------- Nhật ký lỗi ----------
+// Chỉ ghi lỗi gì, ở dòng nào, phòng đang chơi tới đâu. Không ghi mã phòng, tên, vai, tin nhắn hay nội dung người chơi gửi.
+let phutLoi = 0, soLoi = 0;
+export function ghiLoi(viec, e, p, raw) {
+  const phut = Math.floor(Date.now() / 60000); if (phut !== phutLoi) { phutLoi = phut; soLoi = 0; }
+  if (++soLoi > 20) return; // một lỗi lặp lại liên tục thì hai mươi dòng mỗi phút là đủ biết
+  const dong = String(e?.stack || '').split('\n').filter(x => /^\s*at /.test(x)).slice(0, 5).map(x => x.trim().replace(/\(?(?:file|https?):\/\/\S*\//, '('));
+  console.error(JSON.stringify({ viec, loi: e?.name || 'Error', chu: String(e?.message ?? e).slice(0, 160), dong, tin: typeof raw === 'string' ? /^\{"t":"([a-z]{1,12})"/i.exec(raw)?.[1] : undefined, ban: P.BAN, mode: p?.mode, pha: p?.pha, nguoi: p?.nguoi?.length, may: p?.nguoi?.filter?.(x => x?.may).length }));
+}
+// Chạy một việc; hỏng thì ghi lại rồi thôi, để một tin lỗi không kéo cả phòng theo.
+export async function giu(viec, lam, p, raw) { try { return await lam(); } catch (e) { ghiLoi(viec, e, p?.(), raw); } }
+
 // moiTruong: { ma, ds(): các kết nối {tk, gui, dong}, luu(p), hen(luc), xoa() }
 export class Chay {
   constructor(p, moiTruong) { this.p = p; this.mt = moiTruong; }

@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { Chay, MA } from './chay.mjs';
+import { Chay, MA, giu } from './chay.mjs';
 import { GIO } from './phong.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
@@ -34,7 +34,7 @@ function moPhong(ma) {
   r = { kn: new Set(), gio: null };
   r.chay = new Chay(null, {
     ma, ds: () => [...r.kn], luu() {}, xoa() { clearTimeout(r.gio); phong.delete(ma); },
-    hen(luc) { clearTimeout(r.gio); r.gio = setTimeout(() => r.chay.tick(), Math.max(0, Math.min(luc - Date.now(), 2 ** 31 - 1))); }
+    hen(luc) { clearTimeout(r.gio); r.gio = setTimeout(() => giu('gio', () => r.chay.tick(), () => r.chay.p), Math.max(0, Math.min(luc - Date.now(), 2 ** 31 - 1))); }
   });
   phong.set(ma, r); return r;
 }
@@ -69,13 +69,13 @@ server.on('upgrade', (req, sock) => {
       if (op === 9) { sock.write(khung(10, data)); continue; }
       if (op !== 1) continue;
       const s = data.toString();
-      if (s === 'ping') c.gui('pong'); else if (++dem <= 40) r.chay.nhan(c, s);
+      if (s === 'ping') c.gui('pong'); else if (++dem <= 40) giu('nhan', () => r.chay.nhan(c, s), () => r.chay.p, s);
     }
   });
   sock.on('error', () => {});
-  sock.on('close', () => { clearInterval(gio); r.kn.delete(c); r.chay.roi(c); if (!r.kn.size && !r.chay.p) phong.delete(ma); });
+  sock.on('close', () => { clearInterval(gio); r.kn.delete(c); giu('roi', () => r.chay.roi(c), () => r.chay.p); if (!r.kn.size && !r.chay.p) phong.delete(ma); });
 });
 server.listen(PORT, () => {
-  console.log(`Ma Sói: http://localhost:${PORT}`);
+  console.log(`Wolf Hour: http://localhost:${PORT}`);
   for (const [ten, ds] of Object.entries(os.networkInterfaces())) for (const a of ds) if (a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254') && !/vEthernet|WSL/i.test(ten)) console.log(`Máy khác cùng Wi-Fi: http://${a.address}:${PORT}`);
 });

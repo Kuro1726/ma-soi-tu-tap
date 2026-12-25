@@ -1,6 +1,6 @@
 // Bản chạy trên Cloudflare: Worker phục vụ file tĩnh, mỗi phòng là một Durable Object giữ toàn bộ bí mật.
 import { DurableObject } from 'cloudflare:workers';
-import { Chay, MA } from './chay.mjs';
+import { Chay, MA, ghiLoi, giu } from './chay.mjs';
 import { traDoan } from './doan.mjs';
 
 export default {
@@ -42,11 +42,11 @@ export class Room extends DurableObject {
   // Alarm vẫn đặt để phòng khi máy chủ khởi động lại. Chờ lâu hơn 15 phút thì chỉ dùng alarm, cho phòng được ngủ.
   hen(luc) {
     this.ctx.storage.setAlarm(luc); clearTimeout(this.gio); const cho = luc - Date.now();
-    if (cho < 15 * 60e3) this.gio = setTimeout(() => this.c?.tick(), Math.max(0, cho) + 5);
+    if (cho < 15 * 60e3) this.gio = setTimeout(() => giu('gio', () => this.c?.tick(), () => this.c?.p), Math.max(0, cho) + 5);
   }
   async fetch(req) {
     if (this.ctx.getWebSockets().length >= 24) return new Response(null, { status: 429 });
-    this.chay(new URL(req.url).searchParams.get('p').toUpperCase());
+    try { this.chay(new URL(req.url).searchParams.get('p').toUpperCase()); } catch (e) { ghiLoi('mo', e, this.c?.p || this.p); throw e; }
     const [client, ws] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(ws); ws.serializeAttachment({ tk: null });
     return new Response(null, { status: 101, webSocket: client });
@@ -56,8 +56,8 @@ export class Room extends DurableObject {
     if (now - (a.tu || 0) > 5000) { a.tu = now; a.dem = 0; }
     a.dem++; ws.serializeAttachment(a); return a.dem <= 40;
   }
-  async webSocketMessage(ws, m) { if (this.sach(ws)) await this.chay().nhan(boc(ws), m); }
-  async webSocketClose(ws) { await this.chay().roi(boc(ws)); }
-  async webSocketError(ws) { await this.chay().roi(boc(ws)); }
-  async alarm() { await this.chay().tick(); }
+  async webSocketMessage(ws, m) { if (this.sach(ws)) await giu('nhan', () => this.chay().nhan(boc(ws), m), () => this.c?.p, m); }
+  async webSocketClose(ws) { await giu('roi', () => this.chay().roi(boc(ws)), () => this.c?.p); }
+  async webSocketError(ws) { await giu('roi', () => this.chay().roi(boc(ws)), () => this.c?.p); }
+  async alarm() { try { await this.chay().tick(); } catch (e) { ghiLoi('alarm', e, this.c?.p); throw e; } } // ném tiếp để Cloudflare tự gọi lại
 }

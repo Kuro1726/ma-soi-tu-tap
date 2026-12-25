@@ -6,5 +6,6 @@
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/ws", "/trailer.mp4", "/tieng/mo.mp3", "/tieng/nen-*"] },
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
-  "observability": { "enabled": false }
+  // Chỉ giữ lỗi do ghiLoi (chay.mjs) in ra. Không ghi từng lượt truy cập, và bỏ mã phòng khỏi địa chỉ.
+  "observability": { "enabled": true, "redact_query_string": true, "logs": { "enabled": true, "invocation_logs": false } }
 }
