@@ -188,8 +188,8 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
   // ---------- Lá bài bay ra khi có người đánh ----------
   const bay = taoBay({ anh: LATO, ten: k => L(k)[0], dau: DAULUC, lung: () => TRANH.lung, keu });
   // Từ nhật ký mới và số lá trước sau, dựng lại từng lá đã đi đâu.
-  function duongBay(c, H, moi, me) {
-    const cu = new Set(c.tay.map(x => x.l)), cuaToi = H.tay.filter(x => !cu.has(x.l)), ds = [], tru = c.ai.map(x => x.tay), ngayMoi = moi.some(x => x.t === 'ngay'), nhom = la => L(la)[3];
+  function duongBay(c, H, moi, me, sangDau) {
+    const cu = new Set(c.tay.map(x => x.l)), cuaToi = H.tay.filter(x => sangDau || !cu.has(x.l)), ds = [], tru = c.ai.map(x => x.tay), ngayMoi = sangDau || moi.some(x => x.t === 'ngay'), nhom = la => L(la)[3];
     const nho = (la, tu, den, k = 'bo') => ds.push({ kieu: 'nho', la, tu, den, keu: k });
     for (const x of moi) {
       const tuTay = x.i === me ? 'tay' : x.i;
@@ -205,7 +205,7 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
       else if (x.t === 'cuoptrang') nho('cuoptrang', x.i, 'bo');
       else if (x.t === 'hu') ds.push({ kieu: 'to', la: 'soihu', tu: 'rut' });
     }
-    if (ngayMoi) { const song = H.ai.map((x, j) => x.song ? j : -1).filter(j => j >= 0), v = song.map(j => j === me ? 'tay' : j); ds.push({ kieu: 'chia', ds: [...v, ...v] }); return ds; }
+    if (ngayMoi) { const song = H.ai.map((x, j) => x.song ? j : -1).filter(j => j >= 0), v = () => song.map(j => { const q = j === me && cuaToi.shift(); return q ? { den: 'tay:' + q.l, la: q.la } : j === me ? 'tay' : j; }); ds.push({ kieu: 'chia', ds: [...v(), ...v()] }); return ds; }
     if (H.conLa < c.conLa) { // ai có nhiều lá hơn phần còn lại sau khi đánh thì vừa rút
       H.ai.forEach((x, j) => { for (let k = 0; k < Math.min(3, x.tay - tru[j]); k++) { const q = j === me && cuaToi.length ? cuaToi.shift() : null; ds.push({ kieu: 'nho', la: q?.la, tu: 'rut', den: q ? 'tay:' + q.l : j === me ? 'tay' : j, keu: 'rut', to: j === me ? 1 : .6 }); } });
     }
@@ -219,8 +219,8 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
     const c = cu?.hq, lam = x => JSON.stringify([x?.cho, x?.luot, x?.ngay, x?.nkN]); if (lam(c) !== lam(H)) { chon = []; if (!H.nuoc) laChon = null; }
     if (laChon !== null && !H.tay.some(x => x.l === laChon)) laChon = null;
     if (cu?.pha !== m.pha) { xemAi = null; moSo = false; if (m.pha !== 'ngay') hang = []; }
-    if (!c) return; const moi = H.nk.slice(Math.max(0, H.nk.length - (H.nkN - c.nkN))), bayRa = duongBay(c, H, moi, m.toi); if (moi.some(x => x.t === 'chet')) keu('chet', { tre: 300 });
-    if (m.pha === 'ket') bay.dung(); else if (bayRa.length) setTimeout(() => bay.them(bayRa));
+    if (!c) return; const moi = H.nk.slice(Math.max(0, H.nk.length - (H.nkN - c.nkN))), bayRa = duongBay(c, H, moi, m.toi, m.pha === 'ngay' && (cu.pha === 'hnhan' || cu.pha === 'xem')); if (moi.some(x => x.t === 'chet')) keu('chet', { tre: 300 });
+    if (m.pha === 'ket') bay.dung(); else if (bayRa.length) { bay.giau(bayRa); setTimeout(() => bay.them(bayRa)); }
     if (m.pha !== 'ngay') return;
     const vaoNgay = moi.some(x => x.t === 'ngay' && x.ngay > 1);
     if (vaoNgay) hang.push({ tin: moi.filter(x => ['chet', 'yendem', 'tihi'].includes(x.t)).map(chu) });

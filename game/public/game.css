@@ -504,3 +504,9 @@ body:has(.phu) .labay{display:none}
 #goi .ic{width:15px;height:15px;color:#6fd6a3}#goi b,#goi span{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .song{width:9px;height:9px;border-radius:50%;background:#6fd6a3;box-shadow:0 0 0 3px #6fd6a344}
 .dsgoi{min-width:min(280px,70vw)}.dsgoi p{display:flex;justify-content:space-between;gap:16px;margin:8px 0}.dsgoi .hang{margin-top:16px}
+
+/* Lá rút về tay: hai mặt, lật khi tới nơi */
+.latve{perspective:700px}
+.latve>div{position:relative;aspect-ratio:2/3;transform-style:preserve-3d}
+.latve>div>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden}
+.latve>div>img+img{transform:rotateY(180deg)}
