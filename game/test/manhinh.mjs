@@ -21,6 +21,15 @@ try {
     await ds[1].bam(o('say')); await W(200); if (!(await ds[1].js("document.getElementById('boNoi').textContent")).startsWith('Kẻ Say')) throw new Error('khách không đọc được vai'); await ds[1].chup('03c-khach');
     if (!(await a.js("window.__o===document.querySelector('.luoi .o')"))) throw new Error('lưới bị vẽ lại');
     await a.bam('#boGoiY'); await W(200); if (await bat()) throw new Error('bộ gợi ý không trả lại đủ lá');
+    if (process.env.DB) { // DB=1: bật Daybreak; DB=<bộ>: chọn thêm một bộ dựng sẵn; DB=a,b,c: bộ bài tự chọn, vai còn thiếu là Dân
+      await a.bam('[data-l=db]'); await doi(() => ds[1].co('.luoi [data-x=soidau]'), 'máy khác thấy Daybreak'); if (await bat()) throw new Error('bộ gợi ý Daybreak thiếu lá: ' + await dem());
+      if (process.env.DB !== '1' && !process.env.DB.includes(',')) { await a.bam(`[data-l=kb][data-x=${process.env.DB}]`); await W(200); if (await bat()) throw new Error('bộ dựng sẵn thiếu lá'); }
+      if (process.env.DB.includes(',')) { const can = process.env.DB.split(','), so = {}; for (const c of await a.js("[...document.querySelectorAll('.luoi .o')].map((e,i)=>[i,e.dataset.x,e.getAttribute('aria-pressed')==='true'])")) { so[c[1]] = (so[c[1]] || 0) + 1; if (c[2] && !can.includes(c[1]) ) { await a.js(`document.querySelectorAll('.luoi .o')[${c[0]}].click()`); await W(60); } }
+        for (const v of can) if (!(await a.js(`!!document.querySelector('.luoi [data-x=${v}][aria-pressed=true]')`))) { await a.js(`document.querySelector('.luoi [data-x=${v}]').click()`); await W(60); } await W(200); if (await bat()) throw new Error('bộ tự chọn không đủ lá: ' + await dem()); }
+      const tran2 = await a.js("[...document.querySelectorAll('.luoi span')].filter(s=>{const r=document.createRange();r.selectNodeContents(s);const c=r.getBoundingClientRect(),o=s.parentNode.getBoundingClientRect();return c.width>o.width+.5||c.top<o.top}).map(s=>s.textContent)"); if (tran2.length) throw new Error('tên vai tràn ô: ' + tran2);
+      const nut2 = await a.js("[...document.querySelectorAll('.morong button')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)"); if (nut2.length) throw new Error('chữ tràn nút: ' + nut2);
+      await a.js("document.querySelector('.morong').scrollIntoView()"); await W(900); await a.chup('03d-daybreak'); await a.js("scrollBy(0,innerHeight*.8)"); await W(200); await a.chup('03e-daybreak'); await a.js('scrollTo(0,0)');
+    }
   } await a.bam('[data-l=batdau]');
   await doi(() => ds[2].co('.la'), 'chia bài'); await a.chup('04-up');
   for (const c of ds) { await c.giu('.la', () => c === a ? c.chup('05-xem') : null); await W(80); if (!(await c.bam('[data-l=san]'))) throw new Error('không bấm được "đã nhớ bài"'); }
@@ -28,18 +37,21 @@ try {
   let viec = 0; const daChup = new Set(), bang = new Set();
   await doi(async () => {
     for (const c of ds) {
+      if (await c.co('[data-l=dich]')) { if (!daChup.has('dich')) { daChup.add('dich'); await c.chup('07-viec-dich'); } if (viec % 2) await c.bam('[data-l=dich]'); else await c.bam('[data-l=dich][data-x="-1"]'); viec++; await W(150); continue; }
       const x = await c.co('[data-l=lam]'); if (!x) continue;
       const hoi = await c.js(`document.querySelector('.tinden .lon').textContent`), hai = /hai người/.test(hoi);
       const duoi = await c.js(`document.querySelector('[data-l=lam]').getBoundingClientRect().bottom`); if (duoi > CAO) throw new Error('nút xác nhận nằm ngoài màn hình');
       if (!daChup.has(hoi)) { daChup.add(hoi); await c.chup('07-viec-' + daChup.size); }
       await c.bam(/hai lá giữa/.test(hoi) ? '.ghe.duoc[data-x^=n]' : '.ghe.duoc'); if (hai) await c.bam('.ghe.duoc:not(.dachon)');
-      await W(60); if (!(await c.bam('[data-l=lam]')) && await c.co('[data-l=lam]')) throw new Error('chọn rồi mà không xác nhận được: ' + hoi); { viec++; await W(150); if (daChup.size < 4) await c.chup('08-xong-' + viec); }
+      await W(60); if (!(await c.bam('[data-l=lam]')) && await c.co('[data-l=lam]')) throw new Error('chọn rồi mà không xác nhận được: ' + hoi); { viec++; await W(150); if (await c.co('[data-l=lam]:not(:disabled)')) throw new Error('làm xong mà lá cũ vẫn đang chọn: ' + hoi); if (daChup.size < 4 || process.env.DB) await c.chup('08-xong-' + viec); }
     }
     bang.add(await a.canh()); return ds[2].co('#gio');
   }, 'hết đêm', sv ? 90000 : 300000);
   await W(700); await a.chup('09-ban');
+  const camAi = []; for (const c of ds) if (await c.js(`document.getElementById('chu').disabled`)) camAi.push(c); if (camAi.length > 1 || camAi.length && !process.env.DB) throw new Error('khóa chat nhầm người'); // trúng Bùa Câm
+  if (camAi.length && !NGOI) { console.log('Có người trúng Bùa Câm: chat của họ bị khóa, bỏ qua phần thử chat'); await camAi[0].chup('09-cam'); }
   if (NGOI) { if (await a.js(`!document.getElementById('chat').hidden`)) throw new Error('không ai ở xa mà vẫn có chat'); await a.bam('[data-l=mothe]'); await W(150); await a.bam('[data-l=the]'); await W(250); await a.chup('09-ngoi'); const n = await a.js(`[...document.querySelectorAll('.ghe,[data-k=nutban] button')].filter(e=>{const r=e.getBoundingClientRect();return r.top<0||r.bottom>innerHeight}).length`); if (n) throw new Error('bàn không vừa màn hình'); }
-  else { await ds[2].go('#chu', 'Tôi <i>không</i> phải Sói'); await ds[2].bam('#gui button'); await a.bam('[data-l=mothe]'); await W(150); await a.chup('10-nhanla'); await a.bam('[data-l=the]'); await W(250);
+  else if (!camAi.length) { await ds[2].go('#chu', 'Tôi <i>không</i> phải Sói'); await ds[2].bam('#gui button'); await a.bam('[data-l=mothe]'); await W(150); await a.chup('10-nhanla'); await a.bam('[data-l=the]'); await W(250);
   for (const c of ds) { const h = await c.js(`(()=>{const v=[...document.querySelectorAll('.cho,#chu,#gui button,[data-k=nutban] button,#dau button')].filter(e=>{const r=e.getBoundingClientRect();return r.top<0||r.bottom>innerHeight||r.left<0||r.right>innerWidth}).map(e=>e.className||e.id||e.textContent);const t=document.getElementById('tin').clientHeight;return {v,t,n:document.querySelectorAll('.cho').length}})()`); if (h.v.length || h.n !== 3 + soMay) throw new Error('ban ngày có phần nằm ngoài màn hình: ' + JSON.stringify(h)); if (c === a) console.log(`Khung tin nhắn cao ${h.t}px trên màn hình cao ${CAO}`); }
   for (let i = 0; i < 22; i++) { await ds[1 + i % 2].go('#chu', ['Tôi là Tiên Tri, thật đấy', 'Thế xem lá ai?', 'Xem An, là Dân'][i % 3]); await ds[1 + i % 2].bam('#gui button'); }
   await W(250); await a.chup('09b-chat'); await ds[2].bam('#chu'); await ds[2].g('Emulation.setDeviceMetricsOverride', { width: RONG, height: Math.round(CAO * .55), deviceScaleFactor: 1, mobile: true }); await W(250); await ds[2].chup('09c-banphim');

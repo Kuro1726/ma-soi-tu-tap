@@ -34,10 +34,11 @@ A browser game that replaces both the deck of cards and the narrator. Everyone o
 | What | Per run |
 |---|---|
 | One Night matches, with players dropping mid-night | 6,000 |
+| One Night matches with the Daybreak roles | 6,000 |
 | Execution matches played by bots | 25,500 |
 | Many Nights matches in a full room | 900 |
-| Restarts, one after every step of 180 matches | about 15,600 |
-| Malformed messages sent to the server logic | about 212,000 |
+| Restarts, one after every step of 180 matches | about 16,000 |
+| Malformed messages sent to the server logic | about 220,000 |
 
 ## Run it
 

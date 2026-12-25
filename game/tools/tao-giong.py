@@ -2,7 +2,8 @@
 Chạy từ thư mục game:  ../../../../video-studio/.venv/Scripts/python.exe tools/tao-giong.py
 Chỉ tạo những câu còn thiếu. Muốn làm lại câu nào thì chuyển file mp3 của câu đó đi chỗ khác."""
 import asyncio, os, subprocess, sys, tempfile, edge_tts
-TEN = {'nhanban': 'Kẻ Nhân Bản', 'soi': 'Ma Sói', 'theosoi': 'Kẻ Theo Sói', 'hoikin': 'Hội Kín', 'tientri': 'Tiên Tri', 'trom': 'Kẻ Trộm', 'gayroi': 'Kẻ Gây Rối', 'say': 'Kẻ Say', 'matngu': 'Người Mất Ngủ'}
+TEN = {'nhanban': 'Kẻ Nhân Bản', 'soi': 'Ma Sói', 'theosoi': 'Kẻ Theo Sói', 'hoikin': 'Hội Kín', 'tientri': 'Tiên Tri', 'trom': 'Kẻ Trộm', 'gayroi': 'Kẻ Gây Rối', 'say': 'Kẻ Say', 'matngu': 'Người Mất Ngủ',
+ 'linhgac': 'Lính Gác', 'soidau': 'Sói Đầu Đàn', 'soitri': 'Sói Tiên Tri', 'trituc': 'Tiên Tri Tập Sự', 'dieutra': 'Thám Tử', 'phepdoi': 'Phù Thủy', 'khokhao': 'Kẻ Khờ', 'vachmat': 'Người Vạch Mặt', 'gackho': 'Người Gác Kho'}
 CAU = {
  'mo': 'Đêm xuống rồi. Cả làng, nhắm mắt lại.',
  'nhanban': 'Kẻ Nhân Bản, mở mắt ra. Hãy xem lá của một người và trở thành vai đó. Nếu vai mới có việc phải làm, hãy làm ngay.',
@@ -20,6 +21,18 @@ CAU = {
  'luotban': 'Tới lượt bạn.', 'motphut': 'Còn một phút.', 'phieu': 'Hết giờ. Ba. Hai. Một. Chỉ tay!', 'dung': 'Tạm dừng. Có người mất kết nối.',
  'ket-dan': 'Dân làng thắng.', 'ket-soi': 'Phe Sói thắng.', 'ket-khong': 'Không ai thắng.', 'ket-chandoi': 'Kẻ Chán Đời thắng.', 'ket-theosoi': 'Kẻ Theo Sói thắng.',
  'hq-nhan': 'Cả làng, nhắm mắt lại. Ma Sói, mở mắt ra và nhìn nhau.', 'hq-nhan2': 'Cả làng, nhắm mắt lại. Ma Sói và Kẻ Phản Bội, mở mắt ra và nhìn nhau.', 'hq-phanboi': 'Ma Sói, nhắm mắt lại. Kẻ Phản Bội, mở mắt ra và xem ai là Ma Sói.', 'hq-thiensu': 'Nhắm mắt lại. Thiên Sứ, mở mắt ra và chọn một người để xem vai.', 'hq-bd2': 'Nhắm mắt lại. Trời sáng rồi. Cả làng, mở mắt ra và tìm Ma Sói.',
+ # One Night Daybreak
+ 'linhgac': 'Lính Gác, mở mắt ra. Bạn có thể đặt khiên lên lá của một người khác.',
+ 'soidau': 'Sói Đầu Đàn, mở mắt ra. Hãy đổi lá Sói ở giữa bàn cho một người không phải Sói.',
+ 'soitri': 'Sói Tiên Tri, mở mắt ra. Bạn có thể xem lá của một người.',
+ 'trituc': 'Tiên Tri Tập Sự, mở mắt ra. Bạn có thể xem một lá ở giữa bàn.',
+ 'dieutra': 'Thám Tử, mở mắt ra. Bạn có thể xem lá của hai người. Nhưng nếu thấy Ma Sói, hoặc Kẻ Chán Đời, bạn sẽ trở thành vai đó.',
+ 'phepdoi': 'Phù Thủy, mở mắt ra. Bạn có thể xem một lá ở giữa bàn, rồi phải đổi lá đó cho một người.',
+ 'khokhao': 'Kẻ Khờ, mở mắt ra. Bạn có thể dịch lá của mọi người khác sang trái, hoặc sang phải.',
+ 'vachmat': 'Người Vạch Mặt, mở mắt ra. Bạn có thể lật ngửa lá của một người.',
+ 'gackho': 'Người Gác Kho, mở mắt ra. Bạn có thể đặt một lá bùa lên lá của một người.',
+ 'nbvm': 'Kẻ Nhân Bản, nếu bạn đã thành Người Vạch Mặt, hãy mở mắt ra và lật ngửa lá của một người.',
+ 'nbgk': 'Kẻ Nhân Bản, nếu bạn đã thành Người Gác Kho, hãy mở mắt ra và đặt một lá bùa.',
  # Vai thêm của Ultimate Werewolf
  'nd-giangho': 'Giang Hồ, mở mắt ra. Bạn muốn hai người nào phải chết?', 'nd-giangho-dong': 'Giang Hồ, nhắm mắt lại.',
  'nd-thayte': 'Thầy Tế, mở mắt ra. Bạn có muốn ban phước cho ai không?', 'nd-thayte-dong': 'Thầy Tế, nhắm mắt lại.',

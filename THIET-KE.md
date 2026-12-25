@@ -221,7 +221,7 @@ Ludos ghi Ma Sói Hành Quyết là sản phẩm độc quyền, đăng ký bả
 2. Xem 2-3 game cùng loại làm đẹp, ghi lại vì sao đẹp.
 3. Làm mẫu: lá Ma Sói, lá Tiên Tri, cảnh vào đêm có giọng dẫn. **User duyệt.**
 4. One Night bộ cơ bản, chơi trọn ván cả ở bàn lẫn online, rồi nhóm chơi thử.
-5. One Night: Mở rộng, Vai thêm, Ma Cà Rồng, Ngoài Hành Tinh (user chốt thứ tự). Duyệt từng vai của gói trước khi làm gói đó.
+5. One Night: ~~Mở rộng~~ (Daybreak, xong 25/12/2026, bản 13), Vai thêm, Ma Cà Rồng, Ngoài Hành Tinh (user chốt thứ tự). Duyệt từng vai của gói trước khi làm gói đó.
 6. Nhiều Night.
 7. Hành Quyết, sau khi bảng lá bài đủ.
 8. Gọi thoại trong app, nếu cần.

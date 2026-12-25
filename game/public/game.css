@@ -170,7 +170,7 @@ i.soi{background:var(--soi)}i.dan{background:var(--dan)}i.rieng{background:var(-
 /* Thứ tự phòng chờ và kết quả */
 main{display:flex;flex-direction:column}
 #man{display:contents}
-:is([data-pha=cho],[data-pha=ket]) :is([data-k=bo],[data-k=bohq],[data-k=luot],[data-k=nha],[data-k=phut],[data-k=cho],[data-k=roi],[data-k=doi],[data-k=ke]){order:2}
+:is([data-pha=cho],[data-pha=ket]) :is([data-k=morong],[data-k=bo],[data-k=bohq],[data-k=luot],[data-k=nha],[data-k=phut],[data-k=cho],[data-k=roi],[data-k=doi],[data-k=ke]){order:2}
 [data-pha=cho] #chat,[data-pha=ket] #chat{order:1}
 [data-pha=cho] #man>[data-k=bat]{order:3;position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:3;margin:0}
 [data-pha=cho] [data-k=bat] .chinh{min-height:50px;font-size:18px;letter-spacing:.02em;box-shadow:0 8px 24px #000c,0 0 18px #e8513a40}[data-pha=cho] .chinh:disabled{opacity:1;background:#592720;border-color:#74342b;color:#f0d5cd;box-shadow:0 4px 14px #0009}
@@ -486,3 +486,11 @@ body:has(.phu) .labay{display:none}
 /* Cô Bé Ti Hí chọn trong đêm: bàn không có chiều cao cố định nên chồng bài phải tự có */
 [data-pha=toi] .giuaban{height:96px;flex:none}[data-pha=toi] .chong{height:86px}
 .nhomVai{margin:12px 0 6px;font:700 15px/1.2 "Alegreya Sans",sans-serif;color:var(--mo)}
+/* One Night Daybreak: khiên, bùa, lá Sói thứ tư, công tắc bản mở rộng */
+.dauLa{position:absolute;top:-7px;right:7%;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0d2623;color:#9ff0cb;border:1.5px solid #9ff0cb;box-shadow:0 2px 6px #000b;z-index:2}.dauLa .ic{width:17px;height:17px}.dauLa.bua{right:auto;left:7%;color:var(--rieng);border-color:var(--rieng)}
+.ghe.g.bon{width:12.5cqw}.dong .ghe.g.bon{width:12cqw}.ghe.laSoi small{margin-inline:-60%}
+.ghe.laSoi img{box-shadow:0 0 0 2.5px var(--soi),0 5px 12px #000b}
+.laCho{position:relative;display:inline-block}.cho .laCho .dauLa{inset:-7px -13px auto auto;width:22px;height:22px;border:1.5px solid currentColor;background:#0d2623;box-shadow:0 2px 6px #000b}.cho .laCho .dauLa .ic{width:14px;height:14px}.cho .laCho .dauLa.bua{inset:-7px auto auto -13px}
+.morong{display:grid;gap:10px}.morong .congtac span{display:grid;gap:1px}.morong .congtac b{font-size:17px}.morong .congtac small{font-size:14px;color:var(--mo)}.deu3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.deu3 button{padding:0 4px;justify-content:center;gap:4px;white-space:nowrap}
+.nutDich{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.tinden p{text-shadow:0 1px 3px #000,0 0 10px #000c}.tinden .nho{color:var(--chu)}

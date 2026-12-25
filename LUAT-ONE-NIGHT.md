@@ -45,7 +45,9 @@ Nguồn: [luật bản gốc](https://www.ultraboardgames.com/one-night-ultimate
 - Nếu lá Nhân Bản bị tráo cho người khác, người cầm nó cuối ván mang vai đã nhân bản ([wiki](https://one-night.fandom.com/wiki/Doppelg%C3%A4nger)).
 - Lá Nhân Bản nằm giữa bàn từ đầu rồi về tay ai thì chỉ là Dân Làng, vì chưa chép ai.
 
-## Vai mở rộng (làm đợt hai)
+## Vai mở rộng Daybreak (có từ bản 13)
+
+User duyệt cả 11 vai ngày 25/12/2026. Nguồn: sách luật và 35 câu hỏi đáp trên RulesPal, đối chiếu từng trang vai ở [One Night Wiki](https://one-night.fandom.com/wiki/One_Night_Wiki). Chỗ lệch thì theo sách luật.
 
 | Thứ tự | Vai | Phe | Tác dụng |
 |---|---|---|---|
@@ -60,6 +62,12 @@ Nguồn: [luật bản gốc](https://www.ultraboardgames.com/one-night-ultimate
 | 11 | Người Gác Kho | Dân | Đặt một bùa ngẫu nhiên lên một người, kể cả mình. Bùa đổi vai thắng cả lá lẫn dấu |
 | - | Vệ Sĩ | Dân | Người bị Vệ Sĩ chỉ thì không chết. Người nhiều phiếu kế tiếp, từ 2 phiếu trở lên, chết thay |
 | - | Sói Ngủ | Sói | Không thức. Các Sói biết Sói Ngủ là ai, Sói Ngủ không biết họ |
+
+- Bùa: Sói, Dân, Chán Đời, Rỗng, Câm (khóa chat, vẫn đeo thẻ nhận vai được), Quay Mặt (chỉ có khi cả nhóm ngồi cùng bàn, user chốt).
+- Thám Tử và Người Vạch Mặt chỉ kiêng Sói và Kẻ Chán Đời. Kẻ Theo Sói không tính là Sói.
+- Lá Sói thứ tư chỉ có khi bộ bài có Sói Đầu Đàn. Vai nào được đụng lá giữa thì cũng đụng được lá này.
+- Phù Thủy đã xem lá mà hết giờ thì app đổi hộ. Sói Đầu Đàn hết giờ cũng vậy.
+- Bộ gợi ý không có Kẻ Nhân Bản (sách khuyên quen vai mới trước) và không tự thêm Kẻ Khờ khi đông (wiki khuyên bỏ khi quá 5 người). Năm bộ dựng sẵn lấy từ sách luật.
 
 ## Các gói khác
 
