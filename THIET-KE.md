@@ -224,11 +224,25 @@ Nguồn đọc được: [Ultra Board Games](https://ultraboardgames.com/the-wer
 - Hòa phiếu, không có Trưởng Làng: không ai chết. Tùy chọn thêm: bỏ phiếu lại một lần, cùng chết. Tùy chọn khác: người yêu biết vai của nhau.
 - Luật gốc lật lá người chết; bàn này mặc định không lộ, có công tắc "Lộ vai khi chết".
 
+### Từng vai so với luật gốc (25/12/2026)
+
+Nguồn, đều là bản chép luật trên RulesPal: [Miller's Hollow](https://www.rulespal.com/the-werewolves-of-millers-hollow/rulebook), [New Moon](https://www.rulespal.com/the-werewolves-of-millers-hollow-new-moon/rulebook), [Ultimate Edition](https://www.rulespal.com/ultimate-werewolf-ultimate-edition/rulebook).
+
+- Bảo Vệ (New Moon): đúng. Tự cứu được, không hai đêm liền một người, chỉ chặn Sói cắn, không chặn thuốc độc.
+- Cupid: đúng. Thợ Săn: theo Ultimate, chết kiểu nào cũng được bắn, được phép không bắn (Miller's Hollow chỉ nói Sói cắn hoặc treo cổ).
+- Phù Thủy: hai bình dùng cùng đêm được (Ultimate ghi rõ). Lệch: gốc cho tự đầu độc, game chưa cho.
+- Tiên Tri: Miller's Hollow thấy đúng lá, Ultimate chỉ thấy Sói hay không. Game theo Ultimate.
+- Lật lá người chết: cả hai bộ đều lật. Game mặc định không lật.
+- Trưởng Làng: chức danh do bầu, 2 phiếu, không được từ chối, chết thì chọn người thay. Lúc bầu thì luật không ấn định.
+- Già Làng: Sói cắn hai lần mới chết; treo, độc, bắn thì chết ngay và phe Dân mất hết chức năng. Phù Thủy cứu chỉ trả lại một mạng.
+- Kẻ Ngốc: treo thì lật bài, được tha, mất phiếu cả ván; cắn hoặc bắn thì chết. Đang là Trưởng Làng thì chức đó mất hẳn.
+- Bán Sói, Sói Con, Kẻ Chán Đời (Ultimate): Bán Sói bị cắn thành Sói, soi trước ra Dân, sau ra Sói. Sói Con chết kiểu nào thì đêm sau cũng cắn hai. Chán Đời chết kiểu nào cũng thắng, ván đi tiếp.
+
 ## Chờ user trả lời (cập nhật 25/12/2026)
 
 Trang bấm chọn: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã nguồn `duyet-sang/`, câu hỏi ở `du-lieu.js`). Đọc câu trả lời: db_list, slug 4264bbaf-878b-4549-bee1-c2ababc95d42, collection `tl`, mỗi mục có `kq` và `ghi`. Các mã `ndcap`, `ndbiet`, `ndhoa`, `hqbay`, `repocu`, `email` là câu cũ, đã xong.
 
 - Vai mới cho Nhiều Đêm: Trưởng Làng, Già Làng, Bán Sói, Sói Con, Kẻ Chán Đời, Kẻ Ngốc, vai khác.
-- Luật chưa chắc: dấu mặt trời và mặt trăng, Ba Chĩa có rút bù, Tu Sĩ có chặn soi, hết giờ, Thiên Sứ và Kẻ Phản Bội, hai bình của Phù Thủy.
+- Luật chưa chắc: dấu mặt trời và mặt trăng, Ba Chĩa có rút bù, Tu Sĩ có chặn soi, hết giờ, Thiên Sứ và Kẻ Phản Bội, Tiên Tri thấy gì (`ndsoi`), lật lá người chết (`ndlat`).
 - Thử trên điện thoại: giao diện, 20 giây một lượt, chuông tới lượt, mã QR. Thêm tranh và nhạc.
 - Ảnh chụp bài Hành Quyết thật (26/12/2026) để so 24 lá.
