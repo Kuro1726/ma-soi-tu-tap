@@ -3,6 +3,7 @@
 - Chạy trên máy: `npm start`, mở `http://localhost:8095`. Máy khác cùng Wi-Fi mở địa chỉ mà cửa sổ in ra.
 - Thử một mình: tạo phòng, bấm "Thêm người máy". Muốn đóng nhiều người: mở thêm `?may=2`, `?may=3`.
 - Kiểm tra: `npm test` (luật và mạng), `node test/manhinh.mjs <thư mục ảnh> <số người máy> <chiều cao>` (bấm thật trên màn hình; `DB=1` bật Daybreak, `DB=dailoan` chọn bộ dựng sẵn), `node test/manhinh-luatnha.mjs`, `node test/manhinh-hq.mjs` và `node test/manhinh-nd.mjs` cùng tham số cho Hành Quyết và Nhiều Đêm.
+- Kiểu màn mới đang chờ duyệt (phòng chờ và cả ván Nhiều Đêm): mở với `?mau=1`. Kiểm tra: `node test/manhinh-mau.mjs <thư mục ảnh> 0 <chiều cao>` dựng 31 cảnh rồi soi chữ tràn, đè nhau; `MAU=1 node test/manhinh-nd.mjs …` bấm chơi trọn ván.
 - Đọc góp ý, báo lỗi người chơi gửi: `npm run gopy` (cần máy đã đăng nhập Cloudflare). Chạy trên máy thì góp ý in ra cửa sổ `npm start`. Thử form: `node test/manhinh-gopy.mjs <thư mục ảnh> 0 <chiều cao>`.
 - `public/qr.js` tự vẽ mã QR vào phòng ngay trên máy, thử bằng `node test/qr.mjs`.
 - Sửa tranh lá bài: `tools/ve-vai.js`, rồi `node tools/xuat-la.mjs` để xuất lại `public/la/*.webp`.
