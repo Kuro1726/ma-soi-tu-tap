@@ -136,7 +136,7 @@ User gửi ảnh thẻ thật và tự đếm số lá ngày 25/12/2026. Cộng 
 - **Đã so ảnh (15 lá):** Nhẫn Sói, Cô Bé Ti Hí, Điềm Báo, Ân Xá, Tiều Phu, Pháp Sư Câm, Trục Xuất, Cấm, Cupid, Thợ Săn, Tu Sĩ, Quan Tòa, Sói Trắng, Bảo Vệ, Cướp Trăng.
 - **Đã sửa theo ảnh:** Thợ Săn (người nhận lá mới là Thợ Săn và tự ngắm người khác), Nhẫn Sói (không hủy, không chuyển được; dấu mặt trời), Tiều Phu và Kẻ Phá Rối (không động được vào Nhẫn Sói), Cupid (không có dấu mặt trời), thêm Cướp Trăng.
 - **User xác nhận:** Vote, Thị Trưởng, Dao Bạc có dấu mặt trời.
-- **Chưa thấy ảnh:** Hiệp Ước, Tiên Tri, Phù Thủy, Lạm Quyền, Ba Chĩa, Kẻ Phá Rối, Sói Hú (đang theo lời user kể và luật Ludos).
+- **User đọc lại chức năng và duyệt ngày 25/12/2026 (không có ảnh thẻ):** Hiệp Ước, Tiên Tri, Phù Thủy, Lạm Quyền, Ba Chĩa, Kẻ Phá Rối, Sói Hú.
 
 | Lá | Số lá | Tác dụng | Nguồn |
 |---|---|---|---|
