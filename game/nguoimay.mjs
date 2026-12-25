@@ -18,6 +18,7 @@ function kha(g, nghi, k) {
 }
 const ghet = (g, i, p, nghi, j) => j === i ? (g.vai[i] === 'thiensu' && g.luat?.tsThua ? -4 : -3) : H.laSoi(g, i) ? (H.biet(g, i, j) ? -2 : 1 + H.soVote(g, j) / 3) : (p[j] - .3) * 6 + nghi[i].r[j] + H.soVote(g, j) / 8;
 function diem(g, i, la, m, k) {
+  if (la === 'tieuphu' && m.a === i) return XAU.has(LA[m.l]) ? 1 : -.5; // chỉ có khi bàn cho Tiều Phu dùng lên mình
   if (la === 'diembao') return k(m.b) - k(m.a); if (la === 'phuthuy') return m.d * k(m.a); if (la === 'tientri') return m.a === i ? .8 : -.2; if (la === 'cuoptrang') return m.a === i ? .7 : -k(m.a) * .4; if (la === 'thosan') return m.a === i ? .4 + H.soVote(g, i) / 3 : -k(m.a) * .4;
   if (TOT.has(la)) return -k(m.a); if (XAU.has(la)) return k(m.a); return 0;
 }

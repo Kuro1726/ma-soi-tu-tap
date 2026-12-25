@@ -13,6 +13,7 @@ function lam(p, i, now, q, rng) { // một người bấm một việc hợp l�
 function choi(mode, n, that, hat, lai) {
   const rng = may(hat), q = may(hat + 1); let now = 1000, p = P.tao('TEST', now); const vet = [];
   for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i), ten: 'N' + i, xa: i % 2 === 0 }, now); P.nhan(p, 0, { t: 'mode', mode }, now, rng); while (p.nguoi.length < n) assert(P.nhan(p, 0, { t: 'may' }, now, rng));
+  if (hat % 3 === 0) { for (const k of ['qtHoa', 'bcBu', 'lqBu', 'tpMinh', 'danhHo', 'hoaVote:chet']) P.nhan(p, 0, { t: 'cau', hq: k }, now, rng); P.nhan(p, 0, { t: 'nd', soiNhieu: false, tuCuu: false, maThay: false }, now, rng); }
   if (mode === 'nd' && hat % 2) { for (let k = 0; k < 9; k++) { const v = ND.DAC_BIET[Math.floor(q() * ND.DAC_BIET.length)]; if (p.cau.nd.vai.includes(v)) continue; P.nhan(p, 0, { t: 'nd', vai: v }, now, rng); if (ND.loi(p)) P.nhan(p, 0, { t: 'nd', vai: v }, now, rng); } }
   assert.equal(P.nhan(p, 0, { t: 'batdau' }, now, rng), 'all');
   for (let b = 0; p.pha !== 'ket'; b++) {

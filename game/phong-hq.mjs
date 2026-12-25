@@ -9,7 +9,11 @@ export const LUOT = [10, 15, 20, 30, 60]; // giây cho một lượt
 
 // Vai nâng cao và cách tính thắng, chủ phòng bật tắt.
 export const caiDat = () => ({ thiensu: false, phanboi: false, ...H.LUAT });
-export const dat = (p, k) => { const c = p.cau.hq ||= caiDat(); if (!Object.hasOwn(caiDat(), k)) return false; c[k] = !c[k]; return true; };
+// k là tên một công tắc, hoặc 'hoaVote:' kèm lựa chọn.
+export const dat = (p, k) => {
+  const c = p.cau.hq ||= caiDat(), h = H.HOAVOTE.find(x => k === 'hoaVote:' + x); if (h) { c.hoaVote = h; return true; }
+  if (!Object.hasOwn(caiDat(), k) || typeof caiDat()[k] !== 'boolean') return false; c[k] = !c[k]; return true;
+};
 export const loi = p => p.nguoi.length < H.IT ? `Hành Quyết cần ít nhất ${H.IT} người` : p.nguoi.length > H.NHIEU ? `Hành Quyết tối đa ${H.NHIEU} người` : null;
 export function batDau(p, now, rng) {
   if (loi(p)) return false; const n = p.nguoi.length, c = { ...caiDat(), ...p.cau.hq }, { thiensu, phanboi, ...luat } = c, vai = H.boVai(n, c); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [vai[i], vai[j]] = [vai[j], vai[i]]; }
@@ -70,6 +74,7 @@ export function toiGio(p, now, rng) {
   const a = dangLam(p);
   if (a === null) H.hetDem(g, rng);
   else if (p.nguoi[a].may) { if (g.cho) H.chon(g, a, May.chon(g, p.nghi, rng), rng); else { const x = May.danh(g, a, p.nghi, rng); H.danh(g, a, x.l, x.m, rng); } }
+  else if (!p.tap && !p.nguoi[a].mat && H.matLuot(g)) { g.nk.push({ t: 'hetgio', i: a, mat: true }); H.boLuot(g, rng); } // rớt mạng thì vẫn đánh hộ
   else { g.nk.push({ t: 'hetgio', i: a }); H.tuDong(g, rng); }
   dongBo(p, now, rng);
 }
@@ -82,7 +87,7 @@ export function nhan(p, i, m, now, rng) {
   else if (m.t === 'chon' && (p.pha === 'ngay' || p.pha === 'toi') && g.cho?.ai === i) { const x = sach(m.m); ok = H.chon(g, i, typeof g.cho.chon[0] === 'number' ? x.a : x, rng); }
   else if (m.t === 'chon' && p.pha === 'hnhan' && thuc(p, i) && p.buoc === 'thiensu') return tsXem(p, m.m?.a) ? 'toi' : null;
   else if (m.t === 'san' && p.pha === 'toi' && !g.cho && g.song[i]) { p.san[i] = true; return 'all'; }
-  if (!ok) return null; dongBo(p, now, rng); return 'all';
+  if (!ok) return null; g.im = 0; dongBo(p, now, rng); return 'all';
 }
 
 const bichat = (p, i) => p.pha === 'ngay' && p.g.song[i] && p.g.truoc[i].some(l => LA[l] === 'phapsucam');

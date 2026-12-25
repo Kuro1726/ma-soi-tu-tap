@@ -19,7 +19,8 @@ export const pheCua = (g, i) => laSoi(g, i) || ['theosoi', 'phapsusoi'].includes
 const soiRa = (g, i) => laSoi(g, i) || g.vai[i] === 'lycan' ? 'soi' : 'dan', vaiThat = (g, i) => g.thanh?.[i] !== undefined ? 'soi' : g.vai[i];
 
 // ---------- Bộ vai ----------
-export const caiDat = () => ({ tuDong: true, soi: 2, vai: ['tientri', 'baove', 'phuthuy', 'cupid'], loVai: true, tuBaoVe: true, demDau: false, bienHo: true, bietVai: false, soiVai: false, hoa: 'khong', chan: 'treo', phut: 0 });
+export const caiDat = () => ({ tuDong: true, soi: 2, vai: ['tientri', 'baove', 'phuthuy', 'cupid'], loVai: true, tuBaoVe: true, demDau: false, bienHo: true, bietVai: false, soiVai: false, soiNhieu: true, tuCuu: true, maThay: true, hoa: 'khong', chan: 'treo', phut: 0 });
+// Luật nhà, chỗ luật gốc không nói. soiNhieu: bầy chọn khác nhau thì theo số đông (tắt: không cắn được ai). tuCuu: Phù Thủy tự cứu được. maThay: người chết thấy hết vai.
 export const HOA = ['khong', 'lai', 'chet']; // hòa phiếu: không treo ai (luật gốc), bỏ phiếu lại một lần, cùng chết
 export const CHAN = ['treo', 'chet']; // Kẻ Chán Đời thắng khi bị treo cổ, hay chết kiểu nào cũng thắng
 const GOI_Y = {
@@ -45,7 +46,7 @@ export function dat(p, m) {
   if ((m.soi === 1 || m.soi === -1) && c.soi + m.soi >= 1 && c.soi + m.soi <= SOI_NHIEU) { c.soi += m.soi; c.tuDong = false; }
   if (DAC_BIET.includes(m.vai)) { c.vai = c.vai.includes(m.vai) ? c.vai.filter(v => v !== m.vai) : DAC_BIET.filter(v => v === m.vai || c.vai.includes(v)); c.tuDong = false; }
   if (HOA.includes(m.hoa)) c.hoa = m.hoa; if (CHAN.includes(m.chan)) c.chan = m.chan;
-  for (const k of ['loVai', 'tuBaoVe', 'demDau', 'bienHo', 'bietVai', 'soiVai']) if (typeof m[k] === 'boolean') c[k] = m[k];
+  for (const k of ['loVai', 'tuBaoVe', 'demDau', 'bienHo', 'bietVai', 'soiVai', 'soiNhieu', 'tuCuu', 'maThay']) if (typeof m[k] === 'boolean') c[k] = m[k];
   if ([0, 1, 2, 3, 5, 7].includes(m.phut)) c.phut = m.phut;
   canBo(p);
 }
@@ -63,7 +64,7 @@ const lech = g => { if (!g.cap) return false; const [a, b] = g.cap.map(i => pheC
 export function batDau(p, now, rng) {
   if (loi(p)) return false; const n = p.nguoi.length, c = p.cau.nd;
   const vai = xao([...Array(c.soi).fill('soi'), ...c.vai.flatMap(v => Array(soLa(v)).fill(v)), ...Array(soDan(p)).fill('dan')], rng);
-  p.g = { vai, song: Array(n).fill(true), dem: 0, buoc: [], k: 0, doan: 'goi', viec: {}, som: null, cuu: true, doc: true, bao: null, baoTruoc: null, nan: [], cuuDem: null, docDem: null, soiChon: {}, lan: 0, cap: null, thanh: {}, li: {}, hai: 0, benh: 0, hien: [], chan: null, ...MOI(), giao: c.vai.includes('giaochu') ? [vai.indexOf('giaochu')] : null, bi: null, phieu: null, xu: null, sau: null, luat: { loVai: c.loVai, tuBaoVe: c.tuBaoVe, demDau: c.demDau, bienHo: c.bienHo, bietVai: !!c.bietVai, soiVai: !!c.soiVai, chan: c.chan || 'treo', hoa: c.hoa || 'khong' }, nk: [], thang: null };
+  p.g = { vai, song: Array(n).fill(true), dem: 0, buoc: [], k: 0, doan: 'goi', viec: {}, som: null, cuu: true, doc: true, bao: null, baoTruoc: null, nan: [], cuuDem: null, docDem: null, soiChon: {}, lan: 0, cap: null, thanh: {}, li: {}, hai: 0, benh: 0, hien: [], chan: null, ...MOI(), giao: c.vai.includes('giaochu') ? [vai.indexOf('giaochu')] : null, bi: null, phieu: null, xu: null, sau: null, luat: { loVai: c.loVai, tuBaoVe: c.tuBaoVe, demDau: c.demDau, bienHo: c.bienHo, bietVai: !!c.bietVai, soiVai: !!c.soiVai, soiNhieu: c.soiNhieu !== false, tuCuu: c.tuCuu !== false, maThay: c.maThay !== false, chan: c.chan || 'treo', hoa: c.hoa || 'khong' }, nk: [], thang: null };
   Object.assign(p, { nghi: Array.from({ length: n }, () => Array.from({ length: n }, () => rng())), doc: 0, tieng: null, pha: 'xem', tu: now, han: now + GIO.xem, san: p.nguoi.map(x => x.may), the: Array(n).fill(null), chat: [], lich: [], kq: null, ban: null, dem: null, phieu: null, dung: false });
   return true;
 }
@@ -118,6 +119,7 @@ export function duoc(p, i) {
   return [];
 }
 // Phù Thủy thấy nạn nhân chỉ khi còn bình cứu.
+const cuuDuoc = (g, i) => g.nan.filter(j => j !== i || g.luat.tuCuu !== false);
 const nanCua = (p, i) => { const g = p.g; return g.viec[i]?.vai === 'phuthuy' && g.cuu && g.cuuDem === null ? g.nan : []; };
 function lam(p, i, m, now, rng) {
   const g = p.g, x = g.viec[i]; if (p.pha !== 'ndem' || g.doan !== 'goi' || !x?.can) return false;
@@ -127,7 +129,7 @@ function lam(p, i, m, now, rng) {
   else if (v === 'tientri') { if (!ok(m.a)) return false; x.can = null; const ra = g.luat.soiVai ? { ra: laSoi(g, m.a) ? 'soi' : 'dan', vai: vaiThat(g, m.a) } : { ra: soiRa(g, m.a) }; x.tin.push({ t: 'soi', a: m.a, ...ra }); ghi(g, { t: 'soi', i, a: m.a, ...ra, rieng: [i] }); }
   else if (v === 'soi') { if (!ok(m.a)) return false; g.soiChon[i] = m.a; for (const k of bay(g)) if (p.nguoi[k].may) g.soiChon[k] = m.a; }
   else if (v === 'phuthuy') {
-    if (m.cuu !== undefined) { const j = m.cuu === true ? g.nan[0] : m.cuu; if (!g.cuu || g.cuuDem !== null || !g.nan.includes(j)) return false; g.cuuDem = j; ghi(g, { t: 'cuu', i, a: j, rieng: [i] }); if (!g.doc) x.can = null; }
+    if (m.cuu !== undefined) { const j = m.cuu === true ? g.nan[0] : m.cuu; if (!g.cuu || g.cuuDem !== null || !cuuDuoc(g, i).includes(j)) return false; g.cuuDem = j; ghi(g, { t: 'cuu', i, a: j, rieng: [i] }); if (!g.doc) x.can = null; }
     else if (m.boQua) x.can = null;
     else { if (!ok(m.a)) return false; g.docDem = m.a; ghi(g, { t: 'doc', i, a: m.a, rieng: [i] }); x.can = null; }
   } else {
@@ -152,8 +154,8 @@ const canh = (g, j) => { const n = g.vai.length, ke = d => { let k = j; do k = (
 function chotCan(p, now, rng) {
   const g = p.g, s = bay(g), dem = {}; if (!s.length || !canDuoc(g)) return false; for (const i of s) if (g.soiChon[i] !== undefined) dem[g.soiChon[i]] = (dem[g.soiChon[i]] || 0) + 1;
   const m = Math.max(0, ...Object.values(dem)), top = Object.keys(dem).filter(j => dem[j] === m).map(Number), kh = song(g).filter(j => !laSoi(g, j) && !g.nan.includes(j)), a = lay(top.length ? top : kh, rng);
-  if (a === undefined) return false; ghi(g, { t: 'can', a, rieng: bayHet(g) }); if (om(g)) { ghi(g, { t: 'om', rieng: [] }); return false; } // bàn không lộ vai: Sói vẫn chọn nhưng không ai chết
-  g.nan.push(a); if (g.hai !== g.dem || g.lan || kh.length < 2) return false;
+  if (a === undefined) return false; const khacY = g.luat.soiNhieu === false && Object.keys(dem).length > 1; ghi(g, khacY ? { t: 'khongcan', rieng: bayHet(g) } : { t: 'can', a, rieng: bayHet(g) }); if (om(g)) { ghi(g, { t: 'om', rieng: [] }); return false; } // bàn không lộ vai: Sói vẫn chọn nhưng không ai chết
+  if (!khacY) g.nan.push(a); if (g.hai !== g.dem || g.lan || kh.length < 2) return false;
   g.lan = 1; g.soiChon = {}; g.som = null; pha(p, 'ndem', now, GIO.nd_soi); for (const i of s) if (p.nguoi[i].may) mayDem(p, i, rng); xetSom(p, now, rng); return true;
 }
 function chotBuoc(p, now, rng) {
@@ -281,7 +283,7 @@ function mayDem(p, i, rng) {
     case 'thamtu': lam(p, i, g.dem > 1 || rng() < .3 ? { a: nhat(ds.filter(j => j !== i)) } : { boQua: true }, p.tu, rng); break;
     case 'phapsucam': { const kh = ds.filter(j => j !== i); lam(p, i, kh.length && rng() < .6 ? { a: nhat(kh) } : { boQua: true }, p.tu, rng); break; }
     case 'gayroi': lam(p, i, g.dem > 1 && rng() < .4 ? { roi: true } : { boQua: true }, p.tu, rng); break;
-    case 'phuthuy': if (g.cuu && g.nan.length && (g.nan.includes(i) || rng() < .5)) lam(p, i, { cuu: g.nan.includes(i) ? i : g.nan[0] }, p.tu, rng); if (x.can) { const j = nhat(ds.filter(j => j !== i)); lam(p, i, g.doc && j !== undefined && nghiNgo(p, i, j) > 2.8 ? { a: j } : { boQua: true }, p.tu, rng); }
+    case 'phuthuy': { const nan = cuuDuoc(g, i); if (g.cuu && nan.length && (nan.includes(i) || rng() < .5)) lam(p, i, { cuu: nan.includes(i) ? i : nan[0] }, p.tu, rng); } if (x.can) { const j = nhat(ds.filter(j => j !== i)); lam(p, i, g.doc && j !== undefined && nghiNgo(p, i, j) > 2.8 ? { a: j } : { boQua: true }, p.tu, rng); }
   }
 }
 
@@ -334,12 +336,13 @@ export function kenh(p, i) { // null: không được nói lúc này
   if (p.pha === 'ket') return {}; if (daChet(p, i)) return { ma: true };
   if (['nban', 'nbien'].includes(p.pha)) return i === p.g.cam ? null : {}; return p.pha === 'ndem' && p.g.doan === 'goi' && p.g.viec[i]?.vai === 'soi' ? { soi: p.g.dem } : null;
 }
-export const doc = (p, i, x) => p.pha === 'ket' || daChet(p, i) || (!x.ma && (!x.soi || (laSoi(p.g, i) && p.pha === 'ndem' && +x.soi >= (p.g.thanh?.[i] ?? 0)))); // lời bầy Sói chỉ hiện ban đêm, ban ngày người ngồi cạnh liếc thấy là lộ
+const thayHet = (p, i) => p.pha === 'ket' || (daChet(p, i) && p.g.luat.maThay !== false);
+export const doc = (p, i, x) => thayHet(p, i) || (x.ma && daChet(p, i)) || (!x.ma && (!x.soi || (laSoi(p.g, i) && p.pha === 'ndem' && +x.soi >= (p.g.thanh?.[i] ?? 0)))); // lời bầy Sói chỉ hiện ban đêm, ban ngày người ngồi cạnh liếc thấy là lộ
 
 // ---------- Những gì người i được thấy ----------
-// Người chết được xem hết, như ngoài đời ngồi mở mắt coi cả làng chơi.
+// Người chết được xem hết, như ngoài đời ngồi mở mắt coi cả làng chơi. Bàn tắt được.
 export function xem(p, i) {
-  const g = p.g, het = p.pha === 'ket' || daChet(p, i), nk = g.nk.filter(x => het || !x.rieng || x.rieng.includes(i)).map(({ noi: _, ...x }) => x), v = g.viec[i], dong = laSoi(g, i) ? bayHet(g).filter(j => j !== i) : [];
+  const g = p.g, het = thayHet(p, i), nk = g.nk.filter(x => het || !x.rieng || x.rieng.includes(i)).map(({ noi: _, ...x }) => x), v = g.viec[i], dong = laSoi(g, i) ? bayHet(g).filter(j => j !== i) : [];
   const r = {
     dem: g.dem, vai: g.vai[i], song: g.song, luat: g.luat, bo: { ...demVai(g) }, dong, dongVai: Object.fromEntries(dong.map(j => [j, vaiThat(g, j) === 'soidon' ? 'soi' : vaiThat(g, j)])) /* bầy không biết ai là Sói Đơn Độc */, thanhSoi: g.thanh?.[i] !== undefined, yeu: g.cap?.includes(i) ? g.cap.find(j => j !== i) : null, yeuVai: g.luat.bietVai && g.cap?.includes(i) ? g.vai[g.cap.find(j => j !== i)] : null,
     lo: g.vai.map((x, j) => het || (g.luat.loVai && !g.song[j]) || g.hien?.includes(j) ? x : null), ...(het ? { bay: bayHet(g) } : {}), nkN: nk.length, nk: het ? nk.slice(-90) : nk.slice(-50), bi: g.bi, ban: p.pha === 'nthosan' ? g.ban : null

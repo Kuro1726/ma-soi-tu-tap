@@ -159,7 +159,7 @@ function rot(w) { if (w !== M.ws) return; M.ws = null; w.onclose = null; try { w
 const gui = m => { if (M.ws?.readyState === 1) M.ws.send(JSON.stringify(m)); else bao('Đang nối lại mạng, chờ một chút.'); };
 addEventListener('visibilitychange', () => { chinhNen(); if (document.hidden) return; giuSang(); if (M.ma && M.ws?.readyState !== 1) { M.thu = 0; clearTimeout(M.re); if (M.ws) { M.ws.onclose = null; M.ws.close(); } noiMang(); } });
 // Trang mở từ trước lần cập nhật thì tự tải lại một lần, chỉ ở phòng chờ. Đổi giao diện hay luật thì tăng số này cùng lúc với BAN trong phong.mjs.
-const BAN = '11';
+const BAN = '12';
 function canTaiLai(m) {
   if (!m.soBan || m.soBan === BAN || m.pha !== 'cho') return false;
   try { if (sessionStorage.getItem('ban') === m.soBan) return false; sessionStorage.setItem('ban', m.soBan); } catch { return false; }
@@ -263,7 +263,9 @@ function vCho() {
     ['bat', `<div class="hang">${c ? nut('batdau', V.loi ? esc(V.loi) : 'Chia bài', `class="chinh" ${V.loi ? 'disabled' : ''}`) : '<p class="cho1">Chờ chủ phòng chia bài</p>'}</div>`],
     laHQ() ? ['bohq', hq.luat()] : laND() ? ['bohq', nd.luat()] : ['bo', luoiBai(c)],
     laND() && ['luot', nd.luatNha()],
+    laND() && ['nha', nd.nhaRieng()],
     laHQ() && ['nangcao', hq.nangCao()],
+    laHQ() && ['nha', hq.luatNha()],
     c && laHQ() && ['luot', `<div class="tam"><div class="dauMuc"><h2>${IC.gio}Mỗi lượt</h2></div><div class="the">${[10, 15, 20, 30, 60].map(f => nut('luot', f + 's', `data-x="${f}" aria-pressed="${V.cau.luot === f}"`)).join('')}</div></div>`],
     c && V.mode === 'on' && ['phut', `<div class="tam"><div class="dauMuc"><h2>${IC.gio}Thời gian bàn</h2></div><div class="the">${[0, 1, 3, 5, 7, 10].map(f => nut('phut', f ? f + 'p' : 'Tự động', `data-x="${f}" aria-pressed="${V.cau.phut === f}"`)).join('')}</div></div>`],
     ['cho', `<div class="tam caidat"><div class="hang">${nut('xa', `${IC.ban}<span>Ở bàn</span>`, `data-x="0" aria-pressed="${!toi.xa}"`)}${nut('xa', `${IC.xa}<span>Ở xa</span>`, `data-x="1" aria-pressed="${toi.xa}"`)}</div><p class="nho">${toi.xa ? 'Tự đọc lời dẫn · có chat.' : V.loa === V.toi ? 'Máy bạn phát loa cả bàn.' : `Loa: máy ${esc(V.nguoi[V.loa]?.ten || 'chủ phòng')}.`}</p><div class="hang">${laLoa() ? nut('nhac', `${IC.nhac}<span>Nhạc nền</span>`, `aria-pressed="${coNhac}"`) : ''}${nut('amnho', `${IC.am}<span>Tiếng bấm</span>`, `aria-pressed="${coAm}"`)}</div></div>`],

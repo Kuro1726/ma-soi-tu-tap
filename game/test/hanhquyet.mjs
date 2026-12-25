@@ -67,6 +67,37 @@ Object.assign(thu, {
     for (const [luat, k] of [[{}, null], [{ tinhTS: false }, 'soi'], [{ tinhPB: true }, 'soi']]) { const g = nc('vote', luat); g.song = [true, true, true, true, true, true, true, false]; g.pha = 'dem'; g.dem = { vuot: 4 }; g.sau = 5; H.hetDem(g, r); assert.equal(g.thang, k, JSON.stringify(luat)); } },
   'hết Sói thì Dân thắng dù Kẻ Phản Bội còn'() { const g = nc('vote'); g.song[1] = false; g.dat(0, ...Array(6).fill('vote')); H.danh(g, 0, g.l, { a: 0 }, r); assert.equal(g.thang, 'dan'); }
 });
+// ---------- Luật nhà ----------
+// Hết ngày bằng Sói Hú: người 0 bỏ một lá Vote rồi rút trúng Sói Hú. dat: lá đặt sẵn trước mặt từng người.
+const huNgay = (luat, dat, n = 7, vai = null) => { const g = ban('vote', n); if (vai) g.vai = vai; Object.assign(g.luat, luat); for (const [i, ds] of Object.entries(dat)) g.dat(+i, ...ds); g.bai.unshift(g.bai.pop()); assert(H.danh(g, 0, g.l, { a: 6 }, r)); return g; };
+const chetAi = g => g.song.map((s, i) => s ? -1 : i).filter(i => i >= 0).join();
+Object.assign(thu, {
+  'luật nhà: hòa vote không có Quan Tòa'() {
+    const hai = { 3: ['vote', 'vote'], 4: ['vote', 'vote'] }; assert.equal(chetAi(huNgay({}, hai)), ''); assert.equal(chetAi(huNgay({ hoaVote: 'chet' }, hai)), '3,4');
+    const ra = new Set(Array.from({ length: 40 }, () => chetAi(huNgay({ hoaVote: 'boc' }, hai)))); assert.deepEqual([...ra].sort(), ['3', '4']);
+    assert.equal(chetAi(huNgay({ hoaVote: 'chet' }, { 3: ['vote', 'vote'] })), '3'); // không hòa thì như thường
+  },
+  'luật nhà: cùng chết thì chết xong cả nhóm mới xét thắng'() {
+    const V = ['dan', 'soi', 'soi', 'dan', 'dan', 'dan', 'dan'], g = huNgay({ hoaVote: 'chet' }, { 1: ['vote', 'vote'], 2: ['vote', 'vote'], 3: ['vote', 'vote'] }, 7, V); assert.equal(chetAi(g), '1,2,3'); assert.equal(g.thang, 'dan'); assert.equal(g.nk.filter(x => x.t === 'ket').length, 1);
+    const g2 = huNgay({ hoaVote: 'chet' }, { 3: ['vote', 'vote'], 4: ['vote', 'vote'] }, 7, V); assert.equal(g2.thang, null); assert.equal(g2.pha, 'dem'); g2.dem.vuot = 1; H.hetDem(g2, r); assert.equal(g2.luot, 5); // ngày sau bắt đầu từ bên trái những người vừa chết
+  },
+  'luật nhà: người giữ Quan Tòa cũng hòa vote'() {
+    const D = { 3: ['vote', 'vote', 'quantoa'], 4: ['vote', 'vote'] }, g = huNgay({}, D); assert.equal(g.cho.loai, 'quantoa'); assert.equal(g.cho.ai, 3);
+    const g2 = huNgay({ qtHoa: false }, D); assert.equal(g2.cho, null); assert.equal(chetAi(g2), ''); assert.equal(chetAi(huNgay({ qtHoa: false, hoaVote: 'chet' }, D)), '3,4');
+    assert.equal(huNgay({ qtHoa: false }, { 3: ['vote', 'vote'], 4: ['vote', 'vote'], 5: ['quantoa'] }).cho.ai, 5); // không nằm trong nhóm hòa thì vẫn được chọn
+  },
+  'luật nhà: Ba Chĩa, Lạm Quyền rút bù'() {
+    for (const bu of [false, true]) {
+      const g = ban('bachia'); g.luat.bcBu = bu; g.cam(3, 'cam', 'cam'); assert(H.danh(g, 0, g.l, { a: 3 }, r)); assert.equal(g.tay[3].length, bu ? 2 : 1); assert.equal(g.tay[0].length, 2);
+      const h = ban('lamquyen'); h.luat.lqBu = bu; h.cam(3, 'vote', 'cam'); assert(H.danh(h, 0, h.l, { a: 3 }, r)); assert(H.chon(h, 0, 4, r)); assert.equal(h.tay[3].length, bu ? 2 : 1); assert.equal(h.luot, 1);
+    }
+    const g = ban('bachia'); g.luat.bcBu = true; g.cam(3, 'cam'); g.bai.unshift(g.bai.pop()); H.danh(g, 0, g.l, { a: 3 }, r); assert.equal(g.pha, 'dem'); // rút bù trúng Sói Hú thì hết ngày
+  },
+  'luật nhà: Tiều Phu lên mình'() { for (const tpMinh of [false, true]) { const g = ban('tieuphu'); g.luat.tpMinh = tpMinh; g.dat(0, 'thitruong', 'vote'); g.dat(3, 'baove'); const m = H.nuoc(g, 0, 'tieuphu').filter(x => x.a === 0); assert.equal(m.length, tpMinh ? 1 : 0); if (tpMinh) { assert(H.danh(g, 0, g.l, m[0], r)); assert.equal(H.soVote(g, 0), 1); } } },
+  'luật nhà: hết giờ thì mất lượt'() {
+    const g = ban('vote'); assert(!H.boLuot(g, r)); g.luat.danhHo = false; const tay = [...g.tay[0]]; for (let k = 0; k < 6; k++) { assert.equal(g.luot, k); assert(H.boLuot(g, r)); } assert.deepEqual(g.tay[0], tay); assert.equal(g.luot, 0); assert(!H.matLuot(g)); // cả vòng bỏ lượt thì app đánh hộ
+  }
+});
 let hong = 0; for (const [t, f] of Object.entries(thu)) try { f(); } catch (e) { hong++; console.log(`HỎNG ${t}: ${String(e.message).split('\n').slice(0, 6).join(' ')}`); }
 console.log(`Từng lá: ${Object.keys(thu).length - hong}/${Object.keys(thu).length} đạt`);
 
@@ -120,7 +151,7 @@ function doiBiMat(p, i, q) {
 for (let v = 0; v < SO / 3; v++) {
   const q = may(5e7 + v), n = 5 + v % 5, that = 1 + v % 4; let now = 1000; const p = P.tao('TEST', now);
   for (let i = 0; i < that; i++) P.vao(p, { tk: tk(i), ten: 'N' + i, xa: true }, now); P.nhan(p, 0, { t: 'mode', mode: 'hq' }, now, q); assert(P.xem(p, 0, now).loi);
-  while (p.nguoi.length < n) P.nhan(p, 0, { t: 'may' }, now, q); for (const k of ['thiensu', 'phanboi', 'haiPhia', 'tsThua', 'tinhTS', 'tinhPB']) if (q() < .5) assert.equal(P.nhan(p, 0, { t: 'cau', hq: k }, now, q), 'all'); assert.equal(P.nhan(p, 0, { t: 'cau', hq: 'constructor' }, now, q), null); assert.equal(P.nhan(p, 0, { t: 'batdau' }, now, q), 'all');
+  while (p.nguoi.length < n) P.nhan(p, 0, { t: 'may' }, now, q); for (const k of ['thiensu', 'phanboi', 'haiPhia', 'tsThua', 'tinhTS', 'tinhPB', 'qtHoa', 'bcBu', 'lqBu', 'tpMinh', 'danhHo', 'hoaVote:' + lay(H.HOAVOTE, q)]) if (q() < .5) assert.equal(P.nhan(p, 0, { t: 'cau', hq: k }, now, q), 'all'); for (const k of ['hoaVote', 'hoaVote:x', 'hoaVote:']) assert.equal(P.nhan(p, 0, { t: 'cau', hq: k }, now, q), null); assert.equal(P.nhan(p, 0, { t: 'cau', hq: 'constructor' }, now, q), null); assert.equal(P.nhan(p, 0, { t: 'batdau' }, now, q), 'all'); for (const k of Object.keys(H.LUAT)) assert.equal(p.g.luat[k], p.cau.hq[k], 'ván không theo luật đã chọn: ' + k);
   for (let b = 0; p.pha !== 'ket'; b++) {
     if (b > 6000) throw new Error('phòng kẹt ở ' + p.pha);
     const i = Math.floor(q() * that), h = P.xem(p, i, now).hq; if (q() < .2) doiBiMat(p, i, q);

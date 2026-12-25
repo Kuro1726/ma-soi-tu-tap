@@ -32,3 +32,5 @@ const PHE = { soi: ['Phe Sói', '#ff7a62'], dan: ['Phe Dân', '#9fe0bd'], rieng:
 // Ảnh lá đã xuất sẵn (public/la/*.webp) để điện thoại không phải tự vẽ. Sửa hình ở tools/ve-vai.js rồi chạy: node tools/xuat-la.mjs
 const anhSvg = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 const TRANH = Object.fromEntries([...Object.keys(VAI), 'vuot', 'an', 'lung'].map(v => [v, `la/${v}.webp`]));
+// Mục "Luật nhà" ở phòng chờ của Hành Quyết và Nhiều Đêm: đóng sẵn, chỉ báo đã đổi mấy luật. ds: [tên, chữ, mặc định]; l là lệnh khi bấm một công tắc.
+const LUATNHA = ({ nut, mo, ds, c, l, khoa, doi = 0, them = '' }) => { const n = doi + ds.filter(([k, , m]) => (c[k] ?? m) !== m).length; return `<div class="tam luatnha"><button class="dauNha" data-l="${nut}" aria-expanded="${mo}"><b>Luật nhà</b><span>${n ? `Đã đổi ${n} luật` : 'Theo mặc định'}</span></button>${mo ? `<div class="congtac">${ds.map(([k, t, m]) => `<button role="switch" aria-checked="${c[k] ?? m}" data-l="${l}" data-x="${k}" ${khoa}><span>${t}</span><i></i></button>`).join('')}</div>${them}` : ''}</div>`; };

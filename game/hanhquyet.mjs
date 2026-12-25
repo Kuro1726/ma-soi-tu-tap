@@ -21,7 +21,10 @@ const them = (n, c) => ({ ts: n >= NANG_CAO && !!c?.thiensu, pb: n >= NANG_CAO &
 export const soSoi = (n, c) => { const { ts, pb } = them(n, c); return pb ? 2 : ts ? 3 : SOI[n]; };
 export const boVai = (n, c) => { const { ts, pb } = them(n, c), v = [...Array(soSoi(n, c)).fill('soi'), ...(ts ? ['thiensu'] : []), ...(pb ? ['phanboi'] : [])]; return [...v, ...Array(n - v.length).fill('dan')]; };
 // haiPhia: Sói cũng biết Kẻ Phản Bội (luật gốc). tsThua: Thiên Sứ chết ban ngày thì Dân thua (luật nhà). tinhTS, tinhPB: có đếm vào số Dân, số Sói khi xét thắng không.
-export const LUAT = { haiPhia: false, tsThua: true, tinhTS: true, tinhPB: false };
+// Luật nhà, chỗ luật gốc không nói. qtHoa: người giữ Quan Tòa cũng hòa vote vẫn được chọn. bcBu, lqBu: bị Ba Chĩa, bị Lạm Quyền thì rút bù. tpMinh: Tiều Phu dùng lên mình được.
+// danhHo: hết giờ thì app đánh hộ (tắt: mất lượt). hoaVote: hòa mà không ai được chọn thì khong (không ai chết), chet (cùng chết), boc (bốc thăm một người).
+export const LUAT = { haiPhia: false, tsThua: true, tinhTS: true, tinhPB: false, qtHoa: true, bcBu: false, lqBu: false, tpMinh: false, danhHo: true, hoaVote: 'khong' };
+export const HOAVOTE = ['khong', 'chet', 'boc'];
 
 const xao = (a, rng) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
 const day = n => Array.from({ length: n }, (_, i) => i);
@@ -77,7 +80,7 @@ export function nuoc(g, i, la) {
     case 'thosan': return a(mo.filter(j => mo.some(k => k !== j)));
     case 'tientri': return a(mo.filter(j => g.trang[j] !== 2 && mo.some(k => k !== j && !g.trang[k])));
     case 'cupid': return mo.flatMap(j => mo.filter(k => k > j).map(k => ({ a: j, b: k })));
-    case 'tieuphu': return khac.flatMap(j => g.truoc[j].filter(gho).map(l => ({ a: j, l })));
+    case 'tieuphu': return (g.luat?.tpMinh ? mo : khac).flatMap(j => g.truoc[j].filter(gho).map(l => ({ a: j, l })));
     case 'phuthuy': return mo.flatMap(j => [{ a: j, d: 1 }, ...(g.cursed[j] ? [{ a: j, d: -1 }] : [])]);
     case 'anxa': return a(mo.filter(j => co(g, j, 'vote')));
     case 'diembao': return khac.filter(j => co(g, j, 'vote')).flatMap(j => mo.filter(k => k !== j && choVote(i, k)).map(k => ({ a: j, b: k })));
@@ -115,7 +118,7 @@ export function danh(g, i, l, m, rng) {
     case 'anxa': { const v = g.truoc[a].find(x => LA[x] === 'vote'); go(g, a, v); g.bo.push(v); break; }
     case 'diembao': { const v = g.truoc[a].find(x => LA[x] === 'vote'); go(g, a, v); g.truoc[b].push(v); break; }
     case 'kepharoi': go(g, a, m.l); g.truoc[b].push(m.l); if (LA[m.l] === 'soitrang') g.cap = [b, ben(g, b)]; break;
-    case 'bachia': { const k = Math.floor(rng() * g.tay[a].length), x = g.tay[a].splice(k, 1)[0]; g.tay[i].push(x); ghi(g, { t: 'matla', i: a, b: i }); ghi(g, { t: 'matlagi', i: a, b: i, la: LA[x], rieng: [a, i] }); break; }
+    case 'bachia': { const k = Math.floor(rng() * g.tay[a].length), x = g.tay[a].splice(k, 1)[0]; g.tay[i].push(x); ghi(g, { t: 'matla', i: a, b: i }); ghi(g, { t: 'matlagi', i: a, b: i, la: LA[x], rieng: [a, i] }); if (g.luat?.bcBu) rut(g, a); break; }
     case 'tientri': g.loai.push(l); bo = false; g.cho = { loai: 'soi', ai: a, chon: conSong(g).filter(j => j !== a && !g.trang[j] && !co(g, j, 'tusi')) }; break;
     case 'lamquyen': {
       const v = g.tay[a].find(x => LA[x] === 'vote'), dich = v === undefined ? [] : nuoc(g, a, 'vote').map(x => x.a);
@@ -147,7 +150,7 @@ export function chon(g, i, tra, rng) {
       return ketLuot(g, rng);
     }
     case 'thosan': g.dich = tra; ghi(g, { t: 'ngam', i, a: tra }); return ketLuot(g, rng);
-    case 'lamquyen': g.tay[c.a].splice(g.tay[c.a].indexOf(c.l), 1); g.truoc[tra].push(c.l); ghi(g, { t: 'epvote', i, a: c.a, b: tra }); return ketLuot(g, rng);
+    case 'lamquyen': g.tay[c.a].splice(g.tay[c.a].indexOf(c.l), 1); g.truoc[tra].push(c.l); ghi(g, { t: 'epvote', i, a: c.a, b: tra }); if (g.luat?.lqBu && soVote(g, tra) < DU) rut(g, c.a); return ketLuot(g, rng);
     case 'hiepuoc': g.tay[i].splice(g.tay[i].indexOf(tra.l), 1); g.tay[tra.a].push(tra.l); ghi(g, { t: 'dua', i, a: tra.a }); return ketLuot(g, rng);
     case 'quantoa': ghi(g, { t: 'xu', i, a: tra }); return hetNgay(g, tra, 'quantoa', rng);
     case 'cobe': ghi(g, { t: 'tihi', i, a: tra.a, b: tra.b }); ghi(g, { t: 'tihira', i, a: tra.a, b: tra.b, vuot: [tra.a, tra.b].find(j => j === g.dem.vuot) ?? null, rieng: [i] }); return ngayMoi(g, rng);
@@ -182,19 +185,21 @@ function hanhQuyet(g, rng) {
   const p = phieuCuoi(g), m = Math.max(...p), top = conSong(g).filter(i => p[i] === m);
   if (!m) return hetNgay(g, null, 'khongvote', rng);
   if (top.length === 1) return hetNgay(g, top[0], 'nhieuvote', rng);
-  const q = aiCo(g, 'quantoa'); if (q === null) return hetNgay(g, null, 'hoa', rng);
-  g.cho = { loai: 'quantoa', ai: q, chon: top }; return true;
+  const q = aiCo(g, 'quantoa'); if (q !== null && (g.luat?.qtHoa !== false || !top.includes(q))) { g.cho = { loai: 'quantoa', ai: q, chon: top }; return true; }
+  const c = g.luat?.hoaVote; if (c === 'chet') return hetNgay(g, top, 'cungchet', rng); if (c === 'boc') return hetNgay(g, top[Math.floor(rng() * top.length)], 'boctham', rng);
+  return hetNgay(g, null, 'hoa', rng);
 }
 const DEM = new Set(['vuotsoi', 'soitrang']);
-function giet(g, i, vi) {
-  g.song[i] = false; g.chet.push({ i, vi, ngay: g.ngay }); ghi(g, { t: 'chet', i, vi });
+// ai: một người hoặc cả nhóm chết cùng lúc. Cả nhóm chết xong mới xét thắng thua.
+function giet(g, ai, vi) {
+  const ds = [ai].flat(); for (const i of ds) { g.song[i] = false; g.chet.push({ i, vi, ngay: g.ngay }); ghi(g, { t: 'chet', i, vi }); }
   const c = g.luat || LUAT, dem = v => conSong(g).filter(j => g.vai[j] === v).length, s = dem('soi'), d = dem('dan') + (c.tinhTS ? dem('thiensu') : 0);
-  if (!s) g.thang = 'dan'; else if (c.tsThua && g.vai[i] === 'thiensu' && !DEM.has(vi)) { g.thang = 'soi'; ghi(g, { t: 'thiensu', i }); } else if (s + (c.tinhPB ? dem('phanboi') : 0) >= d) g.thang = 'soi';
+  if (!s) g.thang = 'dan'; else if (c.tsThua && ds.some(i => g.vai[i] === 'thiensu') && !DEM.has(vi)) { g.thang = 'soi'; ghi(g, { t: 'thiensu', i: ds.find(i => g.vai[i] === 'thiensu') }); } else if (s + (c.tinhPB ? dem('phanboi') : 0) >= d) g.thang = 'soi';
   if (g.thang) { g.pha = 'ket'; g.cho = null; ghi(g, { t: 'ket', phe: g.thang }); }
   return !!g.thang;
 }
 function hetNgay(g, i, vi, rng) {
-  g.hu = null; g.them = false; g.sau = i ?? g.luot;
+  g.hu = null; g.them = false; g.sau = [i].flat()[0] ?? g.luot;
   if (i !== null) { if (giet(g, i, vi)) return true; } else ghi(g, { t: 'khongchet', vi });
   // Đêm: mỗi người còn sống nhận một lá Night, đúng một lá là Vuốt Sói.
   const s = conSong(g), w = s[Math.floor(rng() * s.length)]; g.pha = 'dem'; g.dem = { vuot: w }; ghi(g, { t: 'dem' }); return true;
@@ -214,7 +219,10 @@ export function hetDem(g, rng) {
 export const aiCap = g => g.cap && g.truoc.some(t => t.some(l => LA[l] === 'soitrang')) ? g.cap : [];
 function ngayMoi(g, rng) { moNgay(g, ben(g, g.sau), rng); return true; }
 
-// ---------- Hết giờ: chọn hộ ----------
+// ---------- Hết giờ: chọn hộ, hoặc mất lượt nếu bàn chọn vậy ----------
+// Cả vòng không ai đánh thì app lại đánh hộ, để ngày không kéo dài mãi. g.im đếm số lượt bỏ liền nhau.
+export const matLuot = g => g.pha === 'ngay' && !g.cho && !g.thang && g.luat?.danhHo === false && (g.im || 0) < conSong(g).length;
+export function boLuot(g, rng) { if (!matLuot(g)) return false; g.im = (g.im || 0) + 1; g.khongRut = true; return ketLuot(g, rng); }
 export function tuDong(g, rng) {
   const lay = a => a[Math.floor(rng() * a.length)];
   if (g.thang) return false; if (g.cho) return chon(g, g.cho.ai, lay(g.cho.chon), rng); if (g.pha === 'dem') return hetDem(g, rng);
