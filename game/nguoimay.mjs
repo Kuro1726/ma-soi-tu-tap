@@ -2,7 +2,7 @@
 // Mỗi người máy giữ điểm cho từng khả năng "ai là Sói" (nghi[k].d, theo thứ tự to(n)), cộng một chút cảm tính riêng (nghi[k].r).
 import * as H from './hanhquyet.mjs';
 const { LA } = H;
-const XAU = new Set(['vote', 'daobac', 'thitruong', 'nhansoi', 'phuthuy', 'cam', 'bachia', 'thosan', 'lamquyen', 'trucxuat', 'phapsucam']), TOT = new Set(['anxa', 'baove', 'tusi']);
+const XAU = new Set(['vote', 'daobac', 'thitruong', 'nhansoi', 'phuthuy', 'cam', 'bachia', 'lamquyen', 'trucxuat', 'phapsucam']), TOT = new Set(['anxa', 'baove', 'tusi']);
 const KHO = {}; // mọi cách chọn Sói trong n người, dạng dãy bit
 const cach = (n, s) => KHO[n + '-' + s] ||= Array.from({ length: 1 << n }, (_, m) => m).filter(m => m.toString(2).replaceAll('0', '').length === s), dem = g => g.vai.filter(v => v === 'soi').length, to = g => cach(g.n, dem(g)); // có mấy Sói là chuyện cả bàn biết
 export const taoNghi = (n, rng, s = H.soSoi(n)) => Array.from({ length: n }, (_, k) => ({ d: cach(n, s).map(m => m >> k & 1 ? null : 0), r: Array.from({ length: n }, () => rng() * .22) }));
@@ -18,7 +18,7 @@ function kha(g, nghi, k) {
 }
 const ghet = (g, i, p, nghi, j) => j === i ? (g.vai[i] === 'thiensu' && g.luat?.tsThua ? -4 : -3) : H.laSoi(g, i) ? (H.biet(g, i, j) ? -2 : 1 + H.soVote(g, j) / 3) : (p[j] - .3) * 6 + nghi[i].r[j] + H.soVote(g, j) / 8;
 function diem(g, i, la, m, k) {
-  if (la === 'diembao') return k(m.b) - k(m.a); if (la === 'phuthuy') return m.d * k(m.a); if (la === 'tientri') return m.a === i ? .8 : -.2;
+  if (la === 'diembao') return k(m.b) - k(m.a); if (la === 'phuthuy') return m.d * k(m.a); if (la === 'tientri') return m.a === i ? .8 : -.2; if (la === 'thosan') return m.a === i ? .4 + H.soVote(g, i) / 3 : -k(m.a) * .4;
   if (TOT.has(la)) return -k(m.a); if (XAU.has(la)) return k(m.a); return 0;
 }
 export function danh(g, i, nghi, rng) {
@@ -29,18 +29,18 @@ export function danh(g, i, nghi, rng) {
 export function chon(g, nghi, rng) {
   const c = g.cho, i = c.ai, p = kha(g, nghi, i), nhat = f => c.chon.map(x => [f(x) + rng() * .3, x]).sort((a, b) => b[0] - a[0])[0][1];
   if (c.loai === 'soi') return nhat(j => H.laSoi(g, i) ? -H.biet(g, i, j) : p[j] * (1 - p[j]) * 6);
-  if (c.loai === 'lamquyen' || c.loai === 'quantoa') return nhat(j => ghet(g, i, p, nghi, j));
+  if (['lamquyen', 'quantoa', 'thosan'].includes(c.loai)) return nhat(j => ghet(g, i, p, nghi, j));
   return lay(c.chon, rng);
 }
 // Đọc một dòng nhật ký rồi đổi ý. Dòng riêng chỉ người trong cuộc được học.
 // f(s) trả về mức hợp lý của chuyện vừa thấy nếu s(j) là "j là Sói"; null là không thể xảy ra.
 export function hoc(g, nghi, x) {
-  const hai = ['vote', 'daobac', 'thitruong', 'nhansoi', 'cam', 'bachia', 'thosan', 'trucxuat', 'phapsucam', 'lamquyen'].includes(x.la) || x.la === 'phuthuy' && x.d > 0, giup = TOT.has(x.la) || x.la === 'phuthuy' && x.d < 0; let f;
+  const hai = ['vote', 'daobac', 'thitruong', 'nhansoi', 'cam', 'bachia', 'trucxuat', 'phapsucam', 'lamquyen'].includes(x.la) || x.t === 'ngam' || x.la === 'phuthuy' && x.d > 0, giup = TOT.has(x.la) || x.la === 'phuthuy' && x.d < 0; let f;
   const ts = g.vai.includes('thiensu'), pb = g.vai.includes('phanboi'); // ván có vai nào là chuyện cả bàn biết
   if (x.t === 'soira') f = s => s(x.a) === (x.ra === 'soi') ? 0 : ts && x.ra === 'soi' ? -1.6 : null; // Thiên Sứ cũng bị soi ra Sói
   else if (x.t === 'tsxem') f = s => s(x.a) === (x.vai === 'soi') ? 0 : null;
   else if (x.t === 'noi') f = s => s(x.i) ? (x.ra === 'soi' ? (s(x.a) ? -2.5 : -.5) : -.7) : s(x.a) === (x.ra === 'soi') ? 0 : ts && x.ra === 'soi' ? -1.6 : -3; // người thật có thể nói dối nên không tin tuyệt đối
-  else if (x.t === 'danh' && x.a !== undefined && x.a !== x.i && (hai || giup)) f = s => !s(x.i) ? 0 : hai ? (s(x.a) ? -1.3 : .25) : s(x.a) ? .5 : -.4;
+  else if ((x.t === 'danh' || x.t === 'ngam') && x.a !== undefined && x.a !== x.i && (hai || giup)) f = s => !s(x.i) ? 0 : hai ? (s(x.a) ? -1.3 : .25) : s(x.a) ? .5 : -.4;
   else if (x.t === 'chet' && x.vi === 'vuotsoi') f = s => s(x.i) ? null : 0; // Vuốt Sói chỉ giết Dân
   else if (x.t === 'tihira' && x.vuot !== null) f = s => s(x.vuot) ? 0 : pb ? -1.5 : -3; // cầm Vuốt Sói mà sống: là Sói, hoặc có Bảo Vệ
   else return;

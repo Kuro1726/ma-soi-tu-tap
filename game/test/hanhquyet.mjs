@@ -7,7 +7,7 @@ const { LA, HU, SO_LA } = H, SO = +(process.argv[2] || 1500);
 const may = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const lay = (a, r) => a[Math.floor(r() * a.length)];
 
-assert.equal(LA.length, 57); assert.equal(Object.keys(SO_LA).length, 24);
+assert.equal(LA.length, 56); assert.equal(Object.keys(SO_LA).length, 24);
 
 // ---------- Từng lá ----------
 const r = may(7);
@@ -24,7 +24,7 @@ const o = (g, i) => g.truoc[i].map(l => LA[l]).sort().join(), thu = {
   'đủ 7 vote'() { const g = ban('vote'); g.dat(3, ...Array(6).fill('vote')); H.danh(g, 0, g.l, { a: 3 }, r); assert(!g.song[3]); assert.equal(g.pha, 'dem'); },
   thitruong() { const g = ban('thitruong'); H.danh(g, 0, g.l, { a: 0 }, r); assert.equal(H.soVote(g, 0), 2); },
   daobac() { const g = ban('daobac'); assert(!H.danh(g, 0, g.l, { a: 1 }, r)); assert(H.danh(g, 0, g.l, { a: 2 }, r)); assert.equal(H.soVote(g, 2), 1); },
-  nhansoi() { const g = ban('nhansoi'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(H.soVote(g, 2), 2); assert.equal(g.tay[2].length, 1); },
+  nhansoi() { const g = ban('nhansoi'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(H.soVote(g, 2), 2); assert.equal(g.tay[2].length, 1); for (const la of ['tieuphu', 'kepharoi']) assert.equal(H.nuoc(g, 1, la).length, 0); }, // thẻ thật: không thể bị hủy hay chuyển đi
   trucxuat() { const g = ban('trucxuat'); g.dat(3, 'vote'); assert(!H.danh(g, 0, g.l, { a: 3 }, r)); H.danh(g, 0, g.l, { a: 1 }, r); assert.deepEqual(H.nuoc(g, 1, 'vote'), []); assert(!H.nuoc(g, 2, 'vote').some(m => m.a === 1)); },
   cam() { const g = ban('cam'); H.danh(g, 0, g.l, { a: 1 }, r); assert.equal(g.luot, 2); assert.equal(o(g, 1), ''); },
   baove() { const g = ban('baove'); H.danh(g, 0, g.l, { a: 4 }, r); g.pha = 'dem'; g.dem = { vuot: 4 }; g.sau = 0; H.hetDem(g, r); assert(g.song[4]); },
@@ -38,7 +38,8 @@ const o = (g, i) => g.truoc[i].map(l => LA[l]).sort().join(), thu = {
   diembao() { const g = ban('diembao'); g.dat(0, 'vote'); g.dat(2, 'vote'); assert(H.nuoc(g, 0, 'diembao').every(m => m.a !== 0)); assert(H.nuoc(g, 0, 'diembao').some(m => m.b === 0)); H.danh(g, 0, g.l, { a: 2, b: 4 }, r); assert.equal(o(g, 4), 'vote'); assert.equal(o(g, 2), ''); },
   phapsucam() { const g = ban('phapsucam'); H.danh(g, 0, g.l, { a: 3 }, r); assert.equal(o(g, 3), 'phapsucam'); },
   lamquyen() { const g = ban('lamquyen'); g.cam(2, 'vote'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(g.cho.ai, 0); H.chon(g, 0, 4, r); assert.equal(H.soVote(g, 4), 1); assert.equal(g.tay[2].length, 0); const h = ban('lamquyen'); h.cam(2, 'cam'); H.danh(h, 0, h.l, { a: 2 }, r); assert.deepEqual(h.nk.find(x => x.t === 'xemtay').bai, ['cam']); },
-  thosan() { const g = ban('thosan'); g.dat(0, 'vote', 'thitruong', 'vote', 'vote'); g.dat(3, 'vote', 'vote', 'vote', 'vote'); H.danh(g, 0, g.l, { a: 3 }, r); assert.deepEqual(H.phieuCuoi(g).slice(0, 4), [5, 0, 0, 6]); },
+  thosan() { const g = ban('thosan'); g.dat(0, 'vote', 'thitruong', 'vote', 'vote'); g.dat(3, 'vote', 'vote', 'vote', 'vote'); g.dat(4, 'tusi'); assert(H.danh(g, 0, g.l, { a: 0 }, r)); assert.equal(g.cho.ai, 0); assert(!H.chon(g, 0, 0, r)); assert(!H.chon(g, 0, 4, r)); assert(!H.chon(g, 3, 1, r)); assert(H.chon(g, 0, 3, r)); assert.deepEqual(H.phieuCuoi(g).slice(0, 4), [5, 0, 0, 6]); assert.equal(g.luot, 1);
+    const u = ban('thosan'); u.dat(2, 'vote', 'vote'); H.danh(u, 0, u.l, { a: 2 }, r); assert.equal(o(u, 2), 'thosan,vote,vote'); assert.equal(u.cho.ai, 2); H.chon(u, 2, 0, r); assert.deepEqual(H.phieuCuoi(u).slice(0, 3), [1, 0, 2]); },
   bachia() { const g = ban('bachia'); g.cam(2, 'cam', 'vote'); H.danh(g, 0, g.l, { a: 2 }, r); assert.equal(g.tay[2].length, 1); assert(g.nk.filter(x => x.t.startsWith('matla') && x.la).every(x => x.rieng?.join() === '2')); },
   soitrang() { const g = ban('soitrang', 7); g.vai[2] = 'soi'; H.danh(g, 0, g.l, { a: 1, b: 2 }, r); g.pha = 'dem'; g.dem = { vuot: 1 }; g.sau = 0; H.hetDem(g, r); assert(!g.song[1]); },
   tusi() { const g = ban('tusi'); H.danh(g, 0, g.l, { a: 3 }, r); assert(!H.nuoc(g, 1, 'vote').some(m => m.a === 3)); g.cam(1, 'vote'); g.cam(2, 'vote'); H.tuDong(g, r); H.tuDong(g, r); if (g.luot === 3) assert.equal(o(g, 3).includes('tusi'), false); },
@@ -68,7 +69,7 @@ console.log(`Từng lá: ${Object.keys(thu).length - hong}/${Object.keys(thu).le
 // Dùng đúng người máy sẽ ngồi trong game.
 function kiem(g) {
   const all = [...g.bai, ...g.bo, ...g.loai, ...g.tay.flat(), ...g.truoc.flat()].sort((a, b) => a - b);
-  assert.equal(all.length, 57, 'mất hoặc thừa lá'); assert(all.every((l, k) => l === k), 'lá trùng');
+  assert.equal(all.length, LA.length, 'mất hoặc thừa lá'); assert(all.every((l, k) => l === k), 'lá trùng');
   if (g.pha === 'ngay' && !g.cho) { assert(g.song[g.luot], 'tới lượt người chết'); assert(H.conSong(g).every(i => H.soVote(g, i) < H.DU), 'đủ 7 vote mà còn sống'); }
 }
 const cot = [], huyTong = {}, danhTong = {};
