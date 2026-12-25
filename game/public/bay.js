@@ -23,7 +23,7 @@ const taoBay = ({ anh, ten, dau, lung, keu }) => {
   }
   // Lá được đánh: phóng to ở giữa cho cả bàn đọc rồi về đích.
   function to(x, nhanh, xong) {
-    const g = giua(), a = cho(x.tu) || g, b = cho(x.den), hu = x.la === 'soihu', s = hu ? 1.5 : 1, dai = (hu ? 2100 : 1050) / nhanh;
+    const g = giua(), a = cho(x.tu) || g, b = cho(x.den), hu = x.la === 'soihu', s = hu ? 1.5 : 1, dai = (hu ? 2100 : 1300) / nhanh;
     keu(hu ? 'hu' : 'danh', hu ? { to: .8 } : {}); if (!hu && x.nhom) keu(x.nhom, { tre: dai * .2, to: .8 });
     if (x.trung !== undefined) setTimeout(() => nhay(x.trung, x.nhom === 'do' || x.nhom === 'tim' ? 'hai' : ''), dai * .5);
     if (b) keu('bo', { tre: dai * .88, to: .8 });

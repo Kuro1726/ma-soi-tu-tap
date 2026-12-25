@@ -199,16 +199,32 @@ One Night (một người bấm bừa, còn lại là máy), tỉ lệ bắt đ�
 
 Số này để chỉnh người máy, chưa phải cân bằng khi toàn người thật chơi. Có số lá thật của Hành Quyết thì đo lại bằng `node test/hanhquyet.mjs 600`.
 
+## Tiếng, lá bay, nhịp (25/12/2026, theo góp ý sau khi user chơi thật)
+
+- Cloudflare gọi alarm trễ, đo được 50 giây, nên người máy đứng im. Trong ván, `worker.js` dùng `setTimeout`, alarm chỉ để phòng khi khởi động lại. Đo nhịp phải đo trên link thật.
+- Lượt Hành Quyết: 10, 15, 20, 30, 60 giây, mặc định 20. Người máy nghĩ 1,4 đến 2,7 giây.
+- Tiếng ngắn (`public/am.js`, file tạo bằng `tools/tao-tieng-nho.mjs`): bấm, rút, đánh, bỏ, chia, nhấn theo nhóm lá, Sói Hú, chết, tích tắc 5 giây cuối. Tới lượt ở Hành Quyết: chuông và rung, quá nửa giờ thì chuông lại kèm câu "Tới lượt bạn". Chuông kêu cả khi tắt tiếng nhỏ.
+- Đêm ở One Night và Nhiều Đêm: không có tiếng bấm nào, kể cả người ở xa, vì tiếng lọt qua mic là lộ vai.
+- Lá bay (`public/bay.js`): bộ bài về tay khi rút, từ tay ra giữa bàn rồi về người nhận hoặc chồng bỏ. User thấy 1,5 giây là vừa; nay 1,3 giây cộng 0,4 giây rút.
+- Ba loại lá chức năng (user kể): dùng ngay (không dấu), đặt trước mặt có tác dụng ban ngày (mặt trời), ban đêm (mặt trăng). Tôi xếp: mặt trời là Trục Xuất, Cấm, Cupid, Pháp Sư Câm, Thợ Săn, Tu Sĩ, Quan Tòa; mặt trăng là Bảo Vệ, Cô Bé Ti Hí, Sói Trắng. Chờ ảnh thẻ để đối chiếu.
+- Số lá trên tay từng người hiện ngay trên ghế.
+
+## Luật Nhiều Đêm đối chiếu luật gốc (user chốt 25/12/2026: theo luật gốc, luật gốc không có thì cho chọn)
+
+Nguồn đọc được: [Ultra Board Games](https://ultraboardgames.com/the-werewolves-of-millers-hollow/game-rules.php), không phải trang của nhà xuất bản (PDF của Asmodee quá nặng, không mở được).
+
+- Cặp đôi khác phe chỉ thắng khi còn đúng hai người họ. Hai người nhận mặt nhau, không biết vai. Không được bỏ phiếu treo người yêu.
+- Hòa phiếu, không có Trưởng Làng: không ai chết. Tùy chọn thêm: bỏ phiếu lại một lần, cùng chết. Tùy chọn khác: người yêu biết vai của nhau.
+- Luật gốc lật lá người chết; bàn này mặc định không lộ, có công tắc "Lộ vai khi chết".
+
 ## Chờ user trả lời (ghi đêm 25/12/2026)
 
 Trang bấm chọn cho user: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã nguồn `duyet-sang/`, tranh và nhạc chép từ `game/public`). Đọc câu trả lời: db_list, slug 4264bbaf-878b-4549-bee1-c2ababc95d42, collection `tl`, mỗi mục có `kq` và `ghi`.
 
-1. Nhiều Đêm: cặp đôi khác phe chỉ thắng khi còn đúng hai người họ, không thắng chung với phe gốc. Giữ không?
-2. Nhiều Đêm: hai người yêu không biết vai của nhau. Giữ không?
-3. Nhiều Đêm: hòa phiếu thì không treo ai (One Night thì cùng chết). Giữ không?
+1. (Đã trả lời) Cặp đôi, người yêu biết vai, hòa phiếu: theo luật gốc, xem mục trên.
 4. Tranh 15 lá vai và 18 lá Hành Quyết: lá nào chưa ưng?
 5. Nhạc nền tự tạo: nghe ổn không? (Claude không nghe được tiếng.)
 6. Mã QR: quét thử bằng điện thoại thật có vào phòng không?
 7. Hai repo private `ma-oi-ga-cu`, `via-he-tycoon-cu`: xóa hay giữ? 12 repo public khác còn email thật trong commit: có sửa không?
 8. Ảnh chụp bài Hành Quyết thật (26/12/2026) để so 24 lá.
-9. Hành Quyết: lá bay ra bàn dừng khoảng 1,5 giây, nhanh hay chậm quá?
+9. (Đã trả lời) Lá bay 1,5 giây: vừa.
