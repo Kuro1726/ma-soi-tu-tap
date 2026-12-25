@@ -26,22 +26,22 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
   const laO = (j, l) => h().ai[j]?.truoc.find(x => x.l === l)?.la;
   const HOI = {
     vote: 'Vote ai?', thitruong: '+2 vote ai?', daobac: '+1 vote ai?', nhansoi: '+2 vote ai?', trucxuat: 'Trục xuất ai?', cam: 'Cấm lượt ai?', baove: 'Bảo vệ ai?', tientri: 'Ai được soi?',
-    cobe: 'Đặt cho ai?', quantoa: 'Đặt cho ai?', phapsucam: 'Cấm nói ai?', thosan: 'Ai làm Thợ Săn?', tusi: 'Che chở ai?', anxa: 'Bỏ Vote của ai?', bachia: 'Ai mất 1 lá?', lamquyen: 'Ép ai đánh Vote?', phuthuy: 'Chọn 1 người', tieuphu: 'Bỏ lá của ai?', kepharoi: 'Lấy lá của ai?', cupid: 'Chọn 2 người', soitrang: 'Chọn 2 người cạnh nhau', diembao: 'Lấy Vote của ai?'
+    cobe: 'Đặt cho ai?', quantoa: 'Đặt cho ai?', cuoptrang: 'Thêm lượt cho ai?', phapsucam: 'Cấm nói ai?', thosan: 'Ai làm Thợ Săn?', tusi: 'Che chở ai?', anxa: 'Bỏ Vote của ai?', bachia: 'Ai mất 1 lá?', lamquyen: 'Ép ai đánh Vote?', phuthuy: 'Chọn 1 người', tieuphu: 'Bỏ lá của ai?', kepharoi: 'Lấy lá của ai?', cupid: 'Chọn 2 người', soitrang: 'Chọn 2 người cạnh nhau', diembao: 'Lấy Vote của ai?'
   };
   function loiNhac(v) {
     const H = h(), V = xemV();
     if (H.hoi) return { soi: 'Soi ai?', thosan: 'Bạn là Thợ Săn · Ngắm ai?', lamquyen: `Ép ${T(H.cho.a)} vote ai?`, quantoa: 'Hòa vote · Chọn ai chết', cobe: 'Xem lén 2 lá đêm', hiepuoc: v.ke === 'l' ? 'Chọn lá để đưa' : 'Đưa cho ai?' }[H.cho.loai];
     if (H.cho) return { soi: `${T(H.cho.ai)} đang soi`, thosan: `${T(H.cho.ai)} đang ngắm`, lamquyen: `${T(H.cho.ai)} đang ép ${t2(H.cho.a)}`, quantoa: `Quan Tòa ${T(H.cho.ai)} đang chọn`, cobe: `${T(H.cho.ai)} đang xem lén`, hiepuoc: `${T(H.cho.ai)} đang chọn lá` }[H.cho.loai];
     if (!H.ai[toi()].song) return `Đã chết · Lượt ${T(H.luot)}`;
-    if (H.luot !== toi()) return `Lượt ${T(H.luot)}${V.nguoi[H.luot].mat ? ' (mất mạng)' : ''}`;
+    if (H.luot !== toi()) return `Lượt ${H.them ? 'cuối: ' : ''}${T(H.luot)}${V.nguoi[H.luot].mat ? ' (mất mạng)' : ''}`;
     if (!H.tay.length) return 'Hết bài · Rút 1 lá';
-    if (!v) return 'Lượt của bạn';
+    if (!v) return H.them ? 'Lượt cuối của bạn' : 'Lượt của bạn';
     if (!v.ds.length) return `${L(v.loai)[0]} không dùng được · Bỏ lá`;
     if (v.ke === 'l') return 'Chọn lá nào?'; if (v.ke === 'd') return 'Đặt hay gỡ dấu nguyền?';
     if (v.ke === 'b' && !DOI.has(v.loai)) return 'Chuyển cho ai?'; if (v.ke) return HOI[v.loai];
     return L(v.loai)[1];
   }
-  const LEN = { trucxuat: 'cho', baove: 'cho', tusi: 'cho', tientri: 'cho', cobe: 'cho', quantoa: 'cho', anxa: 'cho', bachia: 'vào', thosan: 'cho', lamquyen: 'ép' };
+  const LEN = { trucxuat: 'cho', baove: 'cho', tusi: 'cho', tientri: 'cho', cobe: 'cho', quantoa: 'cho', cuoptrang: 'cho', anxa: 'cho', bachia: 'vào', thosan: 'cho', lamquyen: 'ép' };
   function chuNut(v) {
     const m = v.xong, a = t2(m.a ?? 0), b = m.b === undefined ? '' : t2(m.b);
     if (v.hoi) return { soi: `Soi ${a}`, thosan: `Ngắm ${a}`, lamquyen: `Vote lên ${a}`, quantoa: `Xử ${a}`, cobe: `Xem lá ${a} và ${b}`, hiepuoc: `Đưa cho ${a}` }[v.loai];
@@ -71,13 +71,13 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
       case 'huy': return `${i} bỏ ${la}.`; case 'hetbai': return `${i} hết bài, rút 1 lá.`; case 'hetgio': return `${i} hết giờ, máy đánh hộ.`; case 'matluot': return `${i} mất lượt (Cấm).`;
       case 'matla': return `${i} mất 1 lá.`; case 'matlagi': return `Bạn mất lá ${la}.`; case 'soi': return `${i} đã soi ${a}.`; case 'ngam': return `${i} ngắm ${a}.`; case 'soira': return `Bạn soi ${a}: ${VAIHQ[x.ra][0]}.`; case 'epvote': return `${T(x.a)} bị ép Vote ${x.a === x.b ? 'mình' : b}.`;
       case 'xemtay': return x.i === toi() ? `Tay ${a}: ${x.bai.map(k => L(k)[0]).join(', ')}.` : `${i} đã xem tay bạn.`; case 'dua': return `${i} đưa 1 lá cho ${a}.`; case 'noi': return `${i}: “Tôi soi ${x.a === toi() ? xemV().nguoi[x.a].ten.replace(/[&<>"']/g, '') : a}, ra ${VAIHQ[x.ra][0]}.”`;
-      case 'hu': return `${i} rút trúng Sói Hú. Hết ngày.`; case 'xu': return `Quan Tòa ${i} xử ${a}.`; case 'khongchet': return x.vi === 'hoa' ? 'Hòa vote, không ai chết.' : 'Không ai bị vote.';
+      case 'hu': return `${i} rút trúng Sói Hú.`; case 'cuoptrang': return `${i} có Cướp Trăng.`; case 'xu': return `Quan Tòa ${i} xử ${a}.`; case 'khongchet': return x.vi === 'hoa' ? 'Hòa vote, không ai chết.' : 'Không ai bị vote.';
       case 'chet': return `${i} chết (${{ duvote: 'đủ 7 vote', nhieuvote: 'nhiều vote nhất', quantoa: 'Quan Tòa xử', phuthuy: '3 dấu nguyền', vuotsoi: 'Vuốt Sói', soitrang: 'Sói Trắng' }[x.vi]}).`;
       case 'dem': return 'Đêm xuống.'; case 'yendem': return 'Đêm qua bình yên.'; case 'tihi': return `${i} xem lén lá đêm của ${a} và ${b}.`; case 'tihira': return x.vuot === null ? `${a} và ${b} đều An Toàn.` : `${T(x.vuot)} cầm Vuốt Sói mà không chết.`; case 'ket': return x.phe === 'soi' ? 'Sói thắng.' : 'Dân thắng.';
     }
     return '';
   }
-  const dong = x => `<p class="${x.rieng ? 'rieng' : ['chet', 'hu', 'ngay', 'xu'].includes(x.t) ? 'to' : ''}">${chu(x)}</p>`;
+  const dong = x => `<p class="${x.rieng ? 'rieng' : ['chet', 'hu', 'cuoptrang', 'ngay', 'xu'].includes(x.t) ? 'to' : ''}">${chu(x)}</p>`;
 
   // ---------- Các khối ----------
   function tay(v) {
@@ -140,7 +140,7 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
       ['hqvai', `<div class="vaihet">${H.vaiHet.map((v, i) => `<div class="${H.ai[i].song ? '' : 'chet'}"><img alt="" src="${TRANH[v]}"><b>${T(i)}</b><small class="${VAIHQ[v][1]}">${VAIHQ[v][0]}</small></div>`).join('')}</div>`],
       ['ke', `<div class="tam"><h2>Nhật ký</h2><div class="dsnk het">${H.nk.map(dong).join('')}</div></div>`]];
   }
-  // Phòng chờ: bảng vai và 24 lá để đọc trước.
+  // Phòng chờ: bảng vai và 25 loại lá để đọc trước.
   // Mở to một lá để đọc; chạm bất kỳ đâu để đóng.
   function moLa(k) { const d = $('xemla'); d.innerHTML = `<div class="lato ${L(k)[3]}"><img alt="" src="${LATO(k)}">${DAULUC(k)}<b>${L(k)[0]}<small>${L(k)[1]}</small></b></div><p>${L(k)[2]}</p>${L(k)[4] ? `<p class="nho lucnao">${DAULUC(k)}${L(k)[4] === 'ngay' ? 'Có tác dụng ban ngày' : 'Có tác dụng ban đêm'}</p>` : ''}<button>Đóng</button>`; if (!d.open) d.showModal(); }
   function moVai(v) { const d = $('xemla'); d.innerHTML = `<div class="lato ${VAIHQ[v][1]}"><img alt="" src="${TRANH[v]}"><b>${VAIHQ[v][0]}</b></div><p>${VAIHQ[v][2]}</p><button>Đóng</button>`; if (!d.open) d.showModal(); }
@@ -153,7 +153,7 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
   }
   function luat() {
     const V = xemV(), n = V.nguoi.length, s = SOI(n), c = V.cau.hq || {}, nc = n >= 7, ph = nc && c.phanboi ? 1 : 0, ts = nc && c.thiensu ? 1 : 0;
-    return `<div class="tam bobai"><div class="dauBo"><h2>24 lá bài</h2><b>${s ? `${n - s - ph - ts} Dân · ${s} Sói${ts ? ' · Thiên Sứ' : ''}${ph ? ' · Phản Bội' : ''}` : '5-9 người'}</b></div><p class="nho">Chạm lá để xem tác dụng.</p>
+    return `<div class="tam bobai"><div class="dauBo"><h2>25 loại lá</h2><b>${s ? `${n - s - ph - ts} Dân · ${s} Sói${ts ? ' · Thiên Sứ' : ''}${ph ? ' · Phản Bội' : ''}` : '5-9 người'}</b></div><p class="nho">Chạm lá để xem tác dụng.</p>
       <div class="luoi luoihq">${Object.keys(LAHQ).map(k => `<button class="o" data-l="hqdoc" data-x="${k}"><img alt="" loading="lazy" src="${LATO(k)}">${DAULUC(k)}<span>${L(k)[0]}</span></button>`).join('')}</div></div>`;
   }
 
@@ -174,6 +174,7 @@ const taoHQ = ({ $, esc, nut, gui, ve, bao, laLon, xemV, dangGiu, daGiu, laChu, 
       else if (x.t === 'matla') { tru[x.i]--; nho('up', tuTay, 'bo'); }
       else if (x.t === 'matluot') nho('cam', x.i, 'bo');
       else if (x.t === 'dua') { tru[x.i]--; tru[x.a]++; nho('up', tuTay, x.a === me ? 'tay' : x.a, 'rut'); }
+      else if (x.t === 'cuoptrang') nho('cuoptrang', x.i, 'bo');
       else if (x.t === 'hu') ds.push({ kieu: 'to', la: 'soihu', tu: 'rut' });
     }
     if (ngayMoi) { const song = H.ai.map((x, j) => x.song ? j : -1).filter(j => j >= 0), v = song.map(j => j === me ? 'tay' : j); ds.push({ kieu: 'chia', ds: [...v, ...v] }); return ds; }

@@ -1,8 +1,8 @@
-// 24 lá Hành Quyết: tên, lời ngắn trên lá, lời đầy đủ, nhóm màu, lúc có tác dụng (ngay: mặt trời, toi: mặt trăng; không ghi: đánh là dùng ngay). LATO: tranh cả lá; TRANHHQ: dấu nhỏ đặt trước mặt người chơi.
+// 25 loại lá Hành Quyết: tên, lời ngắn trên lá, lời đầy đủ, nhóm màu, lúc có tác dụng (ngay: mặt trời, toi: mặt trăng; không ghi: đánh là dùng ngay). LATO: tranh cả lá; TRANHHQ: dấu nhỏ đặt trước mặt người chơi.
 const LAHQ = {
-  vote: ['Vote', '+1 vote', 'Đặt trước một người: người đó thêm 1 vote. Đủ 7 vote là chết.', 'do'],
-  thitruong: ['Thị Trưởng', '+2 vote', 'Đặt trước một người: người đó thêm 2 vote.', 'do'],
-  daobac: ['Dao Bạc', '+1 vote', 'Đặt trước một người: thêm 1 vote. Sói không được đánh lá này lên Sói.', 'do'],
+  vote: ['Vote', '+1 vote', 'Đặt trước một người: người đó thêm 1 vote. Đủ 7 vote là chết.', 'do', 'ngay'],
+  thitruong: ['Thị Trưởng', '+2 vote', 'Đặt trước một người: người đó thêm 2 vote.', 'do', 'ngay'],
+  daobac: ['Dao Bạc', '+1 vote', 'Đặt trước một người: thêm 1 vote. Sói không được đánh lá này lên Sói.', 'do', 'ngay'],
   nhansoi: ['Nhẫn Sói', '+2 vote, họ rút 1', 'Đặt trước một người: thêm 2 vote, người đó rút ngay 1 lá. Không ai hủy hay chuyển được lá này.', 'do', 'ngay'],
   trucxuat: ['Trục Xuất', 'Khỏi vote hôm nay', 'Đánh lên người đang 0 vote. Hôm nay họ không vote ai và không bị ai vote.', 'xanh', 'ngay'],
   cam: ['Cấm', 'Mất lượt tới', 'Tới lượt mình, người đó bỏ lá này và mất lượt.', 'tim', 'ngay'],
@@ -23,7 +23,8 @@ const LAHQ = {
   soitrang: ['Sói Trắng', 'Đặt giữa 2 người', 'Đặt giữa hai người ngồi cạnh nhau. Đêm nay ai trong hai người nhận Vuốt Sói thì chết, kể cả Sói.', 'dem', 'toi'],
   tusi: ['Tu Sĩ', 'Không ai động vào', 'Không ai tác động lên người đó cho tới lượt của họ.', 'xanh', 'ngay'],
   quantoa: ['Quan Tòa', 'Xử khi hòa vote', 'Lúc Sói Hú mà hòa vote, người giữ lá này chọn ai chết.', 'vang', 'ngay'],
-  kepharoi: ['Kẻ Phá Rối', 'Chuyển 1 lá, trừ Vote', 'Chuyển một lá đang ngửa trước mặt một người, trừ lá Vote và Nhẫn Sói, sang người khác.', 'tim']
+  kepharoi: ['Kẻ Phá Rối', 'Chuyển 1 lá, trừ Vote', 'Chuyển một lá đang ngửa trước mặt một người, trừ lá Vote và Nhẫn Sói, sang người khác.', 'tim'],
+  cuoptrang: ['Cướp Trăng', 'Thêm lượt cuối', 'Đặt trước một người. Khi Sói Hú hiện ra, người đó chơi thêm một lượt rồi mới Hành Quyết.', 'vang', 'ngay']
 };
 const LATO = k => `la/${{ baove: 'baove', tientri: 'tientri', cupid: 'cupid', phuthuy: 'phuthuy', thosan: 'thosan', kepharoi: 'gayroi' }[k] || 'hq-' + k}.webp`;
 const VAIHQ = { soi: ['Ma Sói', 'soi', 'Biết đồng bọn. Thắng khi số Sói bằng số Dân. Nhận Vuốt Sói không chết.'], dan: ['Dân Làng', 'dan', 'Tìm và treo cổ hết Sói. Đêm nhận Vuốt Sói là chết.'],
@@ -59,6 +60,7 @@ const TRANHHQ = (() => {
     tusi: p('M50 8Q74 12 72 40Q88 60 88 92H12Q12 60 28 40Q26 12 50 8Z') + p('M50 20Q64 22 62 42Q56 54 50 56Q44 54 38 42Q36 22 50 20Z', D) + n('M50 64V86M41 72H59', 6, V),
     quantoa: `<g transform="rotate(-38 46 40)">${p('M22 26H70V54H22Z')}${p('M16 22H26V58H16ZM66 22H76V58H66Z', V)}${p('M41 54H51V96H41Z', V)}</g>` + p('M46 82H92V92H46Z'),
     kepharoi: p('M50 62Q40 24 14 26Q30 40 26 70Q50 60 74 70Q70 40 86 26Q60 24 50 62Z') + p('M50 62Q40 24 50 10Q60 24 50 62Z', V) + p('M24 72H76V84H24Z', R) + o(12, 26, 7, V) + o(88, 26, 7, V) + o(50, 9, 6, R),
+    cuoptrang: o(50, 34, 26, V) + n('M16 92Q14 60 26 44M30 92Q28 70 38 58M84 92Q86 60 74 44M70 92Q72 70 62 58', 9),
     nguyen: p('M50 8Q86 10 84 46Q84 62 70 68V84H30V68Q16 62 16 46Q14 10 50 8Z', '#d9b8ff') + o(35, 46, 10, D) + o(65, 46, 10, D) + n('M43 72V84M57 72V84', 5, D),
     khuyet: p('M62 10A42 42 0 1 0 62 90A50 50 0 0 1 62 10Z', V), tron: o(50, 50, 40, V) + o(38, 40, 8, '#d99c4c') + o(62, 62, 11, '#d99c4c'),
     ngam: `<circle cx="50" cy="50" r="28" fill="none" stroke="${R}" stroke-width="9"/>` + n('M50 6V32M50 68V94M6 50H32M68 50H94', 9, R)

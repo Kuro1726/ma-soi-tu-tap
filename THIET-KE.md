@@ -133,10 +133,10 @@ Diễn biến, theo [trang luật của Ludos](https://ludosgames.vn/luat-choi-m
 
 User gửi ảnh thẻ thật và tự đếm số lá ngày 25/12/2026. Cộng lại đúng 57 lá, khớp bộ thật.
 
-- **Đã so ảnh (14 lá):** Nhẫn Sói, Cô Bé Ti Hí, Điềm Báo, Ân Xá, Tiều Phu, Pháp Sư Câm, Trục Xuất, Cấm, Cupid, Thợ Săn, Tu Sĩ, Quan Tòa, Sói Trắng, Bảo Vệ.
-- **Đã sửa theo ảnh:** Thợ Săn (người nhận lá mới là Thợ Săn và tự ngắm người khác), Nhẫn Sói (không hủy, không chuyển được; dấu mặt trời), Tiều Phu và Kẻ Phá Rối (không động được vào Nhẫn Sói), Cupid (không có dấu mặt trời).
-- **Chưa có trong game:** Cướp Trăng, 1 lá. Trang luật của Ludos không nhắc tới, chờ user gửi ảnh hoặc kể tác dụng. Vì vậy game đang có 56 lá.
-- **Chưa thấy ảnh rõ:** Vote, Thị Trưởng, Dao Bạc (chưa biết góc lá có dấu mặt trời không), Hiệp Ước, Tiên Tri, Phù Thủy, Lạm Quyền, Ba Chĩa, Kẻ Phá Rối, Sói Hú.
+- **Đã so ảnh (15 lá):** Nhẫn Sói, Cô Bé Ti Hí, Điềm Báo, Ân Xá, Tiều Phu, Pháp Sư Câm, Trục Xuất, Cấm, Cupid, Thợ Săn, Tu Sĩ, Quan Tòa, Sói Trắng, Bảo Vệ, Cướp Trăng.
+- **Đã sửa theo ảnh:** Thợ Săn (người nhận lá mới là Thợ Săn và tự ngắm người khác), Nhẫn Sói (không hủy, không chuyển được; dấu mặt trời), Tiều Phu và Kẻ Phá Rối (không động được vào Nhẫn Sói), Cupid (không có dấu mặt trời), thêm Cướp Trăng.
+- **User xác nhận:** Vote, Thị Trưởng, Dao Bạc có dấu mặt trời.
+- **Chưa thấy ảnh:** Hiệp Ước, Tiên Tri, Phù Thủy, Lạm Quyền, Ba Chĩa, Kẻ Phá Rối, Sói Hú (đang theo lời user kể và luật Ludos).
 
 | Lá | Số lá | Tác dụng | Nguồn |
 |---|---|---|---|
@@ -164,6 +164,7 @@ User gửi ảnh thẻ thật và tự đếm số lá ngày 25/12/2026. Cộng 
 | Tu Sĩ | 3 | Đặt trước một người. Không ai tác động được lên người đó cho tới lượt của họ | User kể |
 | Quan Tòa | 1 | Đặt trước một người. Hết ban ngày mà có từ 2 người trở lên bằng vote cao nhất, người đó chọn ai trong số họ bị treo cổ | User kể. Người giữ Quan Tòa cũng nằm trong nhóm hòa thì vẫn được chọn, và được chọn người khác (user chốt) |
 | Kẻ Phá Rối | 1 | Chuyển một lá đang ngửa trước mặt một người sang trước mặt người khác, trừ lá Vote và Nhẫn Sói | User kể ngày 25/12/2026. Lá màu tím hình mũ chú hề |
+| Cướp Trăng | 1 | Đặt trước một người. Khi Sói Hú hiện ra, người đó chơi thêm một lượt rồi mới Hành Quyết. Dấu mặt trời | Ảnh thẻ |
 
 ### Bản chơi được (25/12/2026)
 
@@ -172,6 +173,7 @@ Bộ vai cơ bản (Dân, Sói), 5 đến 9 người, có người máy, tranh l
 Tôi tự chọn, chờ user xác nhận:
 
 - Mỗi lượt có giờ (10 đến 60 giây, mặc định 20). Hết giờ app đánh hộ một lá ngẫu nhiên. Rớt mạng thì chờ 10 giây rồi đánh hộ.
+- Cướp Trăng: lượt thêm cũng tính là lượt tới của người đó, nên lá Cấm làm mất lượt này và Tu Sĩ hết hạn. Đánh xong không rút bài. Đủ 7 vote trong lượt này thì chết ngay như thường.
 - Ba Chĩa: người bị mất lá không rút bù, và chỉ họ biết đó là lá gì.
 - Hết sạch bài trên tay (vì Lạm Quyền, Ba Chĩa) thì tới lượt chỉ rút 1 lá.
 - Tiều Phu, Ba Chĩa và Lạm Quyền không dùng lên chính mình. Các lá đặt khác được đặt trước mặt mình.
@@ -195,9 +197,9 @@ Người máy tự chơi 150 ván mỗi ô (số lá theo bộ thật), tỉ l�
 
 | Số người | Cơ bản | Thêm Phản Bội | Thêm Thiên Sứ | Cả hai | Cả hai, tắt luật "Thiên Sứ chết thì Dân thua" |
 |---|---|---|---|---|---|
-| 7 | 26 | 74 | 87 | 77 | 77 |
-| 8 | 62 | 43 | 69 | 68 | 63 |
-| 9 | 41 | 29 | 60 | 57 | 47 |
+| 7 | 29 | 67 | 83 | 81 | 76 |
+| 8 | 57 | 49 | 72 | 60 | 55 |
+| 9 | 43 | 34 | 64 | 54 | 44 |
 
 Bàn 7 và 8 người nghiêng về Sói, bàn 9 người cân hơn. Người máy phe Dân suy luận kém nên người thật chơi sẽ khác.
 
@@ -250,7 +252,7 @@ Số này để chỉnh người máy, chưa phải cân bằng khi toàn ngư�
 - Tiếng ngắn (`public/am.js`, file tạo bằng `tools/tao-tieng-nho.mjs`): bấm, rút, đánh, bỏ, chia, nhấn theo nhóm lá, Sói Hú, chết, tích tắc 5 giây cuối. Tới lượt ở Hành Quyết: chuông và rung, quá nửa giờ thì chuông lại kèm câu "Tới lượt bạn". Chuông kêu cả khi tắt tiếng nhỏ.
 - Đêm ở One Night và Nhiều Đêm: không có tiếng bấm nào, kể cả người ở xa, vì tiếng lọt qua mic là lộ vai.
 - Lá bay (`public/bay.js`): bộ bài về tay khi rút, từ tay ra giữa bàn rồi về người nhận hoặc chồng bỏ. User thấy 1,5 giây là vừa; nay 1,3 giây cộng 0,4 giây rút.
-- Ba loại lá chức năng (user kể): dùng ngay (không dấu), đặt trước mặt có tác dụng ban ngày (mặt trời), ban đêm (mặt trăng). Mặt trời là Nhẫn Sói, Trục Xuất, Cấm, Pháp Sư Câm, Thợ Săn, Tu Sĩ, Quan Tòa; mặt trăng là Bảo Vệ, Cô Bé Ti Hí, Sói Trắng. Đã so với ảnh thẻ; Cupid không có dấu.
+- Ba loại lá chức năng (user kể): dùng ngay (không dấu), đặt trước mặt có tác dụng ban ngày (mặt trời), ban đêm (mặt trăng). Mặt trời là Vote, Thị Trưởng, Dao Bạc, Cướp Trăng, Nhẫn Sói, Trục Xuất, Cấm, Pháp Sư Câm, Thợ Săn, Tu Sĩ, Quan Tòa; mặt trăng là Bảo Vệ, Cô Bé Ti Hí, Sói Trắng. Đã so với ảnh thẻ; Cupid không có dấu.
 - Số lá trên tay từng người hiện ngay trên ghế.
 
 ## Giao diện mới (25/12/2026, Antigravity dựng, Claude chỉnh và thử)
@@ -289,6 +291,5 @@ Trang bấm chọn: https://claude.ai/artifact/9CWvhDTaYuVMnTGJpRBiZF (mã ngu�
 
 Còn chờ:
 
-- Hành Quyết: lá Cướp Trăng làm gì; góc lá Vote, Thị Trưởng, Dao Bạc có dấu mặt trời không.
 - Thử trên điện thoại: giao diện, chuông tới lượt, mã QR.
-- Tranh 19 lá vẽ thêm (10 lá đợt trước, 9 lá của vai mới).
+- Tranh 20 lá vẽ thêm (10 lá đợt trước, 9 lá của vai mới, Cướp Trăng).

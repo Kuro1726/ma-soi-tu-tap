@@ -1,16 +1,16 @@
 // Luật Hành Quyết: chỉ dữ liệu và hàm, không biết mạng hay giờ. Ván `g` luôn ghi được thành JSON.
-// Người chơi là số thứ tự 0..n-1, ngồi vòng tròn; "bên trái" là số kế tiếp. Lá bài là số 0..55, LA[id] cho biết loại.
+// Người chơi là số thứ tự 0..n-1, ngồi vòng tròn; "bên trái" là số kế tiếp. Lá bài là số 0..56, LA[id] cho biết loại.
 
-// Số lá: user đếm từ bộ thật ngày 25/12/2026. Bộ thật 57 lá, còn thiếu 1 lá Cướp Trăng vì chưa biết tác dụng. Xem THIET-KE.md.
+// Số lá: user đếm từ bộ thật ngày 25/12/2026. Đủ 57 lá. Xem THIET-KE.md.
 export const SO_LA = {
   vote: 13, thitruong: 1, daobac: 1, nhansoi: 1, trucxuat: 1, cam: 5, baove: 1, hiepuoc: 3, tientri: 3, cupid: 1, soihu: 1, tieuphu: 1,
-  cobe: 1, phuthuy: 3, anxa: 3, diembao: 3, phapsucam: 1, lamquyen: 3, thosan: 1, bachia: 3, soitrang: 1, tusi: 3, quantoa: 1, kepharoi: 1
+  cobe: 1, phuthuy: 3, anxa: 3, diembao: 3, phapsucam: 1, lamquyen: 3, thosan: 1, bachia: 3, soitrang: 1, tusi: 3, quantoa: 1, kepharoi: 1, cuoptrang: 1
 };
 export const LA = Object.entries(SO_LA).flatMap(([la, k]) => Array(k).fill(la));
 export const HU = LA.indexOf('soihu');
 export const TEN = {
   vote: 'Vote', thitruong: 'Thị Trưởng', daobac: 'Dao Bạc', nhansoi: 'Nhẫn Sói', trucxuat: 'Trục Xuất', cam: 'Cấm', baove: 'Bảo Vệ', hiepuoc: 'Hiệp Ước', tientri: 'Tiên Tri', cupid: 'Cupid', soihu: 'Sói Hú', tieuphu: 'Tiều Phu',
-  cobe: 'Cô Bé Ti Hí', phuthuy: 'Phù Thủy', anxa: 'Ân Xá', diembao: 'Điềm Báo', phapsucam: 'Pháp Sư Câm', lamquyen: 'Lạm Quyền', thosan: 'Thợ Săn', bachia: 'Ba Chĩa', soitrang: 'Sói Trắng', tusi: 'Tu Sĩ', quantoa: 'Quan Tòa', kepharoi: 'Kẻ Phá Rối'
+  cobe: 'Cô Bé Ti Hí', phuthuy: 'Phù Thủy', anxa: 'Ân Xá', diembao: 'Điềm Báo', phapsucam: 'Pháp Sư Câm', lamquyen: 'Lạm Quyền', thosan: 'Thợ Săn', bachia: 'Ba Chĩa', soitrang: 'Sói Trắng', tusi: 'Tu Sĩ', quantoa: 'Quan Tòa', kepharoi: 'Kẻ Phá Rối', cuoptrang: 'Cướp Trăng'
 };
 const DIEM = { vote: 1, daobac: 1, thitruong: 2, nhansoi: 2 };
 export const IT = 5, NHIEU = 9, DU = 7, NGUYEN = 3; // đủ 7 vote thì chết, đủ 3 dấu Cursed thì chết
@@ -45,7 +45,7 @@ export function taoVan(n, rng, vai = null, luat = {}) {
 function moNgay(g, dau, rng) {
   const bai = xao(day(LA.length).filter(l => l !== HU && !g.loai.includes(l)), rng), cuoi = xao([...bai.splice(0, 9), HU], rng);
   g.bai = [...bai, ...cuoi]; g.bo = []; g.tay = day(g.n).map(() => []); g.truoc = day(g.n).map(() => []);
-  g.yeu = []; g.dich = null; g.cap = null; g.dem = null; g.cho = null; g.ngay++; g.pha = 'ngay';
+  g.yeu = []; g.dich = null; g.cap = null; g.dem = null; g.cho = null; g.them = false; g.ngay++; g.pha = 'ngay';
   for (let k = 0; k < 2; k++) for (const i of conSong(g)) g.tay[i].push(g.bai.shift());
   ghi(g, { t: 'ngay', ngay: g.ngay }); luotCua(g, g.song[dau] ? dau : ben(g, dau));
 }
@@ -61,7 +61,7 @@ function luotCua(g, i) {
   }
 }
 // Rút một lá. Rút trúng Sói Hú thì ngày hết ngay sau khi xử lý xong lá đang đánh.
-function rut(g, i) { const l = g.bai.shift(); if (l === HU) { g.hu = i; return null; } g.tay[i].push(l); return l; }
+function rut(g, i) { if (!g.bai.length) return null; const l = g.bai.shift(); if (l === HU) { g.hu = i; return null; } g.tay[i].push(l); return l; }
 
 // ---------- Nước đi hợp lệ ----------
 // Trả về mọi cách đánh lá `la` của người i. Rỗng nghĩa là lá không thực hiện được: đánh ra thì hủy.
@@ -73,7 +73,7 @@ export function nuoc(g, i, la) {
     case 'vote': case 'thitruong': case 'nhansoi': return a(mo.filter(j => choVote(i, j)));
     case 'daobac': return a(mo.filter(j => choVote(i, j) && !biet(g, i, j)));
     case 'trucxuat': return a(mo.filter(j => !soVote(g, j) && !co(g, j, 'trucxuat')));
-    case 'cam': case 'baove': case 'cobe': case 'quantoa': case 'phapsucam': case 'tusi': return a(mo);
+    case 'cam': case 'baove': case 'cobe': case 'quantoa': case 'phapsucam': case 'tusi': case 'cuoptrang': return a(mo);
     case 'thosan': return a(mo.filter(j => mo.some(k => k !== j)));
     case 'tientri': return a(mo.filter(j => g.trang[j] !== 2 && mo.some(k => k !== j && !g.trang[k])));
     case 'cupid': return mo.flatMap(j => mo.filter(k => k > j).map(k => ({ a: j, b: k })));
@@ -105,7 +105,7 @@ export function danh(g, i, l, m, rng) {
   ghi(g, { t: 'danh', i, la, a, b, ...(m.l !== undefined ? { la2: LA[m.l] } : {}), ...(m.d ? { d: m.d } : {}) });
   const dat = j => { g.truoc[j].push(l); bo = false; };
   switch (la) {
-    case 'vote': case 'daobac': case 'thitruong': case 'trucxuat': case 'cam': case 'baove': case 'cobe': case 'quantoa': case 'phapsucam': case 'tusi': dat(a); break;
+    case 'vote': case 'daobac': case 'thitruong': case 'trucxuat': case 'cam': case 'baove': case 'cobe': case 'quantoa': case 'phapsucam': case 'tusi': case 'cuoptrang': dat(a); break;
     case 'nhansoi': dat(a); if (soVote(g, a) < DU) rut(g, a); break;
     case 'thosan': dat(a); g.dich = null; g.cho = { loai: 'thosan', ai: a, chon: conSong(g).filter(j => j !== a && !co(g, j, 'tusi')) }; break; // người nhận lá thành Thợ Săn, tự đưa dấu Target
     case 'soitrang': dat(a); g.cap = [a, b]; break;
@@ -126,7 +126,7 @@ export function danh(g, i, l, m, rng) {
     case 'hiepuoc': {
       const r = []; for (let k = 0; k < 2 && g.hu == null; k++) { const x = rut(g, i); if (x !== null) r.push(x); }
       const nhan = conSong(g).filter(j => j !== i && !co(g, j, 'tusi'));
-      if (g.hu == null && nhan.length) g.cho = { loai: 'hiepuoc', ai: i, chon: r.flatMap(x => nhan.map(j => ({ l: x, a: j }))) };
+      if (g.hu == null && nhan.length && r.length) g.cho = { loai: 'hiepuoc', ai: i, chon: r.flatMap(x => nhan.map(j => ({ l: x, a: j }))) };
       g.khongRut = true; break;
     }
   }
@@ -159,6 +159,7 @@ function ketLuot(g, rng) {
   const i = g.luot, khong = g.khongRut; g.khongRut = false;
   const nguyen = conSong(g).find(j => g.cursed[j] >= NGUYEN); if (nguyen !== undefined) return hetNgay(g, nguyen, 'phuthuy', rng);
   const du = conSong(g).find(j => soVote(g, j) >= DU); if (du !== undefined) return hetNgay(g, du, 'duvote', rng);
+  if (g.them) { g.them = false; return hanhQuyet(g, rng); } // vừa xong lượt thêm của Cướp Trăng
   if (g.hu == null && !khong) rut(g, i);
   if (g.hu != null) return soiHu(g, rng);
   luotCua(g, ben(g, i)); return true;
@@ -169,8 +170,16 @@ export function phieuCuoi(g) {
   if (tho !== null && g.dich !== null && g.song[g.dich]) p[g.dich] += Math.floor(p[tho] / 2);
   return p;
 }
+// Sói Hú hiện ra. Người giữ Cướp Trăng chơi thêm một lượt rồi mới Hành Quyết; lượt đó cũng là "lượt tới" nên Tu Sĩ hết hạn, còn Cấm thì làm mất lượt.
 function soiHu(g, rng) {
-  const p = phieuCuoi(g), m = Math.max(...p), top = conSong(g).filter(i => p[i] === m); ghi(g, { t: 'hu', i: g.hu, phieu: p }); g.bo.push(HU); g.hu = null;
+  ghi(g, { t: 'hu', i: g.hu }); g.bo.push(HU); g.hu = null; const c = aiCo(g, 'cuoptrang'); if (c === null) return hanhQuyet(g, rng);
+  const bo = la => { const k = g.truoc[c].findIndex(l => LA[l] === la); if (k >= 0) g.bo.push(g.truoc[c].splice(k, 1)[0]); return k >= 0; };
+  bo('cuoptrang'); while (bo('tusi')); ghi(g, { t: 'cuoptrang', i: c });
+  if (bo('cam')) { ghi(g, { t: 'matluot', i: c }); return hanhQuyet(g, rng); }
+  g.luot = c; g.them = true; return true;
+}
+function hanhQuyet(g, rng) {
+  const p = phieuCuoi(g), m = Math.max(...p), top = conSong(g).filter(i => p[i] === m);
   if (!m) return hetNgay(g, null, 'khongvote', rng);
   if (top.length === 1) return hetNgay(g, top[0], 'nhieuvote', rng);
   const q = aiCo(g, 'quantoa'); if (q === null) return hetNgay(g, null, 'hoa', rng);
@@ -185,7 +194,7 @@ function giet(g, i, vi) {
   return !!g.thang;
 }
 function hetNgay(g, i, vi, rng) {
-  g.hu = null; g.sau = i ?? g.luot;
+  g.hu = null; g.them = false; g.sau = i ?? g.luot;
   if (i !== null) { if (giet(g, i, vi)) return true; } else ghi(g, { t: 'khongchet', vi });
   // Đêm: mỗi người còn sống nhận một lá Night, đúng một lá là Vuốt Sói.
   const s = conSong(g), w = s[Math.floor(rng() * s.length)]; g.pha = 'dem'; g.dem = { vuot: w }; ghi(g, { t: 'dem' }); return true;

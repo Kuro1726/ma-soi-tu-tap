@@ -33,9 +33,10 @@ function dongBo(p, now, rng) {
   if (p.pha === 'toi' && !g.cho) { p.san = p.nguoi.map((x, i) => x.may || !g.song[i]); p.han = now + GIO.toi; f = `hq-${co('hu') ? 'hu' : 'toi'}-${co('chet') ? 'chet' : 'khong'}`; }
   else p.han = now + luot(p) + (doi ? cu === 'hnhan' ? GIO.hqDau : GIO.sang : 0);
   if (g.cho?.loai === 'quantoa') f = 'hq-quantoa'; if (g.cho?.loai === 'cobe') f = 'hq-cobe';
+  const them = g.them && co('cuoptrang') ? GIO.hqThem : 0; if (them) { f = 'hq-cuoptrang'; p.han += them; } // chờ lời dẫn đọc xong
   if (p.pha === 'ngay' && doi) f = g.ngay === 1 ? p.buoc && p.buoc !== 'soi' ? 'hq-bd2' : 'hq-bd' : co('chet') ? 'hq-sang-chet' : 'hq-sang-yen';
   if (f) p.tieng = { k: (p.tieng?.k || 0) + 1, f, luc: now };
-  const a = dangLam(p); p.mayLuc = a !== null && p.nguoi[a].may ? now + GIO.may * (.8 + rng() * .7) + (doi ? cu === 'hnhan' ? GIO.hqDau : GIO.sang : 0) : null;
+  const a = dangLam(p); p.mayLuc = a !== null && p.nguoi[a].may ? now + GIO.may * (.8 + rng() * .7) + (doi ? cu === 'hnhan' ? GIO.hqDau : GIO.sang : them) : null;
 }
 // Cả bàn nhắm mắt, Sói nhìn nhau. Giờ cố định, nên không ai đoán được gì từ độ dài.
 // Có vai nâng cao thì gọi tiếp Kẻ Phản Bội rồi Thiên Sứ.
@@ -93,7 +94,7 @@ const la = l => ({ l, la: LA[l] });
 export function xem(p, i) {
   const g = p.g, ket = p.pha === 'ket', nhanRoi = p.pha !== 'xem' && !(g.vai[i] === 'phanboi' && p.pha === 'hnhan' && !thuc(p, i)), nk = g.nk.filter(x => !x.rieng || x.rieng.includes(i));
   const r = {
-    ngay: g.ngay, vai: g.vai[i], soSoi: g.vai.filter(v => v === 'soi').length, co: ['thiensu', 'phanboi'].filter(v => g.vai.includes(v)), luat: g.luat || H.LUAT, dong: nhanRoi ? g.vai.map((_, j) => j).filter(j => H.biet(g, i, j)) : [], dongPB: nhanRoi && g.luat?.haiPhia && H.laSoi(g, i) ? g.vai.findIndex((v, j) => v === 'phanboi' && j !== i) : -1, tay: g.tay[i].map(la), luot: g.luot, conLa: g.bai.length, bo: g.bo.length, giay: luot(p) / 1000,
+    ngay: g.ngay, vai: g.vai[i], soSoi: g.vai.filter(v => v === 'soi').length, co: ['thiensu', 'phanboi'].filter(v => g.vai.includes(v)), luat: g.luat || H.LUAT, dong: nhanRoi ? g.vai.map((_, j) => j).filter(j => H.biet(g, i, j)) : [], dongPB: nhanRoi && g.luat?.haiPhia && H.laSoi(g, i) ? g.vai.findIndex((v, j) => v === 'phanboi' && j !== i) : -1, tay: g.tay[i].map(la), luot: g.luot, them: !!g.them, conLa: g.bai.length, bo: g.bo.length, giay: luot(p) / 1000,
     ai: g.song.map((s, j) => ({ song: s, vote: H.soVote(g, j), tay: g.tay[j].length, truoc: g.truoc[j].map(la), cursed: g.cursed[j], trang: g.trang[j] })),
     dich: g.dich, cap: H.aiCap(g).length ? g.cap : null, yeu: g.yeu, cam: bichat(p, i), cho: g.cho ? { loai: g.cho.loai, ai: g.cho.ai, a: g.cho.a } : null, nkN: nk.length, nk: ket ? nk : nk.slice(-40)
   };

@@ -164,7 +164,7 @@ function mayLam(p, i, rng, chiBatBuoc = false) {
 
 // ---------- Chuyển pha ----------
 function batDau(p, now, rng) {
-  if (kia(p)) return kia(p).batDau(p, now, rng);
+  p.banLuat = BAN; if (kia(p)) return kia(p).batDau(p, now, rng);
   if (loiBo(p)) return false;
   p.ban = chia(p.cau.bo, p.nguoi.length, rng);
   Object.assign(p, { pha: 'xem', tu: now, han: now + GIO.xem, san: p.nguoi.map(x => x.may), the: p.nguoi.map(() => null), phieu: null, kq: null, dung: false, chat: [], lich: [], dem: null, khai: {} });
@@ -195,6 +195,11 @@ function vanMoi(p) {
   Object.assign(p, { pha: 'cho', han: null, ban: null, dem: null, kq: null, phieu: null, g: null, nghi: null, tieng: null, dung: false, lich: [] });
   for (let i = p.nguoi.length - 1; i >= 0; i--) if (p.nguoi[i].mat) bo(p, i);
   canBo(p);
+}
+// Phòng còn lại từ bản trước: bù cài đặt mới. Ván Hành Quyết, Nhiều Đêm đang dở thì về phòng chờ, vì bộ bài và trạng thái có thể đã khác.
+export function nangCap(p) {
+  const m = tao('', 0).cau; p.cau = { ...m, ...p.cau, nd: { ...m.nd, ...p.cau?.nd }, hq: { ...m.hq, ...p.cau?.hq } };
+  if (kia(p) && p.pha !== 'cho' && p.banLuat !== BAN) vanMoi(p);
 }
 const hetXem = (p, now, rng) => kia(p) ? kia(p).vaoNgay(p, now, rng) : vaoDem(p, now, rng);
 const tatDuSan = p => p.nguoi.every((x, i) => p.san[i] || x.may || x.mat);

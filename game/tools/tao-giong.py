@@ -33,6 +33,7 @@ CAU = {
  'nd-soi-dau': 'Ma Sói, mở mắt ra và nhìn nhau.', 'nd-dem-hoangtu': 'Đó là Hoàng Tử, không bị treo cổ. Đêm xuống rồi. Cả làng, nhắm mắt lại.', 'hq-bd': 'Ma Sói, nhắm mắt lại. Trời sáng rồi. Cả làng, mở mắt ra và tìm Ma Sói.', 'hq-sang-chet': 'Trời sáng rồi. Đêm qua, có người đã chết.', 'hq-sang-yen': 'Trời sáng rồi. Đêm qua, không ai chết.',
  'hq-toi-chet': 'Một người đã chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.', 'hq-toi-khong': 'Không ai chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.',
  'hq-hu-chet': 'Sói hú. Người nhiều vote nhất đã chết. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.', 'hq-hu-khong': 'Sói hú. Hôm nay không ai bị treo cổ. Đêm xuống, mỗi người hãy xem lá bài đêm của mình.',
+ 'hq-cuoptrang': 'Sói hú. Nhưng có người giữ Cướp Trăng, được đánh thêm một lượt.',
  'hq-quantoa': 'Sói hú. Số vote bằng nhau. Quan Tòa, hãy chọn ai phải chết.', 'hq-cobe': 'Đêm nay không ai chết. Cô Bé Ti Hí được xem lén hai lá bài đêm.',
  'nd-cupid': 'Cupid, mở mắt ra. Hãy ghép đôi hai người.', 'nd-cupid-dong': 'Cupid, nhắm mắt lại.', 'nd-capdoi': 'Hai người vừa được ghép đôi, mở mắt ra và nhìn nhau.', 'nd-capdoi-dong': 'Cặp đôi, nhắm mắt lại.',
  'nd-baove': 'Bảo Vệ, mở mắt ra. Đêm nay bạn muốn bảo vệ ai?', 'nd-baove-dong': 'Bảo Vệ, nhắm mắt lại.', 'nd-soi': 'Ma Sói, mở mắt ra. Đêm nay các bạn muốn cắn ai?', 'nd-tientri': 'Tiên Tri, mở mắt ra. Đêm nay bạn muốn soi ai?',
