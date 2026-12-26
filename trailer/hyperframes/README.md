@@ -11,7 +11,9 @@ Câu chuyện của Linh qua ba ván, mỗi ván một chế độ. Lá bài là
 
 - `phim/assets/moc.js`: mốc giây của từng nhịp, hình và nhạc đọc chung. Đổi nhịp thì sửa ở đây.
 - `phim/assets/chung.js`, `chung.css`: máy quay, lá bài, chữ, dùng cho ba cảnh đầu. Ván ba có code riêng trong file của nó.
-- `phim/nhac-hop.mjs`: nhạc, lấy giai điệu hộp nhạc ở phòng chờ của game rồi lớn dần thành dàn dây và hợp xướng. Tự tính bằng code. `phim/tieng.mjs` ghép nhạc với tiếng động và giọng dẫn (`trailer/giong`).
+- `phim/nhac-grieg.mjs`: nhạc, cắt từ `nhac-grieg.ogg`: "In the Hall of the Mountain King" của Grieg, dàn nhạc Musopen thu, thuộc phạm vi công cộng ([nguồn](https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg)). Mỗi ván kết bằng một cú chốt có ngân, đừng cắt ngang giữa câu nhạc.
+- `phim/nhac-hop.mjs`: bản dự phòng tự viết theo giai điệu hộp nhạc của game (`NHAC=hop`).
+- `phim/tieng.mjs`: ghép nhạc với tiếng động và giọng dẫn (`trailer/giong`).
 
 Làm lại từ đầu (`T` là thư mục tạm):
 
