@@ -389,7 +389,7 @@ body:has(.phu) .labay{display:none}
 /* Link nhỏ dưới trang đầu và form góp ý */
 .duoiNha{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px}
 body .duoiNha :is(button,a){display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:0;background:none!important;box-shadow:none;color:var(--mo);font:500 15px/1.2 "Alegreya Sans",system-ui,sans-serif;text-decoration:underline;text-decoration-color:#adc4b666;text-underline-offset:4px}
-.tacGia{margin:-14px 0 0;text-align:center;font-size:15px;color:var(--mo)}.tacGia a{display:inline-block;padding:10px 4px;color:var(--chu);font-weight:700}
+.tacGia{margin:-14px 0 0;text-align:center;font-size:15px;color:var(--mo)}.tacGia a{display:inline-block;padding:10px 4px;color:var(--vang);font-weight:700}
 @media(min-width:900px){.nha{align-content:center}.biaNha{text-align:center}}
 :is(.duoiNha,.tacGia) a:focus-visible{outline:3px solid var(--rieng);outline-offset:2px;border-radius:8px}
 #gopy{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px;border:1px solid var(--vienVang);border-radius:20px;background:linear-gradient(180deg,#112624,#081514);color:var(--chu);box-shadow:0 16px 48px #000e}#gopy::backdrop{background:#030909d4}

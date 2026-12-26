@@ -247,7 +247,7 @@ function nhaVao() {
     <div class="ma"><input id="maPhong" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="MÃ PHÒNG" aria-label="Mã phòng">${nut('vaoma', 'Vào')}</div>
     ${m ? nut('tao', 'Tạo phòng mới') : nut('tap', 'Tập một mình với máy', 'class="nutPhu"')}</div>
     <nav class="duoiNha">${nut('cachchoi', 'Cách chơi')}${nut('baoloi', 'Góp ý, báo lỗi')}<a href="/rieng-tu">Quyền riêng tư</a></nav>
-    <p class="tacGia">Làm bởi <a href="https://github.com/Kuro1726" target="_blank" rel="noopener">Pham Anh Tu</a></p></div>`;
+    <p class="tacGia">Thiết kế và phát triển bởi <a href="https://github.com/Kuro1726" target="_blank" rel="noopener">Pham Anh Tu</a></p></div>`;
 }
 // Lưới chọn vai: mỗi ô là một lá thật trong bộ gốc, chạm để bật tắt. Lưới chỉ vẽ một lần, toLuoi() đổi sáng tối.
 const LUOI = ['nhanban', 'soi', 'soi', 'theosoi', 'hoikin', 'hoikin', 'tientri', 'trom', 'gayroi', 'say', 'matngu', 'dan', 'dan', 'dan', 'thosan', 'chandoi'];
