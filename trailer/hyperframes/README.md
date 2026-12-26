@@ -11,7 +11,7 @@ Câu chuyện của Linh qua ba ván, mỗi ván một chế độ. Lá bài là
 
 - `phim/assets/moc.js`: mốc giây của từng nhịp, hình và nhạc đọc chung. Đổi nhịp thì sửa ở đây.
 - `phim/assets/chung.js`, `chung.css`: máy quay, lá bài, chữ, dùng cho ba cảnh đầu. Ván ba có code riêng trong file của nó.
-- `phim/tieng.mjs`: nhạc và tiếng động tự tính bằng code, không dùng nhạc của ai; giọng dẫn lấy ở `trailer/giong`.
+- `phim/nhac-hop.mjs`: nhạc, lấy giai điệu hộp nhạc ở phòng chờ của game rồi lớn dần thành dàn dây và hợp xướng. Tự tính bằng code. `phim/tieng.mjs` ghép nhạc với tiếng động và giọng dẫn (`trailer/giong`).
 
 Làm lại từ đầu (`T` là thư mục tạm):
 
