@@ -2,18 +2,23 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Chay, MA, ghiLoi, giu } from './chay.mjs';
 import { traDoan } from './doan.mjs';
-import { TOI_DA_NOI, khoaMang, nhuongCho } from './cong.mjs';
+import { TOI_DA_NOI, VAO_PHUT, GOPY_PHUT, khoaMang, nhuongCho, taoDem } from './cong.mjs';
 import { nhanGopY, luu, don, baoDiscord } from './gopy.mjs';
+
+// Đếm số lần gõ cửa của một mạng. Không dùng bộ đếm "ratelimits" có sẵn của Cloudflare: thử trên link thật (12/2026) thì mỗi đường nối mới lại đếm từ đầu, 530 lần nối trong 45 giây không bị chặn lần nào.
+// Mỗi mạng một Durable Object, chỉ nhớ trong bộ nhớ, không ghi địa chỉ xuống đĩa. Bộ đếm hỏng thì cho qua, đừng để cả bàn không vào được.
+export class Dem extends DurableObject { dem = taoDem(); go(toiDa) { return this.dem(toiDa, Date.now()); } }
+async function choQua(env, viec, req, toiDa) { try { return await env.DEM.get(env.DEM.idFromName(viec + khoaMang(req.headers.get('CF-Connecting-IP')))).go(toiDa); } catch (e) { ghiLoi('dem', e); return true; } }
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // Địa chỉ mạng chỉ dùng để đếm số lần gửi trong một phút, không lưu lại.
-    if (url.pathname === '/gopy') return nhanGopY(req, { cat: async g => { const co = await luu(env.GOPY, g, Date.now()); if (co) ctx.waitUntil(giu('discord', () => baoDiscord(env.DISCORD_GOPY, g))); return co; }, chan: async () => (await env.CHAN.limit({ key: khoaMang(req.headers.get('CF-Connecting-IP')) })).success, hong: e => ghiLoi('gopy', e) });
+    if (url.pathname === '/gopy') return nhanGopY(req, { cat: async g => { const co = await luu(env.GOPY, g, Date.now()); if (co) ctx.waitUntil(giu('discord', () => baoDiscord(env.DISCORD_GOPY, g))); return co; }, chan: () => choQua(env, 'gopy ', req, GOPY_PHUT), hong: e => ghiLoi('gopy', e) });
     if (url.pathname !== '/ws') return traDoan(req, r => env.ASSETS.fetch(r));
     const ma = (url.searchParams.get('p') || '').toUpperCase();
     if (req.headers.get('Upgrade') !== 'websocket' || req.headers.get('Origin') !== url.origin || !MA.test(ma)) return new Response('Bad request', { status: 400 });
-    if (!(await env.VAO.limit({ key: khoaMang(req.headers.get('CF-Connecting-IP')) })).success) return new Response('Too many requests', { status: 429 }); // chặn dò mã phòng
+    if (!await choQua(env, 'vao ', req, VAO_PHUT)) return new Response('Too many requests', { status: 429 }); // chặn dò mã phòng
     return env.ROOM.get(env.ROOM.idFromName(ma)).fetch(req);
   },
   async scheduled(_, env) { await giu('don', () => don(env.GOPY, Date.now())); } // mỗi ngày xóa góp ý quá hạn
