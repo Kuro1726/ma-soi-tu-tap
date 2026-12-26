@@ -1,0 +1,17 @@
+{
+  "name": "van-ba",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.74 preview",
+    "check": "npx --yes hyperframes@0.10.74 check",
+    "render": "npx --yes hyperframes@0.10.74 render",
+    "share": "npx --yes hyperframes@0.10.74 share"
+  },
+  "devDependencies": {
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/grenze-gotisch": "^6.0.0",
+    "gsap": "^3.15.0",
+    "hyperframes": "^0.10.74"
+  }
+}

@@ -9,8 +9,9 @@ export const doi = async (f, ten, ms = 40000) => { const t = Date.now(); while (
 const dang = [], MAY = []; export const chupHet = async tam => { for (const c of MAY) await c.chup(path.join(tam, 'hong-' + c.ten + '.png')).catch(() => {}); }; export const dong = () => { for (const x of dang) x.kill(); };
 export async function maychu(port, env) { const s = spawn(process.execPath, ['--import', new URL('./chia-san.mjs', import.meta.url).href, path.join(GAME, 'server.mjs')], { env: { ...process.env, PORT: port, ...env }, stdio: ['ignore', 'pipe', 'inherit'] }); dang.push(s); await new Promise(r => s.stdout.once('data', r)); return `http://localhost:${port}`; }
 // ten: tên file quay. may: 'dt' (điện thoại) hay 'lt' (laptop).
+// CHI=h-linh,h-nam: chỉ quay mấy máy này, càng ít máy quay cùng lúc thì hình càng mượt.
 export async function dienVien(tam, ra, cong, goc, ten, may = 'dt', ma = '') {
-  const lt = may === 'lt', w = lt ? 1280 : 390, h = lt ? 800 : 780, dpr = lt ? 1.5 : 2.4, hs = path.join(tam, 'dv-' + cong), cr = spawn(exe, ['--headless=new', '--mute-audio', '--hide-scrollbars', '--remote-debugging-port=' + cong, '--user-data-dir=' + hs, '--no-first-run', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' }); dang.push(cr);
+  const lt = may === 'lt', w = lt ? 1280 : 390, h = lt ? 800 : 780, dpr = lt ? 1.5 : 3, hs = path.join(tam, 'dv-' + cong), cr = spawn(exe, ['--headless=new', '--mute-audio', '--hide-scrollbars', '--remote-debugging-port=' + cong, '--user-data-dir=' + hs, '--no-first-run', `--window-size=${w},${h}`, '--force-device-scale-factor=' + dpr, 'about:blank'], { stdio: 'ignore' }); dang.push(cr);
   let t; for (let i = 0; i < 120 && !t; i++) { try { t = (await (await fetch(`http://127.0.0.1:${cong}/json`)).json()).find(x => x.type === 'page'); } catch {} if (!t) await W(120); }
   const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r); let id = 0; const cho = {}, thu = path.join(ra, ten), so = { may, w, h, khung: [], cham: [], moc: {} }; let quay = false, n = 0;
   const g = (method, params = {}) => new Promise(r => { cho[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
@@ -29,7 +30,7 @@ export async function dienVien(tam, ra, cong, goc, ten, may = 'dt', ma = '') {
     async nhan(v) { await c.bam('[data-l=mothe]'); await W(150); await c.bam(`.phu [data-l=the][data-x="${v}"]`); await W(150); },
     async noi(x, cham = 0) { await c.go('#chu', x, cham); await c.bam('#gui button:not(#mic)'); await js("document.activeElement?.blur()"); },
     async chup(f) { fs.writeFileSync(f, Buffer.from((await g('Page.captureScreenshot')).data, 'base64')); },
-    async bat() { fs.rmSync(thu, { recursive: true, force: true }); fs.mkdirSync(thu, { recursive: true }); quay = true; await g('Page.startScreencast', { format: 'jpeg', quality: 86, maxWidth: Math.round(w * dpr), maxHeight: Math.round(h * dpr), everyNthFrame: 1 }); },
-    async tat() { quay = false; await g('Page.stopScreencast'); fs.writeFileSync(path.join(thu, 'so.json'), JSON.stringify(so)); } };
+    async bat() { if (process.env.CHI && !process.env.CHI.split(',').includes(ten)) return; fs.rmSync(thu, { recursive: true, force: true }); fs.mkdirSync(thu, { recursive: true }); quay = true; await g('Page.startScreencast', { format: 'jpeg', quality: 86, maxWidth: Math.round(w * dpr), maxHeight: Math.round(h * dpr), everyNthFrame: 1 }); },
+    async tat() { if (!quay) return; quay = false; await g('Page.stopScreencast'); fs.writeFileSync(path.join(thu, 'so.json'), JSON.stringify(so)); } };
   MAY.push(c); return c;
 }

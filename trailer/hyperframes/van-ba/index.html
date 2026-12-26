@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- Đoạn thử "Ván ba: Hành Quyết". Lá bài của Hà treo trên dây; mỗi vote trong ván thật là một lá bay từ điện thoại lên ghim vào nó; đủ 7 thì vỡ, lộ mặt Sói.
+     Cảnh trong điện thoại là ván thật (trailer/quay-hq.mjs), tiếng lấy từ trailer cũ nên các mốc S dưới đây khớp theo tiếng. -->
+<html lang="vi" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Wolf Hour: ván ba</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Grenze Gotisch"; font-weight: 700; src: url("assets/fonts/grenze-gotisch-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Grenze Gotisch"; font-weight: 700; src: url("assets/fonts/grenze-gotisch-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-0101, U+0104-0109, U+0112-0127, U+0130-0167, U+016A-019F; }
+      @font-face { font-family: "Grenze Gotisch"; font-weight: 700; src: url("assets/fonts/grenze-gotisch-vietnamese-700-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url("assets/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url("assets/fonts/alegreya-sans-vietnamese-700-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      :root { --kem: #f5f6e8; --mau: #ff5a3c; --vang: #f3c04b; --den: #050b0b; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--den); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--den); font-family: "Grenze Gotisch"; color: var(--kem); }
+      #root > div, #root > canvas { position: absolute; inset: 0; }
+      .day { position: absolute; inset: 0; }
+      /* thế giới 3D */
+      #ong { perspective: 1600px; perspective-origin: 540px 960px; overflow: hidden; }
+      #gioi { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; transform-origin: 0 0; }
+      #gioi > * { position: absolute; }
+      .lop { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
+      .lop img { position: absolute; display: block; }
+      #mt { width: 740px; height: 1440px; left: 170px; top: 840px; border-radius: 92px; transform-style: preserve-3d; }
+      #vo { position: absolute; inset: 0; border-radius: 92px; background: linear-gradient(140deg, #cfdccd, #4a5a55 30%, #1a2523 60%, #8fa199); box-shadow: 0 60px 120px #000c; }
+      #vo::after { content: ""; position: absolute; inset: 5px; border-radius: 88px; background: #050a0a; }
+      #kinh { position: absolute; left: 20px; top: 20px; width: 700px; height: 1400px; border-radius: 74px; overflow: hidden; background: #0b1a19; }
+      #linh { position: absolute; inset: 0; width: 700px; height: 1400px; object-fit: cover; }
+      #loa { position: absolute; inset: 0; background: linear-gradient(118deg, #ffffff30, #ffffff00 34%); }
+      #toiMay { position: absolute; inset: 0; opacity: 0; }
+      .cham { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; border: 8px solid #fff6dc; background: #fff4d633; box-shadow: 0 0 40px #000a; opacity: 0; }
+      /* lá của Hà trên dây */
+      #dayTreo { left: 540px; top: -1200px; width: 0; height: 0; transform-style: preserve-3d; }
+      #dayTreo > * { position: absolute; }
+      #day { left: -13px; top: 0; width: 26px; height: 1525px; border-radius: 13px; background: repeating-linear-gradient(-58deg, #5b3d25 0 5px, #b98d5f 9px 15px, #8a6340 19px 22px); box-shadow: inset -8px 0 8px #2a1809cc, 0 0 30px #0009; }
+      #vong { left: -110px; top: 1490px; width: 220px; height: 300px; overflow: visible; }
+      #laHa { left: -160px; top: 1556px; width: 320px; height: 480px; transform-style: preserve-3d; }
+      #laHa > * { position: absolute; }
+      .bai { width: 320px; height: 480px; border-radius: 17px; background-size: 100% 100%; box-shadow: 0 30px 60px #000b; }
+      #matSau { inset: 0; background-image: url("assets/lung.webp"); }
+      #matSoi { inset: 0; background-image: url("assets/soi.webp"); opacity: 0; }
+      #matSoi b { position: absolute; left: 0; right: 0; bottom: 21px; text-align: center; font-size: 36px; line-height: 1; color: var(--kem); }
+      #tenHa { left: 50%; top: 22px; width: 130px; margin-left: -65px; text-align: center; font-size: 60px; line-height: 66px; border-radius: 14px; background: #efe9d2; color: #1b1411; box-shadow: 0 6px 16px #0009; }
+      #nut { inset: 0; width: 320px; height: 480px; overflow: visible; }
+      .manh { left: 0; top: 0; width: 320px; height: 480px; background: url("assets/lung.webp") 0 0 / 100% 100%; opacity: 0; }
+      .bay { left: 540px; top: 560px; width: 0; height: 0; opacity: 0; transform-style: preserve-3d; }
+      .bay i { position: absolute; left: -110px; top: -165px; width: 220px; height: 330px; border-radius: 12px; background-size: 100% 100%; box-shadow: 0 18px 40px #000b; }
+      #chop, #do, #toi { pointer-events: none; }
+      #chop { background: radial-gradient(ellipse 70% 52% at 50% 42%, #fff4e0, #ff9a5ccc 38%, #ff5a2a00 100%); opacity: 0; mix-blend-mode: screen; }
+      #do { background: radial-gradient(ellipse at 50% 42%, #7a120a00 30%, #4a0705 100%); opacity: 0; }
+      #toi { background: radial-gradient(ellipse at 50% 46%, #0000 38%, #020505d9 100%); }
+      /* chữ */
+      .chu { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1; text-shadow: 0 6px 34px #000, 0 2px 6px #000c; white-space: nowrap; }
+      .chu span { display: inline-block; }
+      .phu { height: 170px; top: 105px !important; bottom: auto !important; font-size: 138px; }
+      #vach { top: 838px !important; bottom: auto !important; height: 74px; display: flex; justify-content: center; gap: 18px; }
+      #vach i { position: relative; width: 74px; height: 74px; }
+      #vach i::before, #vach i b { content: ""; position: absolute; left: 32px; top: -4px; width: 13px; height: 82px; border-radius: 7px; transform: rotate(24deg); background: #1a0807e6; box-shadow: 0 0 0 2px #f5f6e859; }
+      #vach i b { background: linear-gradient(#fffbe6, #ffd878 55%, #f0a83a); box-shadow: 0 0 0 3px #2a0a06, 0 0 34px #ffb648; }
+      #ten1 { inset: 0; }
+      #ten1 .hang { position: absolute; left: 0; right: 0; }
+      /* cảnh cuối */
+      #cuoi { opacity: 0; overflow: hidden; }
+      #cuoi img { position: absolute; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.2" data-width="1080" data-height="1920">
+      <div id="troi" class="day"><img src="assets/m-chieu.webp" alt="" style="position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px" /></div>
+      <div id="ong" data-layout-ignore>
+        <div id="gioi">
+          <div class="lop" data-z="-1100"><img src="assets/m-trang.webp" alt="" style="left: 148px; top: 60px; width: 784px" /></div>
+          <div class="lop" data-z="-900"><img src="assets/m-nui.webp" alt="" style="left: -120px; top: 900px; width: 1320px; height: 1150px" /></div>
+          <div class="lop" data-z="-650"><img src="assets/m-rung.webp" alt="" style="left: -100px; top: 1080px; width: 1280px" /></div>
+          <div class="lop" data-z="-260"><img src="assets/gia-treo.webp" alt="" style="left: 0; top: 0; width: 1080px; height: 1920px; clip-path: inset(18% 0 0 60%)" /></div>
+          <div id="mt">
+            <div id="vo"></div>
+            <div id="kinh">
+              <video id="linh" src="assets/linh.mp4" data-start="1.2" data-duration="6.4" data-track-index="0" muted playsinline></video>
+              <div id="loa"></div>
+              <div id="toiMay" style="background: radial-gradient(circle at 350px 1140px, #0000 120px, #020606e6 460px)"></div>
+              <div class="cham" id="c1" style="left: 472px; top: 951px"></div>
+              <div class="cham" id="c2" style="left: 165px; top: 736px"></div>
+              <div class="cham" id="c3" style="left: 350px; top: 1140px"></div>
+            </div>
+          </div>
+          <div id="dayTreo">
+            <div id="day"></div>
+            <svg id="vong" viewBox="0 0 220 300" fill="none">
+              <path d="M110 40C40 50 20 150 50 220C70 270 150 270 170 220C200 150 180 50 110 40Z" stroke="#3a2412" stroke-width="30" />
+              <path d="M110 40C40 50 20 150 50 220C70 270 150 270 170 220C200 150 180 50 110 40Z" stroke="#a87b4e" stroke-width="22" />
+              <path d="M110 40C40 50 20 150 50 220C70 270 150 270 170 220C200 150 180 50 110 40Z" stroke="#d9b182" stroke-width="16" stroke-dasharray="6 13" />
+              <g stroke-linecap="round"><path d="M88 -46H132M88 -26H132M88 -6H132M88 14H132M88 34H132" stroke="#3a2412" stroke-width="23" /><path d="M88 -46H132M88 -26H132M88 -6H132M88 14H132M88 34H132" stroke="#b98d5f" stroke-width="15" /></g>
+            </svg>
+            <div id="laHa">
+              <div id="matSoi" class="bai"><b>Ma Sói</b></div>
+              <div id="matSau" class="bai"></div>
+              <svg id="nut" viewBox="0 0 320 480" fill="none" stroke-linecap="round"></svg>
+              <div id="tenHa">Hà</div>
+            </div>
+          </div>
+          <div class="bay" id="b0"><i style="background-image: url('assets/hq-vote.webp')"></i></div>
+          <div class="bay" id="b1"><i style="background-image: url('assets/hq-vote.webp')"></i></div>
+          <div class="bay" id="b2"><i style="background-image: url('assets/hq-vote.webp')"></i></div>
+          <div class="bay" id="b3"><i style="background-image: url('assets/hq-thitruong.webp')"></i></div>
+          <div class="bay" id="b4"><i style="background-image: url('assets/hq-nhansoi.webp')"></i></div>
+          <div class="lop" id="cay" data-z="230"><img src="assets/m-trai.webp" alt="" style="left: -330px; top: 540px; width: 672px" /><img src="assets/m-phai.webp" alt="" style="left: 760px; top: 350px; width: 672px" /></div>
+        </div>
+      </div>
+      <div id="do"></div>
+      <div id="cuoi" data-layout-ignore>
+        <img src="assets/m-dem.webp" alt="" style="left: 0; top: 0; width: 1080px; height: 1920px" />
+        <div id="cs1" class="day"><img src="assets/m-trang.webp" alt="" style="left: 148px; top: 40px; width: 784px; opacity: 0.75" /></div>
+        <div id="cs2" class="day"><img src="assets/m-nui.webp" alt="" style="left: 0; top: 934px; width: 1080px" /></div>
+        <div id="cs3" class="day"><img src="assets/m-soi.webp" alt="" style="left: 125px; top: 330px; width: 827px" /><img id="matDo" src="assets/m-mat.webp" alt="" style="left: 297px; top: 723px; width: 485px" /><img src="assets/m-con.webp" alt="" style="left: 400px; top: 759px; width: 280px" /></div>
+        <div id="cs4" class="day"><img src="assets/m-rung.webp" alt="" style="left: 0; top: 1098px; width: 1080px" /></div>
+      </div>
+      <canvas id="tan" width="1080" height="1920"></canvas>
+      <div id="toi"></div>
+      <div id="vach"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+      <div id="ten1">
+        <div class="hang chu" style="top: 905px; font: 700 76px/1 'Alegreya Sans'; color: #ffb39f" id="vb"><span>Ván ba</span></div>
+        <div class="hang chu" style="top: 990px; font-size: 330px" data-layout-allow-overlap id="h1">Hành</div>
+        <div class="hang chu" style="top: 1300px; font-size: 330px" data-layout-allow-overlap id="h2">Quyết</div>
+      </div>
+      <div class="chu phu" id="p1" style="color: #ff8a70">Linh trả đũa.</div>
+      <div class="chu phu" id="p2" style="font-size: 116px">Đủ 7 vote là chết</div>
+      <div class="chu phu" id="p3">Hà chết.</div>
+      <div class="chu phu" id="p4" style="color: #ff8a70">Hà đúng là Sói.</div>
+      <div class="chu" id="wh" style="top: 1130px; bottom: auto; height: 300px; font-size: 236px">Wolf Hour</div>
+      <div class="chu" id="tin" style="top: 1420px; bottom: auto; height: 130px; font-size: 104px; color: #ffd98a">Đêm nay, bạn tin ai?</div>
+      <div id="chop"></div>
+      <div id="tat" style="background: #020606; opacity: 0"></div>
+      <audio id="tieng" src="assets/tieng.wav" data-start="0" data-duration="12.7" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+      // Mốc theo tiếng: bốn lá, im lặng, nổ, vỡ, tên game
+      const S = { lu: [1.7, 2.8, 3.9, 4.9], tay: 6, im: 7, no: 7.5, vo: 8.5, ten: 10 }, DAI = 13.2;
+      const kep = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), tr = (a, b, p) => a + (b - a) * p, doan = (t, a, b) => kep((t - a) / (b - a));
+      const em = p => p * p * (3 - 2 * p), ra = p => 1 - (1 - p) ** 4, vao = p => p ** 3;
+      const ng = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      const tat = (t, t0, bien, w, k) => (t < t0 ? 0 : bien * Math.exp(-(t - t0) * k) * Math.sin((t - t0) * w)); // dao động tắt dần sau một cú đập
+
+      // Lớp cảnh xa: đẩy lùi theo z rồi phóng bù để ở máy quay gốc vẫn vừa khung
+      $$(".lop").forEach(e => { const z = +e.dataset.z; e.style.transform = `translate3d(0,0,${z}px) scale(${(1600 - z) / 1600})`; });
+
+      // Mảnh vỡ: chia lá thành các ô Voronoi quanh điểm va
+      const RW = 320, CH = 480, VA = [168, 262], hat = [];
+      for (let i = 0; i < 34; i++) { const g = i * 2.399 + ng(i) * .7, r = 16 + 300 * (i / 34) ** .8; const x = VA[0] + Math.cos(g) * r * .75, y = VA[1] + Math.sin(g) * r * 1.02; if (x > -20 && x < RW + 20 && y > -20 && y < CH + 20) hat.push([x, y]); }
+      const MANH = hat.map((h, i) => { let p = [[0, 0], [RW, 0], [RW, CH], [0, CH]]; hat.forEach((k, j) => { if (i === j || !p.length) return; const mx = (h[0] + k[0]) / 2, my = (h[1] + k[1]) / 2, nx = k[0] - h[0], ny = k[1] - h[1], d = q => (q[0] - mx) * nx + (q[1] - my) * ny, o = []; p.forEach((a, n) => { const b = p[(n + 1) % p.length], da = d(a), db = d(b); if (da <= 0) o.push(a); if ((da < 0 && db > 0) || (da > 0 && db < 0)) { const u = da / (da - db); o.push([tr(a[0], b[0], u), tr(a[1], b[1], u)]); } }); p = o; }); return p; }).filter(p => p.length > 2);
+      const NS = "http://www.w3.org/2000/svg", canhNut = [], thay = new Set();
+      MANH.forEach((p, i) => {
+        const e = document.createElement("div"), c = p.reduce((a, q) => [a[0] + q[0] / p.length, a[1] + q[1] / p.length], [0, 0]); e.className = "manh"; e.style.clipPath = `polygon(${p.map(q => q.map(v => v.toFixed(1) + "px").join(" ")).join(",")})`; e.style.transformOrigin = `${c[0]}px ${c[1]}px`; $("#laHa").insertBefore(e, $("#nut")); p.e = e; p.c = c; p.i = i;
+        p.forEach((a, n) => { let b = p[(n + 1) % p.length]; const bien = (a[0] < .5 && b[0] < .5) || (a[0] > RW - .5 && b[0] > RW - .5) || (a[1] < .5 && b[1] < .5) || (a[1] > CH - .5 && b[1] > CH - .5), k = [a, b].map(q => q.map(v => Math.round(v)).join()).sort().join("|"); if (bien || thay.has(k)) return; thay.add(k); const xa = q => Math.hypot(q[0] - VA[0], q[1] - VA[1]); if (xa(a) > xa(b)) [a, b] = [b, a]; canhNut.push({ a, b, r: xa(a), z: xa(b) }); });
+      });
+      for (const [mau, day, mo] of [["#ff3b1a", 13, .35], ["#ff7a45", 6, .8], ["#fff0d0", 2.4, 1]]) canhNut.forEach(k => { const l = document.createElementNS(NS, "path"); l.setAttribute("stroke", mau); l.setAttribute("stroke-width", day); l.setAttribute("opacity", mo); $("#nut").append(l); (k.l ||= []).push(l); });
+
+      // Máy quay: [giây, nhìn vào x, y, tiến z, nghiêng dọc, nghiêng ngang, xoay]
+      const MAY = [[0, 540, 900, 420, -9, -10, -3], [1.15, 540, 960, 250, -5, -3, -1], [1.75, 540, 960, 0, 0, 7, .6], [2.75, 540, 985, 50, 1, 4, 0], [3.9, 540, 960, 40, 0, -6, -.6], [4.8, 540, 940, 80, -1, -3, 0], [5.9, 540, 950, 110, 0, 3, .5], [6.35, 560, 1770, 330, -20, 5, 0], [7.36, 540, 1880, 560, -24, 0, 0], [7.52, 540, 590, 700, 0, 0, 0], [8.45, 540, 572, 800, 0, 3, .8], [8.52, 540, 572, 800, 0, 0, 0], [9.75, 540, 560, 880, 0, -7, 0], [10, 540, 520, 1330, 0, 0, 0]];
+      const camera = t => { let i = MAY.findLastIndex(k => t >= k[0]); if (i >= MAY.length - 1) return MAY.at(-1).slice(1); const [a, b] = [MAY[i], MAY[i + 1]], p = doan(t, a[0], b[0]), q = b[0] === 10 ? vao(p) : a[0] === 1.15 ? ra(p) : a[0] === 7.52 || a[0] === 8.52 || a[0] === 0 ? p : em(p); return a.slice(1).map((v, n) => tr(v, b[n + 1], q)); };
+      const DAU = [[-128, -118, -16], [122, 96, 13], [-116, 142, 9], [118, -70, -9]]; // chỗ từng lá ghim vào lá của Hà
+      const ctx = $("#tan").getContext("2d");
+
+      function khung(t) {
+        // máy quay và cú rung
+        const c = camera(t), dap = [...S.lu.map((x, i) => [x + .2, 12 + i * 4]), [S.no, 46], [S.vo, 58], [S.ten, 24], [.03, 26]];
+        const rx = dap.reduce((a, [x, b], i) => a + tat(t, x, b, 71 + i, 9), 0), ry = dap.reduce((a, [x, b], i) => a + tat(t, x, b * .8, 57 + i * 2, 9), 0);
+        $("#gioi").style.transform = `translate3d(${540 + rx}px,${960 + ry}px,${c[2]}px) rotateX(${c[3]}deg) rotateY(${c[4]}deg) rotateZ(${c[5]}deg) translate3d(${-c[0]}px,${-c[1]}px,0)`;
+        $("#troi").style.transform = `translateY(${(960 - c[1]) * .08}px) scale(1.08)`;
+        // điện thoại nhô lên rồi nằm ngửa trước mặt
+        const n = ra(doan(t, 1.12, 1.75)), xuong = em(doan(t, S.no, S.no + .25));
+        $("#mt").style.transform = `translate3d(0,${(1 - n) * 1250 + xuong * 900}px,0) rotateX(${tr(62, 27, n)}deg) rotateZ(${(1 - n) * -9}deg)`; $("#mt").style.opacity = t < 1.1 || t > S.no + .25 ? 0 : 1;
+        $("#toiMay").style.opacity = .9 * em(doan(t, S.im - .12, S.im + .1));
+        $("#cay").style.opacity = 1 - em(doan(t, S.tay - .1, S.tay + .1)) + (t > S.no + .1 ? em(doan(t, S.no + .1, S.no + .4)) : 0);
+        // ngón tay
+        for (const [id, x, giu] of [["#c1", 6.1, .08], ["#c2", 6.8, .08], ["#c3", S.no - .18, .07]]) { const v = doan(t, x - .3, x), h = doan(t, x + giu, x + giu + .28), e = $(id); e.style.opacity = em(v) * (1 - h); e.style.transform = `scale(${tr(2.1, 1, em(v)) + h * 1.1})`; }
+        // dây và lá của Hà
+        const roi = doan(t, .98, 1.3), nay = tat(t, 1.3, 46, 15, 5), keo = S.lu.reduce((a, x) => a + 11 * em(doan(t, x + .2, x + .32)), 0);
+        const lac = 3.2 * Math.sin(t * 2.1 + .5) * (t < 1.3 ? 1 : .35 + .65 * Math.exp(-(t - 1.3) * 1.4)) * (1 - em(doan(t, S.im - .3, S.im))) + S.lu.reduce((a, x, i) => a + tat(t, x + .2, [5, -6, 6, -8][i], 9, 2.6), 0) + tat(t, S.no, 3, 40, 5);
+        const dayY = t < 1.3 && roi > 0 ? 0 : 0; $("#dayTreo").style.transform = `rotateZ(${lac}deg) translate3d(0,${dayY - keo + nay * .5 + tat(t, S.no, 30, 30, 7)}px,0)`;
+        const coLa = t >= .98, run = t > S.no && t < S.vo ? vao(doan(t, S.no + .2, S.vo)) * 7 : 0, daVo = t >= S.vo;
+        const lui = S.lu.reduce((a, x) => a + tat(t, x + .2, 26, 14, 6), 0) + tat(t, S.no, 30, 16, 5);
+        $("#laHa").style.opacity = coLa ? 1 : 0; $("#laHa").style.transform = `translate3d(${Math.sin(t * 173) * run}px,${(1 - vao(roi)) * -1300 + Math.sin(t * 211) * run}px,0) rotateX(${lui}deg) rotateY(${tat(t, 1.3, 26, 7, 2.2)}deg)`;
+        $("#vong").style.opacity = daVo ? 0 : 1; $("#vong").style.transform = $("#day").style.transform = "translate3d(0,0,-60px)"; $("#day").style.opacity = daVo ? 0 : 1;
+        $("#tenHa").style.opacity = daVo ? 0 : 1; $("#matSau").style.opacity = daVo ? 0 : 1; $("#matSoi").style.opacity = daVo ? 1 : 0; $("#matSoi").style.transform = `scale(${daVo ? 1 + .12 * Math.exp(-(t - S.vo) * 6) : 1})`;
+        $("#matSoi").style.filter = daVo ? `brightness(${1 + 1.6 * Math.exp(-(t - S.vo) * 5)})` : "none"; $("#matSoi").style.boxShadow = `0 0 ${daVo ? 130 : 0}px #ff4a20aa`;
+        // vết nứt lan ra từ điểm va
+        const lan = t < S.no ? 0 : 60 * ra(doan(t, S.no, S.no + .1)) + 90 * ra(doan(t, S.no + .28, S.no + .4)) + 300 * vao(doan(t, S.no + .5, S.vo - .02)); $("#nut").style.opacity = daVo || t < S.no ? 0 : 1;
+        if (t >= S.no && !daVo) canhNut.forEach(k => { const p = doan(lan, k.r, k.z + .01), d = p <= 0 ? "" : `M${k.a[0].toFixed(1)} ${k.a[1].toFixed(1)}L${tr(k.a[0], k.b[0], p).toFixed(1)} ${tr(k.a[1], k.b[1], p).toFixed(1)}`; k.l.forEach(l => l.setAttribute("d", d)); });
+        MANH.forEach(({ e, c: g, i }) => { const s = t - S.vo; if (s < 0 || s > 1.2) { e.style.opacity = 0; return; } const dx = g[0] - VA[0], dy = g[1] - VA[1], l = Math.max(1, Math.hypot(dx, dy)), v = (1 - Math.exp(-s * 3.2)) / 3.2, luc = 900 + 900 * ng(i + 3); e.style.opacity = 1 - doan(s, .32, l < 90 ? .5 : .85); e.style.transform = `translate3d(${dx / l * luc * v * 1.1}px,${dy / l * luc * v + 900 * s * s - 90 * s}px,${(500 + 900 * ng(i + 8)) * v}px) rotateX(${(ng(i) - .5) * 1100 * v}deg) rotateY(${(ng(i + 20) - .5) * 1300 * v}deg) rotateZ(${(ng(i + 40) - .5) * 500 * v}deg)`; });
+        // lá vote bay từ màn điện thoại lên, ghim lại; cú nổ hất văng hết
+        [...S.lu, S.no].forEach((x, i) => {
+          const e = $("#b" + i), p = i < 4 ? doan(t, x - .08, x + .2) : doan(t, x - .13, x + .01); if (p <= 0 || (i === 4 && t > S.no + .02)) { e.style.opacity = 0; return; }
+          const q = em(p) * .35 + p * .65, [gx, gy, gz] = i < 4 ? DAU[i] : [0, 0, 0], van = doan(t, S.no, S.no + .5), tu = i < 4 ? [0, 1560 - 207 * .89, -94] : [0, 1952, 200], den = [gx + lac * -11, 570 + gy - keo, 26 + i * 5], xa = i < 4 ? 1 : 0;
+          const X = tr(tu[0], den[0], q) + van * xa * Math.sign(gx) * 900, Y = tr(tu[1], den[1], q) - 560 + van * (300 * van - 100 + gy * 2) * xa, Z = tr(tu[2], den[2], q) + Math.sin(Math.PI * q) * 420 + van * xa * 700, co = i < 4 ? tr(1.05, .62, em(doan(p, .5, 1))) : 1.2;
+          e.style.opacity = van >= 1 ? 0 : 1; e.style.transform = `translate3d(${X}px,${Y}px,${Z}px) rotateX(${tr(27, 0, q) + van * 260}deg) rotateY(${tr(0, i % 2 ? 360 : -360, q) + van * 200}deg) rotateZ(${tr(0, gz, q) + (p >= 1 ? lac : 0)}deg) scale(${co})`;
+        });
+        // bảy vạch vote
+        const so = t >= S.no ? 7 : [1, 2, 3, 5].findLast((_, i) => t >= S.lu[i] + .2) || 0; $("#vach").style.opacity = em(doan(t, 1.5, 1.65)) * (1 - doan(t, S.tay, S.tay + .2)) + (t >= S.no ? 1 - doan(t, S.vo - .15, S.vo) : 0); $("#vach").style.transform = `translateY(${t >= S.no ? 740 : 0}px)`;
+        $$("#vach b").forEach((b, i) => { const luc = i < 3 ? S.lu[i] + .2 : i < 5 ? S.lu[3] + .2 + (i - 3) * .07 : S.no + (i - 5) * .08, p = i < so || (i < 7 && t >= luc) ? doan(t, luc, luc + .14) : 0; b.style.opacity = p > 0 ? 1 : 0; b.style.transform = `rotate(24deg) scale(${tr(2.6, 1, ra(p))},${tr(2, 1, ra(p))})`; });
+        // màu trời và ánh chớp
+        $("#do").style.opacity = t >= S.ten ? 0 : .35 + .13 * so * (t < S.no ? 1 : 0) + (t >= S.no ? .65 : 0);
+        const sang = [[0, .9, 12], ...S.lu.map((x, i) => [x + .2, .4 + i * .08, 18]), [S.no, 1.1, 11], [S.vo, 1.2, 9], [S.ten, 1.1, 9]].reduce((a, [x, b, k]) => a + (t < x ? 0 : b * Math.exp(-(t - x) * k)), 0); $("#chop").style.opacity = Math.min(1, sang);
+        // cảnh cuối: sói lớn sau làng, hai mắt trùng chỗ mắt trên lá bài
+        const z = t - S.ten; $("#cuoi").style.opacity = z >= 0 ? 1 : 0; $("#ong").style.opacity = z >= 0 ? 0 : 1; if (z >= 0) { const k = .5 * Math.exp(-z * 3.4), dy = 160 * k; [["#cs1", .5], ["#cs2", .7], ["#cs3", 1.5], ["#cs4", 2]].forEach(([s, m]) => { $(s).style.transform = `translate(${rx * m * .4}px,${dy * m + ry * .4}px) scale(${1 + k * m + .012 * z * m})`; $(s).style.transformOrigin = "540px 780px"; }); $("#matDo").style.filter = `brightness(${1.15 + .9 * Math.exp(-z * 3)}) drop-shadow(0 0 ${30 + 10 * Math.sin(t * 5)}px #ff4a20)`; }
+        // tàn lửa
+        ctx.clearRect(0, 0, 1080, 1920); ctx.globalCompositeOperation = "lighter"; const manh = t > S.no ? 1 : .35 + .09 * so, N = 90; for (let i = 0; i < N * manh; i++) { const v = .4 + ng(i + 9), nhanh = 150 + (t > S.no && t < S.ten ? 160 : 0), y = 1980 - ((ng(i) * 2000 + (t < S.no ? t * 150 : S.no * 150 + (t - S.no) * nhanh) * v) % 2040), x = ng(i + 50) * 1080 + Math.sin(t * v * 1.6 + i) * 46, r = 1.5 + 4.2 * ng(i + 77) ** 2; ctx.globalAlpha = .75 * (.35 + .65 * Math.abs(Math.sin(t * 2.2 * v + i))); ctx.fillStyle = i % 3 ? "#ff8a4a" : "#ffd08a"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+        for (const [x, m] of [...S.lu.map(x => [x + .2, 16]), [S.no, 60], [S.vo, 90]]) { const s = t - x; if (s < 0 || s > .9) continue; for (let i = 0; i < m; i++) { const g = ng(i + x * 10) * 6.283, l = (300 + 1100 * ng(i + 5)) * (m > 20 ? 1.3 : .55) * (1 - Math.exp(-s * 4)) / 1.6, px = 540 + Math.cos(g) * l, py = (m > 20 ? 900 : 560) + Math.sin(g) * l + 500 * s * s; ctx.globalAlpha = (1 - s / .9) ** 1.5; ctx.fillStyle = i % 2 ? "#ffb070" : "#ff5a30"; ctx.beginPath(); ctx.arc(px, py, 2 + 5 * ng(i + 31), 0, 7); ctx.fill(); } }
+      }
+
+      // Chữ: tách từng chữ cái cho tên ván, từng từ cho câu dẫn
+      const tach = (s, kieu) => { const e = $(s), x = kieu === "chu" ? [...e.textContent.normalize("NFC")] : e.textContent.split(" "); e.textContent = ""; return x.map((k, i) => { const o = document.createElement("span"); o.textContent = k; if (kieu !== "chu" && i) o.style.marginLeft = ".22em"; if (kieu === "chu") o.dataset.layoutAllowOverlap = ""; e.append(o); return o; }); };
+      const tl = gsap.timeline({ paused: true }), may = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; khung(v); } };
+      const h1 = tach("#h1", "chu"), h2 = tach("#h2", "chu");
+      tl.fromTo(may, { t: 0 }, { t: DAI, duration: DAI, ease: "none" }, 0);
+      [h1, h2].forEach((h, n) => tl.fromTo(h, { scale: 2.6, opacity: 0, rotation: i => (i % 2 ? 9 : -9), filter: "blur(14px)" }, { scale: 1, opacity: 1, rotation: 0, filter: "blur(0px)", duration: .2, ease: "power4.in", stagger: .028 }, n * .24 - .1 > 0 ? .13 : 0));
+      tl.fromTo("#vb span", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: .3, ease: "power3.out" }, .3);
+      tl.to([...h1, ...h2], { y: 700, rotation: i => (i % 2 ? 14 : -14), opacity: 0, duration: .28, ease: "power3.in", stagger: .012 }, 1.0).to("#vb", { opacity: 0, duration: .12 }, 1.02);
+      const cau = (id, a, z) => { const w = tach(id); tl.fromTo(w, { opacity: 0, scale: 1.35, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .16, ease: "power3.out", stagger: .07 }, a); if (z) tl.to(id, { opacity: 0, filter: "blur(8px)", duration: .14, ease: "power2.in" }, z); };
+      cau("#p1", 1.85, 3.72); cau("#p2", 3.95, 5.95); cau("#p3", S.no + .12, S.vo - .16); cau("#p4", S.vo + .2, S.ten - .2); cau("#wh", S.ten + .04); cau("#tin", S.ten + .6);
+      tl.to("#tat", { opacity: 1, duration: .3, ease: "power2.in" }, DAI - .34);
+      khung(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

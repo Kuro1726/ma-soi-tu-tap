@@ -1,0 +1,7 @@
+node_modules/
+.claude/
+.hyperframes/
+renders/
+*.wav
+gsap.min.js
+skills-lock.json
