@@ -2,16 +2,18 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Chay, MA, ghiLoi, giu } from './chay.mjs';
 import { traDoan } from './doan.mjs';
+import { TOI_DA_NOI, khoaMang, nhuongCho } from './cong.mjs';
 import { nhanGopY, luu, don, baoDiscord } from './gopy.mjs';
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // Địa chỉ mạng chỉ dùng để đếm số lần gửi trong một phút, không lưu lại.
-    if (url.pathname === '/gopy') return nhanGopY(req, { cat: async g => { const co = await luu(env.GOPY, g, Date.now()); if (co) ctx.waitUntil(giu('discord', () => baoDiscord(env.DISCORD_GOPY, g))); return co; }, chan: async () => (await env.CHAN.limit({ key: req.headers.get('CF-Connecting-IP') || '' })).success, hong: e => ghiLoi('gopy', e) });
+    if (url.pathname === '/gopy') return nhanGopY(req, { cat: async g => { const co = await luu(env.GOPY, g, Date.now()); if (co) ctx.waitUntil(giu('discord', () => baoDiscord(env.DISCORD_GOPY, g))); return co; }, chan: async () => (await env.CHAN.limit({ key: khoaMang(req.headers.get('CF-Connecting-IP')) })).success, hong: e => ghiLoi('gopy', e) });
     if (url.pathname !== '/ws') return traDoan(req, r => env.ASSETS.fetch(r));
     const ma = (url.searchParams.get('p') || '').toUpperCase();
     if (req.headers.get('Upgrade') !== 'websocket' || req.headers.get('Origin') !== url.origin || !MA.test(ma)) return new Response('Bad request', { status: 400 });
+    if (!(await env.VAO.limit({ key: khoaMang(req.headers.get('CF-Connecting-IP')) })).success) return new Response('Too many requests', { status: 429 }); // chặn dò mã phòng
     return env.ROOM.get(env.ROOM.idFromName(ma)).fetch(req);
   },
   async scheduled(_, env) { await giu('don', () => don(env.GOPY, Date.now())); } // mỗi ngày xóa góp ý quá hạn
@@ -49,10 +51,11 @@ export class Room extends DurableObject {
     if (cho < 15 * 60e3) this.gio = setTimeout(() => giu('gio', () => this.c?.tick(), () => this.c?.p), Math.max(0, cho) + 5);
   }
   async fetch(req) {
-    if (this.ctx.getWebSockets().length >= 24) return new Response(null, { status: 429 });
+    const mo = this.ctx.getWebSockets().filter(w => w.readyState === 1);
+    if (mo.length >= TOI_DA_NOI) { const k = nhuongCho(mo.map(w => w.deserializeAttachment() || {})); if (k < 0) return new Response(null, { status: 429 }); mo[k].close(4008, 'nhuong'); }
     try { this.chay(new URL(req.url).searchParams.get('p').toUpperCase()); } catch (e) { ghiLoi('mo', e, this.c?.p || this.p); throw e; }
     const [client, ws] = Object.values(new WebSocketPair());
-    this.ctx.acceptWebSocket(ws); ws.serializeAttachment({ tk: null });
+    this.ctx.acceptWebSocket(ws); ws.serializeAttachment({ tk: null, luc: Date.now() });
     return new Response(null, { status: 101, webSocket: client });
   }
   sach(ws) { // Tối đa 40 tin mỗi 5 giây một máy

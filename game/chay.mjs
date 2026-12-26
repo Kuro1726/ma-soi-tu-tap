@@ -32,7 +32,7 @@ export class Chay {
       if (!this.p) { if (!m.tao) return loi('khongco'); this.p = P.tao(this.mt.ma, now); }
       else if (m.tao && !this.p.nguoi.some(x => x.tk === m.tk)) return loi('trung');
       const i = P.vao(this.p, m, now);
-      if (typeof i === 'string') { c.tk = 'cho'; return loi(i); }
+      if (typeof i === 'string') { if (i !== 'bimoi') c.tk = 'cho'; return loi(i); }
       for (const k of this.mt.ds()) if (k !== c && k.tk === m.tk) { k.tk = null; k.dong(4002, 'thay'); }
       c.tk = m.tk; this.p.cham = now;
       return this.xong();

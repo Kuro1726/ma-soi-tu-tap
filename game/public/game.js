@@ -172,7 +172,7 @@ function noiMang() {
     if (m.t === 'loi') {
       if (m.ma === 'trung' && M.tao) return taoPhong();
       if (m.ma === 'dangchoi') { V = null; matMang = false; return dat([['cho', '<div class="dem"><p class="lon">Bàn đang chơi dở</p><p>Bạn sẽ tự vào khi ván này xong.</p></div>']]); }
-      roiMang(); V = null; bao({ khongco: 'Không thấy phòng này. Kiểm tra lại mã nhé.', day: 'Phòng đã đủ người.' }[m.ma] || 'Không vào được phòng.'); ve();
+      roiMang(); V = null; bao({ khongco: 'Không thấy phòng này. Kiểm tra lại mã nhé.', day: 'Phòng đã đủ người.', bimoi: 'Chủ phòng đã mời bạn ra khỏi phòng này.' }[m.ma] || 'Không vào được phòng.'); ve();
     }
   };
 }
@@ -288,7 +288,7 @@ function khoiCho() {
   };
   return [
     ['mode', `<div class="khungMode"><div class="dauMuc"><h2>Chế độ</h2><button class="nutHoi" data-l="cachchoi" aria-label="Cách chơi">${IC.hoi}</button></div><div class="chedo">${MODES.map(([k, t, m, a]) => `<button class="theMode" data-l="mode" data-x="${k}" aria-pressed="${V.mode === k}" ${c ? '' : 'disabled'}><img alt="" src="${a}"><span class="tmTen"><b>${t}</b><small>${m}</small></span></button>`).join('')}</div></div>`],
-    ['nguoi', `<div class="tam khungNguoi"><div class="dauMuc"><h2>${n} người${laHQ() && hq.SOI(n) ? ` · ${hq.SOI(n)} Sói` : laND() ? ` · ${V.cau.nd.soi + V.cau.nd.vai.filter(v => v === 'soicon' || v === 'soidon').length} Sói` : ''}</h2>${V.toiDa ? `<span class="nho">tối đa ${V.toiDa}</span>` : ''}</div><div class="dsGhe">${V.nguoi.map(gheCho).join('')}${c ? `<button class="gheCho themMay" data-l="may" aria-label="Thêm người máy" ${n >= V.toiDa ? 'disabled' : ''}><span class="av">${IC.cong}</span><b>Thêm máy</b></button>` : ''}</div></div>`],
+    ['nguoi', `<div class="tam khungNguoi"><div class="dauMuc"><h2>${n} người${laHQ() && hq.SOI(n) ? ` · ${hq.SOI(n)} Sói` : laND() ? ` · ${V.cau.nd.soi + V.cau.nd.vai.filter(v => v === 'soicon' || v === 'soidon').length} Sói` : ''}</h2>${V.toiDa ? `<span class="nho">tối đa ${V.toiDa}</span>` : ''}</div><div class="dsGhe">${V.nguoi.map(gheCho).join('')}${c ? `<button class="gheCho themMay" data-l="may" aria-label="Thêm người máy" ${n >= V.toiDa ? 'disabled' : ''}><span class="av">${IC.cong}</span><b>Thêm máy</b></button>` : ''}</div>${(V.duoi || []).map(x => `<p class="daMoi"><span>Đã mời <b>${esc(x.ten)}</b> ra</span><button data-l="chovao" data-x="${x.id}">Cho vào lại</button></p>`).join('')}</div>`],
     V.mode === 'on' && (c || V.cau.db) && ['morong', khungMoRong(c)],
     laHQ() ? ['bohq', hq.luat()] : laND() ? ['bohq', nd.luat()] : ['bo', luoiBai(c)],
     laND() && ['luot', nd.luatNha()],
@@ -490,7 +490,7 @@ const LAM = {
   loa: () => { loaTay = !laLoa(); if (!loaTay) loi.pause(); chinhNen(); dauTrang(); if (V) tieng(); },
   nhac: () => { coNhac = !coNhac; kho.ghi(HO + '-nhac', coNhac ? '1' : '0'); chinhNen(); ve(); },
   amnho: () => { coAm = !coAm; kho.ghi(HO + '-am', coAm ? '1' : '0'); keu('chon'); ve(); },
-  duoi: d => gui({ t: 'moi', id: d.x }), may: () => gui({ t: 'may' }), batdau: () => gui({ t: 'batdau' }),
+  duoi: d => gui({ t: 'moi', id: d.x }), chovao: d => gui({ t: 'chovao', id: d.x }), may: () => gui({ t: 'may' }), batdau: () => gui({ t: 'batdau' }),
   vai: (d, b) => { vaiXem = d.x; if (laChu()) gui({ t: 'cau', vai: d.x, d: b.getAttribute('aria-pressed') === 'true' ? -1 : 1 }); toLuoi(); }, goiy: () => gui({ t: 'cau', goiY: true }), db: () => gui({ t: 'cau', db: !V.cau.db }), kb: d => gui({ t: 'cau', kb: d.x || null }), dich: d => gui({ t: 'lam', h: +d.x }), phut: d => gui({ t: 'cau', phut: +d.x }),
   san: () => gui({ t: 'san' }), epdem: () => gui({ t: 'epdem' }), tiep: () => gui({ t: 'tiep' }), them: () => gui({ t: 'them' }), 
   mothe: () => { moThe = !moThe; ve(); }, ketke: () => { moKe = !moKe; ve(); },

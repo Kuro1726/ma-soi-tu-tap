@@ -84,6 +84,7 @@ header button:not(.nutIcon){min-height:44px;padding:0 12px;font-size:15px;white-
 .duoiX::before{content:"";position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#3d1614eb;border:1px solid #ff7a6288;box-shadow:0 2px 6px #000a}
 .duoiX .ic{position:relative;width:12px;height:12px;margin:5px}
 .duoiX:active::before{background:#70221c}
+.daMoi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;color:var(--mo);font-size:15px}.daMoi span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.daMoi b{color:var(--giay)}.daMoi button{flex:none;min-height:44px;padding:0 14px;font-size:15px}
 button.themMay{border:1.5px dashed #e6efd63d;background:#0a1c1a75;box-shadow:none;color:var(--mo);font-weight:700}
 button.themMay .av{background:#122b28;border-color:#e6efd638;color:var(--chu)}
 button.themMay b{color:var(--mo)}

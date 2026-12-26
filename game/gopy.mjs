@@ -24,10 +24,12 @@ export const don = (db, now) => db.batch([db.prepare(BANG), xoaCu(db, now)]);
 
 // Nhắn lời góp ý vào kênh Discord của người làm game. Không gửi phần kỹ thuật. dia: địa chỉ webhook, là khóa bí mật DISCORD_GOPY; chưa đặt thì thôi.
 // Chặn @everyone và ảnh xem trước, vì chữ là của người lạ gõ vào.
+// [chữ](link) thì Discord giấu mất địa chỉ thật, nên thêm dấu \ để hiện nguyên cả link cho người đọc thấy.
+const lo = s => s.replace(/[\\[\]]/g, '\\$&');
 const TEN = { loi: 'BÁO LỖI', y: 'Ý TƯỞNG', khac: 'GÓP Ý' };
 export async function baoDiscord(dia, g, goi = fetch) {
   if (!dia) return false; if (!/^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\//.test(dia)) throw new Error('DISCORD_GOPY sai dạng');
-  let r; try { r = await goi(dia.trim(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `**${TEN[g.loai]}**\n${g.chu}`, allowed_mentions: { parse: [] }, flags: 4 }), signal: AbortSignal.timeout(5000) }); } catch { throw new Error('Không gọi được Discord'); } // lỗi gốc có thể chứa địa chỉ bí mật
+  let r; try { r = await goi(dia.trim(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `**${TEN[g.loai]}**\n${lo(g.chu)}`.slice(0, 2000), allowed_mentions: { parse: [] }, flags: 4 }), signal: AbortSignal.timeout(5000) }); } catch { throw new Error('Không gọi được Discord'); } // lỗi gốc có thể chứa địa chỉ bí mật
   if (!r.ok) throw new Error('Discord trả ' + r.status); return true;
 }
 

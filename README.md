@@ -61,6 +61,7 @@ Open http://localhost:8095. Run the tests with `npm test`.
 | [`game/hanhquyet.mjs`](game/hanhquyet.mjs) | Execution: card rules |
 | [`game/worker.js`](game/worker.js) | Cloudflare Worker and Durable Object |
 | [`game/public/`](game/public) | The client |
+| [`game/cong.mjs`](game/cong.mjs) | Who may connect: rate-limit key and which connection gives way when a room is full |
 | [`game/test/`](game/test) | Tests and match simulations |
 
 Code comments and design notes are in Vietnamese.

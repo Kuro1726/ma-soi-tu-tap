@@ -49,6 +49,7 @@ const MAGOI = /^[a-f0-9]{8}$/;
 export function vao(p, { tk, ten: t, xa, goi }, now) {
   let i = p.nguoi.findIndex(x => x.tk === tk);
   if (i >= 0) { p.nguoi[i].mat = null; p.nguoi[i].vang = false; if (typeof goi === 'string' && MAGOI.test(goi) && p.nguoi[i].goi === goi) ; else delete p.nguoi[i].goi; /* rớt mạng rồi vào lại thì cuộc gọi vẫn còn, tải lại trang thì mất */ tiepTuc(p, now); return i; }
+  if (p.duoi?.some(x => x.tk === tk)) return 'bimoi';
   if (p.pha !== 'cho') return 'dangchoi';
   if (p.nguoi.length >= TOI_DA[p.mode]) return 'day';
   t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Khách';
@@ -368,7 +369,8 @@ export function nhan(p, i, m, now, rng) {
     case 'roi': if (!cho) return null; bo(p, i); return 'all';
     case 'may': return chu && cho && themMay(p) ? 'all' : null;
     case 'tap': return chu && vaoTap(p, i, now, rng) ? 'all' : null;
-    case 'moi': { const j = p.nguoi.findIndex(y => y.id === m.id); if (!chu || !cho || j < 0 || j === i) return null; bo(p, j); return 'all'; }
+    case 'moi': { const j = p.nguoi.findIndex(y => y.id === m.id); if (!chu || !cho || j < 0 || j === i) return null; const y = p.nguoi[j]; if (!y.may && !y.mat) p.duoi = [...(p.duoi || []), { id: y.id, tk: y.tk, ten: y.ten }].slice(-50); /* người đang rớt mạng thì chỉ dọn chỗ, có mạng lại vẫn vào được */ bo(p, j); return 'all'; }
+    case 'chovao': if (!chu || !p.duoi?.some(y => y.id === m.id)) return null; p.duoi = p.duoi.filter(y => y.id !== m.id); return 'all';
     case 'mode': if (!chu || !cho || !Object.hasOwn(TOI_DA, m.mode)) return null; p.mode = m.mode; return 'all';
     case 'nd': if (!chu || !cho) return null; ND.dat(p, m); return 'all';
     case 'cau':
@@ -440,6 +442,7 @@ export function xem(p, i, now) {
     chat: p.g && kia(p) ? p.chat.filter(x => kia(p).doc(p, i, x)) : p.chat, moChat: moChat(p, i) || (['ngay', 'nban', 'nbien'].includes(p.pha) && coXa(p) && !p.tap), tap: !!p.tap, toiDa: TOI_DA[p.mode], ...(p.pha === 'cho' && p.mode === 'nd' ? { can: ND.canCan(p) } : {})
   };
   if (p.g && kia(p)) { r[p.mode] = kia(p).xem(p, i); r.lucDau = r[p.mode].vai; r.tieng = p.tieng; if (r.hq?.cam || (r.nd && ['nban', 'nbien'].includes(p.pha) && r.nd.cam === i && r.nd.song[i])) r.biCam = true; if (p.pha.startsWith('n') && p.pha !== 'ngay') Object.assign(r, { d321: ND.dem321(p), tre321: ND.tre321(p) }); }
+  if (p.pha === 'cho' && p.duoi?.length && p.nguoi[i].id === p.chu) r.duoi = p.duoi.slice(-2).map(({ id, ten }) => ({ id, ten })); // chủ phòng lỡ tay thì cho vào lại được
   if (duocGoi(p, i)) r.duocGoi = true;
   if (trongGoi(p, i)) r.noi = p.nguoi.filter((x, j) => j !== i && trongGoi(p, j) && nghe(p, i, j)).map(x => x.id);
   if (p.ban) { r.lucDau = p.ban.goc[i]; r.soGiua = p.ban.giua.length; }
