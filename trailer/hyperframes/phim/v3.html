@@ -1,6 +1,5 @@
 <!doctype html>
-<!-- Đoạn thử "Ván ba: Hành Quyết". Lá bài của Hà treo trên dây; mỗi vote trong ván thật là một lá bay từ điện thoại lên ghim vào nó; đủ 7 thì vỡ, lộ mặt Sói.
-     Cảnh trong điện thoại là ván thật (trailer/quay-hq.mjs), tiếng lấy từ trailer cũ nên các mốc S dưới đây khớp theo tiếng. -->
+<!-- Ván ba, Hành Quyết: lá bài của Hà treo trên dây; mỗi vote trong ván thật là một lá bay từ điện thoại lên ghim vào nó; đủ 7 thì vỡ, lộ mặt Sói. Mốc ở assets/moc.js. -->
 <html lang="vi" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
@@ -52,6 +51,7 @@
       #chop, #do, #toi { pointer-events: none; }
       #chop { background: radial-gradient(ellipse 70% 52% at 50% 42%, #fff4e0, #ff9a5ccc 38%, #ff5a2a00 100%); opacity: 0; mix-blend-mode: screen; }
       #do { background: radial-gradient(ellipse at 50% 42%, #7a120a00 30%, #4a0705 100%); opacity: 0; }
+      #toi::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#04100fb0, #04100f60 13%, #04100f00 24%); }
       #toi { background: radial-gradient(ellipse at 50% 46%, #0000 38%, #020505d9 100%); }
       /* chữ */
       .chu { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1; text-shadow: 0 6px 34px #000, 0 2px 6px #000c; white-space: nowrap; }
@@ -69,7 +69,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="13.2" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="v3" data-start="0" data-duration="13.2" data-width="1080" data-height="1920">
       <div id="troi" class="day"><img src="assets/m-chieu.webp" alt="" style="position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px" /></div>
       <div id="ong" data-layout-ignore>
         <div id="gioi">
@@ -136,12 +136,11 @@
       <div class="chu" id="tin" style="top: 1420px; bottom: auto; height: 130px; font-size: 104px; color: #ffd98a">Đêm nay, bạn tin ai?</div>
       <div id="chop"></div>
       <div id="tat" style="background: #020606; opacity: 0"></div>
-      <audio id="tieng" src="assets/tieng.wav" data-start="0" data-duration="12.7" data-track-index="1" data-volume="1"></audio>
     </div>
+    <script src="assets/moc.js"></script>
     <script>
       const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-      // Mốc theo tiếng: bốn lá, im lặng, nổ, vỡ, tên game
-      const S = { lu: [1.7, 2.8, 3.9, 4.9], tay: 6, im: 7, no: 7.5, vo: 8.5, ten: 10 }, DAI = 13.2;
+      const S = MOC.v3, DAI = MOC.DAI.v3;
       const kep = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), tr = (a, b, p) => a + (b - a) * p, doan = (t, a, b) => kep((t - a) / (b - a));
       const em = p => p * p * (3 - 2 * p), ra = p => 1 - (1 - p) ** 4, vao = p => p ** 3;
       const ng = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -227,7 +226,7 @@
       tl.to("#tat", { opacity: 1, duration: .3, ease: "power2.in" }, DAI - .34);
       khung(0);
       window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = tl;
+      window.__timelines["v3"] = tl;
       tl.seek(0);
     </script>
   </body>

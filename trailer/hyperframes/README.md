@@ -1,13 +1,23 @@
-# Đoạn thử trailer bằng HyperFrames: ván ba, Hành Quyết
+# Trailer Wolf Hour bằng HyperFrames (45 giây, 1080x1920)
 
-Lá bài của Hà treo trên thòng lọng. Mỗi vote trong ván thật là một lá bay từ điện thoại lên ghim vào nó; đủ 7 thì vỡ, lộ Ma Sói. Hình ở `van-ba/index.html`, mốc thời gian ở biến `S`.
+Câu chuyện của Linh qua ba ván, mỗi ván một chế độ. Lá bài là diễn viên, điện thoại quay ván thật nằm ngay trong cảnh.
 
-Làm lại từ đầu (đứng ở thư mục wolf-hour, `T` là thư mục tạm):
+| Cảnh | File | Chuyện |
+|---|---|---|
+| Mở đầu | `phim/index.html` | Vòng bài nổ tung, năm điện thoại vào thay |
+| Ván một, One Night | `phim/v1.html` | Linh trộm trúng lá Sói, nói dối, Khoa chết oan |
+| Ván hai, Nhiều Đêm | `phim/v2.html` | Linh soi ra Sói thật, không ai tin, bị treo cổ |
+| Ván ba, Hành Quyết | `phim/v3.html` | Bảy vote ghim lên lá của Hà, vỡ ra Ma Sói |
 
-1. Quay ván thật, chỉ máy của Linh cho mượt: `CHI=h-linh node trailer/quay-hq.mjs T/tam T/canh`
-2. Cắt cảnh theo mốc tiếng: `python trailer/hyperframes/van-ba/cat.py T/canh/h-linh trailer/hyperframes/van-ba/assets/linh.mp4`
-3. Tiếng lấy từ trailer cũ: `ffmpeg -ss 36.5 -t 12.7 -i landing/trailer.mp4 -vn -af "afade=t=in:d=0.02,afade=t=out:st=12.1:d=0.6" -ar 48000 trailer/hyperframes/van-ba/assets/tieng.wav`
-4. Trong `van-ba`: `npm install`, chép `node_modules/gsap/dist/gsap.min.js` vào `assets/`, rồi `npx hyperframes check`.
-5. Xuất 120 hình/giây rồi trộn về 30 để có vệt mờ chuyển động: `npx hyperframes render --fps 120 --crf 12 --output cao.mp4`, sau đó `ffmpeg -i cao.mp4 -vf "tmix=frames=3,select='eq(mod(n,4),2)',setpts=N/30/TB" -r 30 -crf 18 -c:a copy ra.mp4`
+- `phim/assets/moc.js`: mốc giây của từng nhịp, hình và nhạc đọc chung. Đổi nhịp thì sửa ở đây.
+- `phim/assets/chung.js`, `chung.css`: máy quay, lá bài, chữ, dùng cho ba cảnh đầu. Ván ba có code riêng trong file của nó.
+- `phim/tieng.mjs`: nhạc và tiếng động tự tính bằng code, không dùng nhạc của ai; giọng dẫn lấy ở `trailer/giong`.
 
-Đặt `HYPERFRAMES_NO_TELEMETRY=1` để không gửi thống kê, `HYPERFRAMES_BROWSER_PATH` trỏ tới Chrome có sẵn để khỏi tải thêm.
+Làm lại từ đầu (`T` là thư mục tạm):
+
+1. Quay ván thật: `quay-on.mjs`, `quay-nd.mjs`, `quay-hq.mjs` trong `trailer/`, ví dụ `CHI=h-linh node trailer/quay-hq.mjs T/tam T/canh`. `CHI` chọn máy cần quay, càng ít máy thì hình càng mượt.
+2. Trong `phim`: `npm install`, chép `node_modules/gsap/dist/gsap.min.js` vào `assets/`.
+3. Cắt cảnh: `python cat.py T/canh v1` (và `mo`, `v2`, `v3`). Số giây cắt trong `cat.py` là của lần quay cũ, quay lại thì chỉnh theo. Ảnh `m-may1..4.webp` là màn vai của bốn máy kia, cắt từ cảnh quay.
+4. Xuất: `bash xuat.sh T ra.mp4` (khoảng 10 phút), bản nháp nhanh: thêm `30` ở cuối.
+
+`npx hyperframes check` chỉ soi `index.html`; muốn soi cảnh khác thì chép ra thư mục tạm rồi đổi tên thành `index.html`.

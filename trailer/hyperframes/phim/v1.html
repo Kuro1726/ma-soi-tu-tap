@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Ván một, One Night: hai lá đổi chỗ trên trời, Linh thành Sói, đeo mặt Dân, cả bàn chỉ nhầm Khoa. -->
+<html lang="vi" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Wolf Hour: v1</title>
+    <link rel="stylesheet" href="assets/chung.css" />
+    <script src="assets/gsap.min.js"></script>
+    <style>.soiDay { left: 0; top: 0; height: 16px; margin-top: -8px; transform-origin: 0 50%; border-radius: 8px; opacity: 0; background: repeating-linear-gradient(-58deg, #7d1408 0 6px, #ff5a3c 10px 16px, #b92a16 20px 24px); box-shadow: 0 0 26px #ff3a1ccc, 0 6px 14px #0008; }</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="v1" data-start="0" data-duration="12.5" data-width="1080" data-height="1920">
+      <div id="troi"><img id="s-dem" src="assets/m-dem.webp" alt="" /><img id="s-sang" src="assets/m-sang.webp" alt="" /></div>
+      <div id="ong" data-layout-ignore>
+        <div id="gioi">
+          <div class="lop" id="trang" data-z="-1100"><img src="assets/m-trang.webp" alt="" style="left: 148px; top: 60px; width: 784px" /></div>
+          <div class="lop" data-z="-900"><img src="assets/m-nui.webp" alt="" style="left: -120px; top: 900px; width: 1320px; height: 1150px" /></div>
+          <div class="lop" data-z="-650"><img src="assets/m-rung.webp" alt="" style="left: -100px; top: 1080px; width: 1280px" /></div>
+          <div class="mt" id="m0"><div class="vo"></div><div class="kinh"><video id="m0v" src="assets/c-v1.mp4" data-start="1.1" data-duration="11.4" data-track-index="0" muted playsinline></video><div class="loa"></div><div class="cham" id="c1" style="left: 242px; top: 424px"></div><div class="cham" id="c2" style="left: 431px; top: 1334px"></div></div></div><div class="soiDay" id="d0"></div><div class="soiDay" id="d1"></div><div class="soiDay" id="d2"></div><div class="soiDay" id="d3"></div>
+          <div class="lop" id="cay" data-z="230"><img src="assets/m-trai.webp" alt="" style="left: -330px; top: 540px; width: 672px" /><img src="assets/m-phai.webp" alt="" style="left: 760px; top: 350px; width: 672px" /></div>
+        </div>
+      </div>
+      <div id="do"></div>
+      <canvas id="tan" width="1080" height="1920"></canvas>
+      <div id="toi"></div>
+      <div id="ten1">
+        <div class="hang chu" style="top: 905px; font: 700 76px/1 'Alegreya Sans'; color: #a9d8c0" id="vb">Ván một</div>
+        <div class="hang chu" style="top: 990px; font-size: 330px" data-layout-allow-overlap id="h1">One</div>
+        <div class="hang chu" style="top: 1300px; font-size: 330px" data-layout-allow-overlap id="h2">Night</div>
+      </div>
+      <div class="chu phu" id="p1" style="font-size: 104px; color: #ff9a80">Linh trộm trúng lá Sói</div>
+      <div class="chu phu" id="p2" style="font-size: 130px">Linh nói dối.</div>
+      <div class="chu phu" id="p3" style="font-size: 130px">Khoa chết oan.</div>
+      <div class="chu phu" id="p4" style="font-size: 130px; color: #ff9a80">Và Linh thắng.</div>
+      <div id="chop"></div>
+    </div>
+    <script src="assets/moc.js"></script>
+    <script src="assets/chung.js"></script>
+    <script>
+      const S = MOC.v1, A = la('trom'), B = la('soi'), M = la('dan'), tL = bien('Linh'), tK = bien('Khoa'), CHI = [['Linh', 190, 440], ['Hà', 885, 440], ['Nam', 200, 850], ['Vy', 885, 850]], bN = CHI.map(x => bien(x[0])), noi = bong('', 'Tui là Dân mà!');
+      const KH = [540, 640]; CHI.forEach(([, x, y], i) => { const e = $('#d' + i), L = Math.hypot(KH[0] - x, KH[1] - y); e.style.width = L + 'px'; e.style.transform = `translate3d(${x}px,${y}px,85px) rotateZ(${Math.atan2(KH[1] - y, KH[0] - x)}rad)`; });
+      Canh({ dai: MOC.DAI.v1, ten: 1, nong: t => (t > S.lo ? 1 : 0),
+        dap: [[.03, 30], [1.28, 16], [S.lat, 34], [6.95, 14], ...S.chi.map((x, i) => [x, 16 + i * 6]), [S.khoa, 26], [S.lo, 50]], sang: [[0, 1, 11], [S.trao, .5, 9], [S.lat, 1, 8], [S.sang, .45, 5], [6.95, .3, 12], ...S.chi.map(x => [x, .28, 16]), [S.lo, 1.15, 8]], no: [[S.lat, 50, 540, 800, '#ff6a40'], ...S.chi.map(x => [x, 14, 540, 800, '#ff5a30']), [S.lo, 80, 540, 800, '#ff6a40']],
+        may: [[0, 540, 900, 420, -9, 10, 3], [1.15, 540, 960, 250, -5, 3, 1], [1.75, 540, 960, 0, 0, -4, 0, ra], [1.95, 540, 1000, 20, 0, -3, 0], [2.35, 540, 1620, 300, -18, 0, 0], [2.68, 540, 1680, 330, -20, 0, 0], [3, 540, 760, 120, 0, 9, 1], [3.5, 540, 700, 40, 0, -11, -1], [4, 540, 700, 120, 0, 0, 0], [5.8, 540, 680, 330, 0, 5, 0], [6.3, 540, 940, 40, 0, -5, 0], [7.95, 540, 910, 120, 0, 4, 0], [8.35, 540, 860, 40, 0, 0, 0], [9.45, 540, 800, 130, 0, 0, 1], [10.1, 540, 760, 180, 0, 0, 0], [10.45, 540, 700, 60, 0, 0, 0], [12.5, 540, 690, 330, 0, -5, 0]],
+        cau: [['#p1', S.lat + .15, 5.8], ['#p2', 6.85, 8.15], ['#p3', S.khoa + .1, S.lo - .14], ['#p4', S.lo + .25]],
+        ve(t) {
+          const ngay = em(doan(t, 5.9, 6.3)) * (t < S.lo ? 1 : 0); $('#s-sang').style.opacity = ngay; $('#trang').style.opacity = 1 - .75 * ngay; $('#toi').style.opacity = 1 - .45 * ngay;
+          $('#do').style.opacity = t < S.lat ? 0 : t < S.sang ? .95 * (1 - em(doan(t, 5.7, S.sang))) : t < S.lo ? .3 * doan(t, S.chi[0], S.chi[3]) : 1;
+          const n = ra(doan(t, 1.12, 1.75)), ha = 520 * em(doan(t, S.lat, 4.4)) * (1 - em(doan(t, 5.85, 6.3))) + 330 * em(doan(t, 10.1, 10.5)), m = $('#m0'); m.style.opacity = t < 1.1 ? 0 : 1; m.style.transform = `translate3d(0,${(1 - n) * 1250 + ha}px,0) rotateX(${tr(62, 27, n)}deg) rotateZ(${(1 - n) * 9}deg)`; m.style.filter = `brightness(${1 - .5 * em(doan(t, 2.75, 3)) * (1 - em(doan(t, 5.85, 6.3)))})`;
+          $('#cay').style.opacity = 1 - em(doan(t, 2, 2.2)) + em(doan(t, 2.8, 3)); cham(t, [['#c1', 2.1], ['#c2', S.trom]]);
+          const roi = vao(doan(t, .98, 1.28)), q = em(doan(t, S.trao, 3.95)), v = Math.sin(Math.PI * q), nh = i => Math.sin(t * 1.9 + i * 2) * 9, co = t >= .98 ? 1 : 0, nay = rung(t, 1.28, 20, 16, 5);
+          // B: lá Sói, từ chỗ Khoa sang chỗ Linh, lật ra, đeo mặt Dân, rồi lộ
+          const b = duong([[3.95, 290, 560, 0, 1, 0], [4.32, 540, 700, 40, 1.5, 180, ra], [5.85, 540, 700, 40, 1.56, 186], [6.3, 540, 640, 0, 1.05, 180], [7.95, 540, 640, 0, 1.05, 174], [8.3, 190, 440, 0, .56, 180], [10.05, 190, 440, 0, .56, 180], [10.42, 540, 700, 0, 1.45, 180], [12.5, 540, 700, 60, 1.55, 187]], t), sau = t >= 3.95;
+          if (sau) dat(B, 1, b[0], b[1] + nh(1), b[2], b[3], 0, b[4]); else dat(B, co, tr(790, 290, q), 560 + nh(1) * (1 - v) + v * 150 - (1 - roi) * 1300 + nay, -v * 480, 1, 0, -38 * Math.sin(2 * Math.PI * q), v * -14);
+          loc(B, t > S.lo ? `brightness(${1 + 1.2 * Math.exp(-(t - S.lo) * 4)}) drop-shadow(0 0 70px #ff4a20)` : t > S.lat && t < 5.9 ? `brightness(${1 + 1.2 * Math.exp(-(t - S.lat) * 4)}) drop-shadow(0 0 50px #ff4a20)` : 'none');
+          const vaoM = em(doan(t, 6.55, 6.95)), g = doan(t, S.lo, S.lo + .8); if (t < 6.55 || g >= 1) dat(M, 0, 0, 0); else if (g > 0) dat(M, 1, b[0] + 760 * g, b[1] - 520 * g + 900 * g * g, 60 + 1100 * g, b[3], 260 * g, 180 + 330 * g, 90 * g); else dat(M, 1, b[0] + (1 - vaoM) * 900, b[1] + nh(1) - (1 - vaoM) * 160, 14 + (1 - vaoM) * 300, b[3] * 1.015, 0, b[4] + (1 - vaoM) * 160, (1 - vaoM) * 40);
+          // A: lá Kẻ Trộm, giờ nằm ở chỗ Khoa
+          const a = duong([[3.95, 790, 560, 0, 1, 0], [4.3, 1700, 560, 0, 1, 0], [7.9, 1700, 640, 0, 1.15, 0], [8.35, 540, 640, 0, 1.15, 0, ra], [S.khoa, 540, 640, 0, 1.15, 0], [S.khoa + .28, 540, 640, 60, 1.25, 180, ra], [10.02, 540, 640, 60, 1.25, 180], [10.45, 620, 2300, 0, 1.25, 200, vao]], t), giat = S.chi.reduce((s, x, i) => s + rung(t, x, [9, -9, 8, -8][i], 40, 7), 0);
+          if (sau) dat(A, t > S.lo || (t > 4.3 && t < 7.9) ? 0 : 1, a[0], a[1] + giat * 2, a[2], a[3], 0, a[4], giat + (t > 10.02 ? 50 * doan(t, 10.02, 10.45) : 0)); else dat(A, co, tr(290, 790, q), 560 + nh(0) * (1 - v) - v * 170 - (1 - roi) * 1300 + nay, v * 520, 1, 0, 360 * q, v * 14); loc(A, t > S.khoa ? `grayscale(${.85 * doan(t, S.khoa + .2, S.khoa + .5)})` : 'none');
+          // Bảng tên: đứng yên lúc hai lá đổi chỗ, sau đó đi theo lá
+          const o = em(doan(t, 4, 4.3)); dat(tL, co * roi * (t > 8.12 && t < 10.12 ? 0 : 1), tr(290, b[0], sau ? 1 : 0), tr(278, b[1] + nh(1) - 208 * b[3], o), 70, tr(1, .9 * b[3], o * .6)); dat(tK, co * roi * (t < 4 ? 1 : 0) + (t > 7.95 && t < S.lo ? 1 : 0), t < 4 ? 790 : a[0], t < 4 ? 278 : a[1] - 215 * a[3], 90, 1.05);
+          CHI.forEach(([, x, y], i) => { const p = lo(doan(t, 8.15 + i * .06, 8.4 + i * .06)), het = 1 - em(doan(t, 10, 10.2)); dat(bN[i], (t > 8.15 ? 1 : 0) * het, x, y + (i ? 0 : 175), 115, kep(p, 0, 1.2)); const k = em(doan(t, S.chi[i] - .13, S.chi[i])), e = $('#d' + i); e.style.opacity = k > 0 ? 1 - em(doan(t, S.khoa, S.khoa + .14)) : 0; e.style.clipPath = `inset(-30px ${(1 - k) * 100}% -30px 0)`; });
+          const p = lo(doan(t, S.noi, S.noi + .32)), z = 1 - doan(t, 7.9, 8.05); dat(noi, (t > S.noi ? 1 : 0) * z, 540, tr(1500, 1010, p), 130, tr(.3, 1.05, p), 0, 0, -2 + Math.sin(t * 2) * 1.2);
+        } });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Mở đầu: vòng bài nổ tung, năm điện thoại vào thay, dừng ở máy của Linh. -->
+<html lang="vi" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Wolf Hour: mo</title>
+    <link rel="stylesheet" href="assets/chung.css" />
+    <script src="assets/gsap.min.js"></script>
+    <style></style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="mo" data-start="0" data-duration="5.5" data-width="1080" data-height="1920">
+      <div id="troi"><img id="s-dem" src="assets/m-dem.webp" alt="" /></div>
+      <div id="ong" data-layout-ignore>
+        <div id="gioi">
+          <div class="lop" id="trang" data-z="-1100"><img src="assets/m-trang.webp" alt="" style="left: 148px; top: 60px; width: 784px" /></div>
+          <div class="lop" data-z="-900"><img src="assets/m-nui.webp" alt="" style="left: -120px; top: 900px; width: 1320px; height: 1150px" /></div>
+          <div class="lop" data-z="-650"><img src="assets/m-rung.webp" alt="" style="left: -100px; top: 1080px; width: 1280px" /></div>
+          <div class="mt" id="m0"><div class="vo"></div><div class="kinh"><video id="m0v" src="assets/c-mo.mp4" data-start="2" data-duration="3.5" data-track-index="0" muted playsinline></video><div class="loa"></div></div></div><div class="mt" id="m1"><div class="vo"></div><div class="kinh"><img src="assets/m-may1.webp" alt="" /><div class="loa"></div></div></div><div class="mt" id="m2"><div class="vo"></div><div class="kinh"><img src="assets/m-may2.webp" alt="" /><div class="loa"></div></div></div><div class="mt" id="m3"><div class="vo"></div><div class="kinh"><img src="assets/m-may3.webp" alt="" /><div class="loa"></div></div></div><div class="mt" id="m4"><div class="vo"></div><div class="kinh"><img src="assets/m-may4.webp" alt="" /><div class="loa"></div></div></div>
+          <div class="lop" id="cay" data-z="230"><img src="assets/m-trai.webp" alt="" style="left: -330px; top: 540px; width: 672px" /><img src="assets/m-phai.webp" alt="" style="left: 760px; top: 350px; width: 672px" /></div>
+        </div>
+      </div>
+      <div id="do"></div>
+      <canvas id="tan" width="1080" height="1920"></canvas>
+      <div id="toi"></div>
+      <div class="chu phu" id="p1" style="font-size: 130px">Không cần bộ bài</div>
+      <div class="chu phu" id="p2" style="font-size: 96px">Mỗi người một điện thoại</div>
+      <div class="chu phu" id="p3" style="font-size: 130px">Đây là Linh.</div>
+      <div id="chop"></div>
+    </div>
+    <script src="assets/moc.js"></script>
+    <script src="assets/chung.js"></script>
+    <script>
+      const S = MOC.mo, N = 24, MAT = ['soi', 'trom', 'dan', 'tientri', 'baove', 'gayroi', 'phuthuy', 'cupid', 'thosan'], BAI = Array.from({ length: N }, (_, i) => la(MAT[i % 9])), TEN = ['Linh', 'Hà', 'Khoa', 'Vy', 'Nam'].map(bien);
+      Canh({ dai: MOC.DAI.mo, dap: [[.02, 22], [S.no, 54], ...S.may.map(x => [x + .22, 9])], sang: [[0, .8, 9], [S.no, 1.1, 9]], no: [[S.no, 80, 540, 780]], nong: () => 0,
+        may: [[0, 540, 900, 260, 0, -8, -3], [1.5, 540, 900, 60, 0, 6, 1], [2, 540, 960, -120, 0, 0, 0, ra], [4, 540, 960, -60, 0, 0, 0], [4.85, 540, 960, 60, 0, 0, 0], [5.5, 540, 850, 1080, 0, 0, 0, vao]],
+        cau: [['#p1', .12, 1.42], ['#p2', 2.05, 3.95], ['#p3', S.linh + .05, 5.2]],
+        ve(t) {
+          const xoe = .3 + .7 * ra(doan(t, 0, 1.1)), no = doan(t, S.no, S.no + .75), hut = 1 - .22 * em(doan(t, 1.15, S.no));
+          BAI.forEach((e, i) => { const goc = (i - (N - 1) / 2) / N * 360 * xoe + t * 34 + 8, g = goc * Math.PI / 180, R = 330 * hut + no * (900 + 900 * ng(i)), q = no > 0 ? no : 0; dat(e, no >= 1 || (i % 1) ? 0 : 1, 540 + Math.sin(g) * R, 800 - Math.cos(g) * R + q * q * 300, i * 1.5 + q * (300 + 1500 * ng(i + 7)), .86, q * (ng(i + 3) - .5) * 500, q * (180 + 520 * ng(i + 5)) * (i % 2 ? 1 : -1), goc + q * 120); });
+          const quay = -250 * (1 - em(doan(t, 1.9, 4.05))), lui = em(doan(t, 4.3, 5));
+          TEN.forEach((e, i) => { const n = lo(doan(t, S.may[i], S.may[i] + .42)), hien = t >= S.may[i] ? 1 : 0, g = (i * 72 + quay) * Math.PI / 180, x = 540 + Math.sin(g) * 590, z = Math.cos(g) * 300 - 300, s = tr(.46, .68, (Math.cos(g) + 1) / 2) * (i ? 1 - lui * .3 : 1), y = 1010 + (1 - n) * 1500, m = $('#m' + i), mo = hien * (i ? 1 - lui : 1);
+            m.style.opacity = mo; m.style.filter = `brightness(${tr(.38, 1, (Math.cos(g) + 1) / 2)})`; m.style.transform = `translate3d(${x - 540}px,${y - 1560}px,${z}px) rotateX(${(1 - n) * 50}deg) rotateY(${Math.sin(g) * 34}deg) scale(${s})`;
+            dat(e, mo * (i ? 1 : 1 - doan(t, 4.8, 5)), x, y + 540 * s / .68, z + 30, 1.05 * s / .68); });
+        } });
+    </script>
+  </body>
+</html>

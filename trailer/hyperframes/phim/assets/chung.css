@@ -1,0 +1,56 @@
+@font-face { font-family: "Grenze Gotisch"; font-weight: 700; src: url("fonts/grenze-gotisch-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Grenze Gotisch"; font-weight: 700; src: url("fonts/grenze-gotisch-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-0101, U+0104-0109, U+0112-0127, U+0130-0167, U+016A-019F; }
+@font-face { font-family: "Grenze Gotisch"; font-weight: 700; src: url("fonts/grenze-gotisch-vietnamese-700-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url("fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url("fonts/alegreya-sans-vietnamese-700-normal.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+:root { --kem: #f5f6e8; --mau: #ff5a3c; --vang: #f3c04b; --den: #050b0b; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--den); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--den); font-family: "Grenze Gotisch"; color: var(--kem); }
+#root > div, #root > canvas { position: absolute; inset: 0; }
+#troi img { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px; }
+#ong { perspective: 1600px; perspective-origin: 540px 960px; overflow: hidden; }
+#gioi { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; transform-origin: 0 0; }
+#gioi > * { position: absolute; }
+.lop { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
+.lop img { position: absolute; display: block; }
+/* điện thoại */
+.mt { width: 740px; height: 1440px; left: 170px; top: 840px; border-radius: 92px; transform-style: preserve-3d; }
+.mt .vo { position: absolute; inset: 0; border-radius: 92px; background: linear-gradient(140deg, #cfdccd, #4a5a55 30%, #1a2523 60%, #8fa199); box-shadow: 0 60px 120px #000c; }
+.mt .vo::after { content: ""; position: absolute; inset: 5px; border-radius: 88px; background: #050a0a; }
+.mt .kinh { position: absolute; left: 20px; top: 20px; width: 700px; height: 1400px; border-radius: 74px; overflow: hidden; background: #0b1a19; }
+.mt video, .mt .kinh img { position: absolute; inset: 0; width: 700px; height: 1400px; object-fit: cover; }
+.mt .loa { position: absolute; inset: 0; background: linear-gradient(118deg, #ffffff30, #ffffff00 34%); }
+.cham { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; border: 8px solid #fff6dc; background: #fff4d633; box-shadow: 0 0 40px #000a; opacity: 0; }
+/* lá bài hai mặt, tâm nằm ở điểm đặt */
+.la { left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; opacity: 0; }
+.la > div { position: absolute; left: -160px; top: -240px; width: 320px; height: 480px; border-radius: 17px; background-size: 100% 100%; box-shadow: 0 26px 54px #000b; backface-visibility: hidden; }
+.la > .sau { background-image: url("la/lung.webp"); }
+.la > .mat { transform: rotateY(180deg); }
+.v-soi { background-image: url("la/soi.webp") !important; }
+.v-trom { background-image: url("la/trom.webp") !important; }
+.v-dan { background-image: url("la/dan.webp") !important; }
+.v-tientri { background-image: url("la/tientri.webp") !important; }
+.v-baove { background-image: url("la/baove.webp") !important; }
+.v-gayroi { background-image: url("la/gayroi.webp") !important; }
+.v-phuthuy { background-image: url("la/phuthuy.webp") !important; }
+.v-cupid { background-image: url("la/cupid.webp") !important; }
+.v-thosan { background-image: url("la/thosan.webp") !important; }
+.la > .mat b { position: absolute; left: 0; right: 0; bottom: 21px; text-align: center; font-size: 36px; line-height: 1; color: var(--kem); }
+.ten { left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.ten b { position: absolute; left: -90px; top: -36px; width: 180px; text-align: center; font-size: 60px; line-height: 70px; border-radius: 14px; background: #efe9d2; color: #1b1411; box-shadow: 0 6px 16px #0009; }
+/* tin nhắn trong ván thật, bay ra khỏi điện thoại */
+.bong { left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.bong p { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 26px 44px 32px; border-radius: 40px; font: 700 88px/1 "Alegreya Sans"; background: #f7f3df; color: #17201d; box-shadow: 0 24px 60px #000a; }
+.bong p small { display: block; font-size: 42px; margin-bottom: 8px; color: #b03a22; }
+.bong p::after { content: ""; position: absolute; width: 44px; height: 44px; background: inherit; transform: rotate(45deg); left: calc(50% - 22px); top: -16px; border-radius: 6px; }
+.bong.xau p::after { top: auto; bottom: -14px; left: 70px; }
+#chop, #do, #toi, #tat { pointer-events: none; }
+#chop { background: radial-gradient(ellipse 70% 52% at 50% 42%, #fff4e0, #ff9a5ccc 38%, #ff5a2a00 100%); opacity: 0; mix-blend-mode: screen; }
+#do { background: radial-gradient(ellipse at 50% 42%, #7a120a00 30%, #4a0705 100%); opacity: 0; }
+#toi { background: radial-gradient(ellipse at 50% 46%, #0000 38%, #020505d9 100%); }
+#toi::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#04100fd0, #04100f80 13%, #04100f00 24%); }
+.chu { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1; text-shadow: 0 6px 34px #000, 0 2px 6px #000c; white-space: nowrap; }
+.chu span { display: inline-block; }
+.phu { height: 170px; top: 105px !important; bottom: auto !important; font-size: 130px; }
+#ten1 .hang { position: absolute; left: 0; right: 0; }
