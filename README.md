@@ -26,7 +26,7 @@ A browser game that replaces both the deck of cards and the narrator. Everyone o
 - **One rules core, three hosts.** The rules are plain functions over JSON state with no knowledge of the network. The same files run in local Node, on Cloudflare and inside the tests.
 - **Phones drop out.** Each room is a Cloudflare Durable Object that saves its state. Players can reload and return to the same seat, and a match survives a server restart.
 - **No runtime dependencies.** Vanilla JavaScript, WebSocket, CSS animation, and a hand-written QR code generator.
-- **Assets made from code.** The card art is drawn by scripts, and the background music is synthesised from original melodies.
+- **Assets made from code.** The card art is drawn by scripts, and the background music is synthesised from original melodies. The trailer uses a [public domain recording](https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg) of Grieg by the Musopen Symphony Orchestra.
 
 ## Tests
 
